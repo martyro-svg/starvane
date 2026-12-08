@@ -15,7 +15,9 @@
 
 ## View the art
 
-Open `art/preview.html` (or `index.html`) in any browser. After the loading screen the game glides into the kingdom. Tap the bubbles to collect (gold and supplies go to the top bar; flour, vegetables and apples go to the **Kingdom Storage**), tap the **Bakery** to bake bread and pies, deliver goods at the **Royal Order Board**, tap buildings to see info and upgrade them, open Quests and the Shop, and change language or day/night in **Settings**. Drag to look around; scroll or pinch to zoom.
+Open `index.html` (the same game as `art/preview.html`) in any browser. After loading, sign in (simulated in the preview) and name your kingdom; the game then glides into the island. Tap the bubbles to collect (Runecoin and Starsteel go to the top bar; flour, vegetables and apples go to the **Clan Storage**), tap the **Hearth Bakery** to bake, deliver goods at the **Jarl's Order Board**, tap buildings to upgrade them (builders, growing timers, Great Hall era limits), open Quests, Gifts and the Shop, and change language, day/night or log out in **Settings**. Drag to look around; scroll or pinch to zoom.
+
+**Live:** https://starvane.foxfrosted.workers.dev
 
 ## Rebuild the art
 
