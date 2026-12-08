@@ -1,4 +1,24 @@
-// Cloudflare Worker settings: serve the Starvane site as static files.
+// Cloudflare Worker settings for Starvane.
+// "name" must match the Worker's name in the Cloudflare dashboard.
+{
+  "name": "starvane",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // Keep variables and secrets you set in the dashboard (Google/Facebook keys) when deploying.
+  "keep_vars": true,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "starvane-db",
+      "database_id": "4f9235be-5630-4d5c-89fc-5f0ab359a31d"
+    }
+  ]
+}// Cloudflare Worker settings: serve the Starvane site as static files.
 // "name" must match the Worker's name in the Cloudflare dashboard.
 {
   "name": "starvane",
