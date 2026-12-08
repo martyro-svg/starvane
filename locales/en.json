@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "language": "English",
+    "code": "en"
+  },
+  "game": {
+    "title": "Starvane",
+    "subtitle": "Raise Your Sky Clan",
+    "store_title": "Starvane: Sky Clan Builder",
+    "tagline": "Raise your clan. Reach for the stars."
+  },
+  "ui": {
+    "build": "Build",
+    "research": "Research",
+    "expeditions": "Expeditions",
+    "neighbours": "Neighbours",
+    "shop": "Shop",
+    "collect": "Collect",
+    "collect_all": "Collect all",
+    "upgrade": "Upgrade",
+    "move": "Move",
+    "sell": "Sell",
+    "speed_up": "Speed up",
+    "settings": "Settings",
+    "language": "Language",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "close": "Close",
+    "level": "Level {level}",
+    "ready": "Ready!",
+    "producing": "Producing…",
+    "not_enough": "Not enough {resource}",
+    "time_left": "{time} left",
+    "play": "Play",
+    "quests": "Quests",
+    "events": "Events",
+    "gifts": "Gifts",
+    "alliance": "Alliance",
+    "market": "Market",
+    "sound": "Sound",
+    "night_mode": "Night",
+    "day_mode": "Day",
+    "info": "Info",
+    "coming_soon": "Coming soon!",
+    "upgrade_started": "Upgrade started!",
+    "level_up": "Level up!",
+    "max_level": "Max level",
+    "per_hour": "{amount} per hour",
+    "happiness_plus": "+{amount} Happiness",
+    "not_enough_gold": "Not enough Runecoin!",
+    "tap_to_play": "Tap to play",
+    "loading": "Loading…",
+    "storage": "Storage",
+    "every": "{amount} every {time}",
+    "locked_era": "Era {n}",
+    "builders": "Builders",
+    "no_builder": "All builders are busy!",
+    "finish_now": "Finish now",
+    "upgrading_to": "Upgrading to level {n}",
+    "next_level": "Level {a} → {b}",
+    "prod_boost": "+20% output",
+    "not_enough_gems": "Not enough Stargems!",
+    "not_enough_supplies": "Not enough Starsteel!",
+    "buy": "Buy"
+  },
+  "time": {
+    "seconds": "{count} s",
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "days": "{count, plural, one {# day} other {# days}}"
+  },
+  "resources": {
+    "gold": "Runecoin",
+    "supplies": "Starsteel",
+    "villagers": "Clansfolk",
+    "happiness": "Happiness",
+    "knowledge": "Knowledge",
+    "stardust": "Stardust",
+    "stargems": "Stargems"
+  },
+  "happiness_levels": {
+    "joyful": "Joyful",
+    "content": "Content",
+    "restless": "Restless",
+    "unhappy": "Unhappy"
+  },
+  "buildings": {
+    "town_hall": {
+      "name": "Great Hall",
+      "desc": "Heart of your sky clan. The Starvane above the spire points the way to the stars."
+    },
+    "cottage": {
+      "name": "Turf Hut",
+      "desc": "A cosy home with a grassy roof for your clansfolk."
+    },
+    "workshop": {
+      "name": "Rune Forge",
+      "desc": "Hammers ore into glowing Starsteel."
+    },
+    "windmill": {
+      "name": "Aether Mill",
+      "desc": "Rune-powered sails grind grain into flour."
+    },
+    "farm_field": {
+      "name": "Wheat Field",
+      "desc": "Golden wheat for the Aether Mill."
+    },
+    "storehouse": {
+      "name": "Clan Vault",
+      "desc": "Starsteel walls keep extra Runecoin and Starsteel safe."
+    },
+    "scholar_tower": {
+      "name": "Seer's Spire",
+      "desc": "Seer Venn reads the stars here. Produces Knowledge."
+    },
+    "bonfire": {
+      "name": "Rune Brazier",
+      "desc": "Sagas by the blue fire keep everyone happy."
+    },
+    "well": {
+      "name": "Crystal Well",
+      "desc": "Glowing aether water makes your clan happy."
+    },
+    "watchtower": {
+      "name": "Sky Beacon",
+      "desc": "Watches the mists around the isle."
+    },
+    "road": {
+      "name": "Runestone Path",
+      "desc": "Connects buildings to the Great Hall."
+    },
+    "tavern": {
+      "name": "Mead Hall",
+      "desc": "Friends can take a seat here once a day. Collect Mead Silver!"
+    },
+    "market": {
+      "name": "Market",
+      "desc": "Trade goods with other players."
+    },
+    "alliance_hall": {
+      "name": "Clan Hall",
+      "desc": "Home of your alliance. Grows with every donation."
+    },
+    "manor": {
+      "name": "Jarl's Longhouse",
+      "desc": "A grand longhouse for wealthy clansfolk. Pays lots of Runecoin, but needs more time."
+    },
+    "veg_garden": {
+      "name": "Vegetable Garden",
+      "desc": "Cabbages and carrots for pies and the Jarl's orders."
+    },
+    "orchard": {
+      "name": "Apple Orchard",
+      "desc": "Juicy apples for pies, jam and orders."
+    },
+    "bakery": {
+      "name": "Hearth Bakery",
+      "desc": "Bakes bread and pies from your harvest."
+    },
+    "order_board": {
+      "name": "Jarl's Order Board",
+      "desc": "The Jarl pays well for goods."
+    },
+    "runestone": {
+      "name": "Runestone",
+      "desc": "An ancient stone that hums with rune power."
+    },
+    "pylon": {
+      "name": "Aether Pylon",
+      "desc": "A floating crystal that powers the rune circuits."
+    }
+  },
+  "eras": {
+    "1": "Clan Hearth",
+    "2": "Turf Village",
+    "3": "Longhouse Age",
+    "4": "Rune Market",
+    "5": "Shieldwall",
+    "6": "Age of Jarls",
+    "7": "Forge Guilds",
+    "8": "Skyship Age",
+    "9": "Age of Seers",
+    "10": "High Kingdom",
+    "11": "Aether Alchemy",
+    "12": "Clockwork Runes",
+    "13": "Storm Age",
+    "14": "Age of Wonders",
+    "15": "Golden Mead Age",
+    "16": "Cloud Raiders",
+    "17": "Starsteel Citadels",
+    "18": "Thunder Lords",
+    "19": "Dragon Roost",
+    "20": "Crystal Age",
+    "21": "Bifrost Gate",
+    "22": "Celestial Fleet",
+    "23": "Moon Forge",
+    "24": "Astral Throne",
+    "25": "Beyond the Stars"
+  },
+  "social": {
+    "neighbour": "Neighbour",
+    "boost": "Boost",
+    "boost_sent": "Boost sent to {name}!",
+    "fleet": "Alliance",
+    "postcard": "Postcard",
+    "share_kingdom": "Share your sky isle",
+    "start_your_own": "Start your own clan",
+    "invite_reward": "Invite a friend: you both get {amount} Stargems when they reach era 3."
+  },
+  "shop": {
+    "title": "Stargem Shop",
+    "packs": {
+      "handful": "Handful",
+      "pouch": "Pouch",
+      "chest": "Chest",
+      "vault": "Vault",
+      "hoard": "Hoard",
+      "treasury": "Jarl's Treasury",
+      "starter": "Starter Pack"
+    },
+    "bonus": "+{percent}% bonus",
+    "best_value": "Best value",
+    "once_only": "Only once!",
+    "payments_soon": "Payments are not connected yet.",
+    "vault_parts": "Vault parts"
+  },
+  "tutorial": {
+    "intro": "Hail, Jarl! Our little isle needs a leader. Shall we begin?",
+    "collect_hint": "Tap the bubbles to collect!",
+    "build_hint": "Open Build and place a Turf Hut.",
+    "pip_hello": "Kraa! I'm Pip, the clan raven. I'll help you out!",
+    "tip_buildings": "Great! Now tap a building to see what it does.",
+    "tip_drag": "Drag to look around, scroll or pinch to zoom."
+  },
+  "expansion": {
+    "title": "Expand",
+    "clear_obstacle": "Clear",
+    "anchor_islet": "Anchor islet",
+    "islet_forest": "Forest Islet",
+    "islet_quarry": "Quarry Islet",
+    "islet_lake": "Lake Islet",
+    "islet_meadow": "Meadow Islet",
+    "islet_crystal": "Crystal Islet",
+    "islet_dragon": "Dragon Islet",
+    "obstacle_tree": "Fallen Tree",
+    "obstacle_boulder": "Boulder",
+    "obstacle_ruins": "Old Rune Ruins",
+    "must_touch": "The islet must touch your island."
+  },
+  "alliance": {
+    "title": "Alliance",
+    "create": "Found an alliance",
+    "join": "Join",
+    "request": "Request goods",
+    "donate": "Donate",
+    "help": "Lend a Hand",
+    "helped": "{name} lent you a hand!",
+    "points": "Alliance Points",
+    "level": "Alliance level {level}",
+    "storm_front": "Storm Front",
+    "chat": "Chat"
+  },
+  "market": {
+    "title": "Market",
+    "post_offer": "Post offer",
+    "give": "You give",
+    "want": "You want",
+    "accept": "Trade",
+    "fee": "Fee: {percent}%",
+    "no_fee": "No fee (ally)",
+    "limit": "{count} of {max} trades today",
+    "kesh": "Trade with Old Kesh"
+  },
+  "tavern": {
+    "title": "Mead Hall",
+    "sit": "Take a seat",
+    "silver": "Mead Silver",
+    "seats": "{count} of {max} seats taken"
+  },
+  "friends": {
+    "gift": "Send gift",
+    "gift_sent": "Gift sent to {name}!",
+    "visit": "Visit",
+    "mentor": "Mentor",
+    "mentee": "Apprentice",
+    "twin_isles": "Twin Isles",
+    "invite": "Invite friends"
+  },
+  "events": {
+    "daily_quests": "Daily quests",
+    "weekly_challenge": "Weekly challenge",
+    "login_reward": "Daily reward",
+    "welcome_back": "Welcome back, Jarl!",
+    "harvest": "Harvest Festival",
+    "ends_in": "{time} left"
+  },
+  "player": {
+    "name": "Jarl"
+  },
+  "quests": {
+    "title": "Daily quests",
+    "q_collect": "Collect from {n} buildings",
+    "q_upgrade": "Upgrade a building",
+    "q_boost": "Boost {n} neighbours",
+    "done": "Done!",
+    "claim": "Claim",
+    "q_deliver": "Deliver a Jarl's Order",
+    "collected": "Collected"
+  },
+  "goods": {
+    "flour": "Flour",
+    "vegetables": "Vegetables",
+    "fruit": "Apples",
+    "bread": "Bread",
+    "veg_pie": "Vegetable Pie",
+    "apple_pie": "Apple Pie",
+    "honey_cake": "Honey Cake",
+    "honey": "Honey",
+    "wool": "Wool",
+    "cheese": "Cheese",
+    "tools": "Tools",
+    "cloth": "Cloth"
+  },
+  "loading": {
+    "t1": "Raising the island…",
+    "t2": "Charging the rune circuits…",
+    "t3": "Waking up Pip the raven…",
+    "t4": "Polishing the Starvane…"
+  },
+  "storage": {
+    "title": "Clan Storage",
+    "space": "Space",
+    "harvest": "Harvest",
+    "crafted": "Crafted",
+    "later": "Unlocks later",
+    "upgrade": "Upgrade storage",
+    "needs": "Needs",
+    "upgraded": "Storage upgraded! Space: {n}",
+    "missing": "Missing vault parts. Get them in the Shop or from gifts.",
+    "you_have": "You have {n}",
+    "next": "Space {a} → {b}"
+  },
+  "craft": {
+    "bake": "Bake",
+    "baking": "Baking…",
+    "started": "{item} is in the oven!"
+  },
+  "orders": {
+    "title": "Jarl's Orders",
+    "intro": "Deliver goods to the Jarl for Runecoin and XP.",
+    "deliver": "Deliver",
+    "done": "Order delivered! +{gold} Runecoin"
+  },
+  "notes": {
+    "fast": "quick, small income",
+    "slow_rich": "slow but rich — great if you play less often",
+    "to_storage": "goes to the Clan Storage",
+    "feeds_windmill": "grain for the Aether Mill",
+    "storehouse": "+100 storage space",
+    "town_hall": "heart of your clan"
+  },
+  "gifts": {
+    "title": "Gifts",
+    "from": "From {name}",
+    "collect_all": "Collect all",
+    "empty": "No gifts right now. Come back tomorrow!",
+    "alliance": "your alliance",
+    "daily": "the daily reward",
+    "all_collected": "{n} gifts collected!"
+  },
+  "vault": {
+    "bolt": "Starsteel Bolt",
+    "hinge": "Rune Hinge",
+    "vlock": "Aether Lock"
+  },
+  "knowledge": {
+    "refill": "Fill up",
+    "expand": "+1 space",
+    "maxed": "Max size",
+    "refilled": "Knowledge full!",
+    "expanded": "Knowledge space: {n}",
+    "hint": "Refills 1 per hour. Each Seer's Spire level adds +1 space. Fill-up with Stargems: 2× per day."
+  },
+  "era": {
+    "label": "Era {n}: {name}",
+    "gh_step": "Great Hall {a}/{b}",
+    "gh_max": "Great Hall is maxed for era {n}",
+    "research": "Era research {a}/{b}",
+    "enter": "Enter {name}",
+    "need_research": "Finish this era's research first!",
+    "needs_gh": "Needs Great Hall level {n}"
+  },
+  "auth": {
+    "title": "Welcome to Starvane",
+    "sub": "Sign in to save your kingdom and play on any device.",
+    "google": "Continue with Google",
+    "facebook": "Continue with Facebook",
+    "apple": "Continue with Apple",
+    "guest": "Play as guest",
+    "remember": "Keep me signed in",
+    "demo": "Preview: sign-in is simulated, nothing is sent anywhere.",
+    "name_title": "Name your kingdom",
+    "name_sub": "Friends, neighbours and your alliance will see this name.",
+    "start": "Found my kingdom",
+    "bad_name": "Use 3–20 letters or numbers (spaces, ' and - allowed).",
+    "welcome_back": "Welcome back to {name}!",
+    "founded": "{name} has been founded!",
+    "signed_in": "Signed in with {p}",
+    "guest_note": "Guest: saved on this device only",
+    "logout": "Log out"
+  }
+}

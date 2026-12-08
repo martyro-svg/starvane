@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "language": "Deutsch",
+    "code": "de"
+  },
+  "game": {
+    "title": "Starvane",
+    "subtitle": "Erhebe deinen Himmelsclan",
+    "store_title": "Starvane: Himmelsclan-Aufbauspiel",
+    "tagline": "Erhebe deinen Clan. Greif nach den Sternen."
+  },
+  "ui": {
+    "build": "Bauen",
+    "research": "Forschung",
+    "expeditions": "Expeditionen",
+    "neighbours": "Nachbarn",
+    "shop": "Shop",
+    "collect": "Einsammeln",
+    "collect_all": "Alles einsammeln",
+    "upgrade": "Ausbauen",
+    "move": "Verschieben",
+    "sell": "Verkaufen",
+    "speed_up": "Beschleunigen",
+    "settings": "Einstellungen",
+    "language": "Sprache",
+    "cancel": "Abbrechen",
+    "confirm": "Bestätigen",
+    "close": "Schließen",
+    "level": "Stufe {level}",
+    "ready": "Fertig!",
+    "producing": "Produziert …",
+    "not_enough": "Nicht genug {resource}",
+    "time_left": "Noch {time}",
+    "play": "Spielen",
+    "quests": "Aufgaben",
+    "events": "Events",
+    "gifts": "Geschenke",
+    "alliance": "Bündnis",
+    "market": "Markt",
+    "sound": "Ton",
+    "night_mode": "Nacht",
+    "day_mode": "Tag",
+    "info": "Info",
+    "coming_soon": "Bald verfügbar!",
+    "upgrade_started": "Ausbau gestartet!",
+    "level_up": "Stufe erhöht!",
+    "max_level": "Höchststufe",
+    "per_hour": "{amount} pro Stunde",
+    "happiness_plus": "+{amount} Zufriedenheit",
+    "not_enough_gold": "Nicht genug Runenmünzen!",
+    "tap_to_play": "Tippen zum Spielen",
+    "loading": "Lädt …",
+    "storage": "Lager",
+    "every": "{amount} alle {time}",
+    "locked_era": "Zeitalter {n}",
+    "builders": "Baumeister",
+    "no_builder": "Alle Baumeister sind beschäftigt!",
+    "finish_now": "Sofort fertig",
+    "upgrading_to": "Ausbau auf Stufe {n}",
+    "next_level": "Stufe {a} → {b}",
+    "prod_boost": "+20 % Ertrag",
+    "not_enough_gems": "Nicht genug Sternjuwelen!",
+    "not_enough_supplies": "Nicht genug Sternenstahl!",
+    "buy": "Kaufen"
+  },
+  "time": {
+    "seconds": "{count} s",
+    "minutes": "{count} Min.",
+    "hours": "{count} Std.",
+    "days": "{count, plural, one {# Tag} other {# Tage}}"
+  },
+  "resources": {
+    "gold": "Runenmünzen",
+    "supplies": "Sternenstahl",
+    "villagers": "Clanvolk",
+    "happiness": "Zufriedenheit",
+    "knowledge": "Wissen",
+    "stardust": "Sternenstaub",
+    "stargems": "Sternjuwelen"
+  },
+  "happiness_levels": {
+    "joyful": "Fröhlich",
+    "content": "Zufrieden",
+    "restless": "Unruhig",
+    "unhappy": "Unglücklich"
+  },
+  "buildings": {
+    "town_hall": {
+      "name": "Große Halle",
+      "desc": "Das Herz deines Himmelsclans. Der Starvane über dem Turm weist den Weg zu den Sternen."
+    },
+    "cottage": {
+      "name": "Sodenhütte",
+      "desc": "Ein gemütliches Heim mit Grasdach für dein Clanvolk."
+    },
+    "workshop": {
+      "name": "Runenschmiede",
+      "desc": "Schmiedet Erz zu leuchtendem Sternenstahl."
+    },
+    "windmill": {
+      "name": "Äthermühle",
+      "desc": "Runenbetriebene Flügel mahlen Korn zu Mehl."
+    },
+    "farm_field": {
+      "name": "Weizenfeld",
+      "desc": "Goldener Weizen für die Äthermühle."
+    },
+    "storehouse": {
+      "name": "Clan-Tresor",
+      "desc": "Wände aus Sternenstahl schützen zusätzliche Runenmünzen und Sternenstahl."
+    },
+    "scholar_tower": {
+      "name": "Seherturm",
+      "desc": "Seher Venn liest hier in den Sternen. Erzeugt Wissen."
+    },
+    "bonfire": {
+      "name": "Runenfeuer",
+      "desc": "Sagen am blauen Feuer machen alle glücklich."
+    },
+    "well": {
+      "name": "Kristallbrunnen",
+      "desc": "Leuchtendes Ätherwasser macht deinen Clan glücklich."
+    },
+    "watchtower": {
+      "name": "Himmelsfeuer",
+      "desc": "Behält die Nebel rund um die Insel im Blick."
+    },
+    "road": {
+      "name": "Runensteinweg",
+      "desc": "Verbindet Gebäude mit der Großen Halle."
+    },
+    "tavern": {
+      "name": "Methalle",
+      "desc": "Freunde können hier einmal am Tag Platz nehmen. Sammle Metsilber!"
+    },
+    "market": {
+      "name": "Markt",
+      "desc": "Tausche Waren mit anderen Spielern."
+    },
+    "alliance_hall": {
+      "name": "Clanhalle",
+      "desc": "Heim deines Bündnisses. Wächst mit jeder Spende."
+    },
+    "manor": {
+      "name": "Jarl-Langhaus",
+      "desc": "Ein prächtiges Langhaus für wohlhabendes Clanvolk. Bringt viele Runenmünzen, braucht aber länger."
+    },
+    "veg_garden": {
+      "name": "Gemüsegarten",
+      "desc": "Kohl und Karotten für Pasteten und Aufträge des Jarls."
+    },
+    "orchard": {
+      "name": "Apfelgarten",
+      "desc": "Saftige Äpfel für Kuchen, Marmelade und Aufträge."
+    },
+    "bakery": {
+      "name": "Herdbäckerei",
+      "desc": "Backt Brot und Pasteten aus deiner Ernte."
+    },
+    "order_board": {
+      "name": "Auftragstafel des Jarls",
+      "desc": "Der Jarl zahlt gut für Waren."
+    },
+    "runestone": {
+      "name": "Runenstein",
+      "desc": "Ein uralter Stein, der vor Runenkraft summt."
+    },
+    "pylon": {
+      "name": "Äther-Pylon",
+      "desc": "Ein schwebender Kristall, der die Runenleitungen speist."
+    }
+  },
+  "eras": {
+    "1": "Clanfeuer",
+    "2": "Sodendorf",
+    "3": "Langhauszeit",
+    "4": "Runenmarkt",
+    "5": "Schildwall",
+    "6": "Zeitalter der Jarle",
+    "7": "Schmiedegilden",
+    "8": "Himmelsschiff-Zeit",
+    "9": "Zeitalter der Seher",
+    "10": "Hochkönigreich",
+    "11": "Ätheralchemie",
+    "12": "Uhrwerkrunen",
+    "13": "Sturmzeitalter",
+    "14": "Zeitalter der Wunder",
+    "15": "Goldene Metzeit",
+    "16": "Wolkenräuber",
+    "17": "Sternenstahl-Zitadellen",
+    "18": "Donnerfürsten",
+    "19": "Drachenhorst",
+    "20": "Kristallzeitalter",
+    "21": "Bifröst-Tor",
+    "22": "Himmelsflotte",
+    "23": "Mondschmiede",
+    "24": "Astralthron",
+    "25": "Jenseits der Sterne"
+  },
+  "social": {
+    "neighbour": "Nachbar",
+    "boost": "Boost",
+    "boost_sent": "Boost an {name} gesendet!",
+    "fleet": "Bündnis",
+    "postcard": "Postkarte",
+    "share_kingdom": "Teile deine Himmelsinsel",
+    "start_your_own": "Gründe deinen eigenen Clan",
+    "invite_reward": "Lade einen Freund ein: Ihr bekommt beide {amount} Sternjuwelen, sobald er Zeitalter 3 erreicht."
+  },
+  "shop": {
+    "title": "Sternjuwelen-Shop",
+    "packs": {
+      "handful": "Handvoll",
+      "pouch": "Beutel",
+      "chest": "Truhe",
+      "vault": "Tresor",
+      "hoard": "Hort",
+      "treasury": "Schatzkammer des Jarls",
+      "starter": "Startpaket"
+    },
+    "bonus": "+{percent} % Bonus",
+    "best_value": "Bestes Angebot",
+    "once_only": "Nur einmal!",
+    "payments_soon": "Zahlungen sind noch nicht verbunden.",
+    "vault_parts": "Tresorteile"
+  },
+  "tutorial": {
+    "intro": "Heil dir, Jarl! Unsere kleine Insel braucht eine Anführerin oder einen Anführer. Wollen wir beginnen?",
+    "collect_hint": "Tippe auf die Blasen zum Einsammeln!",
+    "build_hint": "Öffne „Bauen“ und platziere eine Sodenhütte.",
+    "pip_hello": "Kraa! Ich bin Pip, der Rabe des Clans. Ich helfe dir!",
+    "tip_buildings": "Super! Tippe jetzt auf ein Gebäude, um zu sehen, was es tut.",
+    "tip_drag": "Ziehen zum Umsehen, scrollen oder zwei Finger zum Zoomen."
+  },
+  "expansion": {
+    "title": "Erweitern",
+    "clear_obstacle": "Räumen",
+    "anchor_islet": "Insel verankern",
+    "islet_forest": "Waldinsel",
+    "islet_quarry": "Steinbruchinsel",
+    "islet_lake": "Seeinsel",
+    "islet_meadow": "Wieseninsel",
+    "islet_crystal": "Kristallinsel",
+    "islet_dragon": "Dracheninsel",
+    "obstacle_tree": "Umgestürzter Baum",
+    "obstacle_boulder": "Felsbrocken",
+    "obstacle_ruins": "Alte Runenruinen",
+    "must_touch": "Die Insel muss deine Insel berühren."
+  },
+  "alliance": {
+    "title": "Bündnis",
+    "create": "Bündnis gründen",
+    "join": "Beitreten",
+    "request": "Waren anfordern",
+    "donate": "Spenden",
+    "help": "Mit anpacken",
+    "helped": "{name} hat dir geholfen!",
+    "points": "Bündnispunkte",
+    "level": "Bündnisstufe {level}",
+    "storm_front": "Sturmfront",
+    "chat": "Chat"
+  },
+  "market": {
+    "title": "Markt",
+    "post_offer": "Angebot erstellen",
+    "give": "Du gibst",
+    "want": "Du möchtest",
+    "accept": "Tauschen",
+    "fee": "Gebühr: {percent} %",
+    "no_fee": "Keine Gebühr (Verbündete)",
+    "limit": "{count} von {max} Tauschgeschäften heute",
+    "kesh": "Mit dem alten Kesh handeln"
+  },
+  "tavern": {
+    "title": "Methalle",
+    "sit": "Platz nehmen",
+    "silver": "Metsilber",
+    "seats": "{count} von {max} Plätzen belegt"
+  },
+  "friends": {
+    "gift": "Geschenk senden",
+    "gift_sent": "Geschenk an {name} gesendet!",
+    "visit": "Besuchen",
+    "mentor": "Mentor",
+    "mentee": "Lehrling",
+    "twin_isles": "Zwillingsinseln",
+    "invite": "Freunde einladen"
+  },
+  "events": {
+    "daily_quests": "Tägliche Aufgaben",
+    "weekly_challenge": "Wochenherausforderung",
+    "login_reward": "Tagesbelohnung",
+    "welcome_back": "Willkommen zurück, Jarl!",
+    "harvest": "Erntefest",
+    "ends_in": "Noch {time}"
+  },
+  "player": {
+    "name": "Jarl"
+  },
+  "quests": {
+    "title": "Tägliche Aufgaben",
+    "q_collect": "Sammle bei {n} Gebäuden ein",
+    "q_upgrade": "Baue ein Gebäude aus",
+    "q_boost": "Booste {n} Nachbarn",
+    "done": "Erledigt!",
+    "claim": "Abholen",
+    "q_deliver": "Liefere einen Auftrag des Jarls",
+    "collected": "Abgeholt"
+  },
+  "goods": {
+    "flour": "Mehl",
+    "vegetables": "Gemüse",
+    "fruit": "Äpfel",
+    "bread": "Brot",
+    "veg_pie": "Gemüsepastete",
+    "apple_pie": "Apfelkuchen",
+    "honey_cake": "Honigkuchen",
+    "honey": "Honig",
+    "wool": "Wolle",
+    "cheese": "Käse",
+    "tools": "Werkzeug",
+    "cloth": "Stoff"
+  },
+  "loading": {
+    "t1": "Die Insel steigt auf…",
+    "t2": "Runenleitungen werden geladen…",
+    "t3": "Pip der Rabe wird geweckt…",
+    "t4": "Der Starvane wird poliert…"
+  },
+  "storage": {
+    "title": "Clanlager",
+    "space": "Platz",
+    "harvest": "Ernte",
+    "crafted": "Hergestellt",
+    "later": "Später freigeschaltet",
+    "upgrade": "Lager ausbauen",
+    "needs": "Benötigt",
+    "upgraded": "Lager ausgebaut! Platz: {n}",
+    "missing": "Es fehlen Tresorteile. Hol sie im Shop oder aus Geschenken.",
+    "you_have": "Du hast {n}",
+    "next": "Platz {a} → {b}"
+  },
+  "craft": {
+    "bake": "Backen",
+    "baking": "Backt …",
+    "started": "{item} ist im Ofen!"
+  },
+  "orders": {
+    "title": "Aufträge des Jarls",
+    "intro": "Liefere Waren an den Jarl für Runenmünzen und EP.",
+    "deliver": "Liefern",
+    "done": "Auftrag geliefert! +{gold} Runenmünzen"
+  },
+  "notes": {
+    "fast": "schnell, kleines Einkommen",
+    "slow_rich": "langsam, aber reich – ideal, wenn du seltener spielst",
+    "to_storage": "kommt ins Clanlager",
+    "feeds_windmill": "Korn für die Äthermühle",
+    "storehouse": "+100 Lagerplatz",
+    "town_hall": "Herz deines Clans"
+  },
+  "gifts": {
+    "title": "Geschenke",
+    "from": "Von {name}",
+    "collect_all": "Alle abholen",
+    "empty": "Gerade keine Geschenke. Schau morgen wieder vorbei!",
+    "alliance": "deinem Bündnis",
+    "daily": "der Tagesbelohnung",
+    "all_collected": "{n} Geschenke abgeholt!"
+  },
+  "vault": {
+    "bolt": "Sternenstahl-Bolzen",
+    "hinge": "Runen-Scharnier",
+    "vlock": "Äther-Schloss"
+  },
+  "knowledge": {
+    "refill": "Auffüllen",
+    "expand": "+1 Platz",
+    "maxed": "Maximale Größe",
+    "refilled": "Wissen voll!",
+    "expanded": "Wissensplatz: {n}",
+    "hint": "Füllt sich mit 1 pro Stunde. Jede Stufe des Seherturms gibt +1 Platz. Mit Sternjuwelen auffüllen: 2× pro Tag."
+  },
+  "era": {
+    "label": "Ära {n}: {name}",
+    "gh_step": "Große Halle {a}/{b}",
+    "gh_max": "Große Halle ist für Ära {n} voll ausgebaut",
+    "research": "Ära-Forschung {a}/{b}",
+    "enter": "Weiter zu: {name}",
+    "need_research": "Schließe zuerst die Forschung dieser Ära ab!",
+    "needs_gh": "Benötigt Große Halle Stufe {n}"
+  },
+  "auth": {
+    "title": "Willkommen bei Starvane",
+    "sub": "Melde dich an, um dein Königreich zu speichern und auf jedem Gerät zu spielen.",
+    "google": "Weiter mit Google",
+    "facebook": "Weiter mit Facebook",
+    "apple": "Weiter mit Apple",
+    "guest": "Als Gast spielen",
+    "remember": "Angemeldet bleiben",
+    "demo": "Vorschau: Die Anmeldung ist simuliert, es wird nichts gesendet.",
+    "name_title": "Benenne dein Königreich",
+    "name_sub": "Freunde, Nachbarn und dein Bündnis sehen diesen Namen.",
+    "start": "Königreich gründen",
+    "bad_name": "3–20 Buchstaben oder Zahlen (Leerzeichen, ' und - erlaubt).",
+    "welcome_back": "Willkommen zurück in {name}!",
+    "founded": "{name} wurde gegründet!",
+    "signed_in": "Angemeldet mit {p}",
+    "guest_note": "Gast: nur auf diesem Gerät gespeichert",
+    "logout": "Abmelden"
+  }
+}

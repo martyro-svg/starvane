@@ -1,0 +1,412 @@
+{
+  "meta": {
+    "language": "Español",
+    "code": "es"
+  },
+  "game": {
+    "title": "Starvane",
+    "subtitle": "Alza tu clan del cielo",
+    "store_title": "Starvane: Constructor de Clanes del Cielo",
+    "tagline": "Alza tu clan. Alcanza las estrellas."
+  },
+  "ui": {
+    "build": "Construir",
+    "research": "Investigar",
+    "expeditions": "Expediciones",
+    "neighbours": "Vecinos",
+    "shop": "Tienda",
+    "collect": "Recoger",
+    "collect_all": "Recoger todo",
+    "upgrade": "Mejorar",
+    "move": "Mover",
+    "sell": "Vender",
+    "speed_up": "Acelerar",
+    "settings": "Ajustes",
+    "language": "Idioma",
+    "cancel": "Cancelar",
+    "confirm": "Confirmar",
+    "close": "Cerrar",
+    "level": "Nivel {level}",
+    "ready": "¡Listo!",
+    "producing": "Produciendo…",
+    "not_enough": "No tienes suficiente: {resource}",
+    "time_left": "Quedan {time}",
+    "play": "Jugar",
+    "quests": "Misiones",
+    "events": "Eventos",
+    "gifts": "Regalos",
+    "alliance": "Alianza",
+    "market": "Mercado",
+    "sound": "Sonido",
+    "night_mode": "Noche",
+    "day_mode": "Día",
+    "info": "Info",
+    "coming_soon": "¡Muy pronto!",
+    "upgrade_started": "¡Mejora iniciada!",
+    "level_up": "¡Subes de nivel!",
+    "max_level": "Nivel máximo",
+    "per_hour": "{amount} por hora",
+    "happiness_plus": "+{amount} de Felicidad",
+    "not_enough_gold": "¡No tienes suficientes Runamonedas!",
+    "tap_to_play": "Toca para jugar",
+    "loading": "Cargando…",
+    "storage": "Almacén",
+    "every": "{amount} cada {time}",
+    "locked_era": "Era {n}",
+    "builders": "Constructores",
+    "no_builder": "¡Todos los constructores están ocupados!",
+    "finish_now": "Terminar ya",
+    "upgrading_to": "Mejorando al nivel {n}",
+    "next_level": "Nivel {a} → {b}",
+    "prod_boost": "+20 % de producción",
+    "not_enough_gems": "¡No tienes suficientes Gemas Estelares!",
+    "not_enough_supplies": "¡No tienes suficiente Acero Estelar!",
+    "buy": "Comprar"
+  },
+  "time": {
+    "seconds": "{count} s",
+    "minutes": "{count} min",
+    "hours": "{count} h",
+    "days": "{count, plural, one {# día} other {# días}}"
+  },
+  "resources": {
+    "gold": "Runamonedas",
+    "supplies": "Acero Estelar",
+    "villagers": "Gente del clan",
+    "happiness": "Felicidad",
+    "knowledge": "Saber",
+    "stardust": "Polvo de estrellas",
+    "stargems": "Gemas Estelares"
+  },
+  "happiness_levels": {
+    "joyful": "Alegre",
+    "content": "Contenta",
+    "restless": "Inquieta",
+    "unhappy": "Descontenta"
+  },
+  "buildings": {
+    "town_hall": {
+      "name": "Gran Salón",
+      "desc": "El corazón de tu clan del cielo. El Starvane sobre la aguja señala el camino a las estrellas."
+    },
+    "cottage": {
+      "name": "Cabaña de Turba",
+      "desc": "Un hogar acogedor con techo de hierba para tu gente."
+    },
+    "workshop": {
+      "name": "Forja Rúnica",
+      "desc": "Forja el mineral en Acero Estelar brillante."
+    },
+    "windmill": {
+      "name": "Molino de Éter",
+      "desc": "Aspas impulsadas por runas muelen el grano en harina."
+    },
+    "farm_field": {
+      "name": "Campo de Trigo",
+      "desc": "Trigo dorado para el Molino de Éter."
+    },
+    "storehouse": {
+      "name": "Bóveda del Clan",
+      "desc": "Muros de Acero Estelar guardan Runamonedas y Acero Estelar extra."
+    },
+    "scholar_tower": {
+      "name": "Aguja del Vidente",
+      "desc": "El vidente Venn lee las estrellas aquí. Produce Conocimiento."
+    },
+    "bonfire": {
+      "name": "Brasero Rúnico",
+      "desc": "Las sagas junto al fuego azul alegran a todos."
+    },
+    "well": {
+      "name": "Pozo de Cristal",
+      "desc": "El agua de éter brillante alegra a tu clan."
+    },
+    "watchtower": {
+      "name": "Faro Celeste",
+      "desc": "Vigila las brumas alrededor de la isla."
+    },
+    "road": {
+      "name": "Sendero de Runas",
+      "desc": "Conecta los edificios con el Gran Salón."
+    },
+    "tavern": {
+      "name": "Salón de Hidromiel",
+      "desc": "Tus amigos pueden sentarse aquí una vez al día. ¡Recoge Plata de Hidromiel!"
+    },
+    "market": {
+      "name": "Mercado",
+      "desc": "Intercambia mercancías con otros jugadores."
+    },
+    "alliance_hall": {
+      "name": "Salón del Clan",
+      "desc": "Hogar de tu alianza. Crece con cada donación."
+    },
+    "manor": {
+      "name": "Casa Larga del Jarl",
+      "desc": "Una gran casa larga para gente acomodada. Da muchas Runamonedas, pero tarda más."
+    },
+    "veg_garden": {
+      "name": "Huerto",
+      "desc": "Coles y zanahorias para pasteles y encargos del Jarl."
+    },
+    "orchard": {
+      "name": "Manzanar",
+      "desc": "Manzanas jugosas para tartas, mermelada y pedidos."
+    },
+    "bakery": {
+      "name": "Panadería del Hogar",
+      "desc": "Hornea pan y pasteles con tu cosecha."
+    },
+    "order_board": {
+      "name": "Tablón de Encargos del Jarl",
+      "desc": "El Jarl paga bien por los productos."
+    },
+    "runestone": {
+      "name": "Piedra Rúnica",
+      "desc": "Una piedra antigua que vibra con poder rúnico."
+    },
+    "pylon": {
+      "name": "Pilón de Éter",
+      "desc": "Un cristal flotante que alimenta los circuitos rúnicos."
+    }
+  },
+  "eras": {
+    "1": "Hogar del Clan",
+    "2": "Aldea de Turba",
+    "3": "Era de las Casas Largas",
+    "4": "Mercado Rúnico",
+    "5": "Muro de Escudos",
+    "6": "Era de los Jarls",
+    "7": "Gremios de la Forja",
+    "8": "Era de los Barcos Celestes",
+    "9": "Era de los Videntes",
+    "10": "Alto Reino",
+    "11": "Alquimia del Éter",
+    "12": "Runas Mecánicas",
+    "13": "Era de las Tormentas",
+    "14": "Era de las Maravillas",
+    "15": "Edad del Hidromiel Dorado",
+    "16": "Saqueadores de Nubes",
+    "17": "Ciudadelas de Acero Estelar",
+    "18": "Señores del Trueno",
+    "19": "Nido de Dragones",
+    "20": "Era de Cristal",
+    "21": "Puerta del Bifröst",
+    "22": "Flota Celestial",
+    "23": "Forja Lunar",
+    "24": "Trono Astral",
+    "25": "Más allá de las Estrellas"
+  },
+  "social": {
+    "neighbour": "Vecino",
+    "boost": "Impulso",
+    "boost_sent": "¡Impulso enviado a {name}!",
+    "fleet": "Alianza",
+    "postcard": "Postal",
+    "share_kingdom": "Comparte tu isla del cielo",
+    "start_your_own": "Funda tu propio clan",
+    "invite_reward": "Invita a un amigo: cuando llegue a la era 3, cada uno recibirá {amount} Gemas Estelares."
+  },
+  "shop": {
+    "title": "Tienda de Gemas Estelares",
+    "packs": {
+      "handful": "Puñado",
+      "pouch": "Bolsa",
+      "chest": "Cofre",
+      "vault": "Bóveda",
+      "hoard": "Botín",
+      "treasury": "Tesoro del Jarl",
+      "starter": "Pack de Inicio"
+    },
+    "bonus": "+{percent} % extra",
+    "best_value": "La mejor oferta",
+    "once_only": "¡Solo una vez!",
+    "payments_soon": "Los pagos aún no están conectados.",
+    "vault_parts": "Piezas de bóveda"
+  },
+  "tutorial": {
+    "intro": "¡Salve, Jarl! Nuestra pequeña isla necesita un líder. ¿Empezamos?",
+    "collect_hint": "¡Toca las burbujas para recoger!",
+    "build_hint": "Abre Construir y coloca una Cabaña de Turba.",
+    "pip_hello": "¡Kraa! Soy Pip, el cuervo del clan. ¡Te ayudaré!",
+    "tip_buildings": "¡Genial! Ahora toca un edificio para ver qué hace.",
+    "tip_drag": "Arrastra para mirar, usa la rueda o pellizca para hacer zoom."
+  },
+  "expansion": {
+    "title": "Ampliar",
+    "clear_obstacle": "Despejar",
+    "anchor_islet": "Anclar islote",
+    "islet_forest": "Islote del Bosque",
+    "islet_quarry": "Islote de la Cantera",
+    "islet_lake": "Islote del Lago",
+    "islet_meadow": "Islote de la Pradera",
+    "islet_crystal": "Islote de Cristal",
+    "islet_dragon": "Islote del Dragón",
+    "obstacle_tree": "Árbol caído",
+    "obstacle_boulder": "Roca",
+    "obstacle_ruins": "Antiguas ruinas rúnicas",
+    "must_touch": "El islote debe tocar tu isla."
+  },
+  "alliance": {
+    "title": "Alianza",
+    "create": "Fundar una alianza",
+    "join": "Unirse",
+    "request": "Pedir recursos",
+    "donate": "Donar",
+    "help": "Echar una mano",
+    "helped": "¡{name} te ha echado una mano!",
+    "points": "Puntos de Alianza",
+    "level": "Nivel de alianza {level}",
+    "storm_front": "Frente de Tormenta",
+    "chat": "Chat"
+  },
+  "market": {
+    "title": "Mercado",
+    "post_offer": "Publicar oferta",
+    "give": "Das",
+    "want": "Quieres",
+    "accept": "Intercambiar",
+    "fee": "Comisión: {percent} %",
+    "no_fee": "Sin comisión (aliado)",
+    "limit": "{count} de {max} intercambios hoy",
+    "kesh": "Comerciar con el viejo Kesh"
+  },
+  "tavern": {
+    "title": "Salón de Hidromiel",
+    "sit": "Tomar asiento",
+    "silver": "Plata de Hidromiel",
+    "seats": "{count} de {max} asientos ocupados"
+  },
+  "friends": {
+    "gift": "Enviar regalo",
+    "gift_sent": "¡Regalo enviado a {name}!",
+    "visit": "Visitar",
+    "mentor": "Mentor",
+    "mentee": "Aprendiz",
+    "twin_isles": "Islas Gemelas",
+    "invite": "Invitar amigos"
+  },
+  "events": {
+    "daily_quests": "Misiones diarias",
+    "weekly_challenge": "Desafío semanal",
+    "login_reward": "Recompensa diaria",
+    "welcome_back": "¡Bienvenido de nuevo, Jarl!",
+    "harvest": "Fiesta de la Cosecha",
+    "ends_in": "Quedan {time}"
+  },
+  "player": {
+    "name": "Jarl"
+  },
+  "quests": {
+    "title": "Misiones diarias",
+    "q_collect": "Recoge de {n} edificios",
+    "q_upgrade": "Mejora un edificio",
+    "q_boost": "Impulsa a {n} vecinos",
+    "done": "¡Hecho!",
+    "claim": "Reclamar",
+    "q_deliver": "Entrega un encargo del Jarl",
+    "collected": "Recogido"
+  },
+  "goods": {
+    "flour": "Harina",
+    "vegetables": "Verduras",
+    "fruit": "Manzanas",
+    "bread": "Pan",
+    "veg_pie": "Pastel de verduras",
+    "apple_pie": "Tarta de manzana",
+    "honey_cake": "Pastel de miel",
+    "honey": "Miel",
+    "wool": "Lana",
+    "cheese": "Queso",
+    "tools": "Herramientas",
+    "cloth": "Tela"
+  },
+  "loading": {
+    "t1": "Elevando la isla…",
+    "t2": "Cargando los circuitos rúnicos…",
+    "t3": "Despertando a Pip el cuervo…",
+    "t4": "Puliendo el Starvane…"
+  },
+  "storage": {
+    "title": "Almacén del Clan",
+    "space": "Espacio",
+    "harvest": "Cosecha",
+    "crafted": "Elaborado",
+    "later": "Se desbloquea más adelante",
+    "upgrade": "Mejorar almacén",
+    "needs": "Necesita",
+    "upgraded": "¡Almacén mejorado! Espacio: {n}",
+    "missing": "Faltan piezas de bóveda. Consíguelas en la tienda o en regalos.",
+    "you_have": "Tienes {n}",
+    "next": "Espacio {a} → {b}"
+  },
+  "craft": {
+    "bake": "Hornear",
+    "baking": "Horneando…",
+    "started": "¡{item} está en el horno!"
+  },
+  "orders": {
+    "title": "Encargos del Jarl",
+    "intro": "Entrega productos al Jarl a cambio de Runamonedas y XP.",
+    "deliver": "Entregar",
+    "done": "¡Encargo entregado! +{gold} Runamonedas"
+  },
+  "notes": {
+    "fast": "rápido, ingresos pequeños",
+    "slow_rich": "lento pero rico: ideal si juegas con menos frecuencia",
+    "to_storage": "va al Almacén del Clan",
+    "feeds_windmill": "grano para el Molino de Éter",
+    "storehouse": "+100 de espacio de almacén",
+    "town_hall": "corazón de tu clan"
+  },
+  "gifts": {
+    "title": "Regalos",
+    "from": "De {name}",
+    "collect_all": "Recoger todo",
+    "empty": "No hay regalos ahora mismo. ¡Vuelve mañana!",
+    "alliance": "tu alianza",
+    "daily": "la recompensa diaria",
+    "all_collected": "¡{n} regalos recogidos!"
+  },
+  "vault": {
+    "bolt": "Perno de Acero Estelar",
+    "hinge": "Bisagra Rúnica",
+    "vlock": "Cerradura de Éter"
+  },
+  "knowledge": {
+    "refill": "Rellenar",
+    "expand": "+1 espacio",
+    "maxed": "Tamaño máximo",
+    "refilled": "¡Conocimiento lleno!",
+    "expanded": "Espacio de conocimiento: {n}",
+    "hint": "Se rellena 1 por hora. Cada nivel de la Aguja del Vidente da +1 espacio. Rellenar con Gemas Estelares: 2 veces al día."
+  },
+  "era": {
+    "label": "Era {n}: {name}",
+    "gh_step": "Gran Salón {a}/{b}",
+    "gh_max": "El Gran Salón está al máximo en la era {n}",
+    "research": "Investigación de la era {a}/{b}",
+    "enter": "Avanzar a: {name}",
+    "need_research": "¡Primero termina la investigación de esta era!",
+    "needs_gh": "Necesita el Gran Salón de nivel {n}"
+  },
+  "auth": {
+    "title": "Bienvenido a Starvane",
+    "sub": "Inicia sesión para guardar tu reino y jugar en cualquier dispositivo.",
+    "google": "Continuar con Google",
+    "facebook": "Continuar con Facebook",
+    "apple": "Continuar con Apple",
+    "guest": "Jugar como invitado",
+    "remember": "Mantener la sesión iniciada",
+    "demo": "Vista previa: el inicio de sesión es simulado, no se envía nada.",
+    "name_title": "Ponle nombre a tu reino",
+    "name_sub": "Tus amigos, vecinos y tu alianza verán este nombre.",
+    "start": "Fundar mi reino",
+    "bad_name": "Usa de 3 a 20 letras o números (se permiten espacios, ' y -).",
+    "welcome_back": "¡Bienvenido de nuevo a {name}!",
+    "founded": "¡{name} ha sido fundado!",
+    "signed_in": "Sesión iniciada con {p}",
+    "guest_note": "Invitado: guardado solo en este dispositivo",
+    "logout": "Cerrar sesión"
+  }
+}
