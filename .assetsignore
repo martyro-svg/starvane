@@ -1,0 +1,10 @@
+.git
+tools
+docs
+locales
+worker
+wrangler.jsonc
+README.md
+.gitignore
+.wrangler
+node_modules
