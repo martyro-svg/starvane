@@ -18,12 +18,4 @@
       "database_id": "4f9235be-5630-4d5c-89fc-5f0ab359a31d"
     }
   ]
-}// Cloudflare Worker settings: serve the Starvane site as static files.
-// "name" must match the Worker's name in the Cloudflare dashboard.
-{
-  "name": "starvane",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./"
-  }
 }
