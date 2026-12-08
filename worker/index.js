@@ -67,6 +67,8 @@ async function ensureSchema(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS login_attempts (
       key TEXT PRIMARY KEY, count INTEGER NOT NULL, first_at INTEGER NOT NULL)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS saves (
+      user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, updated_at INTEGER NOT NULL)`),
   ]);
   schemaReady = true;
 }
@@ -248,6 +250,26 @@ async function api(req, env, url) {
     if (taken) return json({ error: 'username_taken' }, 409);
     await env.DB.prepare('UPDATE users SET username = ?, username_lc = ?, kingdom = ? WHERE id = ?').bind(username, username.toLowerCase(), kingdom, u.id).run();
     return json({ user: publicUser({ ...u, username, kingdom }) });
+  }
+
+  // Island save: the whole game state as one JSON document per player (last write wins).
+  if (path === '/api/save') {
+    const u = await currentUser(req, env);
+    if (!u) return json({ error: 'not_signed_in' }, 401);
+    if (method === 'GET') {
+      const row = await env.DB.prepare('SELECT data, updated_at FROM saves WHERE user_id = ?').bind(u.id).first();
+      return json({ save: row ? JSON.parse(row.data) : null, updated_at: row ? row.updated_at : null });
+    }
+    if (method === 'POST') {
+      const save = body.save;
+      if (!save || typeof save !== 'object' || Array.isArray(save)) return json({ error: 'bad_save' }, 400);
+      const data = JSON.stringify(save);
+      if (data.length > 300000) return json({ error: 'save_too_big' }, 413);
+      const now = Date.now();
+      await env.DB.prepare(`INSERT INTO saves (user_id, data, updated_at) VALUES (?, ?, ?)
+        ON CONFLICT(user_id) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`).bind(u.id, data, now).run();
+      return json({ ok: true, updated_at: now });
+    }
   }
 
   if (path === '/api/username-free') {
