@@ -1,10 +1,8 @@
-.git
-tools
-docs
-locales
-worker
+# Files the server must not hand out to players (source, settings and notes).
+worker/
+tools/
+docs/
 wrangler.jsonc
 README.md
-.gitignore
-.wrangler
-node_modules
+.git/
+.assetsignore

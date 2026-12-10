@@ -1,0 +1,14 @@
+{
+  "name": "Starvane",
+  "short_name": "Starvane",
+  "description": "Raise your rune-tech Viking sky clan.",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#2A5FA8",
+  "theme_color": "#2A5FA8",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

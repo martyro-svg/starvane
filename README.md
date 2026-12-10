@@ -19,6 +19,8 @@ Open `index.html` (the same game as `art/preview.html`) in any browser. After lo
 
 **Live:** https://starvane.foxfrosted.workers.dev
 
+**Accounts:** sign-in (email + password, Google, Facebook), unique usernames and kingdom names run on the Cloudflare Worker in `worker/` with a D1 database. Setup steps: [docs/SETUP_ACCOUNTS.md](docs/SETUP_ACCOUNTS.md). Without the server (e.g. opening the file directly) the game runs in demo mode.
+
 ## Rebuild the art
 
 Requires Python 3 (no extra packages).
