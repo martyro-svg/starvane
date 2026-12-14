@@ -1474,3 +1474,12 @@ Every clan shares the same island, buildings and story. A **Calling** adds a cla
 - iPhone: three picture steps (Share → Add to Home Screen → Add), with a note to use Safari.
 - Settings has a "Home screen" row to open the steps again; it hides once the game runs from the home screen.
 - The first time the game is opened from the home screen the player gets +10 Stargems, once per kingdom.
+
+## Phone polish (v0.40)
+- Screen height is measured in code (`--apph`), because iPhone Safari and home-screen apps report CSS screen units wrongly in landscape. This had squeezed the buttons upwards (gap at the bottom) and pushed windows over the top edge.
+- The sky is a fixed background of its own, so panning and zooming never show an edge. While a finger moves the view, only one finished picture slides (GPU) and the scene's small animations pause; the view is redrawn once when the finger lifts or pauses.
+- The suggestion bar is gone from the top: a light-bulb button next to Builders shows how many suggestions there are and opens the list ("Things you could do").
+- The Builders pill opens a Builders window: what each builder works on, time left, Show (camera goes there), finish with Stargems, and a Build button for free builders.
+- Windows fit one phone screen without scrolling: obstacle and decoration windows put the picture beside the text; Research lays its tree out to fill the box with the topic details in a strip below; Invite Friends and Expeditions use two columns; Your Kingdom uses compact tiles.
+- Expeditions: islands are drawn like the player's own island; names are white with the ink ring (they were dark blobs). Each island has three voyage levels: Scout (1×), Raid (2.5×, after 3 Scouts) and Legend (6×, after 5 Raids), with bigger loot each step. Relic pieces only come from Raids (30%) and Legend voyages (65%). Base Scout times: 1h, 1.5h, 2h, 3h, 4h, 5h, 6h, 8h.
+- Names: modern-tech words were replaced with Norse ones across all three languages, e.g. Plasma Millstones → Rune Millstones, Nova Honey → Meadow Honey, Volt Sheep Pen → Fjord Sheep Pen, Ion Apples → Idun's Apples, Glowthread → Wool Yarn, Aether Engine → Aether Wheel, Rune Circuit → Rune Knot, Capacitor Hall → Thunderstone Hall, Servo Core → Dwarf Heart, Courier Drone → Courier Raven, Clockwork Runes → Cogwork Runes. Starsteel, Stargems, Aether and the rune magic stay: they are the game's own words.

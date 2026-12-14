@@ -70,7 +70,15 @@
     "fx_low": "Light",
     "music": "Music",
     "on": "ON",
-    "off": "OFF"
+    "off": "OFF",
+    "tips_title": "Things you could do",
+    "bp_clearing": "clearing",
+    "bp_building": "building",
+    "bp_upgrading": "upgrading to ★{n}",
+    "bp_show": "Show",
+    "bp_free": "Free builder",
+    "bp_free_sub": "ready for a new job",
+    "bp_more": "More builders come from new Ages and from inviting friends."
   },
   "time": {
     "seconds": "{count} s",
@@ -176,7 +184,7 @@
     },
     "pylon": {
       "name": "Aether Pylon",
-      "desc": "A floating crystal that powers the rune circuits."
+      "desc": "A floating crystal that feeds the runes around it."
     },
     "pine": {
       "name": "Pine Tree",
@@ -199,16 +207,16 @@
       "desc": "A wild bush."
     },
     "apiary": {
-      "name": "Nova Apiary",
-      "desc": "Rune-lit hives where star bees make Nova Honey."
+      "name": "Meadow Apiary",
+      "desc": "Rune-lit hives where star bees make Meadow Honey."
     },
     "sheep_pen": {
-      "name": "Volt Sheep Pen",
-      "desc": "Fluffy sheep whose wool crackles with static. Makes Static Wool."
+      "name": "Fjord Sheep Pen",
+      "desc": "Fluffy fjord sheep with thick, warm wool. Makes Fjord Wool."
     },
     "loom": {
-      "name": "Glowthread Loom",
-      "desc": "Spins Static Wool into shimmering Glowthread."
+      "name": "Rune Loom",
+      "desc": "Spins Fjord Wool into shimmering Wool Yarn."
     },
     "glowcap_grove": {
       "name": "Glowcap Grove",
@@ -220,11 +228,11 @@
     },
     "weavers_hall": {
       "name": "Weaver's Hall",
-      "desc": "Weaves Glowthread into Aether Cloth and tailors Rune Cloaks."
+      "desc": "Weaves Wool Yarn into Aether Cloth and tailors Rune Cloaks."
     },
     "ore_drill": {
-      "name": "Starore Drill",
-      "desc": "A rune-powered drill rig on a rocky outcrop. Digs Starore."
+      "name": "Starore Mine",
+      "desc": "A rune-lit mine shaft on a rocky outcrop. Digs Starore."
     },
     "aether_smelter": {
       "name": "Aether Smelter",
@@ -236,7 +244,7 @@
     },
     "skyox_pasture": {
       "name": "Skyox Pasture",
-      "desc": "Shaggy sky-oxen with glowing rune horns. Gives Volt Milk."
+      "desc": "Shaggy sky-oxen with glowing rune horns. Gives Fjord Milk."
     },
     "creamery": {
       "name": "Rune Creamery",
@@ -276,11 +284,11 @@
     },
     "guild_foundry": {
       "name": "Guild Foundry",
-      "desc": "Three smokestacks and a roaring furnace. Casts Gears and Steam Cores."
+      "desc": "Three smokestacks and a roaring furnace. Casts Cogs and Heartstones."
     },
     "clockwright": {
       "name": "Clockwright",
-      "desc": "A clock tower workshop. Builds Rune Clockwork and Guild Automatons."
+      "desc": "A clock tower workshop. Builds Rune Cogwork and Guild Automatons."
     },
     "cloud_harvester": {
       "name": "Cloud Harvester",
@@ -292,7 +300,7 @@
     },
     "skyship_yard": {
       "name": "Skyship Yard",
-      "desc": "A scaffold with a skyship taking shape. Builds Aether Engines and Rune Skyships."
+      "desc": "A scaffold with a skyship taking shape. Builds Aether Wheels and Rune Skyships."
     },
     "starbloom_garden": {
       "name": "Starbloom Garden",
@@ -324,35 +332,35 @@
     },
     "aether_refinery": {
       "name": "Aether Refinery",
-      "desc": "Glass tanks of bubbling aether. Makes Aether Cells and the Elixir of Vigor."
+      "desc": "Glass tanks of bubbling aether. Makes Aether Vials and the Elixir of Vigor."
     },
     "transmuter": {
       "name": "Transmuter",
-      "desc": "A rune circle that turns metals into Rune Alloy and builds the Philosopher's Engine."
+      "desc": "A rune circle that turns metals into Rune Alloy and builds the Seer's Orrery."
     },
     "quicksilver_spring": {
       "name": "Quicksilver Spring",
       "desc": "A mirror-bright pool with a chrome pump. Taps Quicksilver."
     },
     "runecircuit_lab": {
-      "name": "Runecircuit Lab",
-      "desc": "Glowing circuit runes on a glass roof. Etches Rune Circuits and Servo Cores."
+      "name": "Runecarver's Hall",
+      "desc": "Glowing runes carved into a glass roof. Carves Rune Knots and Dwarf Hearts."
     },
     "golem_foundry": {
       "name": "Golem Foundry",
-      "desc": "A great hall with a rune golem standing guard. Builds Drone Kits and Rune Golems."
+      "desc": "A great hall with a rune golem standing guard. Builds Rune Wisp Kits and Rune Golems."
     },
     "storm_catcher": {
       "name": "Storm Catcher",
-      "desc": "A lightning-rod tower under its own storm cloud. Traps Storm Charge."
+      "desc": "A lightning-rod tower under its own storm cloud. Traps Bottled Storm."
     },
     "capacitor_hall": {
-      "name": "Capacitor Hall",
-      "desc": "Giant sparking glass jars. Charges Thunder Cells and Storm Lanterns."
+      "name": "Thunderstone Hall",
+      "desc": "Giant sparking glass jars. Charges Thunder Jars and Storm Lanterns."
     },
     "thunder_forge": {
       "name": "Thunder Forge",
-      "desc": "Lightning strikes the anvil here. Forges Stormsteel and Storm Engines."
+      "desc": "Lightning strikes the anvil here. Forges Stormsteel and Storm Wheels."
     },
     "prism_dunes": {
       "name": "Prism Dunes",
@@ -511,7 +519,7 @@
       "desc": "A Healer workshop. Makes Moss Poultice, Starlight Draught, Skysickness Cure, Seer's Balm and Royal Remedy."
     },
     "cl_healer_3_farm": {
-      "name": "Dew Condenser",
+      "name": "Dew Garden",
       "desc": "A Healer building. Produces Aether Dew."
     },
     "cl_healer_3_lab": {
@@ -543,12 +551,12 @@
       "desc": "A Forgemaster workshop. Makes Star Rivets, Gilded Lock, Royal Blade, Guard Armour and Master Anvil."
     },
     "cl_forge_3_farm": {
-      "name": "Volt Drill",
-      "desc": "A Forgemaster building. Produces Volt Ore."
+      "name": "Thunder Mine",
+      "desc": "A Forgemaster building. Produces Thunder Ore."
     },
     "cl_forge_3_lab": {
-      "name": "Machine Works",
-      "desc": "A Forgemaster workshop. Makes Coil Spring, Rune Gearbox, Volt Hammer, Steam Piston and Iron Sentinel."
+      "name": "Dwarf Workshop",
+      "desc": "A Forgemaster workshop. Makes Dwarf Spring, Rune Cogbox, Thunder Hammer, Forge Bellows and Iron Sentinel."
     },
     "cl_forge_4_farm": {
       "name": "Magma Vent",
@@ -556,7 +564,7 @@
     },
     "cl_forge_4_lab": {
       "name": "Wyrm Foundry",
-      "desc": "A Forgemaster workshop. Makes Lava Ingot, Ember Chain, Dragon Anvil, Wyrm Plate and Titan Engine."
+      "desc": "A Forgemaster workshop. Makes Lava Ingot, Ember Chain, Dragon Anvil, Wyrm Plate and Jötunn Wheel."
     },
     "cl_trader_1_farm": {
       "name": "Spice Field",
@@ -580,7 +588,7 @@
     },
     "cl_trader_3_lab": {
       "name": "Sky Market Hall",
-      "desc": "A Skytrader workshop. Makes Credit Rune, Aether Lamp, Clockwork Bird, Storm Silk and Merchant Airship."
+      "desc": "A Skytrader workshop. Makes Credit Rune, Aether Lamp, Brass Raven, Storm Silk and Merchant Airship."
     },
     "cl_trader_4_farm": {
       "name": "Amber Grove",
@@ -607,12 +615,12 @@
       "desc": "A Runeseer workshop. Makes Star Chart, Dream Catcher, Moon Mirror, Oracle Cards and Celestial Globe."
     },
     "cl_seer_3_farm": {
-      "name": "Glyph Engine",
+      "name": "Glyph Wheel",
       "desc": "A Runeseer building. Produces Aether Glyph."
     },
     "cl_seer_3_lab": {
       "name": "Rune Archive",
-      "desc": "A Runeseer workshop. Makes Memory Crystal, Storm Sigil, Prophecy Codex, Seer's Prism and Astral Engine."
+      "desc": "A Runeseer workshop. Makes Memory Crystal, Storm Sigil, Prophecy Codex, Seer's Prism and Astral Wheel."
     },
     "cl_seer_4_farm": {
       "name": "Rune Monolith",
@@ -644,7 +652,7 @@
     },
     "cl_beast_3_lab": {
       "name": "Beast Lab",
-      "desc": "A Beastmaster workshop. Makes Static Yarn, Volt Collar, Thunderhound Pup, Aether Feed and Storm Steed."
+      "desc": "A Beastmaster workshop. Makes Thunder Yarn, Thunder Collar, Thunderhound Pup, Aether Feed and Storm Steed."
     },
     "cl_beast_4_farm": {
       "name": "Wyrm Pasture",
@@ -679,7 +687,7 @@
     "9": "Age of Seers",
     "10": "High Kingdom",
     "11": "Aether Alchemy",
-    "12": "Clockwork Runes",
+    "12": "Cogwork Runes",
     "13": "Storm Age",
     "14": "Age of Wonders",
     "15": "Golden Mead Age",
@@ -911,18 +919,18 @@
   "goods": {
     "flour": "Starflour",
     "vegetables": "Glowroots",
-    "fruit": "Ion Apples",
+    "fruit": "Idun's Apples",
     "bread": "Rune Bread",
     "veg_pie": "Glowroot Pie",
-    "apple_pie": "Ion Apple Pie",
-    "honey_cake": "Nova Honey Cake",
-    "honey": "Nova Honey",
-    "wool": "Static Wool",
+    "apple_pie": "Idun's Apple Pie",
+    "honey_cake": "Honey Cake",
+    "honey": "Meadow Honey",
+    "wool": "Fjord Wool",
     "cheese": "Cheese",
     "tools": "Tools",
     "cloth": "Cloth",
-    "honey_loaf": "Nova Loaf",
-    "yarn": "Glowthread",
+    "honey_loaf": "Honey Loaf",
+    "yarn": "Wool Yarn",
     "feast": "Jarl's Star Feast",
     "glowcaps": "Glowcaps",
     "glowcap_stew": "Glowcap Stew",
@@ -937,11 +945,11 @@
     "rune_tools": "Rune Tools",
     "skyforged_blade": "Skyforged Blade",
     "armory_crate": "Jarl's Armory Crate",
-    "volt_milk": "Volt Milk",
+    "volt_milk": "Fjord Milk",
     "rune_butter": "Rune Butter",
     "star_cheese": "Star Cheese",
     "cream_cake": "Starcream Cake",
-    "ion_preserve": "Ion Apple Preserve",
+    "ion_preserve": "Idun's Apple Jam",
     "smoked_cheese": "Smoked Star Cheese",
     "market_hamper": "Grand Market Hamper",
     "skytimber": "Skytimber",
@@ -958,15 +966,15 @@
     "honeyroast": "Jarl's Honeyroast",
     "jarl_regalia": "Jarl's Regalia",
     "emberstone": "Emberstone",
-    "starsteel_gear": "Starsteel Gear",
-    "steam_core": "Aether Steam Core",
-    "rune_clockwork": "Rune Clockwork",
+    "starsteel_gear": "Starsteel Cog",
+    "steam_core": "Aether Heartstone",
+    "rune_clockwork": "Rune Cogwork",
     "guild_pasty": "Guild Pasty",
     "guild_automaton": "Guild Automaton",
     "cloud_silk": "Cloud Silk",
     "sky_sail": "Sky Sail",
     "storm_canvas": "Storm Canvas",
-    "aether_engine": "Aether Engine",
+    "aether_engine": "Aether Wheel",
     "sky_rations": "Skyfarer Rations",
     "rune_skyship": "Rune Skyship",
     "starbloom": "Starbloom",
@@ -982,23 +990,23 @@
     "royal_banquet": "Royal Banquet",
     "starsteel_throne": "Starsteel Throne",
     "liquid_aether": "Liquid Aether",
-    "aether_cell": "Aether Cell",
+    "aether_cell": "Aether Vial",
     "vigor_elixir": "Elixir of Vigor",
     "rune_alloy": "Rune Alloy",
     "aether_tart": "Aether Tart",
-    "philosopher_engine": "Philosopher's Engine",
+    "philosopher_engine": "Seer's Orrery",
     "quicksilver": "Quicksilver",
-    "rune_circuit": "Rune Circuit",
-    "servo_core": "Servo Core",
-    "drone_kit": "Rune Drone Kit",
-    "gear_pie": "Gearwheel Pie",
+    "rune_circuit": "Rune Knot",
+    "servo_core": "Dwarf Heart",
+    "drone_kit": "Rune Wisp Kit",
+    "gear_pie": "Cartwheel Pie",
     "rune_golem": "Rune Golem",
-    "storm_charge": "Storm Charge",
-    "thunder_cell": "Thunder Cell",
+    "storm_charge": "Bottled Storm",
+    "thunder_cell": "Thunder Jar",
     "storm_lantern": "Storm Lantern",
     "stormsteel": "Stormsteel",
     "thunderbread": "Thunderbread",
-    "storm_engine": "Storm Engine",
+    "storm_engine": "Storm Wheel",
     "prism_sand": "Prism Sand",
     "rune_glass": "Rune Glass",
     "stained_window": "Stained Rune Window",
@@ -1077,18 +1085,18 @@
     "royal_blade": "Royal Blade",
     "guard_armor": "Guard Armour",
     "master_anvil": "Master Anvil",
-    "volt_ore": "Volt Ore",
-    "coil_spring": "Coil Spring",
-    "rune_gearbox": "Rune Gearbox",
-    "volt_hammer": "Volt Hammer",
-    "steam_piston": "Steam Piston",
+    "volt_ore": "Thunder Ore",
+    "coil_spring": "Dwarf Spring",
+    "rune_gearbox": "Rune Cogbox",
+    "volt_hammer": "Thunder Hammer",
+    "steam_piston": "Forge Bellows",
     "iron_sentinel": "Iron Sentinel",
     "magma_ore": "Magma Ore",
     "lava_ingot": "Lava Ingot",
     "ember_chain": "Ember Chain",
     "dragon_anvil": "Dragon Anvil",
     "wyrm_plate": "Wyrm Plate",
-    "titan_engine": "Titan Engine",
+    "titan_engine": "Jötunn Wheel",
     "sky_spice": "Sky Spice",
     "spice_pouch": "Spice Pouch",
     "dyed_cloth": "Dyed Cloth",
@@ -1104,7 +1112,7 @@
     "trade_crystal": "Trade Crystal",
     "credit_rune": "Credit Rune",
     "aether_lamp": "Aether Lamp",
-    "clockwork_bird": "Clockwork Bird",
+    "clockwork_bird": "Brass Raven",
     "storm_silk": "Storm Silk",
     "merchant_airship": "Merchant Airship",
     "dragon_amber": "Dragon Amber",
@@ -1130,7 +1138,7 @@
     "storm_sigil": "Storm Sigil",
     "prophecy_codex": "Prophecy Codex",
     "prism_lens": "Seer's Prism",
-    "astral_engine": "Astral Engine",
+    "astral_engine": "Astral Wheel",
     "dragon_rune": "Dragon Rune",
     "ember_scroll": "Ember Scroll",
     "wyrm_charm": "Wyrm Charm",
@@ -1150,8 +1158,8 @@
     "falcon_hood": "Falcon Hood",
     "griffin_mount": "Griffin Mount",
     "storm_wool": "Storm Wool",
-    "static_yarn": "Static Yarn",
-    "volt_collar": "Volt Collar",
+    "static_yarn": "Thunder Yarn",
+    "volt_collar": "Thunder Collar",
     "thunderhound_pup": "Thunderhound Pup",
     "aether_feed": "Aether Feed",
     "storm_steed": "Storm Steed",
@@ -1164,7 +1172,7 @@
   },
   "loading": {
     "t1": "Raising the island…",
-    "t2": "Charging the rune circuits…",
+    "t2": "Waking the old runes…",
     "t3": "Waking up Pip the raven…",
     "t4": "Polishing the Starvane…",
     "t5": "Tip: decorations add Village Charm and extra Runecoin.",
@@ -1434,32 +1442,32 @@
     "coming": "New research for this era is on its way!",
     "t": {
       "r_mill": {
-        "name": "Plasma Millstones",
+        "name": "Rune Millstones",
         "desc": "Aether Mills make Starflour twice as fast."
       },
       "r_bees": {
-        "name": "Nova Beekeeping",
-        "desc": "Unlocks the Nova Apiary, which makes Nova Honey."
+        "name": "Beekeeping",
+        "desc": "Unlocks the Meadow Apiary, which makes Meadow Honey."
       },
       "s_axes": {
         "name": "Lucky Axes",
         "desc": "Bonus: double the chance to find vault tools when clearing trees and stones."
       },
       "r_sheep": {
-        "name": "Volt Shepherding",
-        "desc": "Unlocks the Volt Sheep Pen, which makes Static Wool."
+        "name": "Fjord Shepherding",
+        "desc": "Unlocks the Fjord Sheep Pen, which makes Fjord Wool."
       },
       "r_honeybake": {
         "name": "Honey Baking",
-        "desc": "New bakery recipes: Nova Honey Cake and Nova Loaf."
+        "desc": "New bakery recipes: Honey Cake and Honey Loaf."
       },
       "s_criers": {
         "name": "Market Criers",
         "desc": "Bonus: +1 Trading Stall slot."
       },
       "r_spin": {
-        "name": "Glowthread Spinning",
-        "desc": "Unlocks the Glowthread Loom: Static Wool → Glowthread."
+        "name": "Wool Spinning",
+        "desc": "Unlocks the Rune Loom: Fjord Wool → Wool Yarn."
       },
       "r_oven": {
         "name": "Rune Oven",
@@ -1487,11 +1495,11 @@
       },
       "e2_weave": {
         "name": "Aether Weaving",
-        "desc": "Unlocks the Weaver's Hall: Glowthread → Aether Cloth."
+        "desc": "Unlocks the Weaver's Hall: Wool Yarn → Aether Cloth."
       },
       "e2_brew": {
         "name": "Rootbrew Distilling",
-        "desc": "Unlocks the Rootbrew Still: Glowroots + Nova Honey → Rootbrew."
+        "desc": "Unlocks the Rootbrew Still: Glowroots + Meadow Honey → Rootbrew."
       },
       "s2_turf": {
         "name": "Turf Insulation",
@@ -1502,7 +1510,7 @@
         "desc": "New Weaver's Hall recipe: Rune Cloak."
       },
       "e2_coils": {
-        "name": "Pressure Coils",
+        "name": "Iron Bellows",
         "desc": "The Rootbrew Still gets a 2nd slot and brews 25% faster."
       },
       "e2_festival": {
@@ -1514,8 +1522,8 @@
         "desc": "Points the way to the next era. Needed to leave this era."
       },
       "e3_drill": {
-        "name": "Deep Drilling",
-        "desc": "Unlocks the Starore Drill, which digs Starore."
+        "name": "Deep Mining",
+        "desc": "Unlocks the Starore Mine, which digs Starore."
       },
       "e3_smelt": {
         "name": "Aether Smelting",
@@ -1523,7 +1531,7 @@
       },
       "s3_veins": {
         "name": "Rich Veins",
-        "desc": "Bonus: Starore Drills dig 50% more ore."
+        "desc": "Bonus: Starore Mines dig 50% more ore."
       },
       "e3_pie": {
         "name": "Miner's Rations",
@@ -1555,11 +1563,11 @@
       },
       "e4_pasture": {
         "name": "Skyox Herding",
-        "desc": "Unlocks the Skyox Pasture, which gives Volt Milk."
+        "desc": "Unlocks the Skyox Pasture, which gives Fjord Milk."
       },
       "e4_cream": {
         "name": "Rune Dairy",
-        "desc": "Unlocks the Rune Creamery: Volt Milk → Rune Butter and Star Cheese."
+        "desc": "Unlocks the Rune Creamery: Fjord Milk → Rune Butter and Star Cheese."
       },
       "s4_herd": {
         "name": "Big Herds",
@@ -1571,7 +1579,7 @@
       },
       "e4_smoke": {
         "name": "Smoke & Preserve",
-        "desc": "Unlocks the Rune Smokehouse: Ion Apples + Nova Honey → Ion Apple Preserve."
+        "desc": "Unlocks the Rune Smokehouse: Idun's Apples + Meadow Honey → Idun's Apple Jam."
       },
       "s4_fair": {
         "name": "Rune Market Fair",
@@ -1679,7 +1687,7 @@
       },
       "e7_foundry": {
         "name": "Guild Foundry",
-        "desc": "Unlocks the Guild Foundry: Rune Ingots + Emberstone → Starsteel Gear."
+        "desc": "Unlocks the Guild Foundry: Rune Ingots + Emberstone → Starsteel Cog."
       },
       "s7_bellows": {
         "name": "Guild Bellows",
@@ -1690,8 +1698,8 @@
         "desc": "New bakery recipe: Guild Pasty."
       },
       "e7_core": {
-        "name": "Steam Cores",
-        "desc": "New Foundry recipe: Aether Steam Core."
+        "name": "Heartstones",
+        "desc": "New Foundry recipe: Aether Heartstone."
       },
       "s7_dues": {
         "name": "Guild Dues",
@@ -1699,10 +1707,10 @@
       },
       "e7_clock": {
         "name": "Clockwrights",
-        "desc": "Unlocks the Clockwright: Gears + Aether Shards → Rune Clockwork."
+        "desc": "Unlocks the Clockwright: Cogs + Aether Shards → Rune Cogwork."
       },
       "e7_pistons": {
-        "name": "Rune Pistons",
+        "name": "Rune Rams",
         "desc": "The Guild Foundry gets a 2nd slot and works 25% faster."
       },
       "e7_automaton": {
@@ -1739,7 +1747,7 @@
       },
       "e8_yard": {
         "name": "Skyship Yards",
-        "desc": "Unlocks the Skyship Yard: Steam Core + Shards + Gears → Aether Engine."
+        "desc": "Unlocks the Skyship Yard: Heartstone + Shards + Cogs → Aether Wheel."
       },
       "e8_drydock": {
         "name": "Sky Drydock",
@@ -1759,7 +1767,7 @@
       },
       "e9_alchemy": {
         "name": "Alchemy",
-        "desc": "Unlocks the Alchemist's Tower: Starbloom + Nova Honey → Seer's Elixir."
+        "desc": "Unlocks the Alchemist's Tower: Starbloom + Meadow Honey → Seer's Elixir."
       },
       "s9_dreams": {
         "name": "Seer's Dreams",
@@ -1839,7 +1847,7 @@
       },
       "e11_refine": {
         "name": "Aether Refining",
-        "desc": "Unlocks the Aether Refinery: Liquid Aether + Steam Core → Aether Cell."
+        "desc": "Unlocks the Aether Refinery: Liquid Aether + Heartstone → Aether Vial."
       },
       "s11_flux": {
         "name": "Aether Flux",
@@ -1862,48 +1870,48 @@
         "desc": "Unlocks the Transmuter: Rune Ingots + Liquid Aether → Rune Alloy."
       },
       "e11_pressure": {
-        "name": "Pressure Vats",
+        "name": "Brewing Vats",
         "desc": "The Aether Refinery gets a 2nd slot and works 25% faster."
       },
       "e11_philosopher": {
-        "name": "Philosopher's Engine",
-        "desc": "New luxury good: Philosopher's Engine, worth 400,000 Runecoin."
+        "name": "Seer's Orrery",
+        "desc": "New luxury good: Seer's Orrery, worth 400,000 Runecoin."
       },
       "e11_gate": {
-        "name": "Clockwork Covenant",
-        "desc": "Bind runes to gears. Needed to enter the era of Clockwork Runes."
+        "name": "Dwarven Pact",
+        "desc": "Bind runes to cogs. Needed to enter the era of Cogwork Runes."
       },
       "e12_spring": {
         "name": "Quicksilver Springs",
         "desc": "Unlocks the Quicksilver Spring, which taps Quicksilver."
       },
       "e12_lab": {
-        "name": "Rune Circuitry",
-        "desc": "Unlocks the Runecircuit Lab: Quicksilver + Gears → Rune Circuit."
+        "name": "Rune Knotry",
+        "desc": "Unlocks the Runecarver's Hall: Quicksilver + Cogs → Rune Knot."
       },
       "s12_drones": {
-        "name": "Drone Swarm",
-        "desc": "Bonus: your Courier Drone collects twice as often."
+        "name": "Wisp Swarm",
+        "desc": "Bonus: your Courier Raven collects twice as often."
       },
       "e12_pie": {
         "name": "Tinker's Kitchen",
-        "desc": "New bakery recipe: Gearwheel Pie."
+        "desc": "New bakery recipe: Cartwheel Pie."
       },
       "e12_servo": {
-        "name": "Servo Cores",
-        "desc": "New Lab recipe: Servo Core."
+        "name": "Dwarf Hearts",
+        "desc": "New Lab recipe: Dwarf Heart."
       },
       "s12_ovens": {
-        "name": "Auto-Ovens",
+        "name": "Self-Stoking Ovens",
         "desc": "Bonus: the bakery gets one more oven slot."
       },
       "e12_golemworks": {
         "name": "Golem Works",
-        "desc": "Unlocks the Golem Foundry: Circuits + Rune Alloy → Rune Drone Kit."
+        "desc": "Unlocks the Golem Foundry: Rune Knots + Rune Alloy → Rune Wisp Kit."
       },
       "e12_microrunes": {
-        "name": "Micro-Runes",
-        "desc": "The Runecircuit Lab gets a 2nd slot and works 25% faster."
+        "name": "Tiny Runes",
+        "desc": "The Runecarver's Hall gets a 2nd slot and works 25% faster."
       },
       "e12_golem": {
         "name": "Rune Golems",
@@ -1915,11 +1923,11 @@
       },
       "e13_catcher": {
         "name": "Storm Catching",
-        "desc": "Unlocks the Storm Catcher, which traps Storm Charge."
+        "desc": "Unlocks the Storm Catcher, which traps Bottled Storm."
       },
       "e13_capacitor": {
-        "name": "Capacitors",
-        "desc": "Unlocks the Capacitor Hall: Storm Charge + Aether Cell → Thunder Cell."
+        "name": "Thunderstones",
+        "desc": "Unlocks the Thunderstone Hall: Bottled Storm + Aether Vial → Thunder Jar."
       },
       "s13_surge": {
         "name": "Storm Surge",
@@ -1931,7 +1939,7 @@
       },
       "e13_lantern": {
         "name": "Storm Lanterns",
-        "desc": "New Capacitor Hall recipe: Storm Lantern."
+        "desc": "New Thunderstone Hall recipe: Storm Lantern."
       },
       "s13_rods": {
         "name": "Lightning Rods",
@@ -1939,15 +1947,15 @@
       },
       "e13_forge": {
         "name": "Thunder Forging",
-        "desc": "Unlocks the Thunder Forge: Rune Alloy + Storm Charge → Stormsteel."
+        "desc": "Unlocks the Thunder Forge: Rune Alloy + Bottled Storm → Stormsteel."
       },
       "e13_superconduct": {
-        "name": "Superconductors",
-        "desc": "The Capacitor Hall gets a 2nd slot and works 25% faster."
+        "name": "Thunder Veins",
+        "desc": "The Thunderstone Hall gets a 2nd slot and works 25% faster."
       },
       "e13_engine": {
-        "name": "Storm Engines",
-        "desc": "New luxury good: Storm Engine, worth 1,000,000 Runecoin."
+        "name": "Storm Wheels",
+        "desc": "New luxury good: Storm Wheel, worth 1,000,000 Runecoin."
       },
       "e13_gate": {
         "name": "Wonder Charts",
@@ -1979,7 +1987,7 @@
       },
       "e14_orrery_ws": {
         "name": "Orrery Workshop",
-        "desc": "Unlocks the Orrery Workshop: Rune Glass + Aether Cell + Quicksilver → Star Lens."
+        "desc": "Unlocks the Orrery Workshop: Rune Glass + Aether Vial + Quicksilver → Star Lens."
       },
       "e14_furnace": {
         "name": "Crystal Furnace",
@@ -2199,7 +2207,7 @@
       },
       "e20_resonator": {
         "name": "Crystal Resonator",
-        "desc": "Unlocks the Resonator: Star Crystals + Thunder Cell → Resonance Core."
+        "desc": "Unlocks the Resonator: Star Crystals + Thunder Jar → Resonance Core."
       },
       "s20_harmony": {
         "name": "Crystal Harmony",
@@ -2335,8 +2343,8 @@
     "rw_crate": "Mystery Crates",
     "n3": "Age III",
     "sub3": "The Starsteel Age",
-    "desc3": "Starsteel plating, rune-glass and storm coils replace stone. Rune pylons ring the island, and a Courier Drone collects Runecoin and Starsteel for you.",
-    "rw_drone": "Courier Drone",
+    "desc3": "Starsteel plating, rune-glass and storm runes replace stone. Rune pylons ring the island, and a Courier Raven collects Runecoin and Starsteel for you.",
+    "rw_drone": "Courier Raven",
     "n4": "Age IV",
     "sub4": "The Dragon Age",
     "desc4": "Black obsidian citadels with gold trim, crimson dragon-scale roofs and ember-lit windows. Ember, a young dragon, joins your clan and burns away trees and rocks for you.",
@@ -2426,7 +2434,15 @@
       "know": "Relic bonus: +2 Knowledge storage.",
       "orders": "Relic bonus: +5% Runecoin from orders.",
       "crew": "Relic bonus: +1 expedition crew."
-    }
+    },
+    "tier": {
+      "scout": "Scout",
+      "raid": "Raid",
+      "legend": "Legend"
+    },
+    "tier_lock": "after {n} {tier} ({a}/{n})",
+    "tier_relic": "Can bring back a relic piece.",
+    "tier_norelic": "Scouting finds goods and Runecoin. Relic pieces come from Raids and Legend voyages."
   },
   "legal": {
     "privacy": "Privacy",
@@ -2465,7 +2481,7 @@
     "forge": {
       "name": "Forgemaster",
       "title": "The Anvil's Path",
-      "desc": "Mine deep ore and forge tools, armour and machines. Builders love your work: upgrades cost less and finish sooner.",
+      "desc": "Mine deep ore and forge tools, armour and fine dwarf-work. Builders love your work: upgrades cost less and finish sooner.",
       "perk": "Calling bonus: building upgrades cost 10% less and finish 10% faster; vault tools turn up twice as often when clearing.",
       "patron": "Forgemasters' Guild"
     },
@@ -2589,7 +2605,7 @@
     "a2_3": "The clans gathered and crowned you their High Jarl!",
     "a3_1": "Deep in the rock, I found the old rune-smiths' forge, still glowing...",
     "a3_2": "Now we can forge Starsteel into whole buildings, not just coins and bolts!",
-    "a3_3": "Rune pylons hum, and a Courier Drone collects Runecoin and Starsteel for you.",
+    "a3_3": "Rune pylons hum, and a Courier Raven collects Runecoin and Starsteel for you.",
     "a4_1": "One stormy night, something fell from the clouds...",
     "a4_2": "An egg! It's hatching... hello there, little Ember!",
     "a4_3": "Ember joins our clan, and the dragons of old return to the sky!"

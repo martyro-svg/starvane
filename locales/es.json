@@ -70,7 +70,15 @@
     "fx_low": "Ligeros",
     "music": "Música",
     "on": "SÍ",
-    "off": "NO"
+    "off": "NO",
+    "tips_title": "Cosas que puedes hacer",
+    "bp_clearing": "despejando",
+    "bp_building": "construyendo",
+    "bp_upgrading": "mejorando a ★{n}",
+    "bp_show": "Ver",
+    "bp_free": "Constructor libre",
+    "bp_free_sub": "listo para un trabajo nuevo",
+    "bp_more": "Consigues más constructores con nuevas Eras e invitando a amigos."
   },
   "time": {
     "seconds": "{count} s",
@@ -176,7 +184,7 @@
     },
     "pylon": {
       "name": "Pilón de Éter",
-      "desc": "Un cristal flotante que alimenta los circuitos rúnicos."
+      "desc": "Un cristal flotante que alimenta las runas de su alrededor."
     },
     "pine": {
       "name": "Pino",
@@ -199,16 +207,16 @@
       "desc": "Un arbusto salvaje."
     },
     "apiary": {
-      "name": "Colmenar nova",
-      "desc": "Colmenas rúnicas donde abejas estelares hacen miel nova."
+      "name": "Colmenar del prado",
+      "desc": "Colmenas rúnicas donde abejas estelares hacen miel del prado."
     },
     "sheep_pen": {
-      "name": "Redil voltio",
-      "desc": "Ovejas esponjosas cuya lana chisporrotea. Produce lana estática."
+      "name": "Redil del fiordo",
+      "desc": "Ovejas esponjosas cuya lana chisporrotea. Produce lana del fiordo."
     },
     "loom": {
-      "name": "Telar de hilo brillante",
-      "desc": "Hila la lana estática en hilo brillante."
+      "name": "Telar rúnico",
+      "desc": "Hila la lana del fiordo en hilo de lana."
     },
     "glowcap_grove": {
       "name": "Arboleda de setas",
@@ -220,11 +228,11 @@
     },
     "weavers_hall": {
       "name": "Salón del tejedor",
-      "desc": "Teje hilo brillante en tela de éter y confecciona capas rúnicas."
+      "desc": "Teje hilo de lana en tela de éter y confecciona capas rúnicas."
     },
     "ore_drill": {
-      "name": "Perforadora estelar",
-      "desc": "Una torre de perforación rúnica sobre la roca. Extrae mena estelar."
+      "name": "Mina estelar",
+      "desc": "Un pozo de mina iluminado por runas sobre la roca. Extrae mena estelar."
     },
     "aether_smelter": {
       "name": "Fundición de éter",
@@ -236,7 +244,7 @@
     },
     "skyox_pasture": {
       "name": "Pasto de bueyes celestes",
-      "desc": "Bueyes celestes peludos con cuernos rúnicos brillantes. Dan leche voltio."
+      "desc": "Bueyes celestes peludos con cuernos rúnicos brillantes. Dan leche del fiordo."
     },
     "creamery": {
       "name": "Lechería rúnica",
@@ -255,7 +263,7 @@
       "desc": "Un taller lleno de escudos pintados. Hace tablas y escudos rúnicos."
     },
     "skyship_dock": {
-      "name": "Muelle de naves celestes",
+      "name": "Resorte enano de naves celestes",
       "desc": "Un muelle con un barco flotante. Aparejo de naves y carga de exportación."
     },
     "crystal_mine": {
@@ -276,7 +284,7 @@
     },
     "guild_foundry": {
       "name": "Fundición gremial",
-      "desc": "Tres chimeneas y un horno rugiente. Funde engranajes y núcleos."
+      "desc": "Tres chimeneas y un horno rugiente. Funde ruedas dentadas y núcleos."
     },
     "clockwright": {
       "name": "Relojero",
@@ -292,7 +300,7 @@
     },
     "skyship_yard": {
       "name": "Astillero celeste",
-      "desc": "Un andamio donde toma forma una nave. Construye motores y naves rúnicas."
+      "desc": "Un andamio donde toma forma una nave. Construye ruedas y naves rúnicas."
     },
     "starbloom_garden": {
       "name": "Jardín estelar",
@@ -328,31 +336,31 @@
     },
     "transmuter": {
       "name": "Transmutador",
-      "desc": "Un círculo rúnico que convierte metales en aleación y construye el motor filosofal."
+      "desc": "Un círculo rúnico que convierte metales en aleación y construye el planetario del vidente."
     },
     "quicksilver_spring": {
       "name": "Manantial de azogue",
       "desc": "Un estanque espejado con bomba cromada. Extrae azogue."
     },
     "runecircuit_lab": {
-      "name": "Laboratorio de circuitos",
-      "desc": "Runas de circuito brillando en un techo de cristal. Graba circuitos y núcleos servo."
+      "name": "Salón del tallador de runas",
+      "desc": "Runas brillantes talladas en un techo de cristal. Talla nudos rúnicos y corazones enanos."
     },
     "golem_foundry": {
       "name": "Fundición de gólems",
-      "desc": "Un gran salón con un gólem de guardia. Construye kits de dron y gólems."
+      "desc": "Un gran salón con un gólem de guardia. Construye kits de fuego fatuo y gólems."
     },
     "storm_catcher": {
       "name": "Atrapatormentas",
       "desc": "Una torre pararrayos bajo su propia nube. Atrapa carga de tormenta."
     },
     "capacitor_hall": {
-      "name": "Sala de condensadores",
+      "name": "Salón de la piedra del trueno",
       "desc": "Enormes frascos chispeantes. Carga celdas de trueno y faroles."
     },
     "thunder_forge": {
       "name": "Forja del trueno",
-      "desc": "Aquí el rayo golpea el yunque. Forja acero de tormenta y motores."
+      "desc": "Aquí el rayo golpea el yunque. Forja acero de tormenta y ruedas."
     },
     "prism_dunes": {
       "name": "Dunas prismáticas",
@@ -511,7 +519,7 @@
       "desc": "Taller de Sanador. Hace Cataplasma de musgo, Brebaje de luz estelar, Cura del mal celeste, Bálsamo del vidente y Remedio real."
     },
     "cl_healer_3_farm": {
-      "name": "Condensador de rocío",
+      "name": "Jardín de rocío",
       "desc": "Edificio de Sanador. Produce Rocío de éter."
     },
     "cl_healer_3_lab": {
@@ -543,12 +551,12 @@
       "desc": "Taller de Maestro forjador. Hace Remaches estelares, Cerradura dorada, Espada real, Armadura de guardia y Yunque maestro."
     },
     "cl_forge_3_farm": {
-      "name": "Taladro voltaico",
-      "desc": "Edificio de Maestro forjador. Produce Mineral voltaico."
+      "name": "Mina del trueno",
+      "desc": "Edificio de Maestro forjador. Produce Mineral del trueno."
     },
     "cl_forge_3_lab": {
-      "name": "Taller de máquinas",
-      "desc": "Taller de Maestro forjador. Hace Muelle, Caja de engranajes rúnica, Martillo voltaico, Pistón de vapor y Centinela de hierro."
+      "name": "Taller enano",
+      "desc": "Taller de Maestro forjador. Hace Resorte enano, Cofre de ruedas rúnico, Martillo del trueno, Fuelle de forja y Centinela de hierro."
     },
     "cl_forge_4_farm": {
       "name": "Chimenea de magma",
@@ -556,7 +564,7 @@
     },
     "cl_forge_4_lab": {
       "name": "Fundición del wyrm",
-      "desc": "Taller de Maestro forjador. Hace Lingote de lava, Cadena de ascuas, Yunque de dragón, Placa de wyrm y Motor titán."
+      "desc": "Taller de Maestro forjador. Hace Lingote de lava, Cadena de ascuas, Yunque de dragón, Placa de wyrm y Rueda de jotun."
     },
     "cl_trader_1_farm": {
       "name": "Campo de especias",
@@ -580,7 +588,7 @@
     },
     "cl_trader_3_lab": {
       "name": "Lonja celeste",
-      "desc": "Taller de Mercader celeste. Hace Runa de crédito, Lámpara de éter, Pájaro mecánico, Seda de tormenta y Dirigible mercante."
+      "desc": "Taller de Mercader celeste. Hace Runa de crédito, Lámpara de éter, Cuervo de latón, Seda de tormenta y Dirigible mercante."
     },
     "cl_trader_4_farm": {
       "name": "Arboleda de ámbar",
@@ -607,12 +615,12 @@
       "desc": "Taller de Vidente rúnico. Hace Carta estelar, Atrapasueños, Espejo lunar, Cartas del oráculo y Globo celeste."
     },
     "cl_seer_3_farm": {
-      "name": "Motor de glifos",
+      "name": "Rueda de glifos",
       "desc": "Edificio de Vidente rúnico. Produce Glifo de éter."
     },
     "cl_seer_3_lab": {
       "name": "Archivo rúnico",
-      "desc": "Taller de Vidente rúnico. Hace Cristal de memoria, Sello de tormenta, Códice profético, Prisma del vidente y Motor astral."
+      "desc": "Taller de Vidente rúnico. Hace Cristal de memoria, Sello de tormenta, Códice profético, Prisma del vidente y Rueda astral."
     },
     "cl_seer_4_farm": {
       "name": "Monolito rúnico",
@@ -644,7 +652,7 @@
     },
     "cl_beast_3_lab": {
       "name": "Laboratorio de bestias",
-      "desc": "Taller de Domador de bestias. Hace Hilo estático, Collar voltaico, Cachorro de trueno, Pienso de éter y Corcel de tormenta."
+      "desc": "Taller de Domador de bestias. Hace Hilo del trueno, Collar del trueno, Cachorro de trueno, Pienso de éter y Corcel de tormenta."
     },
     "cl_beast_4_farm": {
       "name": "Pasto de wyrms",
@@ -679,7 +687,7 @@
     "9": "Era de los Videntes",
     "10": "Alto Reino",
     "11": "Alquimia del Éter",
-    "12": "Runas Mecánicas",
+    "12": "Runas de Ruedas",
     "13": "Era de las Tormentas",
     "14": "Era de las Maravillas",
     "15": "Edad del Hidromiel Dorado",
@@ -911,18 +919,18 @@
   "goods": {
     "flour": "Harina estelar",
     "vegetables": "Raíces brillantes",
-    "fruit": "Manzanas iónicas",
+    "fruit": "Manzanas de Idun",
     "bread": "Pan rúnico",
     "veg_pie": "Pastel de raíces",
-    "apple_pie": "Tarta de manzana iónica",
-    "honey_cake": "Pastel de miel nova",
-    "honey": "Miel nova",
-    "wool": "Lana estática",
+    "apple_pie": "Tarta de manzana de Idun",
+    "honey_cake": "Pastel de miel",
+    "honey": "Miel del prado",
+    "wool": "Lana del fiordo",
     "cheese": "Queso",
     "tools": "Herramientas",
     "cloth": "Tela",
-    "honey_loaf": "Hogaza nova",
-    "yarn": "Hilo brillante",
+    "honey_loaf": "Hogaza de miel",
+    "yarn": "Hilo de lana",
     "feast": "Festín estelar del Jarl",
     "glowcaps": "Setas brillantes",
     "glowcap_stew": "Guiso de setas brillantes",
@@ -937,11 +945,11 @@
     "rune_tools": "Herramientas rúnicas",
     "skyforged_blade": "Espada forjada en el cielo",
     "armory_crate": "Cofre de armería del Jarl",
-    "volt_milk": "Leche voltio",
+    "volt_milk": "Leche del fiordo",
     "rune_butter": "Mantequilla rúnica",
     "star_cheese": "Queso estelar",
     "cream_cake": "Tarta de nata estelar",
-    "ion_preserve": "Conserva de manzana iónica",
+    "ion_preserve": "Mermelada de manzana de Idun",
     "smoked_cheese": "Queso estelar ahumado",
     "market_hamper": "Gran cesta del mercado",
     "skytimber": "Madera celeste",
@@ -958,15 +966,15 @@
     "honeyroast": "Asado de miel del Jarl",
     "jarl_regalia": "Regalía del Jarl",
     "emberstone": "Piedra ascua",
-    "starsteel_gear": "Engranaje de acero estelar",
-    "steam_core": "Núcleo de vapor de éter",
-    "rune_clockwork": "Mecanismo rúnico",
+    "starsteel_gear": "Rueda dentada de acero estelar",
+    "steam_core": "Piedra-corazón de éter",
+    "rune_clockwork": "Ruedas rúnicas",
     "guild_pasty": "Empanada gremial",
     "guild_automaton": "Autómata gremial",
     "cloud_silk": "Seda de nube",
     "sky_sail": "Vela celeste",
     "storm_canvas": "Lona de tormenta",
-    "aether_engine": "Motor de éter",
+    "aether_engine": "Rueda de éter",
     "sky_rations": "Raciones de navegante",
     "rune_skyship": "Nave celeste rúnica",
     "starbloom": "Flor estelar",
@@ -982,23 +990,23 @@
     "royal_banquet": "Banquete real",
     "starsteel_throne": "Trono de acero estelar",
     "liquid_aether": "Éter líquido",
-    "aether_cell": "Celda de éter",
+    "aether_cell": "Vial de éter",
     "vigor_elixir": "Elixir de vigor",
     "rune_alloy": "Aleación rúnica",
     "aether_tart": "Tartaleta de éter",
-    "philosopher_engine": "Motor filosofal",
+    "philosopher_engine": "Planetario del vidente",
     "quicksilver": "Azogue",
-    "rune_circuit": "Circuito rúnico",
-    "servo_core": "Núcleo servo",
-    "drone_kit": "Kit de dron rúnico",
-    "gear_pie": "Pastel de engranaje",
+    "rune_circuit": "Nudo rúnico",
+    "servo_core": "Corazón enano",
+    "drone_kit": "Kit de fuego fatuo rúnico",
+    "gear_pie": "Pastel de rueda de carro",
     "rune_golem": "Gólem rúnico",
-    "storm_charge": "Carga de tormenta",
-    "thunder_cell": "Celda de trueno",
+    "storm_charge": "Tormenta embotellada",
+    "thunder_cell": "Jarra de trueno",
     "storm_lantern": "Farol de tormenta",
     "stormsteel": "Acero de tormenta",
     "thunderbread": "Pan de trueno",
-    "storm_engine": "Motor de tormenta",
+    "storm_engine": "Rueda de tormenta",
     "prism_sand": "Arena prismática",
     "rune_glass": "Vidrio rúnico",
     "stained_window": "Vitral rúnico",
@@ -1077,18 +1085,18 @@
     "royal_blade": "Espada real",
     "guard_armor": "Armadura de guardia",
     "master_anvil": "Yunque maestro",
-    "volt_ore": "Mineral voltaico",
-    "coil_spring": "Muelle",
-    "rune_gearbox": "Caja de engranajes rúnica",
-    "volt_hammer": "Martillo voltaico",
-    "steam_piston": "Pistón de vapor",
+    "volt_ore": "Mineral del trueno",
+    "coil_spring": "Resorte enano",
+    "rune_gearbox": "Cofre de ruedas rúnico",
+    "volt_hammer": "Martillo del trueno",
+    "steam_piston": "Fuelle de forja",
     "iron_sentinel": "Centinela de hierro",
     "magma_ore": "Mineral de magma",
     "lava_ingot": "Lingote de lava",
     "ember_chain": "Cadena de ascuas",
     "dragon_anvil": "Yunque de dragón",
     "wyrm_plate": "Placa de wyrm",
-    "titan_engine": "Motor titán",
+    "titan_engine": "Rueda de jotun",
     "sky_spice": "Especia celeste",
     "spice_pouch": "Bolsita de especias",
     "dyed_cloth": "Tela teñida",
@@ -1104,7 +1112,7 @@
     "trade_crystal": "Cristal comercial",
     "credit_rune": "Runa de crédito",
     "aether_lamp": "Lámpara de éter",
-    "clockwork_bird": "Pájaro mecánico",
+    "clockwork_bird": "Cuervo de latón",
     "storm_silk": "Seda de tormenta",
     "merchant_airship": "Dirigible mercante",
     "dragon_amber": "Ámbar de dragón",
@@ -1130,7 +1138,7 @@
     "storm_sigil": "Sello de tormenta",
     "prophecy_codex": "Códice profético",
     "prism_lens": "Prisma del vidente",
-    "astral_engine": "Motor astral",
+    "astral_engine": "Rueda astral",
     "dragon_rune": "Runa de dragón",
     "ember_scroll": "Pergamino de ascuas",
     "wyrm_charm": "Amuleto de wyrm",
@@ -1150,8 +1158,8 @@
     "falcon_hood": "Capirote de halcón",
     "griffin_mount": "Montura de grifo",
     "storm_wool": "Lana de tormenta",
-    "static_yarn": "Hilo estático",
-    "volt_collar": "Collar voltaico",
+    "static_yarn": "Hilo del trueno",
+    "volt_collar": "Collar del trueno",
     "thunderhound_pup": "Cachorro de trueno",
     "aether_feed": "Pienso de éter",
     "storm_steed": "Corcel de tormenta",
@@ -1164,7 +1172,7 @@
   },
   "loading": {
     "t1": "Elevando la isla…",
-    "t2": "Cargando los circuitos rúnicos…",
+    "t2": "Despertando las runas antiguas…",
     "t3": "Despertando a Pip el cuervo…",
     "t4": "Puliendo el Starvane…",
     "t5": "Consejo: la decoración da encanto y más runamonedas.",
@@ -1434,32 +1442,32 @@
     "coming": "¡La investigación de esta era está en camino!",
     "t": {
       "r_mill": {
-        "name": "Muelas de plasma",
+        "name": "Muelas rúnicas",
         "desc": "Los molinos de éter hacen harina estelar el doble de rápido."
       },
       "r_bees": {
-        "name": "Apicultura nova",
-        "desc": "Desbloquea el colmenar nova, que produce miel nova."
+        "name": "Apicultura",
+        "desc": "Desbloquea el colmenar del prado, que produce miel del prado."
       },
       "s_axes": {
         "name": "Hachas de la suerte",
         "desc": "Extra: doble probabilidad de encontrar herramientas al despejar árboles y piedras."
       },
       "r_sheep": {
-        "name": "Pastoreo voltio",
-        "desc": "Desbloquea el redil voltio, que produce lana estática."
+        "name": "Pastoreo del fiordo",
+        "desc": "Desbloquea el redil del fiordo, que produce lana del fiordo."
       },
       "r_honeybake": {
         "name": "Repostería de miel",
-        "desc": "Nuevas recetas: pastel de miel nova y hogaza nova."
+        "desc": "Nuevas recetas: pastel de miel del prado y hogaza de miel."
       },
       "s_criers": {
         "name": "Pregoneros",
         "desc": "Extra: +1 hueco en el puesto comercial."
       },
       "r_spin": {
-        "name": "Hilado brillante",
-        "desc": "Desbloquea el telar: lana estática → hilo brillante."
+        "name": "Hilado de lana",
+        "desc": "Desbloquea el telar: lana del fiordo → hilo de lana."
       },
       "r_oven": {
         "name": "Horno rúnico",
@@ -1487,11 +1495,11 @@
       },
       "e2_weave": {
         "name": "Tejido de éter",
-        "desc": "Desbloquea el salón del tejedor: hilo brillante → tela de éter."
+        "desc": "Desbloquea el salón del tejedor: hilo de lana → tela de éter."
       },
       "e2_brew": {
         "name": "Destilado de raíz",
-        "desc": "Desbloquea la destilería: raíces brillantes + miel nova → licor de raíz."
+        "desc": "Desbloquea la destilería: raíces brillantes + miel del prado → licor de raíz."
       },
       "s2_turf": {
         "name": "Aislamiento de turba",
@@ -1502,7 +1510,7 @@
         "desc": "Nueva receta del salón del tejedor: capa rúnica."
       },
       "e2_coils": {
-        "name": "Serpentines de presión",
+        "name": "Fuelles de hierro",
         "desc": "La destilería gana un 2.º hueco y destila un 25 % más rápido."
       },
       "e2_festival": {
@@ -1514,8 +1522,8 @@
         "desc": "Señala el camino a la siguiente era. Necesario para dejar esta era."
       },
       "e3_drill": {
-        "name": "Perforación profunda",
-        "desc": "Desbloquea la perforadora estelar, que extrae mena estelar."
+        "name": "Minería profunda",
+        "desc": "Desbloquea la mina estelar, que extrae mena estelar."
       },
       "e3_smelt": {
         "name": "Fundición de éter",
@@ -1523,7 +1531,7 @@
       },
       "s3_veins": {
         "name": "Vetas ricas",
-        "desc": "Extra: las perforadoras extraen un 50 % más de mena."
+        "desc": "Extra: las minas estelares extraen un 50 % más de mena."
       },
       "e3_pie": {
         "name": "Raciones mineras",
@@ -1555,11 +1563,11 @@
       },
       "e4_pasture": {
         "name": "Pastoreo celeste",
-        "desc": "Desbloquea el pasto de bueyes celestes, que da leche voltio."
+        "desc": "Desbloquea el pasto de bueyes celestes, que da leche del fiordo."
       },
       "e4_cream": {
         "name": "Lechería rúnica",
-        "desc": "Desbloquea la lechería: leche voltio → mantequilla rúnica y queso estelar."
+        "desc": "Desbloquea la lechería: leche del fiordo → mantequilla rúnica y queso estelar."
       },
       "s4_herd": {
         "name": "Grandes rebaños",
@@ -1571,7 +1579,7 @@
       },
       "e4_smoke": {
         "name": "Ahumar y conservar",
-        "desc": "Desbloquea el ahumadero: manzanas iónicas + miel nova → conserva de manzana iónica."
+        "desc": "Desbloquea el ahumadero: manzanas de Idun + miel del prado → conserva de manzana de Idun."
       },
       "s4_fair": {
         "name": "Feria del mercado rúnico",
@@ -1679,7 +1687,7 @@
       },
       "e7_foundry": {
         "name": "Fundición gremial",
-        "desc": "Desbloquea la fundición: lingotes + piedra ascua → engranaje."
+        "desc": "Desbloquea la fundición: lingotes + piedra ascua → rueda dentada."
       },
       "s7_bellows": {
         "name": "Fuelles gremiales",
@@ -1690,7 +1698,7 @@
         "desc": "Nueva receta de panadería: empanada gremial."
       },
       "e7_core": {
-        "name": "Núcleos de vapor",
+        "name": "Piedras-corazón",
         "desc": "Nueva receta de la fundición: núcleo de vapor."
       },
       "s7_dues": {
@@ -1699,10 +1707,10 @@
       },
       "e7_clock": {
         "name": "Relojeros",
-        "desc": "Desbloquea al relojero: engranajes + fragmentos → mecanismo rúnico."
+        "desc": "Desbloquea al relojero: ruedas dentadas + fragmentos → mecanismo rúnico."
       },
       "e7_pistons": {
-        "name": "Pistones rúnicos",
+        "name": "Arietes rúnicos",
         "desc": "La fundición gana un 2.º hueco y trabaja un 25 % más rápido."
       },
       "e7_automaton": {
@@ -1739,7 +1747,7 @@
       },
       "e8_yard": {
         "name": "Astilleros celestes",
-        "desc": "Desbloquea el astillero: núcleo + fragmentos + engranajes → motor de éter."
+        "desc": "Desbloquea el astillero: núcleo + fragmentos + ruedas dentadas → rueda de éter."
       },
       "e8_drydock": {
         "name": "Dique celeste",
@@ -1839,7 +1847,7 @@
       },
       "e11_refine": {
         "name": "Refinado de éter",
-        "desc": "Desbloquea la refinería: éter líquido + núcleo de vapor → celda de éter."
+        "desc": "Desbloquea la refinería: éter líquido + núcleo de vapor → vial de éter."
       },
       "s11_flux": {
         "name": "Flujo de éter",
@@ -1862,47 +1870,47 @@
         "desc": "Desbloquea el transmutador: lingotes + éter líquido → aleación rúnica."
       },
       "e11_pressure": {
-        "name": "Cubas a presión",
+        "name": "Cubas de cerveza",
         "desc": "La refinería gana un 2.º hueco y trabaja un 25 % más rápido."
       },
       "e11_philosopher": {
-        "name": "Motor filosofal",
-        "desc": "Nuevo producto de lujo: motor filosofal, vale 400.000 runamonedas."
+        "name": "Planetario del vidente",
+        "desc": "Nuevo producto de lujo: planetario del vidente, vale 400.000 runamonedas."
       },
       "e11_gate": {
-        "name": "Pacto mecánico",
-        "desc": "Une runas y engranajes. Necesario para la era de las runas mecánicas."
+        "name": "Pacto enano",
+        "desc": "Une runas y ruedas dentadas. Necesario para la era de las runas de ruedas."
       },
       "e12_spring": {
         "name": "Manantiales de azogue",
         "desc": "Desbloquea el manantial de azogue."
       },
       "e12_lab": {
-        "name": "Circuitos rúnicos",
-        "desc": "Desbloquea el laboratorio: azogue + engranajes → circuito rúnico."
+        "name": "Nudos rúnicos",
+        "desc": "Desbloquea el salón del tallador de runas: azogue + ruedas dentadas → nudo rúnico."
       },
       "s12_drones": {
-        "name": "Enjambre de drones",
-        "desc": "Extra: tu dron recoge el doble de a menudo."
+        "name": "Enjambre de fuegos fatuos",
+        "desc": "Extra: tu cuervo mensajero recoge el doble de a menudo."
       },
       "e12_pie": {
         "name": "Cocina del inventor",
-        "desc": "Nueva receta de panadería: pastel de engranaje."
+        "desc": "Nueva receta de panadería: pastel de rueda de carro."
       },
       "e12_servo": {
-        "name": "Núcleos servo",
-        "desc": "Nueva receta del laboratorio: núcleo servo."
+        "name": "Corazones enanos",
+        "desc": "Nueva receta del salón del tallador de runas: corazón enano."
       },
       "s12_ovens": {
-        "name": "Hornos automáticos",
+        "name": "Hornos que se avivan solos",
         "desc": "Extra: la panadería gana otro hueco de horno."
       },
       "e12_golemworks": {
         "name": "Talleres de gólems",
-        "desc": "Desbloquea la fundición de gólems: circuitos + aleación → kit de dron."
+        "desc": "Desbloquea la fundición de gólems: nudos rúnicos + aleación → kit de fuego fatuo."
       },
       "e12_microrunes": {
-        "name": "Microrunas",
+        "name": "Runas finas",
         "desc": "El laboratorio gana un 2.º hueco y trabaja un 25 % más rápido."
       },
       "e12_golem": {
@@ -1918,8 +1926,8 @@
         "desc": "Desbloquea el atrapatormentas, que captura carga de tormenta."
       },
       "e13_capacitor": {
-        "name": "Condensadores",
-        "desc": "Desbloquea la sala de condensadores: carga + celda de éter → celda de trueno."
+        "name": "Piedras del trueno",
+        "desc": "Desbloquea la salón de la piedra del trueno: tormenta embotellada + vial de éter → jarra de trueno."
       },
       "s13_surge": {
         "name": "Oleada de tormenta",
@@ -1942,12 +1950,12 @@
         "desc": "Desbloquea la forja del trueno: aleación + carga → acero de tormenta."
       },
       "e13_superconduct": {
-        "name": "Superconductores",
+        "name": "Venas del trueno",
         "desc": "La sala gana un 2.º hueco y trabaja un 25 % más rápido."
       },
       "e13_engine": {
-        "name": "Motores de tormenta",
-        "desc": "Nuevo producto de lujo: motor de tormenta, vale 1.000.000 runamonedas."
+        "name": "Ruedas de tormenta",
+        "desc": "Nuevo producto de lujo: rueda de tormenta, vale 1.000.000 runamonedas."
       },
       "e13_gate": {
         "name": "Cartas de maravillas",
@@ -2199,7 +2207,7 @@
       },
       "e20_resonator": {
         "name": "Resonador de cristal",
-        "desc": "Desbloquea el resonador: cristales + celda de trueno → núcleo de resonancia."
+        "desc": "Desbloquea el resonador: cristales + jarra de trueno → núcleo de resonancia."
       },
       "s20_harmony": {
         "name": "Armonía de cristal",
@@ -2335,8 +2343,8 @@
     "rw_crate": "Cofres misteriosos",
     "n3": "Edad III",
     "sub3": "La Edad del Acero Estelar",
-    "desc3": "Placas de acero estelar, vidrio rúnico y bobinas de tormenta sustituyen a la piedra. Pilones rúnicos rodean la isla y un dron mensajero recoge Runamonedas y Acero Estelar por ti.",
-    "rw_drone": "Dron mensajero",
+    "desc3": "Placas de acero estelar, vidrio rúnico y runas de tormenta sustituyen a la piedra. Pilones rúnicos rodean la isla y un cuervo mensajero recoge Runamonedas y Acero Estelar por ti.",
+    "rw_drone": "Cuervo mensajero",
     "n4": "Edad IV",
     "sub4": "La Edad de los Dragones",
     "desc4": "Ciudadelas de obsidiana negra con oro, tejados de escamas carmesí y ventanas de ascuas. Ascua, un joven dragón, se une a tu clan y quema árboles y rocas por ti.",
@@ -2426,7 +2434,15 @@
       "know": "Bono de reliquia: +2 de almacén de conocimiento.",
       "orders": "Bono de reliquia: +5% de runamonedas de los pedidos.",
       "crew": "Bono de reliquia: +1 tripulación de expedición."
-    }
+    },
+    "tier": {
+      "scout": "Explorar",
+      "raid": "Incursión",
+      "legend": "Leyenda"
+    },
+    "tier_lock": "tras {n} de {tier} ({a}/{n})",
+    "tier_relic": "Puede traer una pieza de reliquia.",
+    "tier_norelic": "Explorar trae mercancías y Runamonedas. Las piezas de reliquia salen de Incursiones y viajes de Leyenda."
   },
   "legal": {
     "privacy": "Privacidad",
@@ -2465,7 +2481,7 @@
     "forge": {
       "name": "Maestro forjador",
       "title": "La senda del yunque",
-      "desc": "Extrae mineral profundo y forja herramientas, armaduras y máquinas. Los constructores adoran tu trabajo: las mejoras cuestan menos y terminan antes.",
+      "desc": "Extrae mineral profundo y forja herramientas, armaduras y fino trabajo enano. Los constructores adoran tu trabajo: las mejoras cuestan menos y terminan antes.",
       "perk": "Bonus de vocación: las mejoras cuestan un 10 % menos y terminan un 10 % antes; al despejar encuentras herramientas el doble de veces.",
       "patron": "Gremio de forjadores"
     },
@@ -2589,7 +2605,7 @@
     "a2_3": "¡Los clanes se reunieron y te coronaron Gran Jarl!",
     "a3_1": "En lo profundo de la roca encontré la forja de los antiguos herreros rúnicos, aún brillando...",
     "a3_2": "¡Ahora podemos forjar edificios enteros de Acero Estelar, no solo monedas y pernos!",
-    "a3_3": "Los pilones rúnicos zumban y un dron mensajero recoge Runamonedas y Acero Estelar por ti.",
+    "a3_3": "Los pilones rúnicos zumban y un cuervo mensajero recoge Runamonedas y Acero Estelar por ti.",
     "a4_1": "Una noche de tormenta, algo cayó de las nubes...",
     "a4_2": "¡Un huevo! Está eclosionando... ¡hola, pequeña Ember!",
     "a4_3": "¡Ember se une a nuestro clan y los dragones de antaño vuelven al cielo!"

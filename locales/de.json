@@ -70,7 +70,15 @@
     "fx_low": "Leicht",
     "music": "Musik",
     "on": "AN",
-    "off": "AUS"
+    "off": "AUS",
+    "tips_title": "Was du tun könntest",
+    "bp_clearing": "räumt weg",
+    "bp_building": "baut",
+    "bp_upgrading": "verbessert auf ★{n}",
+    "bp_show": "Zeigen",
+    "bp_free": "Freier Baumeister",
+    "bp_free_sub": "bereit für einen neuen Auftrag",
+    "bp_more": "Mehr Baumeister gibt es durch neue Zeitalter und Freundes-Einladungen."
   },
   "time": {
     "seconds": "{count} s",
@@ -199,16 +207,16 @@
       "desc": "Ein wilder Busch."
     },
     "apiary": {
-      "name": "Nova-Bienenhaus",
-      "desc": "Runenbeleuchtete Stöcke, in denen Sternbienen Nova-Honig machen."
+      "name": "Wiesen-Bienenhaus",
+      "desc": "Runenbeleuchtete Stöcke, in denen Sternbienen Wiesenhonig machen."
     },
     "sheep_pen": {
-      "name": "Volt-Schafpferch",
-      "desc": "Flauschige Schafe, deren Wolle vor Statik knistert. Macht Statikwolle."
+      "name": "Fjord-Schafpferch",
+      "desc": "Flauschige Fjordschafe mit dicker, warmer Wolle. Macht Fjordwolle."
     },
     "loom": {
-      "name": "Glühfaden-Webstuhl",
-      "desc": "Spinnt Statikwolle zu schimmerndem Glühfaden."
+      "name": "Runen-Webstuhl",
+      "desc": "Spinnt Fjordwolle zu schimmerndem Wollgarn."
     },
     "glowcap_grove": {
       "name": "Glühkappen-Hain",
@@ -220,11 +228,11 @@
     },
     "weavers_hall": {
       "name": "Weberhalle",
-      "desc": "Webt Glühfaden zu Ätherstoff und schneidert Runenumhänge."
+      "desc": "Webt Wollgarn zu Ätherstoff und schneidert Runenumhänge."
     },
     "ore_drill": {
-      "name": "Sternerz-Bohrturm",
-      "desc": "Ein runenbetriebener Bohrturm auf einem Felsen. Fördert Sternerz."
+      "name": "Sternerz-Mine",
+      "desc": "Ein runenbeleuchteter Minenschacht auf einem Felsen. Fördert Sternerz."
     },
     "aether_smelter": {
       "name": "Ätherschmelze",
@@ -236,7 +244,7 @@
     },
     "skyox_pasture": {
       "name": "Himmelsochsen-Weide",
-      "desc": "Zottelige Himmelsochsen mit leuchtenden Runenhörnern. Gibt Voltmilch."
+      "desc": "Zottelige Himmelsochsen mit leuchtenden Runenhörnern. Gibt Fjordmilch."
     },
     "creamery": {
       "name": "Runen-Molkerei",
@@ -276,11 +284,11 @@
     },
     "guild_foundry": {
       "name": "Gildengießerei",
-      "desc": "Drei Schlote und ein tosender Ofen. Gießt Zahnräder und Dampfkerne."
+      "desc": "Drei Schlote und ein tosender Ofen. Gießt Zahnräder und Herzsteine."
     },
     "clockwright": {
       "name": "Uhrmacher",
-      "desc": "Eine Uhrturm-Werkstatt. Baut Runen-Uhrwerke und Gilden-Automaten."
+      "desc": "Eine Uhrturm-Werkstatt. Baut Runen-Räderwerke und Gilden-Automaten."
     },
     "cloud_harvester": {
       "name": "Wolkensammler",
@@ -292,7 +300,7 @@
     },
     "skyship_yard": {
       "name": "Himmelswerft",
-      "desc": "Ein Gerüst, in dem ein Himmelsschiff entsteht. Baut Äthermotoren und Runen-Himmelsschiffe."
+      "desc": "Ein Gerüst, in dem ein Himmelsschiff entsteht. Baut Ätherräder und Runen-Himmelsschiffe."
     },
     "starbloom_garden": {
       "name": "Sternblütengarten",
@@ -324,35 +332,35 @@
     },
     "aether_refinery": {
       "name": "Ätherraffinerie",
-      "desc": "Glastanks voller blubberndem Äther. Macht Ätherzellen und Elixier der Kraft."
+      "desc": "Glastanks voller blubberndem Äther. Macht Ätherphiolen und Elixier der Kraft."
     },
     "transmuter": {
       "name": "Transmutator",
-      "desc": "Ein Runenkreis, der Metalle zu Runenlegierung macht und die Maschine der Weisen baut."
+      "desc": "Ein Runenkreis, der Metalle zu Runenlegierung macht und die Orrery der Seher baut."
     },
     "quicksilver_spring": {
       "name": "Quecksilberquelle",
       "desc": "Ein spiegelblanker Teich mit Chrompumpe. Zapft Quecksilber."
     },
     "runecircuit_lab": {
-      "name": "Runenschaltkreis-Labor",
-      "desc": "Leuchtende Schaltrunen auf einem Glasdach. Ätzt Schaltkreise und Servokerne."
+      "name": "Runenschnitzer-Halle",
+      "desc": "Leuchtende Runen in einem Glasdach. Schnitzt Runenknoten und Zwergenherzen."
     },
     "golem_foundry": {
       "name": "Golemgießerei",
-      "desc": "Eine große Halle mit einem wachenden Runengolem. Baut Drohnen-Bausätze und Golems."
+      "desc": "Eine große Halle mit einem wachenden Runengolem. Baut Runenirrlicht-Bausätze und Golems."
     },
     "storm_catcher": {
       "name": "Sturmfänger",
-      "desc": "Ein Blitzableiter-Turm unter seiner eigenen Sturmwolke. Fängt Sturmladung."
+      "desc": "Ein Blitzableiter-Turm unter seiner eigenen Sturmwolke. Fängt Gefangener Sturm."
     },
     "capacitor_hall": {
-      "name": "Kondensatorhalle",
-      "desc": "Riesige funkensprühende Glasgefäße. Lädt Donnerzellen und Sturmlaternen."
+      "name": "Donnerstein-Halle",
+      "desc": "Riesige funkensprühende Glasgefäße. Lädt Donnerkrüge und Sturmlaternen."
     },
     "thunder_forge": {
       "name": "Donnerschmiede",
-      "desc": "Hier schlägt der Blitz in den Amboss. Schmiedet Sturmstahl und Sturmmaschinen."
+      "desc": "Hier schlägt der Blitz in den Amboss. Schmiedet Sturmstahl und Sturmräder."
     },
     "prism_dunes": {
       "name": "Prismadünen",
@@ -511,7 +519,7 @@
       "desc": "Eine Werkstatt für Heiler. Macht Moosumschlag, Sternenlicht-Trank, Himmelskrankheits-Kur, Seherbalsam und Königliches Heilmittel."
     },
     "cl_healer_3_farm": {
-      "name": "Taukondensator",
+      "name": "Taugarten",
       "desc": "Ein Gebäude für Heiler. Produziert Ätherthau."
     },
     "cl_healer_3_lab": {
@@ -543,12 +551,12 @@
       "desc": "Eine Werkstatt für Schmiedemeister. Macht Sternnieten, Vergoldetes Schloss, Königsklinge, Gardistenrüstung und Meisteramboss."
     },
     "cl_forge_3_farm": {
-      "name": "Voltbohrer",
-      "desc": "Ein Gebäude für Schmiedemeister. Produziert Volterz."
+      "name": "Donnermine",
+      "desc": "Ein Gebäude für Schmiedemeister. Produziert Donnererz."
     },
     "cl_forge_3_lab": {
-      "name": "Maschinenwerk",
-      "desc": "Eine Werkstatt für Schmiedemeister. Macht Spiralfeder, Runengetriebe, Volthammer, Dampfkolben und Eiserner Wächter."
+      "name": "Zwergenwerkstatt",
+      "desc": "Eine Werkstatt für Schmiedemeister. Macht Zwergenfeder, Runen-Räderkiste, Donnerhammer, Schmiedebalg und Eiserner Wächter."
     },
     "cl_forge_4_farm": {
       "name": "Magmaschlot",
@@ -556,7 +564,7 @@
     },
     "cl_forge_4_lab": {
       "name": "Wurmgießerei",
-      "desc": "Eine Werkstatt für Schmiedemeister. Macht Lavabarren, Glutkette, Drachenamboss, Wurmplatte und Titanenmaschine."
+      "desc": "Eine Werkstatt für Schmiedemeister. Macht Lavabarren, Glutkette, Drachenamboss, Wurmplatte und Jötunnrad."
     },
     "cl_trader_1_farm": {
       "name": "Gewürzfeld",
@@ -580,7 +588,7 @@
     },
     "cl_trader_3_lab": {
       "name": "Himmelsmarkthalle",
-      "desc": "Eine Werkstatt für Himmelshändler. Macht Kreditrune, Ätherlampe, Uhrwerkvogel, Sturmseide und Handelsluftschiff."
+      "desc": "Eine Werkstatt für Himmelshändler. Macht Kreditrune, Ätherlampe, Messingrabe, Sturmseide und Handelsluftschiff."
     },
     "cl_trader_4_farm": {
       "name": "Bernsteinhain",
@@ -607,12 +615,12 @@
       "desc": "Eine Werkstatt für Runenseher. Macht Sternkarte, Traumfänger, Mondspiegel, Orakelkarten und Himmelsglobus."
     },
     "cl_seer_3_farm": {
-      "name": "Glyphenmaschine",
+      "name": "Glyphenrad",
       "desc": "Ein Gebäude für Runenseher. Produziert Ätherglyphe."
     },
     "cl_seer_3_lab": {
       "name": "Runenarchiv",
-      "desc": "Eine Werkstatt für Runenseher. Macht Erinnerungskristall, Sturmsiegel, Prophezeiungs-Kodex, Seherprisma und Astralmaschine."
+      "desc": "Eine Werkstatt für Runenseher. Macht Erinnerungskristall, Sturmsiegel, Prophezeiungs-Kodex, Seherprisma und Astralrad."
     },
     "cl_seer_4_farm": {
       "name": "Runenmonolith",
@@ -644,7 +652,7 @@
     },
     "cl_beast_3_lab": {
       "name": "Tierlabor",
-      "desc": "Eine Werkstatt für Tierbändiger. Macht Statikgarn, Voltgeschirr, Donnerhund-Welpe, Ätherfutter und Sturmross."
+      "desc": "Eine Werkstatt für Tierbändiger. Macht Donnergarn, Donnergeschirr, Donnerhund-Welpe, Ätherfutter und Sturmross."
     },
     "cl_beast_4_farm": {
       "name": "Wurmweide",
@@ -679,7 +687,7 @@
     "9": "Zeitalter der Seher",
     "10": "Hochkönigreich",
     "11": "Ätheralchemie",
-    "12": "Uhrwerkrunen",
+    "12": "Räderrunen",
     "13": "Sturmzeitalter",
     "14": "Zeitalter der Wunder",
     "15": "Goldene Metzeit",
@@ -911,18 +919,18 @@
   "goods": {
     "flour": "Sternmehl",
     "vegetables": "Glühwurzeln",
-    "fruit": "Ionenäpfel",
+    "fruit": "Iduns Äpfel",
     "bread": "Runenbrot",
     "veg_pie": "Glühwurzel-Pastete",
-    "apple_pie": "Ionenapfel-Kuchen",
-    "honey_cake": "Nova-Honigkuchen",
-    "honey": "Nova-Honig",
-    "wool": "Statikwolle",
+    "apple_pie": "Iduns Apfelkuchen",
+    "honey_cake": "Honigkuchen",
+    "honey": "Wiesenhonig",
+    "wool": "Fjordwolle",
     "cheese": "Käse",
     "tools": "Werkzeug",
     "cloth": "Stoff",
-    "honey_loaf": "Nova-Laib",
-    "yarn": "Glühfaden",
+    "honey_loaf": "Honiglaib",
+    "yarn": "Wollgarn",
     "feast": "Sternenfest des Jarls",
     "glowcaps": "Glühkappen",
     "glowcap_stew": "Glühkappen-Eintopf",
@@ -937,11 +945,11 @@
     "rune_tools": "Runenwerkzeug",
     "skyforged_blade": "Himmelsgeschmiedete Klinge",
     "armory_crate": "Waffenkiste des Jarls",
-    "volt_milk": "Voltmilch",
+    "volt_milk": "Fjordmilch",
     "rune_butter": "Runenbutter",
     "star_cheese": "Sternkäse",
     "cream_cake": "Sternsahne-Torte",
-    "ion_preserve": "Ionenapfel-Konfitüre",
+    "ion_preserve": "Iduns Apfelmus",
     "smoked_cheese": "Geräucherter Sternkäse",
     "market_hamper": "Großer Marktkorb",
     "skytimber": "Himmelsholz",
@@ -958,15 +966,15 @@
     "honeyroast": "Jarls Honigbraten",
     "jarl_regalia": "Jarlsinsignien",
     "emberstone": "Glutstein",
-    "starsteel_gear": "Sternenstahl-Zahnrad",
-    "steam_core": "Äther-Dampfkern",
-    "rune_clockwork": "Runen-Uhrwerk",
+    "starsteel_gear": "Sternenstahl-Zahn",
+    "steam_core": "Äther-Herzstein",
+    "rune_clockwork": "Runen-Räderwerk",
     "guild_pasty": "Gildenpastete",
     "guild_automaton": "Gilden-Automat",
     "cloud_silk": "Wolkenseide",
     "sky_sail": "Himmelssegel",
     "storm_canvas": "Sturmtuch",
-    "aether_engine": "Äthermotor",
+    "aether_engine": "Ätherrad",
     "sky_rations": "Himmelsfahrer-Proviant",
     "rune_skyship": "Runen-Himmelsschiff",
     "starbloom": "Sternblüte",
@@ -982,23 +990,23 @@
     "royal_banquet": "Königliches Bankett",
     "starsteel_throne": "Sternenstahl-Thron",
     "liquid_aether": "Flüssiger Äther",
-    "aether_cell": "Ätherzelle",
+    "aether_cell": "Ätherphiole",
     "vigor_elixir": "Elixier der Kraft",
     "rune_alloy": "Runenlegierung",
     "aether_tart": "Äthertörtchen",
-    "philosopher_engine": "Maschine der Weisen",
+    "philosopher_engine": "Orrery der Seher",
     "quicksilver": "Quecksilber",
-    "rune_circuit": "Runenschaltkreis",
-    "servo_core": "Servokern",
-    "drone_kit": "Runendrohnen-Bausatz",
-    "gear_pie": "Zahnradkuchen",
+    "rune_circuit": "Runenknoten",
+    "servo_core": "Zwergenherz",
+    "drone_kit": "Runenirrlicht-Bausatz",
+    "gear_pie": "Wagenradkuchen",
     "rune_golem": "Runengolem",
-    "storm_charge": "Sturmladung",
-    "thunder_cell": "Donnerzelle",
+    "storm_charge": "Gefangener Sturm",
+    "thunder_cell": "Donnerkrug",
     "storm_lantern": "Sturmlaterne",
     "stormsteel": "Sturmstahl",
     "thunderbread": "Donnerbrot",
-    "storm_engine": "Sturmmaschine",
+    "storm_engine": "Sturmrad",
     "prism_sand": "Prismasand",
     "rune_glass": "Runenglas",
     "stained_window": "Runen-Buntglasfenster",
@@ -1077,18 +1085,18 @@
     "royal_blade": "Königsklinge",
     "guard_armor": "Gardistenrüstung",
     "master_anvil": "Meisteramboss",
-    "volt_ore": "Volterz",
-    "coil_spring": "Spiralfeder",
-    "rune_gearbox": "Runengetriebe",
-    "volt_hammer": "Volthammer",
-    "steam_piston": "Dampfkolben",
+    "volt_ore": "Donnererz",
+    "coil_spring": "Zwergenfeder",
+    "rune_gearbox": "Runen-Räderkiste",
+    "volt_hammer": "Donnerhammer",
+    "steam_piston": "Schmiedebalg",
     "iron_sentinel": "Eiserner Wächter",
     "magma_ore": "Magmaerz",
     "lava_ingot": "Lavabarren",
     "ember_chain": "Glutkette",
     "dragon_anvil": "Drachenamboss",
     "wyrm_plate": "Wurmplatte",
-    "titan_engine": "Titanenmaschine",
+    "titan_engine": "Jötunnrad",
     "sky_spice": "Himmelsgewürz",
     "spice_pouch": "Gewürzbeutel",
     "dyed_cloth": "Gefärbtes Tuch",
@@ -1104,7 +1112,7 @@
     "trade_crystal": "Handelskristall",
     "credit_rune": "Kreditrune",
     "aether_lamp": "Ätherlampe",
-    "clockwork_bird": "Uhrwerkvogel",
+    "clockwork_bird": "Messingrabe",
     "storm_silk": "Sturmseide",
     "merchant_airship": "Handelsluftschiff",
     "dragon_amber": "Drachenbernstein",
@@ -1130,7 +1138,7 @@
     "storm_sigil": "Sturmsiegel",
     "prophecy_codex": "Prophezeiungs-Kodex",
     "prism_lens": "Seherprisma",
-    "astral_engine": "Astralmaschine",
+    "astral_engine": "Astralrad",
     "dragon_rune": "Drachenrune",
     "ember_scroll": "Glutrolle",
     "wyrm_charm": "Wurmamulett",
@@ -1150,8 +1158,8 @@
     "falcon_hood": "Falkenhaube",
     "griffin_mount": "Greifenreittier",
     "storm_wool": "Sturmwolle",
-    "static_yarn": "Statikgarn",
-    "volt_collar": "Voltgeschirr",
+    "static_yarn": "Donnergarn",
+    "volt_collar": "Donnergeschirr",
     "thunderhound_pup": "Donnerhund-Welpe",
     "aether_feed": "Ätherfutter",
     "storm_steed": "Sturmross",
@@ -1434,32 +1442,32 @@
     "coming": "Neue Forschung für diese Ära ist unterwegs!",
     "t": {
       "r_mill": {
-        "name": "Plasma-Mühlsteine",
+        "name": "Runen-Mühlsteine",
         "desc": "Äthermühlen machen Sternmehl doppelt so schnell."
       },
       "r_bees": {
-        "name": "Nova-Imkerei",
-        "desc": "Schaltet das Nova-Bienenhaus frei, das Nova-Honig macht."
+        "name": "Imkerei",
+        "desc": "Schaltet das Wiesen-Bienenhaus frei, das Wiesenhonig macht."
       },
       "s_axes": {
         "name": "Glücksäxte",
         "desc": "Bonus: doppelte Chance auf Tresorwerkzeuge beim Roden von Bäumen und Steinen."
       },
       "r_sheep": {
-        "name": "Volt-Schäferei",
-        "desc": "Schaltet den Volt-Schafpferch frei, der Statikwolle macht."
+        "name": "Fjord-Schäferei",
+        "desc": "Schaltet den Fjord-Schafpferch frei, der Fjordwolle macht."
       },
       "r_honeybake": {
         "name": "Honigbäckerei",
-        "desc": "Neue Rezepte: Nova-Honigkuchen und Nova-Laib."
+        "desc": "Neue Rezepte: Honigkuchen und Honiglaib."
       },
       "s_criers": {
         "name": "Marktschreier",
         "desc": "Bonus: +1 Platz am Handelsstand."
       },
       "r_spin": {
-        "name": "Glühfaden-Spinnen",
-        "desc": "Schaltet den Glühfaden-Webstuhl frei: Statikwolle → Glühfaden."
+        "name": "Wollspinnen",
+        "desc": "Schaltet den Runen-Webstuhl frei: Fjordwolle → Wollgarn."
       },
       "r_oven": {
         "name": "Runenofen",
@@ -1487,11 +1495,11 @@
       },
       "e2_weave": {
         "name": "Ätherweberei",
-        "desc": "Schaltet die Weberhalle frei: Glühfaden → Ätherstoff."
+        "desc": "Schaltet die Weberhalle frei: Wollgarn → Ätherstoff."
       },
       "e2_brew": {
         "name": "Wurzelbräu-Brennen",
-        "desc": "Schaltet die Wurzelbräu-Brennerei frei: Glühwurzeln + Nova-Honig → Wurzelbräu."
+        "desc": "Schaltet die Wurzelbräu-Brennerei frei: Glühwurzeln + Wiesenhonig → Wurzelbräu."
       },
       "s2_turf": {
         "name": "Torfdämmung",
@@ -1502,7 +1510,7 @@
         "desc": "Neues Rezept der Weberhalle: Runenumhang."
       },
       "e2_coils": {
-        "name": "Druckspulen",
+        "name": "Eisenbälge",
         "desc": "Die Brennerei bekommt einen 2. Platz und braut 25 % schneller."
       },
       "e2_festival": {
@@ -1514,8 +1522,8 @@
         "desc": "Zeigt den Weg in die nächste Ära. Nötig, um diese Ära zu verlassen."
       },
       "e3_drill": {
-        "name": "Tiefbohrung",
-        "desc": "Schaltet den Sternerz-Bohrturm frei, der Sternerz fördert."
+        "name": "Tiefer Bergbau",
+        "desc": "Schaltet den Sternerz-Mine frei, der Sternerz fördert."
       },
       "e3_smelt": {
         "name": "Ätherschmelzen",
@@ -1523,7 +1531,7 @@
       },
       "s3_veins": {
         "name": "Reiche Adern",
-        "desc": "Bonus: Bohrtürme fördern 50 % mehr Erz."
+        "desc": "Bonus: Sternerz-Minen fördern 50 % mehr Erz."
       },
       "e3_pie": {
         "name": "Bergmannskost",
@@ -1555,11 +1563,11 @@
       },
       "e4_pasture": {
         "name": "Himmelsochsen-Zucht",
-        "desc": "Schaltet die Himmelsochsen-Weide frei, die Voltmilch gibt."
+        "desc": "Schaltet die Himmelsochsen-Weide frei, die Fjordmilch gibt."
       },
       "e4_cream": {
         "name": "Runen-Molkerei",
-        "desc": "Schaltet die Molkerei frei: Voltmilch → Runenbutter und Sternkäse."
+        "desc": "Schaltet die Molkerei frei: Fjordmilch → Runenbutter und Sternkäse."
       },
       "s4_herd": {
         "name": "Große Herden",
@@ -1571,7 +1579,7 @@
       },
       "e4_smoke": {
         "name": "Räuchern & Einmachen",
-        "desc": "Schaltet die Räucherei frei: Ionenäpfel + Nova-Honig → Ionenapfel-Konfitüre."
+        "desc": "Schaltet die Räucherei frei: Iduns Äpfel + Wiesenhonig → Iduns Apfelmus."
       },
       "s4_fair": {
         "name": "Runenmarkt-Messe",
@@ -1690,8 +1698,8 @@
         "desc": "Neues Bäckerei-Rezept: Gildenpastete."
       },
       "e7_core": {
-        "name": "Dampfkerne",
-        "desc": "Neues Rezept der Gießerei: Äther-Dampfkern."
+        "name": "Herzsteine",
+        "desc": "Neues Rezept der Gießerei: Äther-Herzstein."
       },
       "s7_dues": {
         "name": "Gildenbeiträge",
@@ -1699,10 +1707,10 @@
       },
       "e7_clock": {
         "name": "Uhrmacher",
-        "desc": "Schaltet den Uhrmacher frei: Zahnräder + Ätherscherben → Runen-Uhrwerk."
+        "desc": "Schaltet den Uhrmacher frei: Zahnräder + Ätherscherben → Runen-Räderwerk."
       },
       "e7_pistons": {
-        "name": "Runenkolben",
+        "name": "Runenrammen",
         "desc": "Die Gießerei bekommt einen 2. Platz und arbeitet 25 % schneller."
       },
       "e7_automaton": {
@@ -1739,7 +1747,7 @@
       },
       "e8_yard": {
         "name": "Himmelswerften",
-        "desc": "Schaltet die Himmelswerft frei: Dampfkern + Scherben + Zahnräder → Äthermotor."
+        "desc": "Schaltet die Himmelswerft frei: Herzstein + Scherben + Zahnräder → Ätherrad."
       },
       "e8_drydock": {
         "name": "Himmelsdock",
@@ -1759,7 +1767,7 @@
       },
       "e9_alchemy": {
         "name": "Alchemie",
-        "desc": "Schaltet den Alchemistenturm frei: Sternblüte + Nova-Honig → Seherelixier."
+        "desc": "Schaltet den Alchemistenturm frei: Sternblüte + Wiesenhonig → Seherelixier."
       },
       "s9_dreams": {
         "name": "Seherträume",
@@ -1839,7 +1847,7 @@
       },
       "e11_refine": {
         "name": "Ätherraffination",
-        "desc": "Schaltet die Ätherraffinerie frei: flüssiger Äther + Dampfkern → Ätherzelle."
+        "desc": "Schaltet die Ätherraffinerie frei: flüssiger Äther + Herzstein → Ätherphiole."
       },
       "s11_flux": {
         "name": "Ätherfluss",
@@ -1862,47 +1870,47 @@
         "desc": "Schaltet den Transmutator frei: Runenbarren + flüssiger Äther → Runenlegierung."
       },
       "e11_pressure": {
-        "name": "Druckkessel",
+        "name": "Braukessel",
         "desc": "Die Raffinerie bekommt einen 2. Platz und arbeitet 25 % schneller."
       },
       "e11_philosopher": {
-        "name": "Maschine der Weisen",
-        "desc": "Neue Luxusware: Maschine der Weisen, 400.000 Runenmünzen wert."
+        "name": "Orrery der Seher",
+        "desc": "Neue Luxusware: Orrery der Seher, 400.000 Runenmünzen wert."
       },
       "e11_gate": {
-        "name": "Uhrwerk-Bund",
-        "desc": "Binde Runen an Zahnräder. Nötig für die Ära der Uhrwerk-Runen."
+        "name": "Zwergenpakt",
+        "desc": "Binde Runen an Zahnräder. Nötig für die Ära der Räderrunen."
       },
       "e12_spring": {
         "name": "Quecksilberquellen",
         "desc": "Schaltet die Quecksilberquelle frei."
       },
       "e12_lab": {
-        "name": "Runenschaltungen",
-        "desc": "Schaltet das Runenschaltkreis-Labor frei: Quecksilber + Zahnräder → Runenschaltkreis."
+        "name": "Runenknoten",
+        "desc": "Schaltet die Runenschnitzer-Halle frei: Quecksilber + Zahnräder → Runenknoten."
       },
       "s12_drones": {
-        "name": "Drohnenschwarm",
-        "desc": "Bonus: deine Kurierdrohne sammelt doppelt so oft."
+        "name": "Irrlichtschwarm",
+        "desc": "Bonus: dein Kurierrabe sammelt doppelt so oft."
       },
       "e12_pie": {
         "name": "Tüftlerküche",
-        "desc": "Neues Bäckerei-Rezept: Zahnradkuchen."
+        "desc": "Neues Bäckerei-Rezept: Wagenradkuchen."
       },
       "e12_servo": {
-        "name": "Servokerne",
-        "desc": "Neues Labor-Rezept: Servokern."
+        "name": "Zwergenherzen",
+        "desc": "Neues Labor-Rezept: Zwergenherz."
       },
       "s12_ovens": {
-        "name": "Automatiköfen",
+        "name": "Selbstheizende Öfen",
         "desc": "Bonus: die Bäckerei bekommt einen weiteren Ofenplatz."
       },
       "e12_golemworks": {
         "name": "Golemwerke",
-        "desc": "Schaltet die Golemgießerei frei: Schaltkreise + Runenlegierung → Drohnen-Bausatz."
+        "desc": "Schaltet die Golemgießerei frei: Runenknoten + Runenlegierung → Runenirrlicht-Bausatz."
       },
       "e12_microrunes": {
-        "name": "Mikrorunen",
+        "name": "Feinrunen",
         "desc": "Das Labor bekommt einen 2. Platz und arbeitet 25 % schneller."
       },
       "e12_golem": {
@@ -1915,11 +1923,11 @@
       },
       "e13_catcher": {
         "name": "Sturmfang",
-        "desc": "Schaltet den Sturmfänger frei, der Sturmladung einfängt."
+        "desc": "Schaltet den Sturmfänger frei, der Gefangener Sturm einfängt."
       },
       "e13_capacitor": {
-        "name": "Kondensatoren",
-        "desc": "Schaltet die Kondensatorhalle frei: Sturmladung + Ätherzelle → Donnerzelle."
+        "name": "Donnersteine",
+        "desc": "Schaltet die Donnerstein-Halle frei: Gefangener Sturm + Ätherphiole → Donnerkrug."
       },
       "s13_surge": {
         "name": "Sturmflut",
@@ -1931,7 +1939,7 @@
       },
       "e13_lantern": {
         "name": "Sturmlaternen",
-        "desc": "Neues Rezept der Kondensatorhalle: Sturmlaterne."
+        "desc": "Neues Rezept der Donnerstein-Halle: Sturmlaterne."
       },
       "s13_rods": {
         "name": "Blitzableiter",
@@ -1939,15 +1947,15 @@
       },
       "e13_forge": {
         "name": "Donnerschmieden",
-        "desc": "Schaltet die Donnerschmiede frei: Runenlegierung + Sturmladung → Sturmstahl."
+        "desc": "Schaltet die Donnerschmiede frei: Runenlegierung + Gefangener Sturm → Sturmstahl."
       },
       "e13_superconduct": {
-        "name": "Supraleiter",
-        "desc": "Die Kondensatorhalle bekommt einen 2. Platz und arbeitet 25 % schneller."
+        "name": "Donneradern",
+        "desc": "Die Donnerstein-Halle bekommt einen 2. Platz und arbeitet 25 % schneller."
       },
       "e13_engine": {
-        "name": "Sturmmaschinen",
-        "desc": "Neue Luxusware: Sturmmaschine, 1.000.000 Runenmünzen wert."
+        "name": "Sturmräder",
+        "desc": "Neue Luxusware: Sturmrad, 1.000.000 Runenmünzen wert."
       },
       "e13_gate": {
         "name": "Wunderkarten",
@@ -1979,7 +1987,7 @@
       },
       "e14_orrery_ws": {
         "name": "Planetariumswerkstatt",
-        "desc": "Schaltet die Planetariumswerkstatt frei: Runenglas + Ätherzelle + Quecksilber → Sternenlinse."
+        "desc": "Schaltet die Planetariumswerkstatt frei: Runenglas + Ätherphiole + Quecksilber → Sternenlinse."
       },
       "e14_furnace": {
         "name": "Kristallofen",
@@ -2199,7 +2207,7 @@
       },
       "e20_resonator": {
         "name": "Kristallresonator",
-        "desc": "Schaltet den Resonator frei: Sternkristalle + Donnerzelle → Resonanzkern."
+        "desc": "Schaltet den Resonator frei: Sternkristalle + Donnerkrug → Resonanzkern."
       },
       "s20_harmony": {
         "name": "Kristallharmonie",
@@ -2335,8 +2343,8 @@
     "rw_crate": "Mysterykisten",
     "n3": "Zeitalter III",
     "sub3": "Das Sternenstahl-Zeitalter",
-    "desc3": "Sternenstahlplatten, Runenglas und Sturmspulen ersetzen den Stein. Runenpylonen umringen die Insel, und eine Kurierdrohne sammelt Runenmünzen und Sternenstahl für dich.",
-    "rw_drone": "Kurierdrohne",
+    "desc3": "Sternenstahlplatten, Runenglas und Sturmrunen ersetzen den Stein. Runenpylonen umringen die Insel, und ein Kurierrabe sammelt Runenmünzen und Sternenstahl für dich.",
+    "rw_drone": "Kurierrabe",
     "n4": "Zeitalter IV",
     "sub4": "Das Drachenzeitalter",
     "desc4": "Schwarze Obsidian-Zitadellen mit Goldbesatz, purpurne Drachenschuppen-Dächer und glutrote Fenster. Glut, ein junger Drache, schließt sich deinem Clan an und brennt Bäume und Felsen für dich weg.",
@@ -2426,7 +2434,15 @@
       "know": "Relikt-Bonus: +2 Wissensspeicher.",
       "orders": "Relikt-Bonus: +5% Runenmünzen aus Aufträgen.",
       "crew": "Relikt-Bonus: +1 Expeditionsmannschaft."
-    }
+    },
+    "tier": {
+      "scout": "Erkunden",
+      "raid": "Raubzug",
+      "legend": "Legende"
+    },
+    "tier_lock": "nach {n}× {tier} ({a}/{n})",
+    "tier_relic": "Kann ein Reliktteil mitbringen.",
+    "tier_norelic": "Erkunden bringt Waren und Runenmünzen. Reliktteile gibt es bei Raubzügen und Legenden-Fahrten."
   },
   "legal": {
     "privacy": "Datenschutz",
@@ -2465,7 +2481,7 @@
     "forge": {
       "name": "Schmiedemeister",
       "title": "Pfad des Ambosses",
-      "desc": "Baue tiefes Erz ab und schmiede Werkzeuge, Rüstungen und Maschinen. Baumeister lieben deine Arbeit: Verbesserungen kosten weniger und sind schneller fertig.",
+      "desc": "Baue tiefes Erz ab und schmiede Werkzeuge, Rüstungen und feine Zwergenarbeit. Baumeister lieben deine Arbeit: Verbesserungen kosten weniger und sind schneller fertig.",
       "perk": "Berufungsbonus: Verbesserungen kosten 10 % weniger und sind 10 % schneller fertig; beim Räumen findest du doppelt so oft Tresorwerkzeuge.",
       "patron": "Schmiedegilde"
     },
@@ -2589,7 +2605,7 @@
     "a2_3": "Die Clans versammelten sich und krönten dich zum Hochjarl!",
     "a3_1": "Tief im Felsen fand ich die Schmiede der alten Runenschmiede, sie glüht noch ...",
     "a3_2": "Jetzt können wir aus Sternenstahl ganze Gebäude schmieden, nicht nur Münzen und Bolzen!",
-    "a3_3": "Runenmasten summen, und eine Kurierdrohne sammelt Runenmünzen und Sternenstahl für dich.",
+    "a3_3": "Runenmasten summen, und ein Kurierrabe sammelt Runenmünzen und Sternenstahl für dich.",
     "a4_1": "In einer stürmischen Nacht fiel etwas aus den Wolken ...",
     "a4_2": "Ein Ei! Es schlüpft ... hallo, kleine Ember!",
     "a4_3": "Ember gehört jetzt zu unserem Clan, und die Drachen von einst kehren in den Himmel zurück!"

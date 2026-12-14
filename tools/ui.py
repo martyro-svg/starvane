@@ -313,9 +313,14 @@ button{font-family:inherit;cursor:pointer;border:0;padding:0;background:none;col
 
 <!-- ======================= WORLD ======================= -->
 <style>
-svg.world{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;display:block;cursor:grab;transform-origin:0 0;will-change:transform}
-html,body{height:100%;height:100dvh}
+svg.world{position:fixed;left:0;top:0;width:100vw;height:100vh;height:var(--apph,100lvh);display:block;cursor:grab;transform-origin:0 0;will-change:transform}
+html,body{height:100%;height:var(--apph,100dvh)}body{position:relative}
 svg.world.drag{cursor:grabbing}
+/* the sky is a fixed background of its own: moving or zooming the island can never reveal an edge */
+#sky{position:fixed;left:0;top:0;width:100vw;height:var(--apph,100lvh);pointer-events:none}#sky i{position:absolute;inset:0}
+#sky .sky-day{background:linear-gradient(#2A6CC4,#4A93DC 45%,#8ACBEF 85%,#B9E3F7)}#sky .sky-night{background:linear-gradient(#0A1440,#14246A 60%,#22357C)}
+/* while a finger moves the view, the scene's small animations hold still so the phone only has to slide one finished picture */
+body.cammove #world *{animation-play-state:paused!important}
 .sky-day,.sky-night,.stars,.moon,.sun,.night-tint,.cloud{transition:opacity 1.6s ease,filter 1.6s ease}
 body.night .sky-day,body.night .sun,body.night .flock{opacity:0}
 body:not(.night) .sky-night,body:not(.night) .stars,body:not(.night) .moon{opacity:0}
@@ -455,13 +460,14 @@ body[data-age="4"] .rb .disc{background:radial-gradient(circle at 35% 30%,#6A5A7
 .xmap{position:relative;height:clamp(300px,46vh,430px);border-radius:18px;overflow:hidden;border:3px solid var(--ink);background:radial-gradient(60% 40% at 50% 110%,#fff8,#0000),linear-gradient(#5FA8E8,#BFE3FF)}
 .xmap svg.routes{position:absolute;inset:0;width:100%;height:100%}
 .xisl{position:absolute;transform:translate(-50%,-60%);display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .2s}.xisl:hover{transform:translate(-50%,-64%)}
-.xisl svg{width:clamp(58px,9vw,84px);height:auto;filter:drop-shadow(0 4px 0 #0003);animation:pipbob 4s ease-in-out infinite}.xisl:nth-child(2n) svg{animation-delay:-2s}
-.xisl small{font-size:12px;white-space:nowrap;margin-top:-4px}.xisl.lock svg{filter:grayscale(1) brightness(.85) drop-shadow(0 4px 0 #0003);opacity:.7}.xisl.sel svg{filter:drop-shadow(0 0 8px #FFE15A) drop-shadow(0 4px 0 #0003)}
+.xisl svg{width:clamp(66px,10vw,96px);height:auto;filter:drop-shadow(0 4px 0 #0003);animation:pipbob 4s ease-in-out infinite}.xisl:nth-child(2n) svg{animation-delay:-2s}
+.xisl small{font-size:13px;white-space:nowrap;margin-top:-6px;color:#fff;letter-spacing:.02em}.xisl .lockc{display:inline-flex;align-items:center;gap:3px;padding:1px 8px;border-radius:10px;background:#1E1A26CC;color:#fff;font:400 12px 'Lilita One',system-ui;text-shadow:none}.xisl.lock svg{filter:grayscale(1) brightness(.85) drop-shadow(0 4px 0 #0003);opacity:.7}.xisl.sel svg{filter:drop-shadow(0 0 8px #FFE15A) drop-shadow(0 4px 0 #0003)}
 .xisl .rel{font-size:11px;color:#fff;background:#1E1A26AA;border-radius:8px;padding:0 5px}
 .xship{position:absolute;width:30px;height:30px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 2px 0 #0004)}.xship svg{width:100%;height:100%}
 .xhome{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:clamp(70px,11vw,100px)}
 .xdet{display:flex;gap:12px;margin-top:12px;padding:12px;border-radius:16px;background:#fffc;border:3px solid #9FB3C8;flex-wrap:wrap}
-.xdet h3{margin:0 0 4px;font-size:20px}.xdet .xd{flex:1 1 220px;font-size:14px;line-height:1.35}.xdet .xc{flex:1 1 200px;display:flex;flex-direction:column;gap:6px}
+.xtiers{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.xt{padding:4px 4px 5px;border-radius:12px;background:#fff;border:2px solid #C9D6E4;color:#1E1A26;line-height:1.1}.xt b{display:block;font:400 15px 'Lilita One',system-ui}.xt small{display:block;font:800 10.5px Nunito,system-ui,sans-serif;color:#4A5670}.xt.on{border-color:#2F63D6;background:#E3EEFF;box-shadow:inset 0 0 0 2px #2F63D6}.xt.lock{opacity:.6}
+.xdet h3{margin:0 0 4px;font-size:21px;color:#fff;letter-spacing:.02em}.xdet .xd{flex:1 1 220px;font-size:14px;line-height:1.35}.xdet .xc{flex:1 1 200px;display:flex;flex-direction:column;gap:6px}
 .xrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.xrow .pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:10px;background:#fff;border:2px solid #C9D6E4;font-size:13px}
 .xrow .pill svg{width:22px;height:22px}.xrow .pill.no{border-color:#E8463A;color:#B0243A}
 .xcrews{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.xcrew{flex:1 1 150px;display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:linear-gradient(#2B3556,#161C30);color:#fff;border:3px solid var(--ink);font-size:13px}
@@ -497,6 +503,7 @@ body.lowfx .upb circle,body.lowfx .collectall{animation:none}
 .aset .ai svg{width:36px;height:36px}.aset .ai .unseen svg{filter:brightness(0) opacity(.25)}.aset.lock{opacity:.55}.aset .btn{min-width:0;padding:3px 10px}
 .panel.on{animation:panelin .42s cubic-bezier(.2,1.5,.4,1)}@keyframes panelin{from{transform:translate(-50%,-44%) scale(.82)}to{transform:translate(-50%,-50%) scale(1)}}
 </style>
+<div id="sky"><i class="sky-day"></i><i class="sky-night"></i></div>
 <svg class="world" id="world" viewBox="-960 -640 1920 1280" preserveAspectRatio="xMidYMid slice">
   %DEFS%
   <defs>
@@ -508,8 +515,6 @@ body.lowfx .upb circle,body.lowfx .collectall{animation:none}
     <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0A1A3A" stop-opacity=".35"/></radialGradient>
   </defs>
   <g id="bg">
-    <rect class="sky-day" x="-3000" y="-2000" width="6000" height="4000" fill="url(#skyDay)"/>
-    <rect class="sky-night" x="-3000" y="-2000" width="6000" height="4000" fill="url(#skyNight)"/>
   </g>
   <g class="stars">%STARS%</g>
   <g class="sun"><circle cx="640" cy="-380" r="300" fill="url(#sunG)"/><circle cx="640" cy="-380" r="64" fill="#FFF8D6"/></g>
@@ -593,7 +598,7 @@ body:not(.loaded) .hud{opacity:0}
 .sq.shop{background:linear-gradient(#D7B6FF,#7B45E0)}
 /* Pip */
 /* keep the HUD clear of phone notches and the home bar */
-.prof,.res-col,.side,.builders{margin-top:env(safe-area-inset-top,0px)}.prof,.side.l{margin-left:env(safe-area-inset-left,0px)}.res-col,.side.r{margin-right:env(safe-area-inset-right,0px)}
+.prof,.res-col,.side,.topc,.tipsdd{margin-top:env(safe-area-inset-top,0px)}.prof,.side.l{margin-left:env(safe-area-inset-left,0px)}.res-col,.side.r{margin-right:env(safe-area-inset-right,0px)}
 .dock,.pipbox{margin-bottom:env(safe-area-inset-bottom,0px)}
 input,textarea{-webkit-user-select:text;user-select:text}
 .tutptr{position:fixed;z-index:70;pointer-events:none;width:0;height:0;opacity:0;transition:opacity .25s}.tutptr.on{opacity:1}
@@ -644,9 +649,9 @@ body.lowfx .wrot{display:none}
     <div class="lvl">%LEVELSHIELD%<b class="t" id="lvl">7</b></div>
     <div class="pinfo"><div class="pname t" id="pname">Starvane</div><div class="xp"><i id="xpbar"></i></div></div>
   </div>
-  <button class="goal" id="goal" hidden><span class="gi" id="goal-i"></span><span class="gt" id="goal-t"></span><span class="ga">›</span></button>
   <button class="collectall" id="collectall" hidden>%I_COIN%<span class="t3" id="ca-n">0</span><small class="t3" data-i18n="away.collect_all">Collect all</small></button>
-  <button class="builders" id="builders"><span class="bh">%I_HAMMER%</span><span class="t3"><span data-i18n="ui.builders">Builders</span> <b id="bcount">2/2</b></span></button>
+  <div class="topc"><button class="builders" id="builders"><span class="bh">%I_HAMMER%</span><span class="t3"><span data-i18n="ui.builders">Builders</span> <b id="bcount">2/2</b></span></button><button class="tipsb" id="tipsb" hidden aria-label="Tips"><svg viewBox="0 0 40 40" class="bulb"><path d="M20,4 C11,4 6,11 7,18 C8,24 13,26 14,31 H26 C27,26 32,24 33,18 C34,11 29,4 20,4 Z" fill="#FFE45C" stroke="#1E1A26" stroke-width="2.6" stroke-linejoin="round"/><path d="M14,31 H26 V34 Q20,38 14,34 Z" fill="#AFC0D6" stroke="#1E1A26" stroke-width="2.4" stroke-linejoin="round"/><path d="M14,12 Q16,8 20,8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg><i class="tn t3" id="tipsn"></i></button></div>
+  <div class="tipsdd" id="tipsdd" hidden></div>
   <div class="res-col">
     <div class="res gold" id="r-gold" data-full="FULL"><div class="fill" id="f-gold"></div><div class="ic">%I_COIN%</div><span class="t" id="v-gold">0</span></div>
     <div class="res sup" id="r-sup" data-full="FULL"><div class="fill" id="f-sup"></div><div class="ic">%I_CRATE%</div><span class="t" id="v-sup">0</span></div>
@@ -679,7 +684,7 @@ body.lowfx .wrot{display:none}
 <style>
 .veil{position:absolute;inset:0;background:rgba(10,16,40,.45);opacity:0;pointer-events:none;transition:opacity .2s}
 .veil.on{opacity:1;pointer-events:auto}
-.panel{position:absolute;left:50%;top:50%;width:min(520px,94vw);max-height:84vh;overflow:auto;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;
+.panel{position:absolute;left:50%;top:50%;width:min(520px,94vw);max-height:calc(var(--apph,100vh) * .84);overflow:auto;transform:translate(-50%,-46%) scale(.9);opacity:0;pointer-events:none;
   color:var(--ink);background:linear-gradient(var(--parch),var(--parch2));border:4px solid var(--ink);border-radius:24px;padding:58px 18px 18px;
   box-shadow:inset 0 0 0 4px #9FD9E8,inset 0 0 0 6px #fff8,0 10px 0 rgba(0,0,0,.3),0 0 40px rgba(79,243,255,.25);transition:all .25s cubic-bezier(.2,1.4,.4,1)}
 .panel.on{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto}
@@ -696,6 +701,7 @@ body.lowfx .wrot{display:none}
 .btn:disabled{filter:grayscale(.8) brightness(.9)}
 /* building panel */
 .binfo{display:flex;gap:14px;align-items:center}
+.info{display:flex;gap:14px;align-items:center}.info .txt{flex:1;min-width:0}.info .txt .desc{margin:0 0 8px}
 .thumb{width:150px;height:140px;flex:none;border-radius:16px;background:radial-gradient(circle at 50% 40%,#D2ECFF,#6FA6DA);border:3px solid var(--ink);box-shadow:inset 0 0 0 3px #fff8}
 .thumb svg{width:100%;height:100%}
 .bname{font-size:26px;line-height:1.1}
@@ -721,7 +727,16 @@ body.lowfx .wrot{display:none}
 .pack .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:12px;padding:2px 8px;border-radius:8px;white-space:nowrap;background:linear-gradient(var(--red1),var(--red2));border:2px solid var(--ink);color:#fff}
 .pack.big{background:linear-gradient(#FFF2B0,#F5C44A)}
 /* builders, upgrade info, rewards, gifts */
-.builders{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 6px;border-radius:12px;font-size:17px;
+.topc{position:absolute;left:50%;top:12px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;pointer-events:auto}
+.tipsb{position:relative;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(#3A4762,#171E2E);border:3px solid #1E1A26;box-shadow:inset 0 0 0 2px #F6C64A,0 3px 0 rgba(0,0,0,.3)}
+.tipsb[hidden]{display:none}.tipsb .bulb{width:28px;height:28px}.tipsb .tn{position:absolute;top:-6px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#E8463A;border:2px solid #1E1A26;font:14px/16px 'Lilita One',system-ui;font-style:normal;color:#fff}
+.tipsb.new{animation:tipspulse 1.2s ease-in-out 3}@keyframes tipspulse{50%{transform:scale(1.18)}}.tipsb:active{transform:scale(.92)}
+.tipsdd{position:absolute;left:50%;top:62px;transform:translateX(-50%);z-index:30;width:min(460px,90vw);pointer-events:auto;padding:8px;border-radius:18px;background:linear-gradient(#FFF8E4,#F3E2B8);border:3px solid #1E1A26;box-shadow:0 6px 0 rgba(0,0,0,.25),0 12px 30px rgba(0,0,0,.3);animation:ddin .22s ease}
+.tipsdd[hidden]{display:none}@keyframes ddin{from{opacity:0;transform:translate(-50%,-8px)}}.tipsdd h4{margin:2px 6px 6px;font:400 17px 'Lilita One',system-ui;color:#5A4410}
+.tipsdd button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;margin-top:5px;border-radius:12px;background:#fff;border:2px solid #E2CC94;font:800 14px Nunito,system-ui,sans-serif;color:#2C2410;text-align:left}
+.tipsdd button svg{width:28px;height:28px;flex:none}.tipsdd button b{margin-left:auto;font:400 20px 'Lilita One';color:#C98A10}.tipsdd button:active{transform:scale(.98)}
+@media (max-height:520px){.topc{top:6px}.tipsdd{top:46px;width:min(420px,70vw);padding:6px}.tipsdd button{padding:5px 8px;margin-top:4px;font-size:13px}.tipsdd button svg{width:24px;height:24px}.tipsb{width:36px;height:36px}.tipsb .bulb{width:24px;height:24px}}
+.builders{position:relative;display:flex;align-items:center;gap:6px;height:38px;padding:0 14px 0 6px;border-radius:12px;font-size:17px;
   background:linear-gradient(var(--steel1),var(--steel2));border:3px solid var(--ink);box-shadow:inset 0 0 0 2px #5C7396,0 4px 0 rgba(0,0,0,.3),0 0 12px rgba(79,243,255,.2)}
 .builders .bh svg{width:34px;height:34px;display:block}.builders b{font-weight:400;color:var(--rune)}.builders.full b{color:#FF8A80}
 .upinfo{margin-top:12px;padding:10px 12px;border-radius:14px;background:#fffb;border:3px solid #9FB3C8;font-size:17px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
@@ -732,6 +747,7 @@ body.lowfx .wrot{display:none}
 .chipr svg{width:22px;height:22px}
 .q .done{font-size:15px;color:#3E9B1F;white-space:nowrap}
 .a2-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}.a2-top .pipa{width:64px;flex:none}.a2-top p{margin:0;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:15px;color:#2C3A55}.a2-perks{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.a2-perks span{background:#fffb;border:2px solid #9FB3C8;border-radius:12px;padding:4px 10px;font:800 13px Nunito,system-ui,sans-serif;color:#2C3A55}.a2-perks span.gem{background:#F1E8FF;border-color:#9D7BFF}.a2-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.a2-step{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fff;border:3px solid #9FB3C8;border-radius:14px;padding:8px 8px 10px;font:800 14px/1.25 Nunito,system-ui,sans-serif;color:#1E1A26}.a2-step .ic{display:flex;align-items:center;gap:6px}.a2-step .num{width:28px;height:28px;border-radius:50%;background:#2F63D6;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Lilita One',system-ui,sans-serif;font-size:16px;flex:none;border:2px solid #1E1A26}.a2-step svg{width:34px;height:34px;flex:none}.a2-step b{color:#2F63D6}.a2-btns{display:flex;gap:10px;justify-content:center}.a2-btns .btn{min-height:46px;font-size:18px;padding:4px 18px}
+.bprow{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px;border-radius:14px;background:#fffc;border:3px solid #9FB3C8}.bprow.free{border-style:dashed;background:#ffffff80}.bprow .bpi svg{width:34px;height:34px;display:block}.bprow .bpt{flex:1;min-width:0;font:800 13px Nunito,system-ui,sans-serif;color:#4A5670}.bprow .bpt b{display:block;font:400 17px 'Lilita One',system-ui;color:#1E1A26}.bprow .qbar{margin-top:4px;height:8px}.bprow .bpl{font:400 16px 'Lilita One',system-ui;color:#2C3A55;white-space:nowrap}.bprow .btn.mini{min-height:36px;padding:2px 10px;font-size:15px}.bprow .btn.mini svg{width:20px;height:20px}
 .fr-hero{border-radius:18px;padding:14px 16px;margin-bottom:12px;color:#fff;text-align:center;background:linear-gradient(160deg,#6B3FD6,#2F63D6 60%,#1C8FB0);border:3px solid #1E1A26;box-shadow:inset 0 -5px 0 #0003}.fr-hero h3{margin:0;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:24px;text-shadow:0 2px 0 #1E1A26,2px 0 0 #1E1A26,-2px 0 0 #1E1A26,0 -2px 0 #1E1A26}.fr-hero p{margin:6px 0 10px;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:15px}.fr-rw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.fr-rw div{background:#fff;color:#1E1A26;border:3px solid #1E1A26;border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-family:'Lilita One',system-ui,sans-serif;font-size:17px}.fr-rw svg{width:30px;height:30px}.fr-rw small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:11px;color:#4A5670}.fr-link{display:flex;gap:8px;align-items:center;margin:0 0 12px}.fr-link input{flex:1;min-width:0;height:44px;border-radius:12px;border:3px solid #9FB3C8;padding:0 12px;font:800 15px Nunito,system-ui,sans-serif;color:#1E1A26;background:#fff}.fr-link .btn{min-height:44px;font-size:17px;padding:4px 14px}.fr-ms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.fr-ms>div{position:relative;border-radius:14px;background:#fffb;border:3px solid #9FB3C8;text-align:center;padding:6px 4px 8px;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:12px;color:#2C3A55}.fr-ms>div.got{border-color:#3E9B1F;background:#E6F7D9}.fr-ms svg.frt{width:100%;height:64px;display:block}.fr-ms .frh{height:64px;display:flex;align-items:center;justify-content:center}.fr-ms .frh svg{width:50px;height:50px}.fr-ms b{display:block;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:15px;color:#1E1A26}.fr-ms .n{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#FFD84A;border:2px solid #1E1A26;border-radius:10px;padding:0 8px;font-family:'Lilita One',system-ui,sans-serif;font-size:13px;color:#1E1A26;white-space:nowrap}.fr-ms .got .n{background:#7ED957}.fr-list .gift .st{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:13px;color:#4A5670}.fr-list .gift .ok{color:#2E7D14}.fr-h{margin:12px 0 6px;font-family:'Lilita One',system-ui,sans-serif;font-size:18px;color:#2C3A55}.fr-note{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:13px;color:#4A5670;text-align:center;margin:8px 0 0}.fr-code{display:flex;gap:8px;margin-top:10px}.fr-code input{flex:1;height:40px;border-radius:12px;border:3px solid #9FB3C8;padding:0 10px;font:800 15px Nunito,system-ui,sans-serif;text-transform:uppercase}.fr-code .btn{min-height:40px;font-size:15px;padding:2px 12px}.fr-in{border-radius:14px;padding:8px 12px;margin-bottom:12px;background:#FFF6D6;border:3px solid #E8B23A;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:14px;color:#5A4410;text-align:center}
 .gift{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:10px;border-radius:16px;background:#fffb;border:3px solid #9FB3C8}
 .ava{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;border:3px solid var(--ink);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
@@ -819,7 +835,7 @@ body.lowfx.night .rwin,body.lowfx.night .rglow,body.lowfx.night .win{filter:none
 .mvi{display:flex;align-items:center;gap:4px;font-family:Nunito,system-ui,sans-serif;font-weight:800}.mvi svg{width:32px;height:32px;filter:drop-shadow(0 0 5px #4FF3FF)}.mvi b{font-size:17px}.mvi small{opacity:.7}.mvi.full b{color:#FF8A80}
 .mvn{display:block;text-align:center;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:12px;opacity:.8}
 .pick.tool{box-shadow:0 0 0 2px #4FF3FF inset}
-@media (max-width:640px){.builders{top:auto;bottom:100px;left:auto;right:12px;transform:none;height:32px;font-size:14px}.builders .bh svg{width:26px;height:26px}}
+@media (max-width:640px){.builders{height:32px;font-size:14px}.builders .bh svg{width:26px;height:26px}}
 /* build menu & placement */
 .panel.wide{width:min(760px,94vw)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
@@ -839,7 +855,7 @@ body.lowfx.night .rwin,body.lowfx.night .rglow,body.lowfx.night .win{filter:none
   border-radius:22px;background:linear-gradient(var(--steel1),var(--steel2));border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--bronze),0 6px 0 rgba(0,0,0,.3),0 0 20px rgba(79,243,255,.3);
   color:#fff;z-index:30;transition:transform .3s cubic-bezier(.2,1.4,.4,1)}
 body.placing .placebar{transform:translate(-50%,0)}
-body.placing .dock,body.placing .side,body.placing #pipbox,body.placing .builders{opacity:0;pointer-events:none}
+body.placing .dock,body.placing .side,body.placing #pipbox,body.placing .topc,body.placing .tipsdd{opacity:0;pointer-events:none}
 .pinfo{display:flex;flex-direction:column;min-width:150px}.pinfo b{font-weight:400;font-size:19px}.pinfo small{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:12.5px;color:#C9D9EE}
 .rbtn{width:58px;height:58px;border-radius:50%;font-size:26px;color:#fff;border:3px solid var(--ink);box-shadow:inset 0 3px 0 rgba(255,255,255,.35),0 4px 0 var(--ink)}
 .rbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
@@ -943,8 +959,14 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
   .dock{transform:translateX(-50%) scale(.68);transform-origin:50% 100%;bottom:4px}
   .side{transform:scale(.72);transform-origin:top left}.side.r{transform-origin:top right;top:150px}.side.l{top:78px}
   .res-col{transform:scale(.75);transform-origin:top right}.prof{transform:scale(.8);transform-origin:top left}
-  .pipbox{transform:scale(.72);transform-origin:bottom left}.panel{max-height:94vh;padding-top:50px}
+  .pipbox{transform:scale(.72);transform-origin:bottom left}.panel{max-height:calc(var(--apph,100vh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding-top:50px}
 }
+
+@media (max-height:520px){#p-research{height:calc(var(--apph,100vh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden;width:min(900px,96vw)}#p-research .rhead{margin:0 2px 6px;font-size:12.5px}#p-research .rbody{flex:1;min-height:0;display:flex;gap:8px}#p-research .rtree{flex:1;overflow:hidden;padding:4px}#p-research .rbody{flex-direction:column;gap:6px}#p-research .rdetail{flex:none;flex-direction:row;align-items:center;margin:0;padding:5px 10px;gap:10px;min-height:0;flex-wrap:nowrap}#p-research .rdetail .rdi svg{width:32px;height:32px}#p-research .rdetail .rdt{min-width:0;flex:1}#p-research .rdetail .rdt b{font-size:16px}#p-research .rdetail p{font-size:11.5px;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#p-research .rdetail .rdk small{font-size:10.5px}#p-research .rdetail .rda{width:auto;flex-wrap:nowrap;justify-content:flex-end}#p-research .rdetail .btn{min-height:38px;font-size:15px;padding:3px 10px}#p-research .rdetail .lockm{max-width:none;font-size:12px}#p-research .rnode{padding:3px 5px 3px;gap:2px 4px;line-height:1.05;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;align-content:center;font-size:11.5px!important}#p-research .rnode .ri,#p-research .rnode svg{width:var(--ri,32px);height:var(--ri,32px)}#p-research .rnode .rn2{min-height:0;flex:1}#p-research .rnode .rbar{height:11px}#p-research .rnode .rbar em{font-size:9.5px;line-height:9px}#p-research .rnode .rside{font-size:9px;padding:0 4px}}
+
+@media (max-height:520px){#p-friends{width:min(900px,96vw)}.frc{display:grid;grid-template-columns:1.05fr 1fr;gap:10px;align-items:start}.fr-hero{padding:8px 10px;margin-bottom:8px}.fr-hero h3{font-size:18px}.fr-hero p{font-size:11.5px;margin:3px 0 6px}.fr-rw{gap:5px}.fr-rw div{padding:3px 7px;font-size:14px;border-width:2px;gap:4px}.fr-rw svg{width:22px;height:22px}.fr-rw small{font-size:9.5px}.fr-link{margin-bottom:6px;gap:6px}.fr-link input{height:36px;font-size:12px;padding:0 8px}.fr-link .btn{min-height:36px;font-size:14px;padding:2px 10px}.fr-in{font-size:12px;padding:6px 8px;margin-bottom:6px}.fr-ms{grid-template-columns:repeat(2,1fr);gap:12px 6px;margin:6px 0 4px}.fr-ms>div{padding:8px 3px 4px;font-size:10px;display:flex;flex-direction:column;align-items:center}.fr-ms svg.frt,.fr-ms .frh{height:38px}.fr-ms .frh svg{width:32px;height:32px}.fr-ms b{font-size:12.5px}.fr-ms .n{font-size:11px;top:-9px}.fr-note{font-size:11px;margin:4px 0 0}.fr-h{margin:6px 0 4px;font-size:14px}.fr-code{margin-top:6px}.fr-code input{height:34px}.fr-code .btn{min-height:34px}.fr-list .gift{padding:4px 8px}.pfhead{padding:8px 10px;gap:10px}.pfhead svg{width:56px;height:56px}.pfhead b{font-size:20px}.pfstats{grid-template-columns:repeat(6,1fr);gap:5px;margin-top:6px}.pfstat{padding:4px 6px;font-size:10.5px;line-height:1.15}.pfstat b{font-size:17px}#p-research .rnode .rn2{font-size:1em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;width:auto;flex:1;min-width:0;text-align:left}#p-research .rnode .rbar,#p-research .rnode .rok{width:100%;flex:none}}
+
+@media (max-height:520px){#p-expeditions{height:calc(var(--apph,100vh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(940px,97vw);display:flex;flex-direction:column;overflow:hidden}#xbox{flex:1;min-height:0;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr auto;gap:6px 8px}#xbox .xmap{grid-column:1;grid-row:1/span 3;height:auto;min-height:0}#xbox .xloot,#xbox .xdet,#xbox .xcrews{grid-column:2}#xbox .xloot{margin:0;gap:4px}#xbox .xloot div{min-width:52px;padding:3px;font-size:11px}#xbox .xloot svg{width:26px;height:26px}#xbox .xdet{margin:0;padding:6px 8px;gap:4px;flex-direction:column;flex-wrap:nowrap;overflow:auto;min-height:0}#xbox .xdet .xd{flex:none;font-size:11.5px;line-height:1.25}#xbox .xdet h3{font-size:17px;margin:0}#xbox .xdet .xc{flex:none;gap:4px}#xbox .xdet .xrow{gap:4px;font-size:12px}#xbox .xdet .xrow .pill{font-size:12px;padding:1px 6px}#xbox .xdet .xrow .pill svg{width:18px;height:18px}#xbox .xdet .xrow.find{display:none}#xbox .xdet #xsend{min-height:38px;font-size:16px}#xbox .xt b{font-size:13px}#xbox .xt small{font-size:9.5px}#xbox .xcrews{margin:0;gap:5px}#xbox .xcrew{padding:4px 8px;font-size:11.5px;flex-basis:120px}#xbox .xcrew svg{width:24px;height:24px}.xisl svg{width:clamp(54px,8vw,80px)}.xisl small{font-size:11.5px}}
 </style>
 <div class="veil" id="veil"></div>
 <div class="panel" id="p-building"><h2 class="t3" id="b-title">Building</h2><button class="x" data-close>%I_CLOSE%</button>
@@ -958,7 +980,7 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
   <div class="cap"><span data-i18n="storage.space">Space</span><div class="qbar"><i id="capbar"></i></div><b id="captxt"></b></div><div class="capsplit" id="capsplit"></div><div class="supg" id="supg"></div><div id="slist"></div></div>
 <div class="panel wide" id="p-research"><h2 class="t3" data-i18n="research.title">Research</h2><button class="x" data-close>%I_CLOSE%</button>
   <div class="rhead"><span class="kn2">%I_BOOK%<b id="r-kn"></b></span><span id="r-era"></span></div>
-  <div class="rtree" id="rtree"></div><div class="rdetail" id="rdetail"></div></div>
+  <div class="rbody"><div class="rtree" id="rtree"></div><div class="rdetail" id="rdetail"></div></div></div>
 <div class="panel" id="p-unlock"><h2 class="t3" id="un-title"></h2><button class="x" data-close>%I_CLOSE%</button><div class="unbox" id="un-body"></div></div>
 <div class="panel" id="p-craft"><h2 class="t3" id="craft-title">Bakery</h2><button class="hinfo" data-info data-i18n-title="ui.manage" title="Move · Upgrade">%I_GEAR%</button><button class="x" data-close>%I_CLOSE%</button><div id="clist"></div></div>
 <div class="panel" id="p-orders"><h2 class="t3" data-i18n="orders.title">Royal Orders</h2><button class="hinfo" data-info data-i18n-title="ui.manage" title="Move · Upgrade">%I_GEAR%</button><button class="x" data-close>%I_CLOSE%</button><div class="jarl"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2B3556" stroke="#1E1A26" stroke-width="4"/><circle cx="50" cy="50" r="40" fill="#3E4C78"/>
@@ -982,6 +1004,7 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
   <p class="desc" data-i18n="land.desc" style="text-align:center">A 3×3 plot joins your island. Build on it right away.</p><div class="row" id="plot-btns" style="flex-wrap:wrap"></div></div>
 <div class="panel wide" id="p-friends"><h2 class="t3" data-i18n="friends.title">Invite Friends</h2><button class="x" data-close>%I_CLOSE%</button><div id="frbox"></div></div>
 <div class="panel" id="p-a2hs"><h2 class="t3" data-i18n="a2hs.title">Play Starvane like an app</h2><button class="x" data-close>%I_CLOSE%</button><div id="a2box"></div></div>
+<div class="panel" id="p-builders"><h2 class="t3" data-i18n="ui.builders">Builders</h2><button class="x" data-close>%I_CLOSE%</button><div id="bpbox"></div></div>
 <div class="panel" id="p-gifts"><h2 class="t3" data-i18n="gifts.title">Gifts</h2><button class="x" data-close>%I_CLOSE%</button><div id="glist"></div>
   <div class="row"><button class="btn" id="gall"><span class="t3" data-i18n="gifts.collect_all">Collect all</span></button></div></div>
 <div class="panel" id="p-login"><h2 class="t3" data-i18n="login.title">Daily Reward</h2><button class="x" data-close>%I_CLOSE%</button><div id="loginbox"></div></div>
@@ -1104,7 +1127,7 @@ body.loaded .splash{opacity:0;visibility:hidden}
 <style>
 [hidden]{display:none!important}
 /* while Pip runs the tutorial, nothing else calls for attention */
-body.tut .badge,body.tut #goal,body.tut #collectall,body.tut #evtimer{visibility:hidden!important}
+body.tut .badge,body.tut .tipsb,body.tut .tipsdd,body.tut #collectall,body.tut #evtimer{visibility:hidden!important}
 /* every control answers a touch at once: a quick press-down, a soft lift on hover, no grey tap flash */
 :is(.btn,.tab,.x,.rb,.sq,.collectall,.builders,.goal,.plus,.prof,.bcard,.tr-skip){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn{transition:transform .08s ease,box-shadow .08s ease,filter .15s}
@@ -1150,7 +1173,7 @@ body .collectall{width:auto}
 @media (max-height:520px){body .collectall{right:auto;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom))}}
 @keyframes capulse{0%,100%{transform:none}50%{transform:scale(1.05)}}
 /* builders and the next-goal guide */
-.builders{transition:transform .1s}.builders:active{transform:translateX(-50%) scale(.95)}
+.builders{transition:transform .1s}.builders:active{transform:scale(.95)}
 .goal{border-radius:999px;padding:6px 16px 6px 8px;box-shadow:0 4px 0 rgba(0,0,0,.25),0 0 0 3px rgba(255,255,255,.35)}
 .goal .ga{animation:gonudge 1.4s ease-in-out infinite}@keyframes gonudge{50%{transform:translateX(4px)}}
 /* panels: open with a gentle pop, scroll smoothly, keep the title readable */
@@ -1788,6 +1811,11 @@ function setLang(l) {
   render(); if (cur && $('#p-building').classList.contains('on')) openBuilding(cur); renderQuests(); renderShop(); renderStorage(); renderCraft(); renderOrders(); renderGifts();
 }
 let toastT;
+/* The real visible height. iPhone Safari (and home-screen apps) report CSS screen-height units wrongly in landscape,
+   which squeezed the buttons upwards and pushed windows off the top; everything is sized from this measured value. */
+function setAppH() { const h = Math.round(window.visualViewport ? Math.max(visualViewport.height, innerHeight) : innerHeight); document.documentElement.style.setProperty('--apph', h + 'px'); }
+setAppH(); addEventListener('resize', setAppH); addEventListener('orientationchange', () => [60, 300, 800].forEach(t => setTimeout(setAppH, t)));
+if (window.visualViewport) visualViewport.addEventListener('resize', setAppH);
 /* An invite link (/?invite=CODE) is remembered until the player has an account to attach it to. */
 try { const ic = new URLSearchParams(location.search).get('invite'); if (ic && /^[A-Za-z0-9]{6}$/.test(ic)) { localStorage.setItem('sv_invite', ic.toUpperCase()); const q = new URLSearchParams(location.search); q.delete('invite'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } } catch (e) {}
 /* ---------- sound ----------
@@ -2128,77 +2156,97 @@ function renderEvent() {
    Runecoin, goods, sometimes vault tools or Stargems, and pieces of the island's relic. Three pieces finish a relic,
    which gives a lasting bonus. More crews: Skyship Dock (+1), Skyship Yard (+1), Star Core relic (+1). */
 const ISLES = [
-  { id: 'moss',    era: 1,  h: 0.5, x: 22, y: 64, top: '#6CC24A', rock: '#8C8578', feat: 'tree' },
-  { id: 'ember',   era: 2,  h: 1,   x: 12, y: 36, top: '#C9643A', rock: '#6E5A50', feat: 'volcano' },
+  { id: 'moss',    era: 1,  h: 1, x: 22, y: 64, top: '#6CC24A', rock: '#8C8578', feat: 'tree' },
+  { id: 'ember',   era: 2,  h: 1.5, x: 12, y: 36, top: '#C9643A', rock: '#6E5A50', feat: 'volcano' },
   { id: 'whale',   era: 3,  h: 2,   x: 30, y: 14, top: '#5FC8D8', rock: '#7A8C9C', feat: 'shell' },
-  { id: 'frost',   era: 5,  h: 4,   x: 50, y: 8,  top: '#F2F8FF', rock: '#8FA4BC', feat: 'spire' },
-  { id: 'gilded',  era: 6,  h: 6,   x: 70, y: 14, top: '#F2C14E', rock: '#A08A5A', feat: 'tower' },
-  { id: 'storm',   era: 9,  h: 8,   x: 88, y: 36, top: '#6B7FA8', rock: '#4A5266', feat: 'bolt' },
-  { id: 'prism',   era: 11, h: 12,  x: 78, y: 64, top: '#E6C8FF', rock: '#7E6E9C', feat: 'crystal' },
-  { id: 'starfall', era: 14, h: 16, x: 62, y: 40, top: '#2A3448', rock: '#3A3A52', feat: 'star' } ];
+  { id: 'frost',   era: 5,  h: 3,   x: 50, y: 8,  top: '#F2F8FF', rock: '#8FA4BC', feat: 'spire' },
+  { id: 'gilded',  era: 6,  h: 4,   x: 70, y: 14, top: '#F2C14E', rock: '#A08A5A', feat: 'tower' },
+  { id: 'storm',   era: 9,  h: 5,   x: 88, y: 36, top: '#6B7FA8', rock: '#4A5266', feat: 'bolt' },
+  { id: 'prism',   era: 11, h: 6,  x: 78, y: 64, top: '#E6C8FF', rock: '#7E6E9C', feat: 'crystal' },
+  { id: 'starfall', era: 14, h: 8, x: 62, y: 40, top: '#2A3448', rock: '#3A3A52', feat: 'star' } ];
 const RELIC = { moss: 'farm', ember: 'craft', whale: 'gold', frost: 'store', gilded: 'speed', storm: 'know', prism: 'orders', starfall: 'crew' };
 function relic(id) { return !!(S.relics && S.relics[id] >= 3); }
-let xSel = null;
-function isleArt(I) {
-  const f = { tree: `<circle cx="40" cy="18" r="9" fill="#3E9B1F" stroke="#1E1A26" stroke-width="2"/><rect x="38" y="24" width="4" height="6" fill="#7A4E2A"/>`,
-    volcano: `<path d="M28,30 L38,12 h6 L54,30 Z" fill="#5A4038" stroke="#1E1A26" stroke-width="2"/><path d="M38,12 q3,-8 6,0 Z" fill="#FF8A2A"/><circle cx="44" cy="4" r="3" fill="#ccc" opacity=".7"/>`,
-    shell: `<path d="M30,28 q10,-22 20,0 Z" fill="#FFB0C8" stroke="#1E1A26" stroke-width="2"/><path d="M40,28 v-14 M35,27 l3,-11 M45,27 l-3,-11" stroke="#1E1A26" stroke-width="1"/>`,
-    spire: `<path d="M36,30 L41,4 L46,30 Z" fill="#CFE8FF" stroke="#1E1A26" stroke-width="2"/><path d="M28,30 l4,-10 4,10 Z M48,30 l4,-12 4,12 Z" fill="#E6F4FF" stroke="#1E1A26" stroke-width="1.6"/>`,
-    tower: `<rect x="34" y="10" width="12" height="20" fill="#F7F3EA" stroke="#1E1A26" stroke-width="2"/><path d="M32,10 L40,0 L48,10 Z" fill="#2F63D6" stroke="#1E1A26" stroke-width="2"/>`,
-    bolt: `<path d="M30,8 q10,-10 22,0 q6,8 -6,10 h-12 q-10,-2 -4,-10 Z" fill="#7E8AA8" stroke="#1E1A26" stroke-width="2"/><path d="M42,18 l-5,8 h5 l-3,8" stroke="#FFE15A" stroke-width="2.4" fill="none"/>`,
-    crystal: `<path d="M34,30 l-2,-12 5,-8 5,8 -2,12 Z" fill="#B79CFF" stroke="#1E1A26" stroke-width="2"/><path d="M44,30 l1,-16 4,-6 4,8 -3,14 Z" fill="#9FF7FF" stroke="#1E1A26" stroke-width="2"/>`,
-    star: `<path d="M40,2 l4,9 10,1 -7,7 2,10 -9,-5 -9,5 2,-10 -7,-7 10,-1 Z" fill="#FFE7A0" stroke="#1E1A26" stroke-width="2"/>` }[I.feat];
-  return `<svg viewBox="0 -4 80 70"><path d="M8,32 L40,64 L72,32 Z" fill="${I.rock}" stroke="#1E1A26" stroke-width="2.4" stroke-linejoin="round"/><path d="M40,64 L72,32 H40 Z" fill="#0002"/>
-    <ellipse cx="40" cy="31" rx="33" ry="12" fill="${I.top}" stroke="#1E1A26" stroke-width="2.4"/>${f}</svg>`;
+let xSel = null, xTier = 0;
+/* Three voyage levels per island. Scouting is quick; Raids open after 3 scouting trips and Legend voyages after 5 Raids.
+   Relic pieces only come back from Raids and Legend voyages, so every island is a journey over several days. */
+const XT = [{ k: 'scout', m: 1, c: 1, loot: 1, rel: 0 }, { k: 'raid', m: 2.5, c: 2, loot: 1.8, rel: 0.3, need: 3 }, { k: 'legend', m: 6, c: 4, loot: 3.5, rel: 0.65, need: 5 }];
+const xProg = id => ((S.xp = S.xp || {})[id] = S.xp[id] || [0, 0, 0]);
+const xOpen = (id, t) => t === 0 || xProg(id)[t - 1] >= XT[t].need;
+function isleArt(I) {   // a little floating island in the same style as the player's own island
+  const ink = '#1E1A26', g = I.top, r = I.rock, dk = 'rgba(0,0,0,.22)';
+  const lm = {
+    tree: `<path d="M44,40 l8,-22 8,22 Z" fill="#2E8A3E" stroke="${ink}" stroke-width="2"/><path d="M46,32 l6,-18 6,18 Z" fill="#3FA84E" stroke="${ink}" stroke-width="2"/><rect x="50" y="40" width="4" height="5" fill="#7A4E2A" stroke="${ink}" stroke-width="1.4"/>
+      <path d="M66,44 q0,-12 8,-12 q8,0 8,12 Z" fill="#8C8578" stroke="${ink}" stroke-width="2"/><path d="M71,38 q3,-3 6,0" stroke="#7CE08A" stroke-width="2" fill="none"/><circle cx="34" cy="44" r="5" fill="#4FAE45" stroke="${ink}" stroke-width="1.8"/>`,
+    volcano: `<path d="M34,46 L52,14 h12 L82,46 Z" fill="#5A4038" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="M58,14 L52,14 L40,38 Z" fill="#00000022"/><path d="M52,14 q6,-6 12,0 l-3,9 -3,-5 -3,7 Z" fill="#FF8A2A" stroke="${ink}" stroke-width="1.6"/>
+      <circle cx="60" cy="4" r="4" fill="#ddd" opacity=".8"/><circle cx="66" cy="-3" r="3" fill="#ddd" opacity=".6"/><path d="M38,46 q4,-4 8,0" stroke="#FF8A2A" stroke-width="2.4" fill="none"/>`,
+    shell: `<path d="M40,46 q16,-34 32,0 Z" fill="#FFB0C8" stroke="${ink}" stroke-width="2.2"/><path d="M56,46 V18 M48,45 l4,-24 M64,45 l-4,-24" stroke="${ink}" stroke-width="1.4"/><circle cx="78" cy="44" r="4" fill="#F4F1EA" stroke="${ink}" stroke-width="1.6"/><circle cx="78" cy="44" r="1.6" fill="#C9D6E4"/>`,
+    spire: `<path d="M48,46 L56,4 L64,46 Z" fill="#CFE8FF" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="M56,4 L64,46 H58 Z" fill="#9FC4E8"/><path d="M36,46 l6,-16 6,16 Z M68,46 l6,-20 6,20 Z" fill="#E6F4FF" stroke="${ink}" stroke-width="1.8" stroke-linejoin="round"/>`,
+    tower: `<rect x="48" y="14" width="16" height="32" fill="#F7F3EA" stroke="${ink}" stroke-width="2.2"/><path d="M45,14 L56,0 L67,14 Z" fill="#2F63D6" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><rect x="53" y="22" width="6" height="8" rx="3" fill="#FFE7A0" stroke="${ink}" stroke-width="1.4"/>
+      <rect x="70" y="30" width="10" height="16" fill="#F2C14E" stroke="${ink}" stroke-width="2"/><path d="M68,30 l7,-8 7,8 Z" fill="#B0243A" stroke="${ink}" stroke-width="1.8"/>`,
+    bolt: `<path d="M38,22 q4,-14 18,-12 q12,-8 22,4 q10,2 6,12 Z" fill="#7E8AA8" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="M58,26 l-6,10 h7 l-4,11" stroke="#FFE15A" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M44,46 l4,-8 4,8 Z" fill="#4A5266" stroke="${ink}" stroke-width="1.6"/>`,
+    crystal: `<path d="M44,46 l-3,-18 7,-12 7,12 -3,18 Z" fill="#B79CFF" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="M60,46 l1,-24 6,-10 6,12 -4,22 Z" fill="#9FF7FF" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="M76,46 l0,-10 4,-6 4,7 -2,9 Z" fill="#FFB8F2" stroke="${ink}" stroke-width="1.8"/>`,
+    star: `<circle cx="56" cy="38" r="15" fill="#FFE7A0" opacity=".35"/><path d="M56,14 l5,11 12,1 -9,8 3,12 -11,-6 -11,6 3,-12 -9,-8 12,-1 Z" fill="#FFE7A0" stroke="${ink}" stroke-width="2.2" stroke-linejoin="round"/><path d="M40,46 q16,-6 32,0" stroke="#3A3A52" stroke-width="3" fill="none"/>` }[I.feat] || '';
+  return `<svg viewBox="0 -8 112 118"><g>
+    <path d="M8,48 L56,74 L104,48 L92,72 L56,112 L22,74 Z" fill="${r}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M56,74 L104,48 L92,72 L56,112 Z" fill="${dk}"/><path d="M30,66 L42,90 M74,70 L66,96" stroke="${ink}" stroke-width="1.4" opacity=".45"/>
+    <path d="M8,48 L56,74 L104,48 L104,54 L56,80 L8,54 Z" fill="#8A5A3A" stroke="${ink}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M8,48 L56,22 L104,48 L56,74 Z" fill="${g}" stroke="${ink}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M14,48 L56,25 L98,48" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/></g>
+    <g transform="translate(0,6)">${lm}</g></svg>`;
 }
 const SHIP_SVG = `<svg viewBox="0 0 40 40"><path d="M4,24 h32 l-5,9 h-22 Z" fill="#9A6A3E" stroke="#1E1A26" stroke-width="2.4" stroke-linejoin="round"/><path d="M20,4 v20" stroke="#1E1A26" stroke-width="2.4"/><path d="M21,6 q12,8 0,16 Z" fill="#F4F1EA" stroke="#1E1A26" stroke-width="2"/><path d="M21,10 h6 M21,15 h7" stroke="#D8342F" stroke-width="2"/><path d="M36,24 q4,-6 2,-10" stroke="#1E1A26" stroke-width="2.4" fill="none"/></svg>`;
 function xSlots() { return 1 + (owned('skyship_dock') > 0) + (owned('skyship_yard') > 0) + (relic('starfall') ? 1 : 0); }
-function xSecs(I) { return I.h * 3600 * (relic('gilded') ? 0.9 : 1) * (rDone('s16_winds') ? 0.85 : 1) / (FAST ? 60 : 1); }
+function xSecs(I, t = 0) { return I.h * XT[t].m * 3600 * (relic('gilded') ? 0.9 : 1) * (rDone('s16_winds') ? 0.85 : 1) / (FAST ? 60 : 1); }
 function xFood(I) {   // the two best baked goods the island's era allows
   const foods = RECIPES.filter(r => r.st === 'bakery' && goodEra(r.out) <= I.era).map(r => r.out);
   const pick = [...new Set(foods)].sort((a, b) => goodEra(b) - goodEra(a)).slice(0, 2);
   return Object.fromEntries(pick.map((g, i) => [g, 2 + Math.floor(I.era / 4) - i]));
 }
-function xCost(I) { return { sup: Math.round(120 * Math.pow(1.5, ISLES.indexOf(I)) / 10) * 10, food: xFood(I) }; }
-function xCan(I) { const c = xCost(I); return S.sup >= c.sup && Object.entries(c.food).every(([g, n]) => (S.store[g] || 0) >= n); }
-function xLoot(I) {
-  const i = ISLES.indexOf(I), loot = [], pool = Object.keys(GOOD_ICON).filter(g => !classOf(g) && goodEra(g) <= I.era && goodEra(g) >= Math.max(1, I.era - 3));
-  loot.push({ k: 'gold', n: Math.round(400 * Math.pow(1.7, i) * (0.8 + Math.random() * 0.4) * (rDone('s16_raids') ? 1.25 : 1) * (S.cls === 'beast' ? 1.2 : 1) / 10) * 10 });
-  for (let j = 0; j < 2; j++) { const g = pool[Math.random() * pool.length | 0]; if (g) loot.push({ k: g, n: 2 + (Math.random() * (3 + i) | 0) }); }
-  if (Math.random() < 0.15 + i * 0.04) loot.push({ k: randPart(), n: 1 });
-  if (Math.random() < 0.06 + i * 0.03) loot.push({ k: 'gem', n: 1 + (Math.random() * (1 + i / 2) | 0) });
-  if ((S.relics?.[I.id] || 0) < 3 && Math.random() < 0.35 + i * 0.02) loot.push({ k: 'relic', id: I.id, n: 1 });
+function xCost(I, t = 0) { return { sup: Math.round(120 * XT[t].c * Math.pow(1.5, ISLES.indexOf(I)) / 10) * 10, food: Object.fromEntries(Object.entries(xFood(I)).map(([g, n]) => [g, n * (t + 1)])) }; }
+function xCan(I, t = 0) { const c = xCost(I, t); return S.sup >= c.sup && Object.entries(c.food).every(([g, n]) => (S.store[g] || 0) >= n); }
+function xLoot(I, t = 0) {
+  const i = ISLES.indexOf(I), T = XT[t], loot = [], pool = Object.keys(GOOD_ICON).filter(g => !classOf(g) && goodEra(g) <= I.era && goodEra(g) >= Math.max(1, I.era - 3));
+  loot.push({ k: 'gold', n: Math.round(400 * Math.pow(1.7, i) * (0.8 + Math.random() * 0.4) * (rDone('s16_raids') ? 1.25 : 1) * (S.cls === 'beast' ? 1.2 : 1) * T.loot / 10) * 10 });
+  for (let j = 0; j < 2; j++) { const g = pool[Math.random() * pool.length | 0]; if (g) loot.push({ k: g, n: Math.round((2 + (Math.random() * (3 + i) | 0)) * T.loot) }); }
+  if (Math.random() < 0.15 + i * 0.04 + t * 0.15) loot.push({ k: randPart(), n: 1 + (t === 2 ? 1 : 0) });
+  if (Math.random() < 0.06 + i * 0.03 + t * 0.12) loot.push({ k: 'gem', n: (1 + (Math.random() * (1 + i / 2) | 0)) * (t + 1) });
+  if (T.rel && (S.relics?.[I.id] || 0) < 3 && Math.random() < T.rel + i * 0.01) loot.push({ k: 'relic', id: I.id, n: 1 });
   return loot;
 }
 function renderExp() {
   S.exp = S.exp || []; S.relics = S.relics || {};
-  const now = Date.now(), I = ISLES.find(x => x.id === xSel), c = xCost(I), lock = S.era < I.era, busyHere = S.exp.some(e => e.isle === I.id), free = S.exp.length < xSlots();
-  const routes = ISLES.map(J => `<path id="xr-${J.id}" d="M50,92 Q${(50 + J.x) / 2 + (J.x < 50 ? -8 : 8)},${(92 + J.y) / 2} ${J.x},${J.y + 4}" fill="none" stroke="${S.era >= J.era ? '#ffffffcc' : '#ffffff55'}" stroke-width=".6" stroke-dasharray="1.6 1.4" vector-effect="non-scaling-stroke" style="stroke-width:3px"/>`).join('');
+  if (!xOpen(xSel, xTier)) xTier = 0;
+  const now = Date.now(), I = ISLES.find(x => x.id === xSel), c = xCost(I, xTier), lock = S.era < I.era, busyHere = S.exp.some(e => e.isle === I.id), free = S.exp.length < xSlots();
+  const routes = ISLES.map(J => `<path id="xr-${J.id}" d="M50,92 Q${(50 + J.x) / 2 + (J.x < 50 ? -8 : 8)},${(92 + J.y * 0.9 + 10) / 2} ${J.x},${J.y * 0.9 + 10}" fill="none" stroke="${S.era >= J.era ? '#ffffffcc' : '#ffffff55'}" stroke-width=".6" stroke-dasharray="1.6 1.4" vector-effect="non-scaling-stroke" style="stroke-width:3px"/>`).join('');
   const rel = J => `<span class="rel">${'◆'.repeat(Math.min(3, S.relics[J.id] || 0))}${'◇'.repeat(3 - Math.min(3, S.relics[J.id] || 0))}</span>`;
   $('#xbox').innerHTML = `<div class="xmap"><svg class="routes" viewBox="0 0 100 100" preserveAspectRatio="none">${routes}</svg>
     <svg class="xhome" viewBox="0 -4 80 70">${isleArt({ top: '#6CC24A', rock: '#8C8578', feat: 'tower' })}</svg>
-    ${ISLES.map(J => `<div class="xisl ${S.era < J.era ? 'lock' : ''} ${J.id === xSel ? 'sel' : ''}" data-isle="${J.id}" style="left:${J.x}%;top:${J.y + 8}%">${isleArt(J)}<small class="t3">${S.era < J.era ? '🔒 ' + tr('era.n', { n: J.era }) : tr('exp.isle.' + J.id + '.name')}</small>${S.era >= J.era ? rel(J) : ''}</div>`).join('')}
+    ${ISLES.map(J => `<div class="xisl ${S.era < J.era ? 'lock' : ''} ${J.id === xSel ? 'sel' : ''}" data-isle="${J.id}" style="left:${J.x}%;top:${J.y * 0.9 + 14}%">${isleArt(J)}${S.era < J.era ? `<small class="lockc">🔒 ${tr('era.n', { n: J.era })}</small>` : `<small class="t3">${tr('exp.isle.' + J.id + '.name')}</small>`}${S.era >= J.era ? rel(J) : ''}</div>`).join('')}
     ${S.exp.map((e, k) => `<div class="xship" id="xs-${k}">${SHIP_SVG}</div>`).join('')}</div>
     <div class="xdet"><div class="xd"><h3 class="t3">${tr('exp.isle.' + I.id + '.name')}</h3>${tr('exp.isle.' + I.id + '.desc')}
       <div style="margin-top:6px"><b>${tr('exp.relic')}:</b> ${tr('exp.relics.' + I.id)} ${rel(I)}<br><small>${tr('exp.bonus.' + RELIC[I.id])}${relic(I.id) ? ' ✔' : ''}</small></div></div>
-      <div class="xc"><div class="xrow">⏱ <b>${fmtT(xSecs(I))}</b></div>
+      <div class="xc"><div class="xtiers">${XT.map((T, t) => { const p = xProg(I.id), op = xOpen(I.id, t);
+          return `<button class="xt ${t === xTier ? 'on' : ''} ${op ? '' : 'lock'}" data-xt="${t}"><b>${tr('exp.tier.' + T.k)}</b><small>${op ? '⏱ ' + fmtT(xSecs(I, t)) : '🔒 ' + tr('exp.tier_lock', { a: Math.min(p[t - 1], T.need), n: T.need, tier: tr('exp.tier.' + XT[t - 1].k) })}</small></button>`; }).join('')}</div>
+        <div class="xrow"><small>${tr(xTier ? 'exp.tier_relic' : 'exp.tier_norelic')}</small></div>
+        <div class="xrow">⏱ <b>${fmtT(xSecs(I, xTier))}</b></div>
         <div class="xrow"><span class="pill ${S.sup < c.sup ? 'no' : ''}">${ICON('crate')}${nf(c.sup)}</span>${Object.entries(c.food).map(([g, n]) => `<span class="pill ${(S.store[g] || 0) < n ? 'no' : ''}">${ICON(GOOD_ICON[g])}${S.store[g] || 0}/${n}</span>`).join('')}</div>
-        <div class="xrow"><small>${tr('exp.may_find')}</small> ${ICON('coin').replace('<svg', '<svg style="width:22px;height:22px"')} ${ICON('gift').replace('<svg', '<svg style="width:22px;height:22px"')} ${ICON('gem').replace('<svg', '<svg style="width:22px;height:22px"')} ${ICON('relic').replace('<svg', '<svg style="width:22px;height:22px"')}</div>
-        <button class="btn ${!lock && !busyHere && free && xCan(I) ? 'go' : ''}" id="xsend" ${lock || busyHere || !free ? 'disabled' : ''}><span class="t3">${lock ? '🔒 ' + tr('era.n', { n: I.era }) : busyHere ? tr('exp.away') : !free ? tr('exp.no_crew') : tr('exp.send')}</span></button></div></div>
+        <div class="xrow find"><small>${tr('exp.may_find')}</small> ${ICON('coin').replace('<svg', '<svg style="width:22px;height:22px"')} ${ICON('gift').replace('<svg', '<svg style="width:22px;height:22px"')} ${ICON('gem').replace('<svg', '<svg style="width:22px;height:22px"')} ${ICON('relic').replace('<svg', '<svg style="width:22px;height:22px"')}</div>
+        <button class="btn ${!lock && !busyHere && free && xCan(I, xTier) ? 'go' : ''}" id="xsend" ${lock || busyHere || !free ? 'disabled' : ''}><span class="t3">${lock ? '🔒 ' + tr('era.n', { n: I.era }) : busyHere ? tr('exp.away') : !free ? tr('exp.no_crew') : tr('exp.send')}</span></button></div></div>
     <div class="xcrews">${Array.from({ length: xSlots() }, (_, k) => { const e = S.exp[k];
       if (!e) return `<div class="xcrew">${SHIP_SVG}<span>${tr('exp.crew_ready')}</span></div>`;
       const left = Math.max(0, (e.end - now) / 1000);
-      return left > 0 ? `<div class="xcrew">${SHIP_SVG}<span>${tr('exp.isle.' + e.isle + '.name')}<br>⏱ <b class="xleft" data-k="${k}">${fmtT(left)}</b></span><button class="btn" data-xskip="${k}"><span class="t3">${Math.max(1, Math.ceil(left / 1800))} 💎</span></button></div>`
+      return left > 0 ? `<div class="xcrew">${SHIP_SVG}<span>${tr('exp.isle.' + e.isle + '.name')} · ${tr('exp.tier.' + XT[e.t || 0].k)}<br>⏱ <b class="xleft" data-k="${k}">${fmtT(left)}</b></span><button class="btn" data-xskip="${k}"><span class="t3">${Math.max(1, Math.ceil(left / 1800))} 💎</span></button></div>`
         : `<div class="xcrew back">${SHIP_SVG}<span>${tr('exp.back', { name: tr('exp.isle.' + e.isle + '.name') })}</span><button class="btn go" data-xget="${k}"><span class="t3">${tr('exp.collect')}</span></button></div>`; }).join('')}</div>`;
-  $$('#xbox [data-isle]').forEach(d => d.onclick = () => { xSel = d.dataset.isle; renderExp(); });
+  $$('#xbox [data-isle]').forEach(d => d.onclick = () => { xSel = d.dataset.isle; xTier = 0; renderExp(); });
+  $$('#xbox [data-xt]').forEach(b => b.onclick = () => { const t = +b.dataset.xt; if (!xOpen(I.id, t)) { toast(b.querySelector('small').textContent, 'red'); return; } xTier = t; renderExp(); });
   $('#xsend').onclick = () => {
-    if (!xCan(I)) { toast(tr('exp.need'), 'red'); return; }
+    if (!xCan(I, xTier)) { toast(tr('exp.need'), 'red'); return; }
     S.sup -= c.sup; for (const [g, n] of Object.entries(c.food)) S.store[g] -= n;
-    S.exp.push({ isle: I.id, end: Date.now() + xSecs(I) * 1000, total: xSecs(I) * 1000 }); play('build'); toast(tr('exp.sent', { name: tr('exp.isle.' + I.id + '.name') }), 'gold'); render(); renderExp();
+    S.exp.push({ isle: I.id, t: xTier, end: Date.now() + xSecs(I, xTier) * 1000, total: xSecs(I, xTier) * 1000 }); play('build'); toast(tr('exp.sent', { name: tr('exp.isle.' + I.id + '.name') }), 'gold'); render(); renderExp();
   };
   $$('#xbox [data-xskip]').forEach(b => b.onclick = () => { const e = S.exp[+b.dataset.xskip], cost = Math.max(1, Math.ceil((e.end - Date.now()) / 1800000));
     if (S.gem < cost) { toast(tr('ui.not_enough_gems'), 'red'); return; } S.gem -= cost; e.end = Date.now(); render(); renderExp(); });
-  $$('#xbox [data-xget]').forEach(b => b.onclick = () => { const k = +b.dataset.xget, e = S.exp[k], J = ISLES.find(x => x.id === e.isle), loot = xLoot(J); S.exp.splice(k, 1); S.expDone = (S.expDone || 0) + 1;
+  $$('#xbox [data-xget]').forEach(b => b.onclick = () => { const k = +b.dataset.xget, e = S.exp[k], J = ISLES.find(x => x.id === e.isle), loot = xLoot(J, e.t || 0); S.exp.splice(k, 1); S.expDone = (S.expDone || 0) + 1; xProg(e.isle)[e.t || 0]++;
     let relDone = false;
     for (const r of loot) { if (r.k === 'relic') { S.relics[r.id] = (S.relics[r.id] || 0) + 1; relDone = S.relics[r.id] === 3; } else grant(r); }
     evEarn('deliver'); flyReward('gold', 6); play(relDone ? 'levelup' : 'done');
@@ -2368,38 +2416,49 @@ function statusTick() {
 setInterval(statusTick, 1500);
 
 /* ---------- next goal: always one clear, useful next step ---------- */
-function nextGoal() {
-  if (S.tut < TUT.length) return null;
+function goalList() {
+  if (S.tut < TUT.length) return [];
+  const L = []; const add = g => { if (g && L.length < 5 && !L.some(x => x.t === g.t)) L.push(g); };
   const ok = o => Object.entries(o.need).every(([g, n]) => (S.store[g] || 0) >= n);
-  if (!S.cls) return { i: 'star', t: tr('goal.calling'), go: () => openCalling() };
-  if (readyBubbles().length >= 4) return { i: 'coin', t: tr('goal.collect', { n: readyBubbles().length }), go: collectAll };
-  if (S.patron && ok(S.patron)) return { i: 'coin', t: tr('goal.patron', { name: tr('callings.' + S.cls + '.patron') }), go: () => openPanel('orders') };
-  const oi = orders.findIndex(ok); if (oi >= 0) return { i: 'coin', t: tr('goal.deliver'), go: () => openPanel('orders') };
-  if ((S.exp || []).some(e => e.end <= Date.now())) return { i: 'ship', t: tr('goal.exp_back'), go: () => openPanel('expeditions') };
+  if (!S.cls) add({ i: 'star', t: tr('goal.calling'), go: () => openCalling() });
+  if (readyBubbles().length >= 4) add({ i: 'coin', t: tr('goal.collect', { n: readyBubbles().length }), go: collectAll });
+  if (S.patron && ok(S.patron)) add({ i: 'coin', t: tr('goal.patron', { name: tr('callings.' + S.cls + '.patron') }), go: () => openPanel('orders') });
+  const oi = orders.findIndex(ok); if (oi >= 0) add({ i: 'coin', t: tr('goal.deliver'), go: () => openPanel('orders') });
+  if ((S.exp || []).some(e => e.end <= Date.now())) add({ i: 'ship', t: tr('goal.exp_back'), go: () => openPanel('expeditions') });
   const ready = (RESEARCH[S.era] || []).find(t => !rDone(t.id) && rOpen(t) && (S.rs[t.id] || 0) >= kpOf(t));
-  if (ready) return { i: 'book', t: tr('goal.research_finish', { name: tr('research.t.' + ready.id + '.name') }), go: () => { rsel = ready.id; openPanel('research'); } };
-  if (dailyDone() && !S.daily.claimed) return { i: 'gift', t: tr('goal.daily_claim'), go: () => openPanel('quests') };
+  if (ready) add({ i: 'book', t: tr('goal.research_finish', { name: tr('research.t.' + ready.id + '.name') }), go: () => { rsel = ready.id; openPanel('research'); } });
+  if (dailyDone() && !S.daily.claimed) add({ i: 'gift', t: tr('goal.daily_claim'), go: () => openPanel('quests') });
   const idle = STATIONS.map(st => [st, stationEl(st)]).find(([st, g]) => g && +g.dataset.lvl > 0 && !ups.has(g) && jobsOf(st).length < slotsOf(st)
     && RECIPES.some(r => r.st === st && (!r.req || rDone(r.req)) && Object.entries(r.need).every(([x, n]) => (S.store[x] || 0) >= n)));
-  if (idle) return { i: 'hammer', t: tr('goal.craft', { name: tr('buildings.' + ST_BLD[idle[0]] + '.name') }), go: () => openCraft(idle[0]) };
+  if (idle) add({ i: 'hammer', t: tr('goal.craft', { name: tr('buildings.' + ST_BLD[idle[0]] + '.name') }), go: () => openCraft(idle[0]) });
   const upg = $$('.bld').find(canUpgrade);
-  if (upg) return { i: 'hammer', t: tr('goal.upgrade', { name: tr('buildings.' + upg.dataset.b + '.name') }), go: () => { focusOn(upg); openBuilding(upg, true); } };
+  if (upg) add({ i: 'hammer', t: tr('goal.upgrade', { name: tr('buildings.' + upg.dataset.b + '.name') }), go: () => { focusOn(upg); openBuilding(upg, true); } });
   if (busyBuilders() < S.builders) {
     const nb = BUILD.find(d => (d.tab === 'producers' || d.tab === 'calling' || d.tab === 'homes') && (!d.cls || d.cls === S.cls) && (!d.req || rDone(d.req)) && !d.ev && owned(d.key) === 0 && S.gold >= d.gold && S.sup >= d.sup);
-    if (nb) return { i: 'hammer', t: tr('goal.build', { name: tr('buildings.' + nb.key + '.name') }), go: () => goThere(nb.key) };
+    if (nb) add({ i: 'hammer', t: tr('goal.build', { name: tr('buildings.' + nb.key + '.name') }), go: () => goThere(nb.key) });
   }
-  if (S.knowledge > 0 && (RESEARCH[S.era] || []).some(t => !rDone(t.id) && rOpen(t))) return { i: 'book', t: tr('goal.research'), go: () => openPanel('research') };
-  if (S.daily.tasks.length && !dailyDone()) return { i: 'scroll', t: tr('goal.daily', { a: S.daily.tasks.filter(t => t.p >= t.n).length, b: S.daily.tasks.length }), go: () => openPanel('quests') };
-  return null;
+  if (S.knowledge > 0 && (RESEARCH[S.era] || []).some(t => !rDone(t.id) && rOpen(t))) add({ i: 'book', t: tr('goal.research'), go: () => openPanel('research') });
+  if (S.daily.tasks.length && !dailyDone()) add({ i: 'scroll', t: tr('goal.daily', { a: S.daily.tasks.filter(t => t.p >= t.n).length, b: S.daily.tasks.length }), go: () => openPanel('quests') });
+  return L;
 }
-let goalNow = null;
+const nextGoal = () => goalList()[0] || null;
+let goalNow = null, tipsSeen = '';
+/* Suggestions live behind a small light-bulb next to Builders instead of a bar across the screen: the number shows how many
+   there are, the bulb pulses when a new top suggestion appears, and a tap opens the list. */
 function goalTick() {
-  if (!loaded) return; const g = nextGoal(), el = $('#goal');
-  if (!g || $('.panel.on') || document.body.classList.contains('placing')) { el.hidden = true; return; }
-  if (!goalNow || goalNow.t !== g.t) { $('#goal-i').innerHTML = ICON(g.i); $('#goal-t').textContent = g.t; }
-  goalNow = g; el.hidden = false;
+  if (!loaded) return; const L = goalList(), b = $('#tipsb');
+  b.hidden = !L.length || document.body.classList.contains('placing'); $('#tipsn').textContent = L.length;
+  const top = L[0] ? L[0].t : ''; if (top && top !== tipsSeen) { b.classList.remove('new'); void b.offsetWidth; b.classList.add('new'); tipsSeen = top; }
+  goalNow = L[0] || null; if (!$('#tipsdd').hidden) renderTips(L);
 }
-$('#goal').onclick = () => { if (goalNow) { play('click'); goalNow.go(); } };
+function renderTips(L) {
+  L = L || goalList(); const dd = $('#tipsdd');
+  if (!L.length) { dd.hidden = true; return; }
+  dd.innerHTML = `<h4>${tr('ui.tips_title')}</h4>` + L.map((g, i) => `<button data-tip="${i}">${ICON(g.i)}<span>${g.t}</span><b>›</b></button>`).join('');
+  $$('#tipsdd [data-tip]').forEach(x => x.onclick = e => { e.stopPropagation(); play('click'); dd.hidden = true; L[+x.dataset.tip].go(); });
+}
+$('#tipsb').onclick = e => { e.stopPropagation(); play('click'); const dd = $('#tipsdd'); dd.hidden = !dd.hidden; if (!dd.hidden) renderTips(); };
+addEventListener('pointerdown', e => { if (!e.target.closest('#tipsdd,#tipsb')) $('#tipsdd').hidden = true; }, true);
 setInterval(goalTick, 1500);
 
 /* ---------- profile, achievements and album ---------- */
@@ -2469,7 +2528,7 @@ function setNight(on) { document.body.classList.toggle('night', on); $('#dayb').
 $('#dayb').onclick = () => setNight(false); $('#nightb').onclick = () => setNight(true);
 
 /* ---------- panels ---------- */
-function openPanel(id) { $('#goal').hidden = true; if (HINT_PANELS.includes(id)) maybeHint(id); play('open'); tutFlag[id] = true; if (id === 'market') renderMarket(); if (id === 'build') renderBuild(); if (id === 'storage') renderStorage(); if (id === 'craft') renderCraft(); if (id === 'orders') renderOrders(); if (id === 'gifts') renderGifts(); if (id === 'friends') renderFriends(); if (id === 'quests') renderQuests(); if (id === 'events') renderEvent(); if (id === 'profile') renderProfile(); if (id === 'expeditions') { xSel = xSel || 'moss'; renderExp(); } if (id === 'login') renderLogin(); if (id === 'shop') renderShop(); if (id === 'settings') { syncFxButtons(); syncSndButtons(); $('#clname').textContent = S.cls ? tr('callings.' + S.cls + '.name') : '—'; $('#clchange span').textContent = tr(S.cls ? 'callings.change' : 'callings.choose'); $('#clchange').onclick = () => { closePanels(); openCalling(); }; }
+function openPanel(id) { $('#tipsdd').hidden = true; if (HINT_PANELS.includes(id)) maybeHint(id); play('open'); tutFlag[id] = true; if (id === 'market') renderMarket(); if (id === 'build') renderBuild(); if (id === 'storage') renderStorage(); if (id === 'craft') renderCraft(); if (id === 'orders') renderOrders(); if (id === 'gifts') renderGifts(); if (id === 'friends') renderFriends(); if (id === 'quests') renderQuests(); if (id === 'events') renderEvent(); if (id === 'profile') renderProfile(); if (id === 'expeditions') { xSel = xSel || 'moss'; renderExp(); } if (id === 'login') renderLogin(); if (id === 'shop') renderShop(); if (id === 'settings') { syncFxButtons(); syncSndButtons(); $('#clname').textContent = S.cls ? tr('callings.' + S.cls + '.name') : '—'; $('#clchange span').textContent = tr(S.cls ? 'callings.change' : 'callings.choose'); $('#clchange').onclick = () => { closePanels(); openCalling(); }; }
   $$('#p-' + id + ' [data-info]').forEach(b => b.onclick = () => { const g = id === 'craft' ? stationEl(curSt) : id === 'orders' ? $('.bld[data-b=order_board]') : $('.bld[data-b=trading_stall]'); closePanels(); if (g) openBuilding(g, true); }); if (id === 'research') renderResearch(); $$('.panel').forEach(p => p.classList.remove('on')); $('#p-' + id).classList.add('on'); $('#veil').classList.add('on'); }
 /* Shrink long button labels (German/Spanish) until they fit instead of cutting them off. */
 function fitLabels() {
@@ -2714,7 +2773,27 @@ function tick() {
   }
 }
 setInterval(tick, 1000);
-$('#builders').onclick = () => toast(`${tr('ui.builders')}: ${S.builders - busyBuilders()}/${S.builders}`);
+/* The Builders pill opens a list: what each builder is working on, how long is left, a button to go there and one to finish
+   with Stargems; free builders get a button that opens the Build menu. */
+function renderBuildersPanel() {
+  const rows = [...ups].map(([g, u]) => {
+    const left = Math.max(0, (u.end - Date.now()) / 1000), k = keyOf(g), pct = Math.min(100, (1 - left / u.total) * 100);
+    const what = u.build === 'clear' ? tr('ui.bp_clearing') : u.build ? tr('ui.bp_building') : tr('ui.bp_upgrading', { n: u.to });
+    const name = tr('buildings.' + k + '.name');
+    return `<div class="bprow"><span class="bpi">${ICON('hammer')}</span><div class="bpt"><b>${name}</b><small>${what}</small>
+      <div class="qbar"><i style="width:${pct}%"></i></div></div><span class="bpl">⏱ ${fmtT(left)}</span>
+      <button class="btn blue mini" data-bshow><span class="t3">${tr('ui.bp_show')}</span></button><button class="btn gold mini" data-bfin>${ICON('gem')}<span class="t3">${gemCost(left)}</span></button></div>`; });
+  const free = S.builders - ups.size;
+  for (let i = 0; i < free; i++) rows.push(`<div class="bprow free"><span class="bpi">${ICON('hammer')}</span><div class="bpt"><b>${tr('ui.bp_free')}</b><small>${tr('ui.bp_free_sub')}</small></div>
+    <button class="btn mini" data-bbuild><span class="t3">${tr('ui.build')}</span></button></div>`);
+  $('#bpbox').innerHTML = rows.join('') + `<p class="fr-note">${tr('ui.bp_more')}</p>`;
+  const list = [...ups];
+  $$('#bpbox [data-bshow]').forEach((b, i) => b.onclick = () => { closePanels(); focusOn(list[i][0]); });
+  $$('#bpbox [data-bfin]').forEach((b, i) => b.onclick = () => { const u = list[i][1], c = gemCost((u.end - Date.now()) / 1000); if (S.gem < c) { toast(tr('ui.not_enough_gems'), 'red'); return; } S.gem -= c; u.end = Date.now(); tick(); render(); renderBuildersPanel(); });
+  $$('#bpbox [data-bbuild]').forEach(b => b.onclick = () => { closePanels(); openPanel('build'); });
+}
+$('#builders').onclick = () => { play('click'); openPanel('builders'); renderBuildersPanel(); };
+setInterval(() => { if ($('#p-builders.on')) renderBuildersPanel(); }, 1000);
 $$('.bld').forEach(g => g.addEventListener('click', e => { if (!dragged && !place && !expanding) { e.stopPropagation(); openBuilding(g); $('#pipbox').classList.add('hide'); } }));
 
 /* ---------- research (Forge-of-Empires-style tree) ----------
@@ -2975,19 +3054,23 @@ function renderRBadge() {
 }
 const kText = () => `${S.knowledge} / ${kcap()}` + (S.knowledge < kcap() ? ` <small class="knext">+1 ${fmtT(Math.max(0, (S.kNext - Date.now()) / 1000))}</small>` : '');
 function renderResearch() {
-  const tree = eraTree(), CW = 140, RH = 112, NW = 128, NH = 98;
+  const tree = eraTree(); let CW = 140, RH = 112, NW = 128, NH = 98, fk = 1;
   $('#r-kn').innerHTML = kText();
   $('#r-era').innerHTML = tr('era.label', { n: S.era, name: tr('eras.' + S.era) }) + (tree.length ? ` · ${tr('research.progress', { a: mainDone(), b: mainCount() })}` : '');
   if (!tree.length) { $('#rtree').innerHTML = `<div class="empty">${tr('research.coming')}</div>`; $('#rdetail').innerHTML = ''; return; }
   if (!rsel || !tree.find(t => t.id === rsel)) rsel = (tree.find(rOpen) || tree[0]).id;
-  const W = Math.max(...tree.map(t => t.x)) * CW + NW + 20, H = Math.max(...tree.map(t => t.y)) * RH + NH + 20;
+  // phones in landscape: the whole tree is laid out to fill the box exactly, so nothing needs scrolling
+  const mxX = Math.max(...tree.map(t => t.x)), mxY = Math.max(...tree.map(t => t.y)), rt = $('#rtree');
+  if (innerHeight <= 520 && rt.clientWidth > 0) { const aw = rt.clientWidth - 10, ah = rt.clientHeight - 10;
+    NW = Math.min(128, aw / (mxX + 1) * 0.95); CW = mxX ? (aw - 20 - NW) / mxX : 0; NH = Math.min(98, ah / (mxY + 1) * 0.9); RH = mxY ? (ah - 20 - NH) / mxY : 0; fk = Math.max(0.7, Math.min(1, NW / 128, NH / 98)); }
+  const W = mxX * CW + NW + 20, H = mxY * RH + NH + 20;
   const cx = t => 10 + t.x * CW, cy = t => 10 + t.y * RH;
   let lines = '';
   for (const t of tree) for (const dId of t.deps) { const d = tree.find(x => x.id === dId); if (!d) continue;
     const x1 = cx(d) + NW, y1 = cy(d) + NH / 2, x2 = cx(t), y2 = cy(t) + NH / 2, mx = (x1 + x2) / 2;
     lines += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" class="${rDone(dId) ? 'on' : ''}"/>`; }
   const nodes = tree.map(t => { const p = S.rs[t.id] || 0, st = rDone(t.id) ? 'done' : rOpen(t) ? (p >= kpOf(t) ? 'ready' : 'open') : 'locked';
-    return `<button class="rnode ${st} ${t.side ? 'side' : ''} ${rsel === t.id ? 'sel' : ''}" data-rt="${t.id}" style="left:${cx(t)}px;top:${cy(t)}px;width:${NW}px;height:${NH}px">
+    return `<button class="rnode ${st} ${t.side ? 'side' : ''} ${rsel === t.id ? 'sel' : ''}" data-rt="${t.id}" style="left:${cx(t)}px;top:${cy(t)}px;width:${NW}px;height:${NH}px;font-size:${(14.5 * fk).toFixed(1)}px;--ri:${Math.round(Math.min(30, NH * 0.42))}px">
       <span class="ri">${ICON(t.icon)}</span><span class="rn2">${tr('research.t.' + t.id + '.name')}</span>
       ${st === 'done' ? '<span class="rok">✔</span>' : `<span class="rbar"><i style="width:${Math.min(1, p / kpOf(t)) * 100}%"></i><em>${Math.min(p, kpOf(t))}/${kpOf(t)}</em></span>`}
       ${t.side ? `<span class="rside t3">${tr('research.side')}</span>` : ''}</button>`; }).join('');
@@ -3006,6 +3089,7 @@ function renderResearch() {
   const add = n => { n = Math.min(n, S.knowledge, kpOf(t) - (S.rs[t.id] || 0)); if (n <= 0) return; S.knowledge -= n; S.rs[t.id] = (S.rs[t.id] || 0) + n; render(); renderResearch(); };
   const a1 = $('#r-add1'), aa = $('#r-addall'), fin = $('#r-finish');
   if (a1) a1.onclick = () => add(1); if (aa) aa.onclick = () => add(need);
+  if (innerHeight <= 520 && !renderResearch.again && $('#rtree').clientHeight !== renderResearch.h) { renderResearch.h = $('#rtree').clientHeight; renderResearch.again = 1; renderResearch(); renderResearch.again = 0; return; }
   if (fin) fin.onclick = () => {
     if (S.gold < t.gold) { toast(tr('ui.not_enough_gold'), 'red'); return; }
     if (S.sup < t.sup) { toast(tr('ui.not_enough_supplies'), 'red'); return; }
@@ -3599,13 +3683,14 @@ let shownVB = { ...vb }, camT = 0, camLast = 0;
 let baseBox = null;  // the world's on-screen size without any gesture transform, measured when the view is committed
 const box = () => baseBox || (baseBox = W.getBoundingClientRect());
 const fitOf = v => { const r = box(), s = Math.max(r.width / v.w, r.height / v.h); return { s, ox: (r.width - v.w * s) / 2, oy: (r.height - v.h * s) / 2 }; };
-const applyVB = () => { clearTimeout(camT); camLast = performance.now(); shownVB = { ...vb }; W.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); W.style.transform = ''; baseBox = null; };
+const applyVB = () => { clearTimeout(camT); camLast = performance.now(); shownVB = { ...vb }; W.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); W.style.transform = ''; baseBox = null;
+  if (!pts.size) document.body.classList.remove('cammove'); };
 function previewVB() {
   const a = fitOf(shownVB), b = fitOf(vb), k = b.s / a.s;
   const tx = b.ox - k * a.ox + (shownVB.x - vb.x) * b.s, ty = b.oy - k * a.oy + (shownVB.y - vb.y) * b.s;
-  W.style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
-  clearTimeout(camT); camT = setTimeout(applyVB, 160);
-  if (performance.now() - camLast > 600 || k > 1.6 || k < 0.62) applyVB();
+  W.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${k})`; document.body.classList.add('cammove');
+  clearTimeout(camT); camT = setTimeout(applyVB, pts.size ? 260 : 120);
+  if (k > 2.6 || k < 0.38) applyVB();
 }
 const scale = () => fitOf(vb).s;
 const pts = new Map(); let dragged = false, start = null, pinch = null;
@@ -3622,7 +3707,7 @@ W.addEventListener('pointermove', e => {
   if (Math.hypot(dx, dy) > 6) { dragged = true; W.classList.add('drag'); }
   if (dragged) { const s = scale(); vb.x = clampX(start.vb.x - dx / s); vb.y = clampY(start.vb.y - dy / s); previewVB(); }
 });
-const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; W.classList.remove('drag'); if (W.style.transform) applyVB(); setTimeout(() => dragged = false, 0); };
+const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; W.classList.remove('drag'); if (W.style.transform) applyVB(); else if (!pts.size) document.body.classList.remove('cammove'); setTimeout(() => dragged = false, 0); };
 W.addEventListener('pointerup', end); W.addEventListener('pointercancel', end);
 W.addEventListener('wheel', e => { e.preventDefault(); zoomTo({ ...vb }, e.deltaY > 0 ? 1.1 : 0.9, true); }, { passive: false });
 function zoomTo(from, f, preview) {
@@ -3692,10 +3777,10 @@ function dragonTick() {
       dragonBusy = false; }, 1400); }, 3200);
 }
 setInterval(dragonTick, FAST ? 4000 : 30000);
-/* Age III reward: the Rune Courier Drone flies to ready Runecoin and Starsteel bubbles and collects them for you. */
+/* Age III reward: the Courier Raven flies to ready Runecoin and Starsteel bubbles and collects them for you. */
 let droneBusy = false, droneN = 0;
 function droneTick() {
-  if (!rDone('s12_drones') && droneN++ % 2) return;   // without Drone Swarm the drone works every other tick
+  if (!rDone('s12_drones') && droneN++ % 2) return;   // without Wisp Swarm the raven works every other tick
   if (ageOf(S.era) < 3 || !document.body.classList.contains('loaded') || droneBusy) { const d0 = $('#drone'); if (d0 && ageOf(S.era) < 3) d0.remove(); return; }
   let d = $('#drone');
   if (!d) { d = document.createElementNS(NS, 'g'); d.id = 'drone';
@@ -4596,7 +4681,7 @@ async function renderFriends() {
     <b>${m.k === 'decor' ? tr('buildings.' + m.id + '.name') : tr('friends.ms_builder')}</b>${m.k === 'decor' ? tr('friends.only_invite') : tr('friends.ms_builder_sub')}</div>`).join('');
   const head = `<div class="fr-hero"><h3>${tr('friends.hero')}</h3><p>${tr('friends.hero_sub')}</p><div class="fr-rw">${rw}</div></div>`;
   if (!onServer()) {
-    box.innerHTML = head + `<div class="fr-in">${tr(MODE === 'server' ? 'friends.need_account' : 'friends.offline')}</div><div class="fr-ms">${ms}</div>`;
+    box.innerHTML = `<div class="frc"><div class="frl">` + head + `<div class="fr-in">${tr(MODE === 'server' ? 'friends.need_account' : 'friends.offline')}</div></div><div class="frr"><div class="fr-ms">${ms}</div></div></div>`;
     fitFr(); return;
   }
   if (!INV) box.innerHTML = head + `<div class="fr-note">…</div>`;
@@ -4608,12 +4693,12 @@ async function renderFriends() {
       <div class="gt">${f.name || '?'}<small>${f.kingdom || ''}</small></div><span class="st ${f.done ? 'ok' : ''}">${f.rewarded ? '✔ ' + tr('friends.st_rewarded') : f.done ? '✔ ' + tr('friends.st_done') : '⏳ ' + tr('friends.st_joined')}</span></div>`).join('')
     : `<div class="empty">${tr('friends.none')}</div>`;
   const by = INV.invitedBy ? `<div class="fr-in">${tr(INV.invitedBy.qualified ? 'friends.by_done' : 'friends.by_wait', { name: INV.invitedBy.name || INV.invitedBy.kingdom })}</div>` : '';
-  box.innerHTML = head + by + `<div class="fr-link"><input readonly value="${link}" id="frlink"><button class="btn" id="frcopy"><span class="t3">${tr('friends.copy')}</span></button>${navigator.share ? `<button class="btn blue" id="frshare"><span class="t3">${tr('friends.share')}</span></button>` : ''}</div>
+  box.innerHTML = `<div class="frc"><div class="frl">` + head + by + `<div class="fr-link"><input readonly value="${link}" id="frlink"><button class="btn" id="frcopy"><span class="t3">${tr('friends.copy')}</span></button>${navigator.share ? `<button class="btn blue" id="frshare"><span class="t3">${tr('friends.share')}</span></button>` : ''}</div>
+    ${INV.canEnter ? `<div class="fr-code"><input id="frcode" maxlength="6" placeholder="${tr('friends.code_ph')}"><button class="btn" id="frgo"><span class="t3">${tr('friends.code_go')}</span></button></div>` : ''}
+    <p class="fr-note">${tr('friends.rules', { max: INV.max })}</p></div><div class="frr">
     <div class="fr-ms">${ms}</div>
     <div class="fr-note">${tr('friends.count', { n: t2, max: INV.max })}</div>
-    <div class="fr-h">${tr('friends.yours')}</div><div class="fr-list">${list}</div>
-    ${INV.canEnter ? `<div class="fr-code"><input id="frcode" maxlength="6" placeholder="${tr('friends.code_ph')}"><button class="btn" id="frgo"><span class="t3">${tr('friends.code_go')}</span></button></div>` : ''}
-    <p class="fr-note">${tr('friends.rules', { max: INV.max })}</p>`;
+    <div class="fr-h">${tr('friends.yours')}</div><div class="fr-list">${list}</div></div></div>`;
   $$('#frbox .fr-ms > div').forEach((d, i) => d.classList.toggle('got', t2 >= INV_MS[i].n));
   fitFr();
   $('#frcopy').onclick = async () => { try { await navigator.clipboard.writeText(link); } catch (e) { $('#frlink').select(); document.execCommand('copy'); } toast(tr('friends.copied'), 'gold'); };

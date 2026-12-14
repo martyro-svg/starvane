@@ -626,7 +626,7 @@ CATALOG.update({"trading_stall": (trading_stall, 2, 2, 90)})
 
 # ---------- Era 1 research buildings ----------
 def nova_apiary(gx=0, gy=0):
-    """Nova Apiary: rune-lit hive towers on a flower meadow. Makes Nova Honey."""
+    """Meadow Apiary: rune-lit hive towers on a flower meadow. Makes Meadow Honey."""
     s = poly([P(gx + 0.08, gy + 0.08), P(gx + 1.92, gy + 0.08), P(gx + 1.92, gy + 1.92), P(gx + 0.08, gy + 1.92)], shade(C["grass"], -0.05), OUT, 1.4)
     rnd = random.Random(171)
     for _ in range(22):
@@ -652,7 +652,7 @@ def nova_apiary(gx=0, gy=0):
 
 
 def volt_sheep_pen(gx=0, gy=0):
-    """Volt Sheep Pen: fluffy sheep with crackling static wool behind a rune-post fence. Makes Static Wool."""
+    """Fjord Sheep Pen: fluffy fjord sheep behind a rune-post fence. Makes Fjord Wool."""
     s = poly([P(gx + 0.06, gy + 0.06), P(gx + 1.94, gy + 0.06), P(gx + 1.94, gy + 1.94), P(gx + 0.06, gy + 1.94)], shade(C["grass"], 0.04), OUT, 1.4)
     # small shelter at the back
     s += wall_box(gx + 0.2, gy + 0.2, 0.7, 0.55, 16, "wood", C["dtimber"], top=False, seed=181)
@@ -686,7 +686,7 @@ def volt_sheep_pen(gx=0, gy=0):
 
 
 def thread_loom(gx=0, gy=0):
-    """Glowthread Loom: an open-front weaving hall with a big loom of glowing threads. Spins Static Wool into Glowthread."""
+    """Rune Loom: an open-front weaving hall with a big loom of glowing threads. Spins Static Wool into Wool Yarn (glowthread."""
     s = ground_shadow(gx + 0.1, gy + 0.15, 1.8, 1.7)
     bx, by, bw, bd, bh = gx + 0.25, gy + 0.25, 1.4, 1.3, 26
     s += wall_box(bx, by, bw, bd, bh, "wood", "#7A5236", top=False, seed=191)
@@ -886,7 +886,7 @@ CATALOG.update({"ore_drill": (ore_drill, 2, 2, 85), "aether_smelter": (aether_sm
 
 # ---------- Era 4 (Rune Market) research buildings: dairy and preserving ----------
 def skyox_pasture(gx=0, gy=0):
-    """Skyox Pasture: two shaggy sky-oxen with glowing rune horns behind a stone wall. Gives Volt Milk."""
+    """Skyox Pasture: two shaggy sky-oxen with glowing rune horns behind a stone wall. Gives Fjord Milk."""
     s = poly([P(gx + 0.06, gy + 0.06), P(gx + 1.94, gy + 0.06), P(gx + 1.94, gy + 1.94), P(gx + 0.06, gy + 1.94)], shade(C["grass"], 0.08), OUT, 1.4)
     rnd = random.Random(401)
     for _ in range(16):
