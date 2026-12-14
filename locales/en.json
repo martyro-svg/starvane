@@ -61,7 +61,16 @@
     "prod_boost": "+20% output",
     "not_enough_gems": "Not enough Stargems!",
     "not_enough_supplies": "Not enough Starsteel!",
-    "buy": "Buy"
+    "buy": "Buy",
+    "full": "FULL",
+    "station_speed": "Crafts {n}% faster · next level {m}%",
+    "manage": "Move · Upgrade",
+    "effects": "Effects",
+    "fx_full": "Full",
+    "fx_low": "Light",
+    "music": "Music",
+    "on": "ON",
+    "off": "OFF"
   },
   "time": {
     "seconds": "{count} s",
@@ -168,6 +177,494 @@
     "pylon": {
       "name": "Aether Pylon",
       "desc": "A floating crystal that powers the rune circuits."
+    },
+    "pine": {
+      "name": "Pine Tree",
+      "desc": "A tall pine for a cosy Nordic look."
+    },
+    "oak": {
+      "name": "Oak Tree",
+      "desc": "A shady oak. Clansfolk love a picnic."
+    },
+    "trading_stall": {
+      "name": "Trading Stall",
+      "desc": "Sell your goods to neighbours at your own price, or buy what you need."
+    },
+    "rock": {
+      "name": "Boulder",
+      "desc": "A big rock that fell from the sky."
+    },
+    "bush": {
+      "name": "Bush",
+      "desc": "A wild bush."
+    },
+    "apiary": {
+      "name": "Nova Apiary",
+      "desc": "Rune-lit hives where star bees make Nova Honey."
+    },
+    "sheep_pen": {
+      "name": "Volt Sheep Pen",
+      "desc": "Fluffy sheep whose wool crackles with static. Makes Static Wool."
+    },
+    "loom": {
+      "name": "Glowthread Loom",
+      "desc": "Spins Static Wool into shimmering Glowthread."
+    },
+    "glowcap_grove": {
+      "name": "Glowcap Grove",
+      "desc": "Giant glowing mushrooms on a mossy patch. Grows Glowcaps."
+    },
+    "rootbrew_still": {
+      "name": "Rootbrew Still",
+      "desc": "A turf-roofed brewhouse with a copper still. Brews Rootbrew and packs Festival Chests."
+    },
+    "weavers_hall": {
+      "name": "Weaver's Hall",
+      "desc": "Weaves Glowthread into Aether Cloth and tailors Rune Cloaks."
+    },
+    "ore_drill": {
+      "name": "Starore Drill",
+      "desc": "A rune-powered drill rig on a rocky outcrop. Digs Starore."
+    },
+    "aether_smelter": {
+      "name": "Aether Smelter",
+      "desc": "A stone bloomery with a glowing molten channel. Smelts Rune Ingots and Aether Lanterns."
+    },
+    "runesmith": {
+      "name": "Runesmith",
+      "desc": "An open smithy with a cyan rune-fire. Forges Rune Tools, Skyforged Blades and Armory Crates."
+    },
+    "skyox_pasture": {
+      "name": "Skyox Pasture",
+      "desc": "Shaggy sky-oxen with glowing rune horns. Gives Volt Milk."
+    },
+    "creamery": {
+      "name": "Rune Creamery",
+      "desc": "A whitewashed dairy. Churns Rune Butter and ages Star Cheese."
+    },
+    "smokehouse": {
+      "name": "Rune Smokehouse",
+      "desc": "Smokes and preserves goods for the market: preserves, smoked cheese and Market Hampers."
+    },
+    "skywood_lumberyard": {
+      "name": "Skywood Lumberyard",
+      "desc": "Sky trees, a log pile and a rune saw. Cuts Skytimber."
+    },
+    "shieldwright": {
+      "name": "Shieldwright",
+      "desc": "A timber workshop hung with painted shields. Makes Rune Planks and Rune Shields."
+    },
+    "skyship_dock": {
+      "name": "Skyship Dock",
+      "desc": "A pier with a hovering longship. Rigs skyships and ships Longship Export Cargo."
+    },
+    "crystal_mine": {
+      "name": "Aether Crystal Mine",
+      "desc": "A crystal-studded hillside mine. Digs Aether Shards."
+    },
+    "jewelers_hall": {
+      "name": "Jeweler's Hall",
+      "desc": "Cuts rings, circlets and the Jarl's Regalia under a floating gem."
+    },
+    "royal_meadhall": {
+      "name": "Royal Meadhall",
+      "desc": "Brews Starmead and Royal Starmead."
+    },
+    "ember_pit": {
+      "name": "Emberstone Pit",
+      "desc": "A glowing pit with an iron winch. Digs Emberstone."
+    },
+    "guild_foundry": {
+      "name": "Guild Foundry",
+      "desc": "Three smokestacks and a roaring furnace. Casts Gears and Steam Cores."
+    },
+    "clockwright": {
+      "name": "Clockwright",
+      "desc": "A clock tower workshop. Builds Rune Clockwork and Guild Automatons."
+    },
+    "cloud_harvester": {
+      "name": "Cloud Harvester",
+      "desc": "A tower that catches clouds and spins Cloud Silk."
+    },
+    "sailmakers_loft": {
+      "name": "Sailmaker's Loft",
+      "desc": "Sews Sky Sails and Storm Canvas."
+    },
+    "skyship_yard": {
+      "name": "Skyship Yard",
+      "desc": "A scaffold with a skyship taking shape. Builds Aether Engines and Rune Skyships."
+    },
+    "starbloom_garden": {
+      "name": "Starbloom Garden",
+      "desc": "Star-shaped flowers around a moonstone pool. Grows Starbloom."
+    },
+    "alchemist_tower": {
+      "name": "Alchemist's Tower",
+      "desc": "Brews Seer's Elixir and Aether Ink."
+    },
+    "scriptorium": {
+      "name": "Scriptorium",
+      "desc": "Writes Rune Scrolls, Star Atlases and the Codex of the Stars."
+    },
+    "marble_quarry": {
+      "name": "Skymarble Quarry",
+      "desc": "White marble cliffs and a rune crane. Cuts Skymarble."
+    },
+    "royal_mason": {
+      "name": "Royal Stonemason",
+      "desc": "Carves Marble Blocks and Jarl Statues."
+    },
+    "court_workshop": {
+      "name": "Court Workshop",
+      "desc": "A golden-domed workshop. Makes Crown Jewels and the Starsteel Throne."
+    },
+    "aether_well": {
+      "name": "Aether Wellspring",
+      "desc": "A glowing aether pool with a rune pump. Pumps Liquid Aether."
+    },
+    "aether_refinery": {
+      "name": "Aether Refinery",
+      "desc": "Glass tanks of bubbling aether. Makes Aether Cells and the Elixir of Vigor."
+    },
+    "transmuter": {
+      "name": "Transmuter",
+      "desc": "A rune circle that turns metals into Rune Alloy and builds the Philosopher's Engine."
+    },
+    "quicksilver_spring": {
+      "name": "Quicksilver Spring",
+      "desc": "A mirror-bright pool with a chrome pump. Taps Quicksilver."
+    },
+    "runecircuit_lab": {
+      "name": "Runecircuit Lab",
+      "desc": "Glowing circuit runes on a glass roof. Etches Rune Circuits and Servo Cores."
+    },
+    "golem_foundry": {
+      "name": "Golem Foundry",
+      "desc": "A great hall with a rune golem standing guard. Builds Drone Kits and Rune Golems."
+    },
+    "storm_catcher": {
+      "name": "Storm Catcher",
+      "desc": "A lightning-rod tower under its own storm cloud. Traps Storm Charge."
+    },
+    "capacitor_hall": {
+      "name": "Capacitor Hall",
+      "desc": "Giant sparking glass jars. Charges Thunder Cells and Storm Lanterns."
+    },
+    "thunder_forge": {
+      "name": "Thunder Forge",
+      "desc": "Lightning strikes the anvil here. Forges Stormsteel and Storm Engines."
+    },
+    "prism_dunes": {
+      "name": "Prism Dunes",
+      "desc": "Rainbow sand around singing prism crystals. Gathers Prism Sand."
+    },
+    "rune_glassworks": {
+      "name": "Rune Glassworks",
+      "desc": "A glass furnace and racks of coloured panes. Makes Rune Glass and Stained Windows."
+    },
+    "orrery_workshop": {
+      "name": "Orrery Workshop",
+      "desc": "A domed workshop with planets circling outside. Grinds Star Lenses and builds the Grand Orrery."
+    },
+    "golden_hives": {
+      "name": "Golden Hives",
+      "desc": "Glass hive towers full of golden bees. Make Golden Honey."
+    },
+    "golden_meadery": {
+      "name": "Golden Meadery",
+      "desc": "Golden barrels and a copper-and-gold still. Brews Golden and Sunfire Mead."
+    },
+    "rune_mint": {
+      "name": "Rune Mint",
+      "desc": "A coin press and towers of gold. Makes Gilded Relics and the Feast of Ages."
+    },
+    "flower_bed": {
+      "name": "Skybloom Bed",
+      "desc": "Bright skyblooms in a stone ring. +1 Charm."
+    },
+    "rune_lantern": {
+      "name": "Rune Lantern",
+      "desc": "An iron lamppost with a rune crystal that glows at night. +1 Charm."
+    },
+    "viking_statue": {
+      "name": "Hero Statue",
+      "desc": "A stone clan hero leaning on a rune axe. +3 Charm."
+    },
+    "rune_fountain": {
+      "name": "Rune Fountain",
+      "desc": "Aether water splashing round a floating crystal. +5 Charm."
+    },
+    "dragon_prow": {
+      "name": "Dragon Prow",
+      "desc": "The carved dragon head of an old longship. +4 Charm."
+    },
+    "gold_obelisk": {
+      "name": "Gold Obelisk",
+      "desc": "White marble with gold bands and a sapphire tip. +4 Charm."
+    },
+    "topiary": {
+      "name": "Royal Topiary",
+      "desc": "Clipped hedge spheres in a marble planter. +3 Charm."
+    },
+    "royal_fountain": {
+      "name": "Royal Fountain",
+      "desc": "Marble basins and a golden crown. +8 Charm."
+    },
+    "crystal_tree": {
+      "name": "Crystal Tree",
+      "desc": "A starsteel tree with glowing crystal leaves. +6 Charm."
+    },
+    "star_fountain": {
+      "name": "Star Fountain",
+      "desc": "A hovering star above a ring of rune light. +12 Charm."
+    },
+    "yule_tree": {
+      "name": "Yule Tree",
+      "desc": "A snowy pine with rune lights and a golden star. Event decoration. +6 Charm."
+    },
+    "rune_arch": {
+      "name": "Rune Arch",
+      "desc": "Standing stones with a glowing rune between them. Event decoration. +6 Charm."
+    },
+    "regatta_trophy": {
+      "name": "Regatta Trophy",
+      "desc": "The golden cup of the Sky Regatta. Event decoration. +6 Charm."
+    },
+    "anvil_monument": {
+      "name": "Anvil Monument",
+      "desc": "A giant rune anvil with glowing embers. Event decoration. +6 Charm."
+    },
+    "pearl_nets": {
+      "name": "Pearl Nets",
+      "desc": "Nets strung over a cloud pool catch glowing Cloud Pearls."
+    },
+    "raider_hangar": {
+      "name": "Raider Hangar",
+      "desc": "A big hangar for raid gliders. Makes Pearl Charms and Raid Gliders."
+    },
+    "corsair_arsenal": {
+      "name": "Corsair Arsenal",
+      "desc": "Harpoons and gear for sky raids. Makes Sky Harpoons and the Corsair Flagship."
+    },
+    "obsidian_quarry": {
+      "name": "Obsidian Quarry",
+      "desc": "Black glass cliffs and a gold crane. Cuts Obsidian."
+    },
+    "citadel_works": {
+      "name": "Citadel Works",
+      "desc": "A mason's yard with a treadwheel crane. Makes Obsidian Blocks and Battle Standards."
+    },
+    "dragonglass_lapidary": {
+      "name": "Dragonglass Lapidary",
+      "desc": "A gold grinding wheel polishes purple glass. Makes Dragonglass and the Obsidian Throne."
+    },
+    "wyvern_aerie": {
+      "name": "Wyvern Aerie",
+      "desc": "A tall rock perch where a wyvern rests and sheds Wyvern Scales."
+    },
+    "saddlery": {
+      "name": "Saddlery",
+      "desc": "Leather and rune stitching. Makes Wyvern Saddles and Rider Armour."
+    },
+    "rider_barracks": {
+      "name": "Rider Barracks",
+      "desc": "Home of the wyvern riders. Makes Scale Mail and the Wyvern Armada."
+    },
+    "dragon_nest": {
+      "name": "Dragon Nest",
+      "desc": "A huge nest of glowing embers and eggs. Gives off Dragonfire."
+    },
+    "dragon_hatchery": {
+      "name": "Dragon Hatchery",
+      "desc": "A warm glass dome over eggs in braziers. Makes Dragon Eggs and Egg Lanterns."
+    },
+    "dragonforge": {
+      "name": "Dragonforge",
+      "desc": "A furnace shaped like a dragon's head. Makes Dragonsteel and the Dragon Crown."
+    },
+    "crystal_garden": {
+      "name": "Crystal Garden",
+      "desc": "Star Crystals grow here like flowers."
+    },
+    "crystal_resonator": {
+      "name": "Crystal Resonator",
+      "desc": "Gold tuning forks ring a floating crystal. Makes Resonance Cores and Prism Hearts."
+    },
+    "crystal_sanctum": {
+      "name": "Crystal Sanctum",
+      "desc": "A temple of dragonglass. Makes Crystal Chimes and the Heart of the Sky."
+    },
+    "cl_healer_1_farm": {
+      "name": "Herb Garden",
+      "desc": "A Healer building. Produces Moonherb."
+    },
+    "cl_healer_1_lab": {
+      "name": "Apothecary",
+      "desc": "A Healer workshop. Makes Herb Salve, Rune Bandage, Healing Tea, Vigor Tonic and Field Medkit."
+    },
+    "cl_healer_2_farm": {
+      "name": "Moss Grotto",
+      "desc": "A Healer building. Produces Glowmoss."
+    },
+    "cl_healer_2_lab": {
+      "name": "Infirmary",
+      "desc": "A Healer workshop. Makes Moss Poultice, Starlight Draught, Skysickness Cure, Seer's Balm and Royal Remedy."
+    },
+    "cl_healer_3_farm": {
+      "name": "Dew Condenser",
+      "desc": "A Healer building. Produces Aether Dew."
+    },
+    "cl_healer_3_lab": {
+      "name": "Alchemical Clinic",
+      "desc": "A Healer workshop. Makes Aether Serum, Rune-Weave Salve, Storm Antidote, Prism Eye Drops and Golden Elixir."
+    },
+    "cl_healer_4_farm": {
+      "name": "Phoenix Greenhouse",
+      "desc": "A Healer building. Produces Phoenix Bloom."
+    },
+    "cl_healer_4_lab": {
+      "name": "Dragon Sanatorium",
+      "desc": "A Healer workshop. Makes Cloud Vapor, Obsidian Tincture, Scale Ointment, Dragonblood Potion and Elixir of Ages."
+    },
+    "cl_forge_1_farm": {
+      "name": "Deep Mine",
+      "desc": "A Forgemaster building. Produces Deep Ore."
+    },
+    "cl_forge_1_lab": {
+      "name": "Clan Smithy",
+      "desc": "A Forgemaster workshop. Makes Iron Nails, Plough Blade, Chain Links, Clan Helm and Smith's Kit."
+    },
+    "cl_forge_2_farm": {
+      "name": "Star Iron Pit",
+      "desc": "A Forgemaster building. Produces Star Iron."
+    },
+    "cl_forge_2_lab": {
+      "name": "Guild Forge",
+      "desc": "A Forgemaster workshop. Makes Star Rivets, Gilded Lock, Royal Blade, Guard Armour and Master Anvil."
+    },
+    "cl_forge_3_farm": {
+      "name": "Volt Drill",
+      "desc": "A Forgemaster building. Produces Volt Ore."
+    },
+    "cl_forge_3_lab": {
+      "name": "Machine Works",
+      "desc": "A Forgemaster workshop. Makes Coil Spring, Rune Gearbox, Volt Hammer, Steam Piston and Iron Sentinel."
+    },
+    "cl_forge_4_farm": {
+      "name": "Magma Vent",
+      "desc": "A Forgemaster building. Produces Magma Ore."
+    },
+    "cl_forge_4_lab": {
+      "name": "Wyrm Foundry",
+      "desc": "A Forgemaster workshop. Makes Lava Ingot, Ember Chain, Dragon Anvil, Wyrm Plate and Titan Engine."
+    },
+    "cl_trader_1_farm": {
+      "name": "Spice Field",
+      "desc": "A Skytrader building. Produces Sky Spice."
+    },
+    "cl_trader_1_lab": {
+      "name": "Trading Post",
+      "desc": "A Skytrader workshop. Makes Spice Pouch, Dyed Cloth, Spiced Honey, Merchant Scale and Trade Chest."
+    },
+    "cl_trader_2_farm": {
+      "name": "Silk Grove",
+      "desc": "A Skytrader building. Produces Moonsilk Thread."
+    },
+    "cl_trader_2_lab": {
+      "name": "Grand Bazaar",
+      "desc": "A Skytrader workshop. Makes Silk Scarf, Star Perfume, Silver Goblet, Noble Carpet and Treasure Caravan."
+    },
+    "cl_trader_3_farm": {
+      "name": "Crystal Exchange",
+      "desc": "A Skytrader building. Produces Trade Crystal."
+    },
+    "cl_trader_3_lab": {
+      "name": "Sky Market Hall",
+      "desc": "A Skytrader workshop. Makes Credit Rune, Aether Lamp, Clockwork Bird, Storm Silk and Merchant Airship."
+    },
+    "cl_trader_4_farm": {
+      "name": "Amber Grove",
+      "desc": "A Skytrader building. Produces Dragon Amber."
+    },
+    "cl_trader_4_lab": {
+      "name": "Dragon Exchange",
+      "desc": "A Skytrader workshop. Makes Amber Beads, Cloud Tapestry, Dragon Idol, Crystal Compass and Golden Fleet."
+    },
+    "cl_seer_1_farm": {
+      "name": "Ink Pool",
+      "desc": "A Runeseer building. Produces Starlight Ink."
+    },
+    "cl_seer_1_lab": {
+      "name": "Rune Scriptorium",
+      "desc": "A Runeseer workshop. Makes Rune Tablet, Luck Charm, Fate Scroll, Seer's Candle and Book of Runes."
+    },
+    "cl_seer_2_farm": {
+      "name": "Moonstone Shrine",
+      "desc": "A Runeseer building. Produces Moonstone."
+    },
+    "cl_seer_2_lab": {
+      "name": "Observatory",
+      "desc": "A Runeseer workshop. Makes Star Chart, Dream Catcher, Moon Mirror, Oracle Cards and Celestial Globe."
+    },
+    "cl_seer_3_farm": {
+      "name": "Glyph Engine",
+      "desc": "A Runeseer building. Produces Aether Glyph."
+    },
+    "cl_seer_3_lab": {
+      "name": "Rune Archive",
+      "desc": "A Runeseer workshop. Makes Memory Crystal, Storm Sigil, Prophecy Codex, Seer's Prism and Astral Engine."
+    },
+    "cl_seer_4_farm": {
+      "name": "Rune Monolith",
+      "desc": "A Runeseer building. Produces Dragon Rune."
+    },
+    "cl_seer_4_lab": {
+      "name": "Dragon Oracle",
+      "desc": "A Runeseer workshop. Makes Ember Scroll, Wyrm Charm, Dragon Eye, Crown of Stars Chart and Book of Ages."
+    },
+    "cl_beast_1_farm": {
+      "name": "Feed Meadow",
+      "desc": "A Beastmaster building. Produces Sky Feed."
+    },
+    "cl_beast_1_lab": {
+      "name": "Beast Stable",
+      "desc": "A Beastmaster workshop. Makes Polished Horn, Griffin Feather, Leather Harness, Beast Treats and Trained Sky-Ox."
+    },
+    "cl_beast_2_farm": {
+      "name": "Griffin Roost",
+      "desc": "A Beastmaster building. Produces Griffin Down."
+    },
+    "cl_beast_2_lab": {
+      "name": "Royal Menagerie",
+      "desc": "A Beastmaster workshop. Makes Down Pillow, Griffin Egg, Royal Saddle, Falcon Hood and Griffin Mount."
+    },
+    "cl_beast_3_farm": {
+      "name": "Storm Ranch",
+      "desc": "A Beastmaster building. Produces Storm Wool."
+    },
+    "cl_beast_3_lab": {
+      "name": "Beast Lab",
+      "desc": "A Beastmaster workshop. Makes Static Yarn, Volt Collar, Thunderhound Pup, Aether Feed and Storm Steed."
+    },
+    "cl_beast_4_farm": {
+      "name": "Wyrm Pasture",
+      "desc": "A Beastmaster building. Produces Wyrm Milk."
+    },
+    "cl_beast_4_lab": {
+      "name": "Dragon Kennel",
+      "desc": "A Beastmaster workshop. Makes Hatchling Formula, Wyvern Whistle, Dragon Harness, Ember Egg and Elder Dragon Bond."
+    },
+    "raven_stone": {
+      "name": "Raven Stone",
+      "desc": "Odin's two ravens on a friendship runestone. Only from inviting friends. +12 Charm."
+    },
+    "golden_longship": {
+      "name": "Golden Longship",
+      "desc": "A gilded longship on timber trestles. Only from inviting 5 friends. +25 Charm."
+    },
+    "bifrost_arch": {
+      "name": "Bifröst Arch",
+      "desc": "The rainbow bridge between two rune pillars. Only from inviting 10 friends. +40 Charm."
     }
   },
   "eras": {
@@ -187,8 +684,8 @@
     "14": "Age of Wonders",
     "15": "Golden Mead Age",
     "16": "Cloud Raiders",
-    "17": "Starsteel Citadels",
-    "18": "Thunder Lords",
+    "17": "Obsidian Citadels",
+    "18": "Wyvern Riders",
     "19": "Dragon Roost",
     "20": "Crystal Age",
     "21": "Bifrost Gate",
@@ -222,7 +719,14 @@
     "best_value": "Best value",
     "once_only": "Only once!",
     "payments_soon": "Payments are not connected yet.",
-    "vault_parts": "Vault parts"
+    "vault_parts": "Vault parts",
+    "need_account": "Sign in with an account (not as a guest) to buy Stargems, so they are never lost.",
+    "cancelled": "Payment cancelled. Nothing was charged.",
+    "thanks": "Thank you! +{n} Stargems",
+    "legal": "Payments by Stripe. Prices include VAT. Stargems are added right after payment.",
+    "confirm_title": "Buy Stargems",
+    "waiver": "I want my Stargems delivered right away. I know that this ends my 14-day right of withdrawal.",
+    "pay": "Pay {p}"
   },
   "tutorial": {
     "intro": "Hail, Jarl! Our little isle needs a leader. Shall we begin?",
@@ -230,7 +734,17 @@
     "build_hint": "Open Build and place a Turf Hut.",
     "pip_hello": "Kraa! I'm Pip, the clan raven. I'll help you out!",
     "tip_buildings": "Great! Now tap a building to see what it does.",
-    "tip_drag": "Drag to look around, scroll or pinch to zoom."
+    "tip_drag": "Drag to look around, scroll or pinch to zoom.",
+    "t_collect": "Welcome, chief! Tap the glowing bubbles to collect.",
+    "t_build": "Let's build! Tap the hammer and pick a building.",
+    "t_place": "Drag it where you like, then tap ✔ to place it.",
+    "t_upgrade": "Tap a home and upgrade it. Better homes earn more Runecoin!",
+    "t_bake": "Tap the Bakery and start baking something.",
+    "t_research": "Open Research and spend Knowledge on a topic.",
+    "t_quests": "Last one! Open Quests to see your goals.",
+    "t_done": "You're a natural! Here are 10 Stargems to get you started.",
+    "t_reward": "Tutorial done: +10 Stargems",
+    "skip": "Skip"
   },
   "expansion": {
     "title": "Expand",
@@ -261,7 +775,7 @@
     "chat": "Chat"
   },
   "market": {
-    "title": "Market",
+    "title": "Trading Stall",
     "post_offer": "Post offer",
     "give": "You give",
     "want": "You want",
@@ -269,7 +783,33 @@
     "fee": "Fee: {percent}%",
     "no_fee": "No fee (ally)",
     "limit": "{count} of {max} trades today",
-    "kesh": "Trade with Old Kesh"
+    "kesh": "Trade with Old Kesh",
+    "tab_stall": "My stall",
+    "tab_herald": "Sky Herald",
+    "sell_goods": "Sell goods",
+    "sold_to": "Sold to {name}!",
+    "waiting": "Waiting for a buyer…",
+    "more_slot": "Extra slot",
+    "slot_unlocked": "New stall slot!",
+    "storage_full": "Not enough storage space!",
+    "herald_sub": "Offers from your neighbours",
+    "herald_empty": "No offers right now.",
+    "stall_of": "{name}'s stall",
+    "you_bought": "You bought {n}× {item}!",
+    "bought_yours": "{name} bought your {n}× {item}!",
+    "back": "Back",
+    "nothing": "Nothing to sell. Collect goods from your farms first.",
+    "quantity": "Quantity",
+    "price": "Price",
+    "merchant_pays": "Merchant pays {n}",
+    "max": "Max {n}",
+    "speed_fast": "⚡ Sells fast",
+    "speed_normal": "🙂 Sells normally",
+    "speed_slow": "🐢 Sells slowly",
+    "instant": "Sell now",
+    "put_on_sale": "Put on sale",
+    "listed": "Your goods are on sale!",
+    "merchant_bought": "The Merchant bought {n}× {item} for {g}"
   },
   "tavern": {
     "title": "Mead Hall",
@@ -284,21 +824,82 @@
     "mentor": "Mentor",
     "mentee": "Apprentice",
     "twin_isles": "Twin Isles",
-    "invite": "Invite friends"
+    "invite": "Invite friends",
+    "btn": "Friends",
+    "title": "Invite Friends",
+    "hero": "Bring a friend, get rare treasure!",
+    "hero_sub": "When a friend joins with your link and finishes the tutorial, you BOTH get:",
+    "relic_short": "{name} piece",
+    "relic_piece": "Relic piece: {name}",
+    "relic_full": "relic already complete",
+    "ms_n": "{n} friend",
+    "ms_builder": "Extra builder",
+    "ms_builder_sub": "one more builder, forever",
+    "only_invite": "only from invites",
+    "copy": "Copy link",
+    "share": "Share",
+    "copied": "Invite link copied!",
+    "share_text": "Come build a sky kingdom with me in Starvane! Join with my link and we both get rare treasure.",
+    "count": "Friends rewarded: {n} / {max}",
+    "yours": "Your friends",
+    "none": "No friends yet. Send your link to someone you like to play with!",
+    "st_joined": "playing the tutorial",
+    "st_done": "finished!",
+    "st_rewarded": "rewarded",
+    "code_ph": "Invite code",
+    "code_go": "Use code",
+    "err_bad_code": "That invite code doesn't work.",
+    "rules": "Rewards arrive when your friend finishes the tutorial. You are rewarded for up to {max} friends. Codes work for new accounts (first 14 days).",
+    "need_account": "Create an account (Google, Facebook or email) to get your own invite link. Guest islands can't invite friends.",
+    "offline": "Invites need an internet connection. Try again in a moment.",
+    "joined_from": "You joined from {name}'s invite!",
+    "pip_joined": "{name} invited you! Finish the tutorial and you both get rare treasure.",
+    "by_wait": "You were invited by {name}. Finish the tutorial and you both get the rewards!",
+    "by_done": "You were invited by {name}. You both got your rewards!",
+    "got_friend": "Friend bonus!",
+    "got_inviter": "Your friends joined! ({n})",
+    "ms_ns": "{n} friends"
   },
   "events": {
-    "daily_quests": "Daily quests",
-    "weekly_challenge": "Weekly challenge",
-    "login_reward": "Daily reward",
-    "welcome_back": "Welcome back, Jarl!",
-    "harvest": "Harvest Festival",
-    "ends_in": "{time} left"
+    "how": "How to earn",
+    "shop": "Event shop",
+    "exclusive": "Event only",
+    "decor_got": "{name} is waiting in your Build menu (Decor)!",
+    "earn": {
+      "deliver": "Deliver an order",
+      "research": "Finish research",
+      "upgrade": "Upgrade",
+      "clear": "Clear a tree or rock",
+      "bake": "Start crafting",
+      "daily": "Finish daily requests",
+      "collect": "Collect"
+    },
+    "yule": {
+      "name": "Yule Festival",
+      "desc": "Snow, lights and feasting! Earn Yule Stars to win the Yule Tree.",
+      "tok": "Yule Stars"
+    },
+    "runehunt": {
+      "name": "Rune Hunt",
+      "desc": "Old runes wake across the sky. Gather Rune Shards for the glowing Rune Arch.",
+      "tok": "Rune Shards"
+    },
+    "regatta": {
+      "name": "Sky Regatta",
+      "desc": "The clans race their longships! Earn Pennants for the golden Regatta Trophy.",
+      "tok": "Pennants"
+    },
+    "forge": {
+      "name": "Forge Frenzy",
+      "desc": "The forges burn day and night. Collect Embers for the Anvil Monument.",
+      "tok": "Embers"
+    }
   },
   "player": {
     "name": "Jarl"
   },
   "quests": {
-    "title": "Daily quests",
+    "title": "Quests",
     "q_collect": "Collect from {n} buildings",
     "q_upgrade": "Upgrade a building",
     "q_boost": "Boost {n} neighbours",
@@ -308,24 +909,266 @@
     "collected": "Collected"
   },
   "goods": {
-    "flour": "Flour",
-    "vegetables": "Vegetables",
-    "fruit": "Apples",
-    "bread": "Bread",
-    "veg_pie": "Vegetable Pie",
-    "apple_pie": "Apple Pie",
-    "honey_cake": "Honey Cake",
-    "honey": "Honey",
-    "wool": "Wool",
+    "flour": "Starflour",
+    "vegetables": "Glowroots",
+    "fruit": "Ion Apples",
+    "bread": "Rune Bread",
+    "veg_pie": "Glowroot Pie",
+    "apple_pie": "Ion Apple Pie",
+    "honey_cake": "Nova Honey Cake",
+    "honey": "Nova Honey",
+    "wool": "Static Wool",
     "cheese": "Cheese",
     "tools": "Tools",
-    "cloth": "Cloth"
+    "cloth": "Cloth",
+    "honey_loaf": "Nova Loaf",
+    "yarn": "Glowthread",
+    "feast": "Jarl's Star Feast",
+    "glowcaps": "Glowcaps",
+    "glowcap_stew": "Glowcap Stew",
+    "rootbrew": "Rootbrew",
+    "aether_cloth": "Aether Cloth",
+    "rune_cloak": "Rune Cloak",
+    "festival_chest": "Skald's Festival Chest",
+    "starore": "Starore",
+    "miner_pie": "Miner's Pie",
+    "rune_ingot": "Rune Ingot",
+    "aether_lantern": "Aether Lantern",
+    "rune_tools": "Rune Tools",
+    "skyforged_blade": "Skyforged Blade",
+    "armory_crate": "Jarl's Armory Crate",
+    "volt_milk": "Volt Milk",
+    "rune_butter": "Rune Butter",
+    "star_cheese": "Star Cheese",
+    "cream_cake": "Starcream Cake",
+    "ion_preserve": "Ion Apple Preserve",
+    "smoked_cheese": "Smoked Star Cheese",
+    "market_hamper": "Grand Market Hamper",
+    "skytimber": "Skytimber",
+    "rune_planks": "Rune Planks",
+    "shieldbread": "Shieldbread",
+    "rune_shield": "Rune Shield",
+    "skyship_rigging": "Skyship Rigging",
+    "export_cargo": "Longship Export Cargo",
+    "aether_shard": "Aether Shard",
+    "rune_ring": "Rune Ring",
+    "jarl_circlet": "Jarl's Circlet",
+    "star_mead": "Starmead",
+    "royal_mead": "Royal Starmead",
+    "honeyroast": "Jarl's Honeyroast",
+    "jarl_regalia": "Jarl's Regalia",
+    "emberstone": "Emberstone",
+    "starsteel_gear": "Starsteel Gear",
+    "steam_core": "Aether Steam Core",
+    "rune_clockwork": "Rune Clockwork",
+    "guild_pasty": "Guild Pasty",
+    "guild_automaton": "Guild Automaton",
+    "cloud_silk": "Cloud Silk",
+    "sky_sail": "Sky Sail",
+    "storm_canvas": "Storm Canvas",
+    "aether_engine": "Aether Engine",
+    "sky_rations": "Skyfarer Rations",
+    "rune_skyship": "Rune Skyship",
+    "starbloom": "Starbloom",
+    "seer_elixir": "Seer's Elixir",
+    "aether_ink": "Aether Ink",
+    "rune_scroll": "Rune Scroll",
+    "star_atlas": "Star Atlas",
+    "codex_stars": "Codex of the Stars",
+    "skymarble": "Skymarble",
+    "marble_block": "Marble Block",
+    "jarl_statue": "Jarl Statue",
+    "crown_jewels": "Crown Jewels",
+    "royal_banquet": "Royal Banquet",
+    "starsteel_throne": "Starsteel Throne",
+    "liquid_aether": "Liquid Aether",
+    "aether_cell": "Aether Cell",
+    "vigor_elixir": "Elixir of Vigor",
+    "rune_alloy": "Rune Alloy",
+    "aether_tart": "Aether Tart",
+    "philosopher_engine": "Philosopher's Engine",
+    "quicksilver": "Quicksilver",
+    "rune_circuit": "Rune Circuit",
+    "servo_core": "Servo Core",
+    "drone_kit": "Rune Drone Kit",
+    "gear_pie": "Gearwheel Pie",
+    "rune_golem": "Rune Golem",
+    "storm_charge": "Storm Charge",
+    "thunder_cell": "Thunder Cell",
+    "storm_lantern": "Storm Lantern",
+    "stormsteel": "Stormsteel",
+    "thunderbread": "Thunderbread",
+    "storm_engine": "Storm Engine",
+    "prism_sand": "Prism Sand",
+    "rune_glass": "Rune Glass",
+    "stained_window": "Stained Rune Window",
+    "star_lens": "Star Lens",
+    "prism_candy": "Prism Candy",
+    "grand_orrery": "Grand Orrery",
+    "golden_honey": "Golden Honey",
+    "golden_mead": "Golden Mead",
+    "sunfire_mead": "Sunfire Mead",
+    "gilded_relic": "Gilded Relic",
+    "golden_honeycake": "Golden Honeycake",
+    "feast_of_ages": "Feast of Ages",
+    "cloud_pearl": "Cloud Pearl",
+    "pearl_charm": "Pearl Charm",
+    "raid_glider": "Raid Glider",
+    "sky_harpoon": "Sky Harpoon",
+    "cloud_puffs": "Cloud Puffs",
+    "corsair_flagship": "Corsair Flagship",
+    "obsidian": "Obsidian",
+    "obsidian_block": "Obsidian Block",
+    "battle_standard": "Battle Standard",
+    "dragonglass": "Dragonglass",
+    "ember_bun": "Ember Bun",
+    "obsidian_throne": "Obsidian Throne",
+    "wyvern_scale": "Wyvern Scale",
+    "wyvern_saddle": "Wyvern Saddle",
+    "rider_armor": "Rider Armour",
+    "scale_mail": "Scale Mail",
+    "skyrider_pie": "Skyrider Pie",
+    "wyvern_armada": "Wyvern Armada",
+    "dragonfire": "Dragonfire",
+    "dragon_egg": "Dragon Egg",
+    "egg_lantern": "Egg Lantern",
+    "dragonsteel": "Dragonsteel",
+    "dragonfire_roast": "Dragonfire Roast",
+    "dragon_crown": "Dragon Crown",
+    "star_crystal": "Star Crystal",
+    "resonance_core": "Resonance Core",
+    "prism_heart": "Prism Heart",
+    "crystal_chime": "Crystal Chime",
+    "crystal_sugarcake": "Crystal Sugarcake",
+    "heart_of_sky": "Heart of the Sky",
+    "moonherb": "Moonherb",
+    "herb_salve": "Herb Salve",
+    "rune_bandage": "Rune Bandage",
+    "healing_tea": "Healing Tea",
+    "vigor_tonic": "Vigor Tonic",
+    "field_medkit": "Field Medkit",
+    "glowmoss": "Glowmoss",
+    "moss_poultice": "Moss Poultice",
+    "starlight_draught": "Starlight Draught",
+    "skysick_cure": "Skysickness Cure",
+    "seer_balm": "Seer's Balm",
+    "royal_remedy": "Royal Remedy",
+    "aether_dew": "Aether Dew",
+    "aether_serum": "Aether Serum",
+    "nano_salve": "Rune-Weave Salve",
+    "storm_antidote": "Storm Antidote",
+    "prism_drops": "Prism Eye Drops",
+    "golden_elixir": "Golden Elixir",
+    "phoenix_bloom": "Phoenix Bloom",
+    "cloud_vapor": "Cloud Vapor",
+    "obsidian_tincture": "Obsidian Tincture",
+    "scale_ointment": "Scale Ointment",
+    "dragonblood_potion": "Dragonblood Potion",
+    "elixir_of_ages": "Elixir of Ages",
+    "deep_ore": "Deep Ore",
+    "iron_nails": "Iron Nails",
+    "plough_blade": "Plough Blade",
+    "chain_links": "Chain Links",
+    "clan_helm": "Clan Helm",
+    "smiths_kit": "Smith's Kit",
+    "star_iron": "Star Iron",
+    "star_rivets": "Star Rivets",
+    "gilded_lock": "Gilded Lock",
+    "royal_blade": "Royal Blade",
+    "guard_armor": "Guard Armour",
+    "master_anvil": "Master Anvil",
+    "volt_ore": "Volt Ore",
+    "coil_spring": "Coil Spring",
+    "rune_gearbox": "Rune Gearbox",
+    "volt_hammer": "Volt Hammer",
+    "steam_piston": "Steam Piston",
+    "iron_sentinel": "Iron Sentinel",
+    "magma_ore": "Magma Ore",
+    "lava_ingot": "Lava Ingot",
+    "ember_chain": "Ember Chain",
+    "dragon_anvil": "Dragon Anvil",
+    "wyrm_plate": "Wyrm Plate",
+    "titan_engine": "Titan Engine",
+    "sky_spice": "Sky Spice",
+    "spice_pouch": "Spice Pouch",
+    "dyed_cloth": "Dyed Cloth",
+    "spiced_honey": "Spiced Honey",
+    "merchant_scale": "Merchant Scale",
+    "trade_chest": "Trade Chest",
+    "silkworm_silk": "Moonsilk Thread",
+    "silk_scarf": "Silk Scarf",
+    "star_perfume": "Star Perfume",
+    "silver_goblet": "Silver Goblet",
+    "noble_carpet": "Noble Carpet",
+    "treasure_caravan": "Treasure Caravan",
+    "trade_crystal": "Trade Crystal",
+    "credit_rune": "Credit Rune",
+    "aether_lamp": "Aether Lamp",
+    "clockwork_bird": "Clockwork Bird",
+    "storm_silk": "Storm Silk",
+    "merchant_airship": "Merchant Airship",
+    "dragon_amber": "Dragon Amber",
+    "amber_beads": "Amber Beads",
+    "cloud_tapestry": "Cloud Tapestry",
+    "dragon_idol": "Dragon Idol",
+    "crystal_compass": "Crystal Compass",
+    "golden_fleet": "Golden Fleet",
+    "star_ink": "Starlight Ink",
+    "rune_tablet": "Rune Tablet",
+    "luck_charm": "Luck Charm",
+    "fate_scroll": "Fate Scroll",
+    "seer_candle": "Seer's Candle",
+    "book_of_runes": "Book of Runes",
+    "moonstone": "Moonstone",
+    "star_chart": "Star Chart",
+    "dream_catcher": "Dream Catcher",
+    "moon_mirror": "Moon Mirror",
+    "oracle_cards": "Oracle Cards",
+    "celestial_globe": "Celestial Globe",
+    "aether_glyph": "Aether Glyph",
+    "memory_crystal": "Memory Crystal",
+    "storm_sigil": "Storm Sigil",
+    "prophecy_codex": "Prophecy Codex",
+    "prism_lens": "Seer's Prism",
+    "astral_engine": "Astral Engine",
+    "dragon_rune": "Dragon Rune",
+    "ember_scroll": "Ember Scroll",
+    "wyrm_charm": "Wyrm Charm",
+    "dragon_eye": "Dragon Eye",
+    "star_crown_chart": "Crown of Stars Chart",
+    "book_of_ages": "Book of Ages",
+    "sky_feed": "Sky Feed",
+    "ox_horn": "Polished Horn",
+    "griffin_feather": "Griffin Feather",
+    "leather_harness": "Leather Harness",
+    "beast_treats": "Beast Treats",
+    "plough_ox": "Trained Sky-Ox",
+    "griffin_down": "Griffin Down",
+    "down_pillow": "Down Pillow",
+    "griffin_egg": "Griffin Egg",
+    "royal_saddle": "Royal Saddle",
+    "falcon_hood": "Falcon Hood",
+    "griffin_mount": "Griffin Mount",
+    "storm_wool": "Storm Wool",
+    "static_yarn": "Static Yarn",
+    "volt_collar": "Volt Collar",
+    "thunderhound_pup": "Thunderhound Pup",
+    "aether_feed": "Aether Feed",
+    "storm_steed": "Storm Steed",
+    "wyrm_milk": "Wyrm Milk",
+    "hatchling_formula": "Hatchling Formula",
+    "wyvern_whistle": "Wyvern Whistle",
+    "dragon_harness": "Dragon Harness",
+    "ember_egg": "Ember Egg",
+    "elder_dragon": "Elder Dragon Bond"
   },
   "loading": {
     "t1": "Raising the island…",
     "t2": "Charging the rune circuits…",
     "t3": "Waking up Pip the raven…",
-    "t4": "Polishing the Starvane…"
+    "t4": "Polishing the Starvane…",
+    "t5": "Tip: decorations add Village Charm and extra Runecoin.",
+    "t6": "Tip: when it rains, fields and orchards grow faster."
   },
   "storage": {
     "title": "Clan Storage",
@@ -336,20 +1179,58 @@
     "upgrade": "Upgrade storage",
     "needs": "Needs",
     "upgraded": "Storage upgraded! Space: {n}",
-    "missing": "Missing vault parts. Get them in the Shop or from gifts.",
+    "missing": "Missing vault tools. Find them in daily requests, rare orders, clearing, the market or the shop.",
     "you_have": "You have {n}",
-    "next": "Space {a} → {b}"
+    "next": "Space {a} → {b}",
+    "tools_only": "Storage only grows with vault tools, and each level needs more. The Great Hall adds +10 space per level and +20 per new era.",
+    "split": "Storage {a} (tools) + Great Hall {b} + eras {c}"
   },
   "craft": {
     "bake": "Bake",
     "baking": "Baking…",
-    "started": "{item} is in the oven!"
+    "started": "{item} is being made!",
+    "spin": "Spin",
+    "free_slot": "Free",
+    "more_slots": "Research {name} for a 2nd oven slot",
+    "all_busy": "All slots are busy. Wait for one to finish.",
+    "mastery_hint": "Craft an item 25, 100 and 500 times to earn mastery stars: each star makes it sell for 10% more and gives a reward.",
+    "brew": "Brew",
+    "weave": "Weave",
+    "more_slots2": "Research {name} for a 2nd still slot",
+    "smelt": "Smelt",
+    "forge": "Forge",
+    "more_slots3": "Research {name} for a 2nd anvil slot",
+    "churn": "Churn",
+    "smoke": "Smoke",
+    "more_slots4": "Research {name} for a 2nd creamery slot",
+    "craft": "Craft",
+    "rig": "Rig",
+    "more_slots5": "Research {name} for a 2nd dock slot",
+    "more_slots_any": "Research {name} for a 2nd slot",
+    "build": "Build",
+    "write": "Write",
+    "carve": "Carve",
+    "refine": "Refine",
+    "transmute": "Transmute",
+    "charge": "Charge",
+    "mint": "Mint",
+    "double": "Lucky! You got an extra {item}.",
+    "hatch": "Hatch",
+    "tune": "Tune",
+    "pack": "Pack",
+    "scribe": "Scribe",
+    "tend": "Raise",
+    "queue": "Queue",
+    "queued": "{item} is next in line.",
+    "queue_full": "The queue is full (3).",
+    "next": "Next"
   },
   "orders": {
     "title": "Jarl's Orders",
     "intro": "Deliver goods to the Jarl for Runecoin and XP.",
     "deliver": "Deliver",
-    "done": "Order delivered! +{gold} Runecoin"
+    "done": "Order delivered! +{gold} Runecoin",
+    "hard": "Rare request"
   },
   "notes": {
     "fast": "quick, small income",
@@ -357,7 +1238,9 @@
     "to_storage": "goes to the Clan Storage",
     "feeds_windmill": "grain for the Aether Mill",
     "storehouse": "+100 storage space",
-    "town_hall": "heart of your clan"
+    "town_hall": "heart of your clan",
+    "stall": "sell & buy goods",
+    "loom": "crafting station"
   },
   "gifts": {
     "title": "Gifts",
@@ -366,12 +1249,17 @@
     "empty": "No gifts right now. Come back tomorrow!",
     "alliance": "your alliance",
     "daily": "the daily reward",
-    "all_collected": "{n} gifts collected!"
+    "all_collected": "{n} gifts collected!",
+    "crate": "a Mystery Crate",
+    "crate_found": "You found a Mystery Crate! Open it in Gifts."
   },
   "vault": {
     "bolt": "Starsteel Bolt",
     "hinge": "Rune Hinge",
-    "vlock": "Aether Lock"
+    "vlock": "Aether Lock",
+    "title": "Rune Vault",
+    "note": "Magic storage for vault tools. They never use storage space. Max 1,000 each.",
+    "full": "Your Rune Vault is full for this tool (1,000)."
   },
   "knowledge": {
     "refill": "Fill up",
@@ -388,14 +1276,21 @@
     "research": "Era research {a}/{b}",
     "enter": "Enter {name}",
     "need_research": "Finish this era's research first!",
-    "needs_gh": "Needs Great Hall level {n}"
+    "needs_gh": "Needs Great Hall level {n}",
+    "max_this_era": "Max level for this era",
+    "welcome": "A new era begins!",
+    "g_gh": "Great Hall can grow to level {n}",
+    "g_bld": "Buildings can reach level {n}",
+    "g_land": "+{n} free land plots (up to {m} plots)",
+    "g_store": "+20 storage space",
+    "g_research": "New research topics",
+    "onward": "Onward!",
+    "coming": "The next Age is on its way. Your clan stands at the peak of its Age!",
+    "n": "Era {n}"
   },
   "auth": {
-    "title": "Welcome to Starvane",
-    "sub": "Sign in to save your kingdom and play on any device.",
     "google": "Continue with Google",
     "facebook": "Continue with Facebook",
-    "apple": "Continue with Apple",
     "guest": "Play as guest",
     "remember": "Keep me signed in",
     "demo": "Preview: sign-in is simulated, nothing is sent anywhere.",
@@ -407,6 +1302,1428 @@
     "founded": "{name} has been founded!",
     "signed_in": "Signed in with {p}",
     "guest_note": "Guest: saved on this device only",
-    "logout": "Log out"
+    "logout": "Log out",
+    "plate": "Sign in",
+    "pip": "Hail, Jarl! Sign in so your kingdom is never lost.",
+    "or_email": "or with email",
+    "email": "Email",
+    "password": "Password",
+    "signin": "Sign in",
+    "register": "Create account",
+    "no_account": "New here? Create an account",
+    "have_account": "Already have an account? Sign in",
+    "pw_hint": "Password (at least 8 characters)",
+    "profile_title": "Your profile",
+    "username": "Username",
+    "username_hint": "3–16 letters, numbers or _ · must be unique",
+    "kingdom": "Kingdom name",
+    "free": "✔ Available",
+    "taken": "✖ Already taken",
+    "err_bad_email": "Please enter a valid email address.",
+    "err_weak_password": "Use at least 8 characters for your password.",
+    "err_email_taken": "There's already an account with this email. Sign in instead.",
+    "err_wrong_login": "Wrong email or password.",
+    "err_too_many": "Too many attempts. Please wait 15 minutes.",
+    "err_bad_username": "Username: 3–16 letters, numbers or _.",
+    "err_bad_kingdom": "Kingdom name: 3–20 letters or numbers.",
+    "err_username_taken": "This username is taken. Try another one.",
+    "err_server": "Something went wrong. Please try again.",
+    "err_google_not_set_up": "Google sign-in isn't set up yet.",
+    "err_facebook_not_set_up": "Facebook sign-in isn't set up yet.",
+    "err_cancelled": "Sign-in was cancelled.",
+    "err_state": "Sign-in expired. Please try again.",
+    "err_google": "Google sign-in failed. Please try again.",
+    "err_facebook": "Facebook sign-in failed. Please try again.",
+    "forgot": "Forgot your password?",
+    "forgot_title": "Forgot password",
+    "forgot_desc": "Type your email. We'll send you a link to choose a new password.",
+    "send_link": "Send link",
+    "back": "Back to sign in",
+    "reset_title": "New password",
+    "pw_again": "Type it again",
+    "save_pw": "Save password",
+    "link_sent": "If an account uses this email, a reset link is on its way. Check your inbox (and spam).",
+    "pw_mismatch": "The two passwords don't match.",
+    "pw_saved": "New password saved. Welcome back!",
+    "err_reset_not_set_up": "Password reset by email isn't switched on yet.",
+    "err_reset_expired": "This reset link has expired or was already used. Ask for a new one.",
+    "err_pay_not_set_up": "Payments aren't switched on yet.",
+    "err_pay_failed": "The payment page couldn't open. Please try again.",
+    "err_bad_pack": "Unknown pack.",
+    "err_not_signed_in": "Please sign in first.",
+    "err_need_consent": "Please tick the box first."
+  },
+  "build": {
+    "title": "Build",
+    "homes": "Homes",
+    "producers": "Producers",
+    "happiness": "Happiness",
+    "storage": "Storage",
+    "decor": "Decor",
+    "limit": "Upgrade the Great Hall to build more",
+    "max": "Maximum for this era",
+    "limit_toast": "Limit reached! Upgrade the Great Hall to build more.",
+    "no_space": "No free space left. Clear trees or add land.",
+    "hint": "Drag it to a free spot, then tap ✔",
+    "move_hint": "Drag to a new spot, then tap ✔",
+    "blocked": "Can't place it here!",
+    "moved": "Moved!",
+    "started": "Building {name}",
+    "built": "{name} is ready!",
+    "busy": "Wait until the builder is finished.",
+    "land": "Land",
+    "calling": "Calling"
+  },
+  "land": {
+    "title": "New land",
+    "desc": "A 3×3 plot joins your island. You can build on it right away.",
+    "expand": "Expand land",
+    "free_left": "{n} free plots",
+    "plots": "plots added",
+    "hint": "Tap a + to add land there",
+    "use_free": "Use a free plot ({n} left)",
+    "added": "New land added to your island!",
+    "cap_reached": "No more land this era. Reach the next era to expand further.",
+    "this_era": "{a}/{b} this era"
+  },
+  "clear": {
+    "desc": "Clearing makes room for new buildings and often hides a little reward.",
+    "rewards": "XP, Starsteel, sometimes a vault part or a Stargem",
+    "button": "Clear",
+    "busy": "Being cleared…",
+    "done": "Cleared!"
+  },
+  "decor": {
+    "info": "Decorations can be moved for free or sold for half their price.",
+    "sell": "Sell",
+    "sold": "Sold for {n} Runecoin",
+    "charm": "Village Charm: {n} → +{p}% Runecoin",
+    "charm_hint": "Decorations add Charm. Each point gives +0.5% Runecoin from homes (up to +20%)."
+  },
+  "daily": {
+    "title": "Daily requests",
+    "resets": "new in {t}",
+    "reward": "Finish all {n} to earn 1 vault tool",
+    "claim": "Claim tool",
+    "claimed": "Claimed, new requests tomorrow",
+    "all_done": "All daily requests done! Claim your vault tool in Quests.",
+    "got": "+1 {item}!",
+    "t_collect": "Collect from {n} buildings",
+    "t_bake": "Bake {n} goods",
+    "t_deliver": "Deliver {n} Jarl's Orders",
+    "t_clear": "Clear {n} trees or stones",
+    "t_sell": "Make {n} sales at the Trading Stall",
+    "t_upgrade": "Finish {n} upgrades"
+  },
+  "mastery": {
+    "star": "Mastery star {n} for {item}!"
+  },
+  "research": {
+    "title": "Research",
+    "progress": "{a}/{b} main topics",
+    "side": "Bonus",
+    "done": "Researched",
+    "needs": "Needs research: {name}",
+    "short": "Research",
+    "add": "Add {n}",
+    "finish": "Finish",
+    "no_knowledge": "No Knowledge left. Your Seer's Spire makes more over time.",
+    "complete": "Research complete!",
+    "try": "Try it now",
+    "nice": "Great!",
+    "coming": "New research for this era is on its way!",
+    "t": {
+      "r_mill": {
+        "name": "Plasma Millstones",
+        "desc": "Aether Mills make Starflour twice as fast."
+      },
+      "r_bees": {
+        "name": "Nova Beekeeping",
+        "desc": "Unlocks the Nova Apiary, which makes Nova Honey."
+      },
+      "s_axes": {
+        "name": "Lucky Axes",
+        "desc": "Bonus: double the chance to find vault tools when clearing trees and stones."
+      },
+      "r_sheep": {
+        "name": "Volt Shepherding",
+        "desc": "Unlocks the Volt Sheep Pen, which makes Static Wool."
+      },
+      "r_honeybake": {
+        "name": "Honey Baking",
+        "desc": "New bakery recipes: Nova Honey Cake and Nova Loaf."
+      },
+      "s_criers": {
+        "name": "Market Criers",
+        "desc": "Bonus: +1 Trading Stall slot."
+      },
+      "r_spin": {
+        "name": "Glowthread Spinning",
+        "desc": "Unlocks the Glowthread Loom: Static Wool → Glowthread."
+      },
+      "r_oven": {
+        "name": "Rune Oven",
+        "desc": "The bakery gets a 2nd oven slot and bakes 25% faster."
+      },
+      "r_feast": {
+        "name": "Clan Feast",
+        "desc": "New luxury trade good: Jarl's Star Feast, worth 600 Runecoin."
+      },
+      "r_stars": {
+        "name": "Star Charts",
+        "desc": "Charts the way to the next era. Needed to leave this era."
+      },
+      "e2_glowcap": {
+        "name": "Glowcap Cultivation",
+        "desc": "Unlocks the Glowcap Grove, which grows Glowcaps."
+      },
+      "e2_stew": {
+        "name": "Glowcap Stew",
+        "desc": "New bakery recipe: Glowcap Stew."
+      },
+      "s2_lens": {
+        "name": "Seer Lenses",
+        "desc": "Bonus: +2 Knowledge storage."
+      },
+      "e2_weave": {
+        "name": "Aether Weaving",
+        "desc": "Unlocks the Weaver's Hall: Glowthread → Aether Cloth."
+      },
+      "e2_brew": {
+        "name": "Rootbrew Distilling",
+        "desc": "Unlocks the Rootbrew Still: Glowroots + Nova Honey → Rootbrew."
+      },
+      "s2_turf": {
+        "name": "Turf Insulation",
+        "desc": "Bonus: homes make 10% more Runecoin."
+      },
+      "e2_cloak": {
+        "name": "Rune Tailoring",
+        "desc": "New Weaver's Hall recipe: Rune Cloak."
+      },
+      "e2_coils": {
+        "name": "Pressure Coils",
+        "desc": "The Rootbrew Still gets a 2nd slot and brews 25% faster."
+      },
+      "e2_festival": {
+        "name": "Skald Festival",
+        "desc": "New luxury trade good: Skald's Festival Chest, worth 2,400 Runecoin."
+      },
+      "e2_compass": {
+        "name": "Sky Compass",
+        "desc": "Points the way to the next era. Needed to leave this era."
+      },
+      "e3_drill": {
+        "name": "Deep Drilling",
+        "desc": "Unlocks the Starore Drill, which digs Starore."
+      },
+      "e3_smelt": {
+        "name": "Aether Smelting",
+        "desc": "Unlocks the Aether Smelter: Starore → Rune Ingots."
+      },
+      "s3_veins": {
+        "name": "Rich Veins",
+        "desc": "Bonus: Starore Drills dig 50% more ore."
+      },
+      "e3_pie": {
+        "name": "Miner's Rations",
+        "desc": "New bakery recipe: Miner's Pie."
+      },
+      "e3_smith": {
+        "name": "Runesmithing",
+        "desc": "Unlocks the Runesmith: Rune Ingots → Rune Tools."
+      },
+      "s3_haggle": {
+        "name": "Silver Tongue",
+        "desc": "Bonus: Jarl's Orders pay 10% more Runecoin."
+      },
+      "e3_lantern": {
+        "name": "Lanterncraft",
+        "desc": "New Smelter recipe: Aether Lantern."
+      },
+      "e3_anvil": {
+        "name": "Star Anvil",
+        "desc": "The Runesmith gets a 2nd slot and forges 25% faster."
+      },
+      "e3_blade": {
+        "name": "Skyforging",
+        "desc": "New recipes: Skyforged Blade and Jarl's Armory Crate, worth 5,200 Runecoin."
+      },
+      "e3_gate": {
+        "name": "Market Charters",
+        "desc": "Opens the way to the next era. Needed to leave this era."
+      },
+      "e4_pasture": {
+        "name": "Skyox Herding",
+        "desc": "Unlocks the Skyox Pasture, which gives Volt Milk."
+      },
+      "e4_cream": {
+        "name": "Rune Dairy",
+        "desc": "Unlocks the Rune Creamery: Volt Milk → Rune Butter and Star Cheese."
+      },
+      "s4_herd": {
+        "name": "Big Herds",
+        "desc": "Bonus: Skyox Pastures give 50% more milk."
+      },
+      "e4_cake": {
+        "name": "Cream Baking",
+        "desc": "New bakery recipe: Starcream Cake."
+      },
+      "e4_smoke": {
+        "name": "Smoke & Preserve",
+        "desc": "Unlocks the Rune Smokehouse: Ion Apples + Nova Honey → Ion Apple Preserve."
+      },
+      "s4_fair": {
+        "name": "Rune Market Fair",
+        "desc": "Bonus: neighbours buy from your Trading Stall twice as fast."
+      },
+      "e4_delicacy": {
+        "name": "Smoked Delicacies",
+        "desc": "New Smokehouse recipe: Smoked Star Cheese."
+      },
+      "e4_cellar": {
+        "name": "Cold Cellar",
+        "desc": "The Creamery gets a 2nd slot and works 25% faster."
+      },
+      "e4_hamper": {
+        "name": "Grand Market",
+        "desc": "New luxury trade good: Grand Market Hamper, worth 8,800 Runecoin."
+      },
+      "e4_oath": {
+        "name": "Shield Oaths",
+        "desc": "Swear the clan to the shieldwall. Needed to leave this era."
+      },
+      "e5_lumber": {
+        "name": "Skywood Felling",
+        "desc": "Unlocks the Skywood Lumberyard, which cuts Skytimber."
+      },
+      "e5_wright": {
+        "name": "Shieldwrights",
+        "desc": "Unlocks the Shieldwright: Skytimber → Rune Planks."
+      },
+      "s5_saws": {
+        "name": "Rune Saws",
+        "desc": "Bonus: Lumberyards cut 50% more Skytimber."
+      },
+      "e5_bread": {
+        "name": "Warrior Rations",
+        "desc": "New bakery recipe: Shieldbread."
+      },
+      "e5_shields": {
+        "name": "Rune Shields",
+        "desc": "New Shieldwright recipe: Rune Shield."
+      },
+      "s5_feasts": {
+        "name": "Longhouse Feasts",
+        "desc": "Bonus: Jarl's Orders give 25% more XP."
+      },
+      "e5_dock": {
+        "name": "Skyship Docks",
+        "desc": "Unlocks the Skyship Dock: Rune Planks + Aether Cloth → Skyship Rigging."
+      },
+      "e5_keel": {
+        "name": "Rune Keels",
+        "desc": "The Skyship Dock gets a 2nd slot and works 25% faster."
+      },
+      "e5_cargo": {
+        "name": "Longship Trade",
+        "desc": "New trade good: Longship Export Cargo, worth 22,000 Runecoin."
+      },
+      "e5_crown": {
+        "name": "Jarl's Crown",
+        "desc": "Crown your Jarl and end Age I. Needed to enter the Age of Jarls."
+      },
+      "e6_mine": {
+        "name": "Crystal Mining",
+        "desc": "Unlocks the Aether Crystal Mine, which digs Aether Shards."
+      },
+      "e6_jewel": {
+        "name": "Rune Jewelcraft",
+        "desc": "Unlocks the Jeweler's Hall: Aether Shards + Rune Ingot → Rune Ring."
+      },
+      "s6_tithe": {
+        "name": "Royal Tithe",
+        "desc": "Bonus: homes make 15% more Runecoin."
+      },
+      "e6_mead": {
+        "name": "Royal Meadhall",
+        "desc": "Unlocks the Royal Meadhall (Starmead) and the bakery's Jarl's Honeyroast."
+      },
+      "e6_circlet": {
+        "name": "Circlets",
+        "desc": "New Jeweler's Hall recipe: Jarl's Circlet."
+      },
+      "s6_luck": {
+        "name": "Gem Luck",
+        "desc": "Bonus: Mystery Crates turn up twice as often."
+      },
+      "e6_royalmead": {
+        "name": "Royal Brewing",
+        "desc": "New Meadhall recipe: Royal Starmead."
+      },
+      "e6_cutters": {
+        "name": "Master Cutters",
+        "desc": "The Jeweler's Hall gets a 2nd slot and works 25% faster."
+      },
+      "e6_regalia": {
+        "name": "Jarl's Regalia",
+        "desc": "New luxury good: Jarl's Regalia, worth 40,000 Runecoin."
+      },
+      "e6_charter": {
+        "name": "Guild Charters",
+        "desc": "Grant charters to the forge guilds. Needed to enter the Forge Guilds era."
+      },
+      "e7_pit": {
+        "name": "Ember Mining",
+        "desc": "Unlocks the Emberstone Pit, which digs Emberstone."
+      },
+      "e7_foundry": {
+        "name": "Guild Foundry",
+        "desc": "Unlocks the Guild Foundry: Rune Ingots + Emberstone → Starsteel Gear."
+      },
+      "s7_bellows": {
+        "name": "Guild Bellows",
+        "desc": "Bonus: every crafting station works 10% faster."
+      },
+      "e7_pasty": {
+        "name": "Guild Kitchens",
+        "desc": "New bakery recipe: Guild Pasty."
+      },
+      "e7_core": {
+        "name": "Steam Cores",
+        "desc": "New Foundry recipe: Aether Steam Core."
+      },
+      "s7_dues": {
+        "name": "Guild Dues",
+        "desc": "Bonus: Starsteel production +20%."
+      },
+      "e7_clock": {
+        "name": "Clockwrights",
+        "desc": "Unlocks the Clockwright: Gears + Aether Shards → Rune Clockwork."
+      },
+      "e7_pistons": {
+        "name": "Rune Pistons",
+        "desc": "The Guild Foundry gets a 2nd slot and works 25% faster."
+      },
+      "e7_automaton": {
+        "name": "Automatons",
+        "desc": "New luxury good: Guild Automaton, worth 65,000 Runecoin."
+      },
+      "e7_winds": {
+        "name": "Sky Winds",
+        "desc": "Chart the high winds. Needed to enter the Skyship Age."
+      },
+      "e8_harvest": {
+        "name": "Cloud Harvesting",
+        "desc": "Unlocks the Cloud Harvester, which spins Cloud Silk."
+      },
+      "e8_sails": {
+        "name": "Sailmakers",
+        "desc": "Unlocks the Sailmaker's Loft: Cloud Silk + Aether Cloth → Sky Sail."
+      },
+      "s8_couriers": {
+        "name": "Skyship Couriers",
+        "desc": "Bonus: Jarl's Orders pay 10% more Runecoin."
+      },
+      "e8_rations": {
+        "name": "Skyfarer Rations",
+        "desc": "New bakery recipe: Skyfarer Rations."
+      },
+      "e8_canvas": {
+        "name": "Storm Canvas",
+        "desc": "New Loft recipe: Storm Canvas."
+      },
+      "s8_scouts": {
+        "name": "Cloud Scouts",
+        "desc": "Bonus: finishing all daily requests gives 2 vault tools instead of 1."
+      },
+      "e8_yard": {
+        "name": "Skyship Yards",
+        "desc": "Unlocks the Skyship Yard: Steam Core + Shards + Gears → Aether Engine."
+      },
+      "e8_drydock": {
+        "name": "Sky Drydock",
+        "desc": "The Skyship Yard gets a 2nd slot and works 25% faster."
+      },
+      "e8_skyship": {
+        "name": "Rune Skyships",
+        "desc": "New luxury good: Rune Skyship, worth 100,000 Runecoin."
+      },
+      "e8_seers": {
+        "name": "Seer's Call",
+        "desc": "The seers summon the clan. Needed to enter the Age of Seers."
+      },
+      "e9_bloom": {
+        "name": "Starbloom Gardens",
+        "desc": "Unlocks the Starbloom Garden, which grows Starbloom."
+      },
+      "e9_alchemy": {
+        "name": "Alchemy",
+        "desc": "Unlocks the Alchemist's Tower: Starbloom + Nova Honey → Seer's Elixir."
+      },
+      "s9_dreams": {
+        "name": "Seer's Dreams",
+        "desc": "Bonus: +3 Knowledge storage."
+      },
+      "e9_scribe": {
+        "name": "Scriptoria",
+        "desc": "Unlocks the Scriptorium: Aether Ink + Aether Cloth → Rune Scroll."
+      },
+      "e9_ink": {
+        "name": "Aether Ink",
+        "desc": "New Alchemist recipe: Aether Ink."
+      },
+      "s9_insight": {
+        "name": "Seer's Insight",
+        "desc": "Bonus: research topics need 10% less Knowledge."
+      },
+      "e9_atlas": {
+        "name": "Star Atlases",
+        "desc": "New Scriptorium recipe: Star Atlas."
+      },
+      "e9_lenses": {
+        "name": "Crystal Alembics",
+        "desc": "The Alchemist's Tower gets a 2nd slot and works 25% faster."
+      },
+      "e9_codex": {
+        "name": "Codex of the Stars",
+        "desc": "New luxury good: Codex of the Stars, worth 150,000 Runecoin."
+      },
+      "e9_crown": {
+        "name": "Starborn Crown",
+        "desc": "Forge a crown under the stars. Needed to enter the High Kingdom."
+      },
+      "e10_quarry": {
+        "name": "Skymarble Quarrying",
+        "desc": "Unlocks the Skymarble Quarry, which cuts Skymarble."
+      },
+      "e10_mason": {
+        "name": "Royal Masons",
+        "desc": "Unlocks the Royal Stonemason: Skymarble → Marble Block."
+      },
+      "s10_treasury": {
+        "name": "High Treasury",
+        "desc": "Bonus: Runecoin storage +25%."
+      },
+      "e10_court": {
+        "name": "Royal Court",
+        "desc": "Unlocks the Court Workshop: Circlets + Aether Shards → Crown Jewels."
+      },
+      "e10_statue": {
+        "name": "Statuary",
+        "desc": "New Stonemason recipe: Jarl Statue."
+      },
+      "s10_court": {
+        "name": "Royal Builders",
+        "desc": "Bonus: +1 builder, forever."
+      },
+      "e10_banquet": {
+        "name": "Royal Banquets",
+        "desc": "New bakery recipe: Royal Banquet."
+      },
+      "e10_guilds": {
+        "name": "Mason Guilds",
+        "desc": "The Royal Stonemason gets a 2nd slot and works 25% faster."
+      },
+      "e10_throne": {
+        "name": "Starsteel Throne",
+        "desc": "New luxury good: Starsteel Throne, worth 240,000 Runecoin."
+      },
+      "e10_ascend": {
+        "name": "Ascension Rite",
+        "desc": "The rite that opens Age III. Age III arrives in a future update."
+      },
+      "e11_well": {
+        "name": "Aether Wells",
+        "desc": "Unlocks the Aether Wellspring, which pumps Liquid Aether."
+      },
+      "e11_refine": {
+        "name": "Aether Refining",
+        "desc": "Unlocks the Aether Refinery: Liquid Aether + Steam Core → Aether Cell."
+      },
+      "s11_flux": {
+        "name": "Aether Flux",
+        "desc": "Bonus: every producer refills 20% faster."
+      },
+      "e11_tart": {
+        "name": "Aether Pastry",
+        "desc": "New bakery recipe: Aether Tart."
+      },
+      "e11_vigor": {
+        "name": "Elixir of Vigor",
+        "desc": "New Refinery recipe: Elixir of Vigor."
+      },
+      "s11_luck": {
+        "name": "Lucky Transmutation",
+        "desc": "Bonus: 10% chance that any crafted item comes out double."
+      },
+      "e11_transmuter": {
+        "name": "Transmutation",
+        "desc": "Unlocks the Transmuter: Rune Ingots + Liquid Aether → Rune Alloy."
+      },
+      "e11_pressure": {
+        "name": "Pressure Vats",
+        "desc": "The Aether Refinery gets a 2nd slot and works 25% faster."
+      },
+      "e11_philosopher": {
+        "name": "Philosopher's Engine",
+        "desc": "New luxury good: Philosopher's Engine, worth 400,000 Runecoin."
+      },
+      "e11_gate": {
+        "name": "Clockwork Covenant",
+        "desc": "Bind runes to gears. Needed to enter the era of Clockwork Runes."
+      },
+      "e12_spring": {
+        "name": "Quicksilver Springs",
+        "desc": "Unlocks the Quicksilver Spring, which taps Quicksilver."
+      },
+      "e12_lab": {
+        "name": "Rune Circuitry",
+        "desc": "Unlocks the Runecircuit Lab: Quicksilver + Gears → Rune Circuit."
+      },
+      "s12_drones": {
+        "name": "Drone Swarm",
+        "desc": "Bonus: your Courier Drone collects twice as often."
+      },
+      "e12_pie": {
+        "name": "Tinker's Kitchen",
+        "desc": "New bakery recipe: Gearwheel Pie."
+      },
+      "e12_servo": {
+        "name": "Servo Cores",
+        "desc": "New Lab recipe: Servo Core."
+      },
+      "s12_ovens": {
+        "name": "Auto-Ovens",
+        "desc": "Bonus: the bakery gets one more oven slot."
+      },
+      "e12_golemworks": {
+        "name": "Golem Works",
+        "desc": "Unlocks the Golem Foundry: Circuits + Rune Alloy → Rune Drone Kit."
+      },
+      "e12_microrunes": {
+        "name": "Micro-Runes",
+        "desc": "The Runecircuit Lab gets a 2nd slot and works 25% faster."
+      },
+      "e12_golem": {
+        "name": "Rune Golems",
+        "desc": "New luxury good: Rune Golem, worth 640,000 Runecoin."
+      },
+      "e12_gate": {
+        "name": "Storm Calling",
+        "desc": "Call the storms down to the island. Needed to enter the Storm Age."
+      },
+      "e13_catcher": {
+        "name": "Storm Catching",
+        "desc": "Unlocks the Storm Catcher, which traps Storm Charge."
+      },
+      "e13_capacitor": {
+        "name": "Capacitors",
+        "desc": "Unlocks the Capacitor Hall: Storm Charge + Aether Cell → Thunder Cell."
+      },
+      "s13_surge": {
+        "name": "Storm Surge",
+        "desc": "Bonus: Starsteel production +25%."
+      },
+      "e13_bread": {
+        "name": "Storm Baking",
+        "desc": "New bakery recipe: Thunderbread."
+      },
+      "e13_lantern": {
+        "name": "Storm Lanterns",
+        "desc": "New Capacitor Hall recipe: Storm Lantern."
+      },
+      "s13_rods": {
+        "name": "Lightning Rods",
+        "desc": "Bonus: every finished craft has a 2% chance to drop a vault tool."
+      },
+      "e13_forge": {
+        "name": "Thunder Forging",
+        "desc": "Unlocks the Thunder Forge: Rune Alloy + Storm Charge → Stormsteel."
+      },
+      "e13_superconduct": {
+        "name": "Superconductors",
+        "desc": "The Capacitor Hall gets a 2nd slot and works 25% faster."
+      },
+      "e13_engine": {
+        "name": "Storm Engines",
+        "desc": "New luxury good: Storm Engine, worth 1,000,000 Runecoin."
+      },
+      "e13_gate": {
+        "name": "Wonder Charts",
+        "desc": "Map the wonders of the sky. Needed to enter the Age of Wonders."
+      },
+      "e14_sands": {
+        "name": "Prism Sands",
+        "desc": "Unlocks the Prism Dunes, which gather Prism Sand."
+      },
+      "e14_glassworks": {
+        "name": "Rune Glassworks",
+        "desc": "Unlocks the Rune Glassworks: Prism Sand + Emberstone → Rune Glass."
+      },
+      "s14_tourism": {
+        "name": "Wonder Tourism",
+        "desc": "Bonus: homes make 25% more Runecoin."
+      },
+      "e14_candy": {
+        "name": "Prism Confectionery",
+        "desc": "New bakery recipe: Prism Candy."
+      },
+      "e14_window": {
+        "name": "Stained Rune Glass",
+        "desc": "New Glassworks recipe: Stained Rune Window."
+      },
+      "s14_lens": {
+        "name": "Great Lenses",
+        "desc": "Bonus: +5 Knowledge storage."
+      },
+      "e14_orrery_ws": {
+        "name": "Orrery Workshop",
+        "desc": "Unlocks the Orrery Workshop: Rune Glass + Aether Cell + Quicksilver → Star Lens."
+      },
+      "e14_furnace": {
+        "name": "Crystal Furnace",
+        "desc": "The Rune Glassworks gets a 2nd slot and works 25% faster."
+      },
+      "e14_orrery": {
+        "name": "Grand Orrery",
+        "desc": "New luxury good: Grand Orrery, worth 1,600,000 Runecoin."
+      },
+      "e14_gate": {
+        "name": "Golden Charter",
+        "desc": "Proclaim a golden age. Needed to enter the Golden Mead Age."
+      },
+      "e15_hives": {
+        "name": "Golden Hives",
+        "desc": "Unlocks the Golden Hives, glass hive towers that make Golden Honey."
+      },
+      "e15_meadery": {
+        "name": "Golden Meadery",
+        "desc": "Unlocks the Golden Meadery: Golden Honey + Royal Starmead → Golden Mead."
+      },
+      "s15_gold": {
+        "name": "Golden Vaults",
+        "desc": "Bonus: Runecoin storage +25%."
+      },
+      "e15_cake": {
+        "name": "Golden Baking",
+        "desc": "New bakery recipe: Golden Honeycake."
+      },
+      "e15_sunfire": {
+        "name": "Sunfire Mead",
+        "desc": "New Meadery recipe: Sunfire Mead."
+      },
+      "s15_feastday": {
+        "name": "Feast Days",
+        "desc": "Bonus: finishing all daily requests also gives 5 Stargems."
+      },
+      "e15_mint": {
+        "name": "Rune Mint",
+        "desc": "Unlocks the Rune Mint: Golden Honey + Crown Jewels → Gilded Relic."
+      },
+      "e15_cellars": {
+        "name": "Deep Mead Cellars",
+        "desc": "The Golden Meadery gets a 2nd slot and works 25% faster."
+      },
+      "e15_feast": {
+        "name": "Feast of Ages",
+        "desc": "New luxury good: Feast of Ages, worth 2,500,000 Runecoin."
+      },
+      "e15_ascend": {
+        "name": "Starward Rite",
+        "desc": "The rite that opens Age IV, the Dragon Age."
+      },
+      "e16_nets": {
+        "name": "Pearl Nets",
+        "desc": "Unlocks the Pearl Nets, which catch Cloud Pearls."
+      },
+      "e16_hangar": {
+        "name": "Raider Hangar",
+        "desc": "Unlocks the Raider Hangar: Cloud Pearls + Rune Ring → Pearl Charm."
+      },
+      "s16_raids": {
+        "name": "Sky Raids",
+        "desc": "Bonus: expeditions bring back 25% more Runecoin."
+      },
+      "e16_puffs": {
+        "name": "Cloud Baking",
+        "desc": "New bakery recipe: Cloud Puffs."
+      },
+      "e16_glider": {
+        "name": "Raid Gliders",
+        "desc": "New Hangar recipe: Raid Glider."
+      },
+      "s16_winds": {
+        "name": "Raider Winds",
+        "desc": "Bonus: expeditions are 15% faster."
+      },
+      "e16_arsenal": {
+        "name": "Corsair Arsenal",
+        "desc": "Unlocks the Corsair Arsenal: Stormsteel + Cloud Pearls → Sky Harpoon."
+      },
+      "e16_rigging": {
+        "name": "Swift Rigging",
+        "desc": "The Raider Hangar gets a 2nd slot and works 25% faster."
+      },
+      "e16_flagship": {
+        "name": "Corsair Flagship",
+        "desc": "New luxury good: Corsair Flagship, worth 3,500,000 Runecoin."
+      },
+      "e16_gate": {
+        "name": "Black Glass Pact",
+        "desc": "Swear the oath of the citadels. Needed to enter the era of Obsidian Citadels."
+      },
+      "e17_quarry": {
+        "name": "Obsidian Quarry",
+        "desc": "Unlocks the Obsidian Quarry, which cuts Obsidian."
+      },
+      "e17_works": {
+        "name": "Citadel Works",
+        "desc": "Unlocks the Citadel Works: Obsidian + Rune Alloy → Obsidian Block."
+      },
+      "s17_walls": {
+        "name": "Citadel Walls",
+        "desc": "Bonus: +100 Clan Storage space."
+      },
+      "e17_bun": {
+        "name": "Ember Ovens",
+        "desc": "New bakery recipe: Ember Bun."
+      },
+      "e17_standard": {
+        "name": "Battle Standards",
+        "desc": "New Citadel Works recipe: Battle Standard."
+      },
+      "s17_masons": {
+        "name": "Master Masons",
+        "desc": "Bonus: building upgrades finish 15% faster."
+      },
+      "e17_lapidary": {
+        "name": "Dragonglass Lapidary",
+        "desc": "Unlocks the Lapidary: Obsidian + Rune Glass → Dragonglass."
+      },
+      "e17_cranes": {
+        "name": "Great Cranes",
+        "desc": "The Citadel Works gets a 2nd slot and works 25% faster."
+      },
+      "e17_throne": {
+        "name": "Obsidian Throne",
+        "desc": "New luxury good: Obsidian Throne, worth 5,000,000 Runecoin."
+      },
+      "e17_gate": {
+        "name": "Wyvern Bond",
+        "desc": "Tame the wild wyverns. Needed to enter the era of Wyvern Riders."
+      },
+      "e18_aerie": {
+        "name": "Wyvern Aerie",
+        "desc": "Unlocks the Wyvern Aerie, where wyverns shed their scales."
+      },
+      "e18_saddlery": {
+        "name": "Saddlery",
+        "desc": "Unlocks the Saddlery: Wyvern Scales + Aether Cloth → Wyvern Saddle."
+      },
+      "s18_patrol": {
+        "name": "Wyvern Patrols",
+        "desc": "Bonus: trees and rocks are cleared 50% faster."
+      },
+      "e18_pie": {
+        "name": "Rider Rations",
+        "desc": "New bakery recipe: Skyrider Pie."
+      },
+      "e18_armor": {
+        "name": "Rider Armour",
+        "desc": "New Saddlery recipe: Rider Armour."
+      },
+      "s18_couriers": {
+        "name": "Sky Couriers",
+        "desc": "Bonus: orders pay 10% more Runecoin."
+      },
+      "e18_barracks": {
+        "name": "Rider Barracks",
+        "desc": "Unlocks the Rider Barracks: Wyvern Scales + Rune Alloy → Scale Mail."
+      },
+      "e18_tannery": {
+        "name": "Rune Tannery",
+        "desc": "The Saddlery gets a 2nd slot and works 25% faster."
+      },
+      "e18_armada": {
+        "name": "Wyvern Armada",
+        "desc": "New luxury good: Wyvern Armada, worth 7,000,000 Runecoin."
+      },
+      "e18_gate": {
+        "name": "Call of the Dragons",
+        "desc": "Answer the dragons' call. Needed to enter the Dragon Roost."
+      },
+      "e19_nest": {
+        "name": "Dragon Nest",
+        "desc": "Unlocks the Dragon Nest, glowing with Dragonfire."
+      },
+      "e19_hatchery": {
+        "name": "Dragon Hatchery",
+        "desc": "Unlocks the Hatchery: Dragonfire + Gilded Relic → Dragon Egg."
+      },
+      "s19_hoard": {
+        "name": "Dragon's Hoard",
+        "desc": "Bonus: Runecoin storage +25%."
+      },
+      "e19_roast": {
+        "name": "Dragonfire Kitchen",
+        "desc": "New bakery recipe: Dragonfire Roast."
+      },
+      "e19_lantern": {
+        "name": "Egg Lanterns",
+        "desc": "New Hatchery recipe: Egg Lantern."
+      },
+      "s19_breath": {
+        "name": "Dragon Breath",
+        "desc": "Bonus: all crafting is 10% faster."
+      },
+      "e19_dforge": {
+        "name": "Dragonforge",
+        "desc": "Unlocks the Dragonforge: Stormsteel + Dragonfire → Dragonsteel."
+      },
+      "e19_warmth": {
+        "name": "Ember Warmth",
+        "desc": "The Dragon Hatchery gets a 2nd slot and works 25% faster."
+      },
+      "e19_crown": {
+        "name": "Dragon Crown",
+        "desc": "New luxury good: Dragon Crown, worth 10,000,000 Runecoin."
+      },
+      "e19_gate": {
+        "name": "Crystal Song",
+        "desc": "Hear the song inside the crystals. Needed to enter the Crystal Age."
+      },
+      "e20_garden": {
+        "name": "Crystal Garden",
+        "desc": "Unlocks the Crystal Garden, where Star Crystals grow."
+      },
+      "e20_resonator": {
+        "name": "Crystal Resonator",
+        "desc": "Unlocks the Resonator: Star Crystals + Thunder Cell → Resonance Core."
+      },
+      "s20_harmony": {
+        "name": "Crystal Harmony",
+        "desc": "Bonus: every producer refills 15% faster."
+      },
+      "e20_cake": {
+        "name": "Crystal Sugar",
+        "desc": "New bakery recipe: Crystal Sugarcake."
+      },
+      "e20_heart": {
+        "name": "Prism Hearts",
+        "desc": "New Resonator recipe: Prism Heart."
+      },
+      "s20_insight": {
+        "name": "Crystal Insight",
+        "desc": "Bonus: Knowledge refills 25% faster."
+      },
+      "e20_sanctum": {
+        "name": "Crystal Sanctum",
+        "desc": "Unlocks the Sanctum: Star Crystals + Rune Glass → Crystal Chime."
+      },
+      "e20_tuning": {
+        "name": "Perfect Tuning",
+        "desc": "The Crystal Resonator gets a 2nd slot and works 25% faster."
+      },
+      "e20_skyheart": {
+        "name": "Heart of the Sky",
+        "desc": "New luxury good: Heart of the Sky, worth 15,000,000 Runecoin."
+      },
+      "e20_ascend": {
+        "name": "Bifrost Rite",
+        "desc": "The rite that opens Age V. Age V arrives in a future update."
+      },
+      "e1_calling": {
+        "name": "Era 1",
+        "desc": "Reach era 1 with your Calling."
+      },
+      "e2_calling": {
+        "name": "Era 2",
+        "desc": "Reach era 2 with your Calling."
+      },
+      "e3_calling": {
+        "name": "Era 3",
+        "desc": "Reach era 3 with your Calling."
+      },
+      "e4_calling": {
+        "name": "Era 4",
+        "desc": "Reach era 4 with your Calling."
+      },
+      "e5_calling": {
+        "name": "Era 5",
+        "desc": "Reach era 5 with your Calling."
+      },
+      "e6_calling": {
+        "name": "Era 6",
+        "desc": "Reach era 6 with your Calling."
+      },
+      "e7_calling": {
+        "name": "Era 7",
+        "desc": "Reach era 7 with your Calling."
+      },
+      "e8_calling": {
+        "name": "Era 8",
+        "desc": "Reach era 8 with your Calling."
+      },
+      "e9_calling": {
+        "name": "Era 9",
+        "desc": "Reach era 9 with your Calling."
+      },
+      "e10_calling": {
+        "name": "Era 10",
+        "desc": "Reach era 10 with your Calling."
+      },
+      "e11_calling": {
+        "name": "Era 11",
+        "desc": "Reach era 11 with your Calling."
+      },
+      "e12_calling": {
+        "name": "Era 12",
+        "desc": "Reach era 12 with your Calling."
+      },
+      "e13_calling": {
+        "name": "Era 13",
+        "desc": "Reach era 13 with your Calling."
+      },
+      "e14_calling": {
+        "name": "Era 14",
+        "desc": "Reach era 14 with your Calling."
+      },
+      "e15_calling": {
+        "name": "Era 15",
+        "desc": "Reach era 15 with your Calling."
+      },
+      "e16_calling": {
+        "name": "Era 16",
+        "desc": "Reach era 16 with your Calling."
+      },
+      "e17_calling": {
+        "name": "Era 17",
+        "desc": "Reach era 17 with your Calling."
+      },
+      "e18_calling": {
+        "name": "Era 18",
+        "desc": "Reach era 18 with your Calling."
+      },
+      "e19_calling": {
+        "name": "Era 19",
+        "desc": "Reach era 19 with your Calling."
+      },
+      "e20_calling": {
+        "name": "Era 20",
+        "desc": "Reach era 20 with your Calling."
+      }
+    }
+  },
+  "age": {
+    "new_age": "A NEW AGE BEGINS",
+    "n2": "Age II",
+    "sub2": "The Age of Jarls",
+    "desc2": "Your clan rebuilds in pale stone and blue slate. Towers rise, gold trims the halls, and the runes burn brighter. Every core building takes on its new form.",
+    "claim": "Claim rewards",
+    "done": "Welcome to {name}!",
+    "rw_gem": "Stargems",
+    "rw_gold": "Runecoin",
+    "rw_supplies": "Starsteel",
+    "rw_bolt": "Starsteel Bolts",
+    "rw_hinge": "Rune Hinges",
+    "rw_vlock": "Aether Locks",
+    "rw_builder": "Builder (forever)",
+    "rw_plots": "Free land plots",
+    "rw_kcap": "Knowledge storage",
+    "rw_space": "Storage space",
+    "rw_crate": "Mystery Crates",
+    "n3": "Age III",
+    "sub3": "The Starsteel Age",
+    "desc3": "Starsteel plating, rune-glass and storm coils replace stone. Rune pylons ring the island, and a Courier Drone collects Runecoin and Starsteel for you.",
+    "rw_drone": "Courier Drone",
+    "n4": "Age IV",
+    "sub4": "The Dragon Age",
+    "desc4": "Black obsidian citadels with gold trim, crimson dragon-scale roofs and ember-lit windows. Ember, a young dragon, joins your clan and burns away trees and rocks for you.",
+    "rw_dragon": "Dragon companion",
+    "n1": "Age I"
+  },
+  "weather": {
+    "rain": "It's raining! Fields, orchards and pastures grow 10% faster.",
+    "snow": "Snow is falling on the island ❄"
+  },
+  "pip": {
+    "level": "Level {n}! You're growing fast, chief!"
+  },
+  "login": {
+    "title": "Daily Reward",
+    "desc": "Log in every day for a reward. Day 7 is the big one!",
+    "day": "Day {n}",
+    "claim": "Claim",
+    "come_back": "Come back tomorrow!",
+    "streak": "Login streak: {n} days",
+    "tool": "Vault tool"
+  },
+  "exp": {
+    "title": "Expeditions",
+    "relic": "Relic",
+    "may_find": "May find:",
+    "send": "Send crew",
+    "away": "Crew is away",
+    "no_crew": "All crews busy",
+    "crew_ready": "Crew ready",
+    "back": "Back from {name}!",
+    "collect": "Open loot",
+    "need": "Not enough provisions!",
+    "sent": "Longship sails for {name}!",
+    "relic_piece": "Relic piece",
+    "relic_done": "Relic complete: {name}! Its bonus is now active.",
+    "isle": {
+      "moss": {
+        "name": "Mosslight Isle",
+        "desc": "A quiet green isle where glowmoss grows on old stones."
+      },
+      "ember": {
+        "name": "Ember Crags",
+        "desc": "Hot rocks and lava pools. The smiths love what they find here."
+      },
+      "whale": {
+        "name": "Whalesong Reef",
+        "desc": "Where the sky-whales sing. Shells and pearls wash up on the clouds."
+      },
+      "frost": {
+        "name": "Frost Spire",
+        "desc": "An icy peak above the clouds, home of the old frost giants."
+      },
+      "gilded": {
+        "name": "Gilded Atoll",
+        "desc": "A ring of golden sand and forgotten royal towers."
+      },
+      "storm": {
+        "name": "Storm Eye",
+        "desc": "A floating rock inside an endless storm. Lightning everywhere."
+      },
+      "prism": {
+        "name": "Prism Wastes",
+        "desc": "Crystal dunes that split the sunlight into rainbows."
+      },
+      "starfall": {
+        "name": "Starfall Crater",
+        "desc": "A fallen star still glows at the bottom of this crater."
+      }
+    },
+    "relics": {
+      "moss": "Moss Idol",
+      "ember": "Ember Heart",
+      "whale": "Whale Pearl",
+      "frost": "Frost Crown",
+      "gilded": "Gilded Compass",
+      "storm": "Storm Rune",
+      "prism": "Prism Eye",
+      "starfall": "Star Core"
+    },
+    "bonus": {
+      "farm": "Relic bonus: fields, orchards and pastures grow 5% faster.",
+      "craft": "Relic bonus: crafting 5% faster.",
+      "gold": "Relic bonus: +5% Runecoin from homes.",
+      "store": "Relic bonus: +5% Clan Storage.",
+      "speed": "Relic bonus: expeditions 10% faster.",
+      "know": "Relic bonus: +2 Knowledge storage.",
+      "orders": "Relic bonus: +5% Runecoin from orders.",
+      "crew": "Relic bonus: +1 expedition crew."
+    }
+  },
+  "legal": {
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "imprint": "Imprint"
+  },
+  "callings": {
+    "title": "Choose your Calling",
+    "intro": "Every clan shares the same island, but your Calling gives you your own buildings and goods that only you can make. Each Age brings two new Calling buildings, and every era a new good. Choose wisely: you can change later for {n} Stargems.",
+    "switch_intro": "Switching costs {n} Stargems. Your Calling buildings turn into the new Calling's buildings (levels kept), and goods you already have stay in storage.",
+    "choose": "Choose a Calling",
+    "become": "Become a {name}",
+    "switch_to": "Switch to {name}",
+    "current": "Your Calling",
+    "label": "Calling",
+    "change": "Change",
+    "welcome": "You are now a {name}! Your Calling buildings are in the Build menu.",
+    "switched": "You are now a {name}.",
+    "none": "You have no Calling yet.",
+    "build_hint": "Calling buildings: two new ones every Age, and a new recipe every era.",
+    "storage": "Calling goods",
+    "patron_none": "Choose a Calling to get orders from your patron.",
+    "patron_paid": "Your patron paid {gold} Runecoin!",
+    "pip_healer": "A Healer! Plant the Herb Garden first, then brew salves in the Apothecary.",
+    "pip_forge": "A Forgemaster! Dig the Deep Mine, then hammer away in the Clan Smithy.",
+    "pip_trader": "A Skytrader! Grow spices in the Spice Field and sell through the Trading Post.",
+    "pip_seer": "A Runeseer! Fill the Ink Pool, then write runes in the Scriptorium.",
+    "pip_beast": "A Beastmaster! Sow the Feed Meadow, then raise beasts in the Stable.",
+    "healer": {
+      "name": "Healer",
+      "title": "The Völva's Path",
+      "desc": "Grow healing herbs and brew salves, elixirs and potions. Medicine is precious: it sells for more, and the Healers' Lodge pays well for it.",
+      "perk": "Calling bonus: every producer refills 8% faster, and patron orders pay 25% more.",
+      "patron": "Healers' Lodge"
+    },
+    "forge": {
+      "name": "Forgemaster",
+      "title": "The Anvil's Path",
+      "desc": "Mine deep ore and forge tools, armour and machines. Builders love your work: upgrades cost less and finish sooner.",
+      "perk": "Calling bonus: building upgrades cost 10% less and finish 10% faster; vault tools turn up twice as often when clearing.",
+      "patron": "Forgemasters' Guild"
+    },
+    "trader": {
+      "name": "Skytrader",
+      "title": "The Wind's Path",
+      "desc": "Run trade routes between the islands and deal in spices, silks, perfume and treasure. You get better prices at every market.",
+      "perk": "Calling bonus: selling at the market pays 20% more, and orders from the Jarl pay 10% more.",
+      "patron": "Merchant Council"
+    },
+    "seer": {
+      "name": "Runeseer",
+      "title": "The Stars' Path",
+      "desc": "Read the stars and write runes: inks, scrolls, charms and star charts. Your Knowledge flows faster and research costs less.",
+      "perk": "Calling bonus: Knowledge refills 20% faster and research costs 10% less Runecoin and Starsteel.",
+      "patron": "Circle of Seers"
+    },
+    "beast": {
+      "name": "Beastmaster",
+      "title": "The Wild Path",
+      "desc": "Raise sky-oxen, griffins and wyverns, and trade in feathers, saddles and feed. Fields and pastures thrive under your care, and expeditions bring more home.",
+      "perk": "Calling bonus: fields, orchards and pastures make 15% more often, and expeditions bring 20% more loot.",
+      "patron": "Beast Wardens"
+    }
+  },
+  "item": {
+    "title": "Item",
+    "have": "In storage: {n}",
+    "worth": "worth {n}",
+    "how": "How to get it",
+    "produced_by": "Produced by: {name}",
+    "go": "Go",
+    "used": "Used to make",
+    "wanted": "Wanted right now",
+    "no_src": "Comes from gifts, events and expeditions.",
+    "part_src": "Vault tools come from daily requests, hard orders, clearing, events and the shop.",
+    "build_first": "Build the {name} first."
+  },
+  "away": {
+    "title": "Welcome back!",
+    "desc": "You were away for {t}. While you were gone:",
+    "ready": "harvests ready to collect",
+    "crafted": "finished",
+    "builds": "builds or upgrades finished",
+    "exp": "expedition crews are back",
+    "collect_all": "Collect all",
+    "ok": "Let's go!"
+  },
+  "status": {
+    "full": "Storage is full! Sell goods at the market or upgrade storage with vault tools."
+  },
+  "goal": {
+    "calling": "Choose your Calling",
+    "collect": "Collect {n} ready harvests",
+    "patron": "Deliver to the {name}",
+    "deliver": "An order for the Jarl is ready to deliver",
+    "exp_back": "Your expedition crew is back. Open the loot!",
+    "research_finish": "Finish the research: {name}",
+    "daily_claim": "Claim your daily reward",
+    "craft": "Start crafting at the {name}",
+    "upgrade": "Upgrade the {name}",
+    "build": "Build a {name}",
+    "research": "Spend Knowledge on research",
+    "daily": "Daily requests: {a}/{b} done"
+  },
+  "profile": {
+    "title": "Your Kingdom",
+    "tab_profile": "Profile",
+    "tab_achievements": "Achievements",
+    "tab_album": "Album",
+    "level": "Level {n}",
+    "s_collected": "harvests collected",
+    "s_delivered": "orders delivered",
+    "s_crafted": "items crafted",
+    "s_upgraded": "upgrades",
+    "s_research": "research topics",
+    "s_explore": "expeditions",
+    "s_relics": "relics complete",
+    "s_album": "goods discovered",
+    "s_ach": "achievement medals",
+    "s_streak": "login streak",
+    "s_charm": "village charm",
+    "s_days": "days played"
+  },
+  "ach": {
+    "collect": "Harvester",
+    "deliver": "Royal Supplier",
+    "craft": "Master Crafter",
+    "upgrade": "Builder",
+    "research": "Scholar",
+    "era": "Through the Ages",
+    "explore": "Sky Explorer",
+    "relics": "Relic Hunter",
+    "streak": "Faithful Chief",
+    "charm": "Charming Village",
+    "album": "Collector",
+    "level": "Legend",
+    "goal": "Next: {n}",
+    "all_done": "All medals earned!"
+  },
+  "album": {
+    "desc": "Every good you have ever had is recorded here. Complete a set for Stargems. Tap a discovered item to see where it comes from."
+  },
+  "preview": {
+    "speed": "Crafting speed +{a}% → <b>+{b}%</b>",
+    "gh": "+10 storage space and more building levels"
+  },
+  "trailer": {
+    "label": "Story",
+    "replay": "Watch intro",
+    "skip": "Skip",
+    "i1": "Long ago, the World Tree cracked, and the old lands tore loose into the sky.",
+    "i2": "Our clan held on to one small isle, drifting above the clouds.",
+    "i3": "Above the Great Hall turns the Starvane. It always points toward the lost heavens.",
+    "i4": "Friends sailed in by longship to make the isle their home.",
+    "i5": "Hall by hall, a new village began to rise.",
+    "i5b": "Build well, and one day your kingdom could look like this!",
+    "i6": "Now it's your turn, Jarl. Raise your clan and follow the Starvane to the stars!",
+    "a2_1": "Word of our village spread, and longships came from every side.",
+    "a2_2": "Merchants, smiths and nobles built grand halls.",
+    "a2_3": "The clans gathered and crowned you their High Jarl!",
+    "a3_1": "Deep in the rock, I found the old rune-smiths' forge, still glowing...",
+    "a3_2": "Now we can forge Starsteel into whole buildings, not just coins and bolts!",
+    "a3_3": "Rune pylons hum, and a Courier Drone collects Runecoin and Starsteel for you.",
+    "a4_1": "One stormy night, something fell from the clouds...",
+    "a4_2": "An egg! It's hatching... hello there, little Ember!",
+    "a4_3": "Ember joins our clan, and the dragons of old return to the sky!"
+  },
+  "screen": {
+    "full": "Full screen",
+    "how": "How?",
+    "rotate": "Turn your phone sideways",
+    "rotate_sub": "Starvane is played in landscape.",
+    "play_full": "Play full screen",
+    "ios": "On iPhone: tap Share, then “Add to Home Screen”. Starvane then opens full screen."
+  },
+  "hint": {
+    "build": {
+      "t": "Build",
+      "a": "Pick a building and place it on your island.",
+      "g": "Homes give coins. Farms grow food. Bakeries cook it."
+    },
+    "quests": {
+      "t": "Quests",
+      "a": "Little jobs from me. Finish them to win prizes.",
+      "g": "Don't know what to do? Just do a quest!"
+    },
+    "research": {
+      "t": "Research",
+      "a": "Learn new things to unlock new buildings and recipes.",
+      "g": "Learning uses Knowledge. It fills up again by itself."
+    },
+    "expeditions": {
+      "t": "Expeditions",
+      "a": "Send a ship out to explore.",
+      "g": "Come back later. It brings back treasure!"
+    },
+    "market": {
+      "t": "Market",
+      "a": "Sell what you have too much of. Buy what you need.",
+      "g": "Missing something for a recipe? Buy it here."
+    },
+    "storage": {
+      "t": "Storage",
+      "a": "All your food and goods are kept here.",
+      "g": "If it gets full, farms stop. Make it bigger!"
+    },
+    "gifts": {
+      "t": "Gifts",
+      "a": "Free presents for you!",
+      "g": "Check every day. Sometimes there are Stargems inside."
+    },
+    "events": {
+      "t": "Events",
+      "a": "Special games that only last a few weeks.",
+      "g": "Win prizes you can't get anywhere else."
+    },
+    "shop": {
+      "t": "Stargem Shop",
+      "a": "Stargems are the shiny purple money.",
+      "g": "Use Stargems to skip waiting."
+    },
+    "orders": {
+      "t": "Order Board",
+      "a": "People ask for goods here.",
+      "g": "Give them what they want and get coins and XP."
+    },
+    "craft": {
+      "t": "Make things",
+      "a": "Put goods in, wait a little, get something better.",
+      "g": "Better things sell for more coins."
+    },
+    "obs": {
+      "t": "Trees and rocks",
+      "a": "They take up space.",
+      "g": "Clear them to make room for buildings."
+    },
+    "plot": {
+      "t": "New land",
+      "a": "Make your island bigger.",
+      "g": "More land means more room to build."
+    },
+    "b_hall": {
+      "t": "Great Hall",
+      "a": "Your most important building.",
+      "g": "Upgrade it to unlock more buildings and bigger upgrades."
+    },
+    "b_home": {
+      "t": "Homes",
+      "a": "Your people live here and make coins.",
+      "g": "Tap the bubble to collect. Upgrade for more coins."
+    },
+    "b_steel": {
+      "t": "Rune Forge",
+      "a": "It makes Starsteel.",
+      "g": "You need Starsteel for big upgrades."
+    },
+    "b_spire": {
+      "t": "Seer's Spire",
+      "a": "It makes Knowledge for Research.",
+      "g": "Upgrade it to hold more Knowledge."
+    },
+    "b_store": {
+      "t": "Clan Vault",
+      "a": "It keeps your coins and Starsteel safe.",
+      "g": "Upgrade it so you can save more."
+    },
+    "b_farm": {
+      "t": "Farms",
+      "a": "They grow food like flour and veggies.",
+      "g": "Cook the food in the bakery to make it worth more."
+    },
+    "b_decor": {
+      "t": "Happy places",
+      "a": "They make your people happy.",
+      "g": "They also make your island look nice!"
+    },
+    "ok": "Got it!"
+  },
+  "a2hs": {
+    "title": "Play Starvane like an app",
+    "settings": "Home screen",
+    "add": "Add to Home Screen",
+    "pitch": "Put Starvane on your home screen! It opens full screen like a real app, with one tap.",
+    "p_full": "Full screen",
+    "p_tap": "One tap to play",
+    "p_gift": "+{n} Stargems the first time",
+    "ios1": "Tap the Share button at the bottom of Safari",
+    "ios2": "Scroll down and tap “Add to Home Screen”",
+    "ios3": "Tap “Add”, then open Starvane from your home screen",
+    "ios_note": "Use Safari for this. In other apps, first open the page in Safari.",
+    "and1": "Tap the ⋮ menu at the top right of your browser",
+    "and2": "Tap “Add to Home screen” or “Install app”",
+    "and3": "Tap “Install”, then open Starvane from your home screen",
+    "install": "Install",
+    "later": "Not now",
+    "got_it": "Got it",
+    "installed": "Starvane is on your home screen!",
+    "thanks": "Thanks for adding Starvane to your home screen! +{n} 💎"
   }
 }

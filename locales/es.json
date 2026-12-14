@@ -61,7 +61,16 @@
     "prod_boost": "+20 % de producción",
     "not_enough_gems": "¡No tienes suficientes Gemas Estelares!",
     "not_enough_supplies": "¡No tienes suficiente Acero Estelar!",
-    "buy": "Comprar"
+    "buy": "Comprar",
+    "full": "LLENO",
+    "station_speed": "Fabrica un {n} % más rápido · siguiente nivel {m} %",
+    "manage": "Mover · Mejorar",
+    "effects": "Efectos",
+    "fx_full": "Completos",
+    "fx_low": "Ligeros",
+    "music": "Música",
+    "on": "SÍ",
+    "off": "NO"
   },
   "time": {
     "seconds": "{count} s",
@@ -168,6 +177,494 @@
     "pylon": {
       "name": "Pilón de Éter",
       "desc": "Un cristal flotante que alimenta los circuitos rúnicos."
+    },
+    "pine": {
+      "name": "Pino",
+      "desc": "Un pino alto para un toque nórdico."
+    },
+    "oak": {
+      "name": "Roble",
+      "desc": "Un roble frondoso. A tu gente le encantan los pícnics."
+    },
+    "trading_stall": {
+      "name": "Puesto de mercado",
+      "desc": "Vende tus productos a los vecinos a tu precio o compra lo que necesites."
+    },
+    "rock": {
+      "name": "Roca",
+      "desc": "Una gran roca que cayó del cielo."
+    },
+    "bush": {
+      "name": "Arbusto",
+      "desc": "Un arbusto salvaje."
+    },
+    "apiary": {
+      "name": "Colmenar nova",
+      "desc": "Colmenas rúnicas donde abejas estelares hacen miel nova."
+    },
+    "sheep_pen": {
+      "name": "Redil voltio",
+      "desc": "Ovejas esponjosas cuya lana chisporrotea. Produce lana estática."
+    },
+    "loom": {
+      "name": "Telar de hilo brillante",
+      "desc": "Hila la lana estática en hilo brillante."
+    },
+    "glowcap_grove": {
+      "name": "Arboleda de setas",
+      "desc": "Setas gigantes y brillantes sobre musgo. Produce setas brillantes."
+    },
+    "rootbrew_still": {
+      "name": "Destilería de raíz",
+      "desc": "Una cervecería con techo de turba y alambique de cobre. Destila licor de raíz y prepara cofres del festival."
+    },
+    "weavers_hall": {
+      "name": "Salón del tejedor",
+      "desc": "Teje hilo brillante en tela de éter y confecciona capas rúnicas."
+    },
+    "ore_drill": {
+      "name": "Perforadora estelar",
+      "desc": "Una torre de perforación rúnica sobre la roca. Extrae mena estelar."
+    },
+    "aether_smelter": {
+      "name": "Fundición de éter",
+      "desc": "Un horno de piedra con un canal fundido brillante. Funde lingotes rúnicos y faroles de éter."
+    },
+    "runesmith": {
+      "name": "Herrería rúnica",
+      "desc": "Una herrería abierta con fuego rúnico. Forja herramientas, espadas y cofres de armería."
+    },
+    "skyox_pasture": {
+      "name": "Pasto de bueyes celestes",
+      "desc": "Bueyes celestes peludos con cuernos rúnicos brillantes. Dan leche voltio."
+    },
+    "creamery": {
+      "name": "Lechería rúnica",
+      "desc": "Una lechería encalada. Bate mantequilla rúnica y cura queso estelar."
+    },
+    "smokehouse": {
+      "name": "Ahumadero rúnico",
+      "desc": "Ahúma y conserva productos para el mercado: conservas, queso ahumado y cestas del mercado."
+    },
+    "skywood_lumberyard": {
+      "name": "Aserradero celeste",
+      "desc": "Árboles celestes, troncos y una sierra rúnica. Corta madera celeste."
+    },
+    "shieldwright": {
+      "name": "Escudero",
+      "desc": "Un taller lleno de escudos pintados. Hace tablas y escudos rúnicos."
+    },
+    "skyship_dock": {
+      "name": "Muelle de naves celestes",
+      "desc": "Un muelle con un barco flotante. Aparejo de naves y carga de exportación."
+    },
+    "crystal_mine": {
+      "name": "Mina de cristal de éter",
+      "desc": "Una mina en la ladera llena de cristales. Extrae fragmentos de éter."
+    },
+    "jewelers_hall": {
+      "name": "Salón del joyero",
+      "desc": "Talla anillos, diademas y la regalía del Jarl bajo una gema flotante."
+    },
+    "royal_meadhall": {
+      "name": "Salón real del hidromiel",
+      "desc": "Elabora hidromiel estelar y real."
+    },
+    "ember_pit": {
+      "name": "Pozo de ascuas",
+      "desc": "Un pozo incandescente con torno. Extrae piedra ascua."
+    },
+    "guild_foundry": {
+      "name": "Fundición gremial",
+      "desc": "Tres chimeneas y un horno rugiente. Funde engranajes y núcleos."
+    },
+    "clockwright": {
+      "name": "Relojero",
+      "desc": "Un taller con torre de reloj. Construye mecanismos y autómatas."
+    },
+    "cloud_harvester": {
+      "name": "Cosechador de nubes",
+      "desc": "Una torre que atrapa nubes y hila seda de nube."
+    },
+    "sailmakers_loft": {
+      "name": "Taller de velas",
+      "desc": "Cose velas celestes y lona de tormenta."
+    },
+    "skyship_yard": {
+      "name": "Astillero celeste",
+      "desc": "Un andamio donde toma forma una nave. Construye motores y naves rúnicas."
+    },
+    "starbloom_garden": {
+      "name": "Jardín estelar",
+      "desc": "Flores en forma de estrella junto a un estanque. Produce flor estelar."
+    },
+    "alchemist_tower": {
+      "name": "Torre del alquimista",
+      "desc": "Destila elixir del vidente y tinta de éter."
+    },
+    "scriptorium": {
+      "name": "Scriptorium",
+      "desc": "Escribe pergaminos, atlas y el códice de las estrellas."
+    },
+    "marble_quarry": {
+      "name": "Cantera de mármol celeste",
+      "desc": "Acantilados de mármol y una grúa rúnica. Corta mármol celeste."
+    },
+    "royal_mason": {
+      "name": "Cantero real",
+      "desc": "Talla bloques de mármol y estatuas del Jarl."
+    },
+    "court_workshop": {
+      "name": "Taller de la corte",
+      "desc": "Un taller con cúpula dorada. Hace joyas de la corona y el trono."
+    },
+    "aether_well": {
+      "name": "Manantial de éter",
+      "desc": "Un estanque de éter con bomba rúnica. Bombea éter líquido."
+    },
+    "aether_refinery": {
+      "name": "Refinería de éter",
+      "desc": "Tanques de éter burbujeante. Hace celdas de éter y elixir de vigor."
+    },
+    "transmuter": {
+      "name": "Transmutador",
+      "desc": "Un círculo rúnico que convierte metales en aleación y construye el motor filosofal."
+    },
+    "quicksilver_spring": {
+      "name": "Manantial de azogue",
+      "desc": "Un estanque espejado con bomba cromada. Extrae azogue."
+    },
+    "runecircuit_lab": {
+      "name": "Laboratorio de circuitos",
+      "desc": "Runas de circuito brillando en un techo de cristal. Graba circuitos y núcleos servo."
+    },
+    "golem_foundry": {
+      "name": "Fundición de gólems",
+      "desc": "Un gran salón con un gólem de guardia. Construye kits de dron y gólems."
+    },
+    "storm_catcher": {
+      "name": "Atrapatormentas",
+      "desc": "Una torre pararrayos bajo su propia nube. Atrapa carga de tormenta."
+    },
+    "capacitor_hall": {
+      "name": "Sala de condensadores",
+      "desc": "Enormes frascos chispeantes. Carga celdas de trueno y faroles."
+    },
+    "thunder_forge": {
+      "name": "Forja del trueno",
+      "desc": "Aquí el rayo golpea el yunque. Forja acero de tormenta y motores."
+    },
+    "prism_dunes": {
+      "name": "Dunas prismáticas",
+      "desc": "Arena arcoíris entre cristales prisma. Recoge arena prismática."
+    },
+    "rune_glassworks": {
+      "name": "Vidriería rúnica",
+      "desc": "Un horno de vidrio y vitrales de colores. Hace vidrio rúnico y vitrales."
+    },
+    "orrery_workshop": {
+      "name": "Taller del planetario",
+      "desc": "Un taller con cúpula y planetas girando. Pule lentes estelares y construye el gran planetario."
+    },
+    "golden_hives": {
+      "name": "Colmenas doradas",
+      "desc": "Torres colmena de cristal llenas de abejas doradas. Producen miel dorada."
+    },
+    "golden_meadery": {
+      "name": "Hidromielería dorada",
+      "desc": "Barriles dorados y un alambique de oro. Elabora hidromiel dorado y de fuego solar."
+    },
+    "rune_mint": {
+      "name": "Ceca rúnica",
+      "desc": "Una prensa de monedas y torres de oro. Hace reliquias y el festín de las Edades."
+    },
+    "flower_bed": {
+      "name": "Macizo de flores celestes",
+      "desc": "Flores celestes brillantes en un anillo de piedra. +1 de encanto."
+    },
+    "rune_lantern": {
+      "name": "Farol rúnico",
+      "desc": "Farola de hierro con un cristal rúnico que brilla de noche. +1 de encanto."
+    },
+    "viking_statue": {
+      "name": "Estatua del héroe",
+      "desc": "Un héroe del clan de piedra apoyado en un hacha rúnica. +3 de encanto."
+    },
+    "rune_fountain": {
+      "name": "Fuente rúnica",
+      "desc": "Agua de éter alrededor de un cristal flotante. +5 de encanto."
+    },
+    "dragon_prow": {
+      "name": "Proa de dragón",
+      "desc": "La cabeza de dragón tallada de un viejo drakkar. +4 de encanto."
+    },
+    "gold_obelisk": {
+      "name": "Obelisco dorado",
+      "desc": "Mármol blanco con bandas de oro y punta de zafiro. +4 de encanto."
+    },
+    "topiary": {
+      "name": "Topiario real",
+      "desc": "Esferas de seto recortadas en una maceta de mármol. +3 de encanto."
+    },
+    "royal_fountain": {
+      "name": "Fuente real",
+      "desc": "Pilas de mármol y una corona dorada. +8 de encanto."
+    },
+    "crystal_tree": {
+      "name": "Árbol de cristal",
+      "desc": "Un árbol de acero estelar con hojas de cristal brillantes. +6 de encanto."
+    },
+    "star_fountain": {
+      "name": "Fuente estelar",
+      "desc": "Una estrella flotante sobre un anillo de luz rúnica. +12 de encanto."
+    },
+    "yule_tree": {
+      "name": "Árbol de Yule",
+      "desc": "Un pino nevado con luces rúnicas y una estrella dorada. Decoración de evento. +6 de encanto."
+    },
+    "rune_arch": {
+      "name": "Arco rúnico",
+      "desc": "Piedras erguidas con una runa brillante entre ellas. Decoración de evento. +6 de encanto."
+    },
+    "regatta_trophy": {
+      "name": "Trofeo de la regata",
+      "desc": "La copa dorada de la regata celeste. Decoración de evento. +6 de encanto."
+    },
+    "anvil_monument": {
+      "name": "Monumento del yunque",
+      "desc": "Un yunque rúnico gigante con ascuas brillantes. Decoración de evento. +6 de encanto."
+    },
+    "pearl_nets": {
+      "name": "Redes de perlas",
+      "desc": "Redes sobre un estanque de nubes que atrapan perlas brillantes."
+    },
+    "raider_hangar": {
+      "name": "Hangar corsario",
+      "desc": "Un gran hangar para planeadores. Hace amuletos de perla y planeadores."
+    },
+    "corsair_arsenal": {
+      "name": "Arsenal corsario",
+      "desc": "Arpones y equipo para asaltos. Hace arpones celestes y el buque insignia."
+    },
+    "obsidian_quarry": {
+      "name": "Cantera de obsidiana",
+      "desc": "Acantilados de vidrio negro y una grúa dorada. Corta obsidiana."
+    },
+    "citadel_works": {
+      "name": "Obras de ciudadela",
+      "desc": "Un patio de canteros con grúa de rueda. Hace bloques y estandartes."
+    },
+    "dragonglass_lapidary": {
+      "name": "Lapidario de vidrio de dragón",
+      "desc": "Una rueda dorada pule vidrio violeta. Hace vidrio de dragón y el trono de obsidiana."
+    },
+    "wyvern_aerie": {
+      "name": "Nido de guivernos",
+      "desc": "Un alto pico donde descansa un guiverno y suelta escamas."
+    },
+    "saddlery": {
+      "name": "Talabartería",
+      "desc": "Cuero y costuras rúnicas. Hace sillas de guiverno y armaduras."
+    },
+    "rider_barracks": {
+      "name": "Cuartel de jinetes",
+      "desc": "Hogar de los jinetes. Hace cotas de escamas y la armada de guivernos."
+    },
+    "dragon_nest": {
+      "name": "Nido de dragón",
+      "desc": "Un enorme nido de ascuas y huevos. Desprende fuego de dragón."
+    },
+    "dragon_hatchery": {
+      "name": "Criadero de dragones",
+      "desc": "Una cálida cúpula sobre huevos en braseros. Hace huevos y faroles."
+    },
+    "dragonforge": {
+      "name": "Forja de dragón",
+      "desc": "Un horno con forma de cabeza de dragón. Hace acero de dragón y la corona."
+    },
+    "crystal_garden": {
+      "name": "Jardín de cristal",
+      "desc": "Aquí crecen cristales estelares como flores."
+    },
+    "crystal_resonator": {
+      "name": "Resonador de cristal",
+      "desc": "Diapasones dorados hacen sonar un cristal. Hace núcleos y corazones prisma."
+    },
+    "crystal_sanctum": {
+      "name": "Santuario de cristal",
+      "desc": "Un templo de vidrio de dragón. Hace carillones y el corazón del cielo."
+    },
+    "cl_healer_1_farm": {
+      "name": "Huerto de hierbas",
+      "desc": "Edificio de Sanador. Produce Hierba lunar."
+    },
+    "cl_healer_1_lab": {
+      "name": "Botica",
+      "desc": "Taller de Sanador. Hace Ungüento de hierbas, Venda rúnica, Té curativo, Tónico de vigor y Botiquín de campaña."
+    },
+    "cl_healer_2_farm": {
+      "name": "Gruta de musgo",
+      "desc": "Edificio de Sanador. Produce Musgo luminoso."
+    },
+    "cl_healer_2_lab": {
+      "name": "Enfermería",
+      "desc": "Taller de Sanador. Hace Cataplasma de musgo, Brebaje de luz estelar, Cura del mal celeste, Bálsamo del vidente y Remedio real."
+    },
+    "cl_healer_3_farm": {
+      "name": "Condensador de rocío",
+      "desc": "Edificio de Sanador. Produce Rocío de éter."
+    },
+    "cl_healer_3_lab": {
+      "name": "Clínica alquímica",
+      "desc": "Taller de Sanador. Hace Suero de éter, Ungüento de trama rúnica, Antídoto de tormenta, Gotas prisma y Elixir dorado."
+    },
+    "cl_healer_4_farm": {
+      "name": "Invernadero del fénix",
+      "desc": "Edificio de Sanador. Produce Flor de fénix."
+    },
+    "cl_healer_4_lab": {
+      "name": "Sanatorio del dragón",
+      "desc": "Taller de Sanador. Hace Vapor de nube, Tintura de obsidiana, Pomada de escamas, Poción de sangre de dragón y Elixir de las Edades."
+    },
+    "cl_forge_1_farm": {
+      "name": "Mina profunda",
+      "desc": "Edificio de Maestro forjador. Produce Mineral profundo."
+    },
+    "cl_forge_1_lab": {
+      "name": "Herrería del clan",
+      "desc": "Taller de Maestro forjador. Hace Clavos de hierro, Reja de arado, Eslabones, Yelmo del clan y Kit del herrero."
+    },
+    "cl_forge_2_farm": {
+      "name": "Pozo de hierro estelar",
+      "desc": "Edificio de Maestro forjador. Produce Hierro estelar."
+    },
+    "cl_forge_2_lab": {
+      "name": "Forja del gremio",
+      "desc": "Taller de Maestro forjador. Hace Remaches estelares, Cerradura dorada, Espada real, Armadura de guardia y Yunque maestro."
+    },
+    "cl_forge_3_farm": {
+      "name": "Taladro voltaico",
+      "desc": "Edificio de Maestro forjador. Produce Mineral voltaico."
+    },
+    "cl_forge_3_lab": {
+      "name": "Taller de máquinas",
+      "desc": "Taller de Maestro forjador. Hace Muelle, Caja de engranajes rúnica, Martillo voltaico, Pistón de vapor y Centinela de hierro."
+    },
+    "cl_forge_4_farm": {
+      "name": "Chimenea de magma",
+      "desc": "Edificio de Maestro forjador. Produce Mineral de magma."
+    },
+    "cl_forge_4_lab": {
+      "name": "Fundición del wyrm",
+      "desc": "Taller de Maestro forjador. Hace Lingote de lava, Cadena de ascuas, Yunque de dragón, Placa de wyrm y Motor titán."
+    },
+    "cl_trader_1_farm": {
+      "name": "Campo de especias",
+      "desc": "Edificio de Mercader celeste. Produce Especia celeste."
+    },
+    "cl_trader_1_lab": {
+      "name": "Puesto comercial",
+      "desc": "Taller de Mercader celeste. Hace Bolsita de especias, Tela teñida, Miel especiada, Balanza de mercader y Cofre comercial."
+    },
+    "cl_trader_2_farm": {
+      "name": "Arboleda de seda",
+      "desc": "Edificio de Mercader celeste. Produce Hilo de seda lunar."
+    },
+    "cl_trader_2_lab": {
+      "name": "Gran bazar",
+      "desc": "Taller de Mercader celeste. Hace Pañuelo de seda, Perfume estelar, Copa de plata, Alfombra noble y Caravana del tesoro."
+    },
+    "cl_trader_3_farm": {
+      "name": "Bolsa de cristales",
+      "desc": "Edificio de Mercader celeste. Produce Cristal comercial."
+    },
+    "cl_trader_3_lab": {
+      "name": "Lonja celeste",
+      "desc": "Taller de Mercader celeste. Hace Runa de crédito, Lámpara de éter, Pájaro mecánico, Seda de tormenta y Dirigible mercante."
+    },
+    "cl_trader_4_farm": {
+      "name": "Arboleda de ámbar",
+      "desc": "Edificio de Mercader celeste. Produce Ámbar de dragón."
+    },
+    "cl_trader_4_lab": {
+      "name": "Bolsa del dragón",
+      "desc": "Taller de Mercader celeste. Hace Cuentas de ámbar, Tapiz de nubes, Ídolo del dragón, Brújula de cristal y Flota dorada."
+    },
+    "cl_seer_1_farm": {
+      "name": "Estanque de tinta",
+      "desc": "Edificio de Vidente rúnico. Produce Tinta de luz estelar."
+    },
+    "cl_seer_1_lab": {
+      "name": "Escritorio rúnico",
+      "desc": "Taller de Vidente rúnico. Hace Tablilla rúnica, Amuleto de la suerte, Pergamino del destino, Vela del vidente y Libro de runas."
+    },
+    "cl_seer_2_farm": {
+      "name": "Santuario lunar",
+      "desc": "Edificio de Vidente rúnico. Produce Piedra lunar."
+    },
+    "cl_seer_2_lab": {
+      "name": "Observatorio",
+      "desc": "Taller de Vidente rúnico. Hace Carta estelar, Atrapasueños, Espejo lunar, Cartas del oráculo y Globo celeste."
+    },
+    "cl_seer_3_farm": {
+      "name": "Motor de glifos",
+      "desc": "Edificio de Vidente rúnico. Produce Glifo de éter."
+    },
+    "cl_seer_3_lab": {
+      "name": "Archivo rúnico",
+      "desc": "Taller de Vidente rúnico. Hace Cristal de memoria, Sello de tormenta, Códice profético, Prisma del vidente y Motor astral."
+    },
+    "cl_seer_4_farm": {
+      "name": "Monolito rúnico",
+      "desc": "Edificio de Vidente rúnico. Produce Runa de dragón."
+    },
+    "cl_seer_4_lab": {
+      "name": "Oráculo del dragón",
+      "desc": "Taller de Vidente rúnico. Hace Pergamino de ascuas, Amuleto de wyrm, Ojo de dragón, Carta de la corona estelar y Libro de las Edades."
+    },
+    "cl_beast_1_farm": {
+      "name": "Prado de pienso",
+      "desc": "Edificio de Domador de bestias. Produce Pienso celeste."
+    },
+    "cl_beast_1_lab": {
+      "name": "Establo de bestias",
+      "desc": "Taller de Domador de bestias. Hace Cuerno pulido, Pluma de grifo, Arnés de cuero, Premios para bestias y Buey celeste adiestrado."
+    },
+    "cl_beast_2_farm": {
+      "name": "Nido de grifos",
+      "desc": "Edificio de Domador de bestias. Produce Plumón de grifo."
+    },
+    "cl_beast_2_lab": {
+      "name": "Casa de fieras real",
+      "desc": "Taller de Domador de bestias. Hace Almohada de plumón, Huevo de grifo, Silla real, Capirote de halcón y Montura de grifo."
+    },
+    "cl_beast_3_farm": {
+      "name": "Rancho de tormenta",
+      "desc": "Edificio de Domador de bestias. Produce Lana de tormenta."
+    },
+    "cl_beast_3_lab": {
+      "name": "Laboratorio de bestias",
+      "desc": "Taller de Domador de bestias. Hace Hilo estático, Collar voltaico, Cachorro de trueno, Pienso de éter y Corcel de tormenta."
+    },
+    "cl_beast_4_farm": {
+      "name": "Pasto de wyrms",
+      "desc": "Edificio de Domador de bestias. Produce Leche de wyrm."
+    },
+    "cl_beast_4_lab": {
+      "name": "Criadero de dragones",
+      "desc": "Taller de Domador de bestias. Hace Fórmula para crías, Silbato de guiverno, Arnés de dragón, Huevo de ascua y Vínculo con el dragón anciano."
+    },
+    "raven_stone": {
+      "name": "Piedra de los Cuervos",
+      "desc": "Los dos cuervos de Odín sobre una piedra rúnica de amistad. Solo invitando a amigos. +12 Encanto."
+    },
+    "golden_longship": {
+      "name": "Drakkar Dorado",
+      "desc": "Un drakkar dorado sobre caballetes de madera. Solo invitando a 5 amigos. +25 Encanto."
+    },
+    "bifrost_arch": {
+      "name": "Arco del Bifröst",
+      "desc": "El puente arcoíris entre dos pilares rúnicos. Solo invitando a 10 amigos. +40 Encanto."
     }
   },
   "eras": {
@@ -187,8 +684,8 @@
     "14": "Era de las Maravillas",
     "15": "Edad del Hidromiel Dorado",
     "16": "Saqueadores de Nubes",
-    "17": "Ciudadelas de Acero Estelar",
-    "18": "Señores del Trueno",
+    "17": "Ciudadelas de obsidiana",
+    "18": "Jinetes de guivernos",
     "19": "Nido de Dragones",
     "20": "Era de Cristal",
     "21": "Puerta del Bifröst",
@@ -222,7 +719,14 @@
     "best_value": "La mejor oferta",
     "once_only": "¡Solo una vez!",
     "payments_soon": "Los pagos aún no están conectados.",
-    "vault_parts": "Piezas de bóveda"
+    "vault_parts": "Piezas de bóveda",
+    "need_account": "Inicia sesión con una cuenta (no como invitado) para comprar gemas estelares y no perderlas nunca.",
+    "cancelled": "Pago cancelado. No se cobró nada.",
+    "thanks": "¡Gracias! +{n} gemas estelares",
+    "legal": "Pagos con Stripe. Precios con IVA incluido. Las gemas se añaden justo después del pago.",
+    "confirm_title": "Comprar gemas",
+    "waiver": "Quiero recibir mis gemas ahora mismo. Sé que así termina mi derecho de desistimiento de 14 días.",
+    "pay": "Pagar {p}"
   },
   "tutorial": {
     "intro": "¡Salve, Jarl! Nuestra pequeña isla necesita un líder. ¿Empezamos?",
@@ -230,7 +734,17 @@
     "build_hint": "Abre Construir y coloca una Cabaña de Turba.",
     "pip_hello": "¡Kraa! Soy Pip, el cuervo del clan. ¡Te ayudaré!",
     "tip_buildings": "¡Genial! Ahora toca un edificio para ver qué hace.",
-    "tip_drag": "Arrastra para mirar, usa la rueda o pellizca para hacer zoom."
+    "tip_drag": "Arrastra para mirar, usa la rueda o pellizca para hacer zoom.",
+    "t_collect": "¡Bienvenido, jefe! Toca las burbujas brillantes para recoger.",
+    "t_build": "¡A construir! Toca el martillo y elige un edificio.",
+    "t_place": "Arrástralo donde quieras y toca ✔ para colocarlo.",
+    "t_upgrade": "Toca una casa y mejórala. ¡Mejores casas dan más runamonedas!",
+    "t_bake": "Toca la panadería y empieza a hornear algo.",
+    "t_research": "Abre Investigación y gasta Conocimiento en un tema.",
+    "t_quests": "¡Última! Abre las misiones para ver tus objetivos.",
+    "t_done": "¡Eres un natural! Aquí tienes 10 gemas estelares para empezar.",
+    "t_reward": "Tutorial completado: +10 gemas estelares",
+    "skip": "Saltar"
   },
   "expansion": {
     "title": "Ampliar",
@@ -261,7 +775,7 @@
     "chat": "Chat"
   },
   "market": {
-    "title": "Mercado",
+    "title": "Puesto de mercado",
     "post_offer": "Publicar oferta",
     "give": "Das",
     "want": "Quieres",
@@ -269,7 +783,33 @@
     "fee": "Comisión: {percent} %",
     "no_fee": "Sin comisión (aliado)",
     "limit": "{count} de {max} intercambios hoy",
-    "kesh": "Comerciar con el viejo Kesh"
+    "kesh": "Comerciar con el viejo Kesh",
+    "tab_stall": "Mi puesto",
+    "tab_herald": "Heraldo del Cielo",
+    "sell_goods": "Vender productos",
+    "sold_to": "¡Vendido a {name}!",
+    "waiting": "Esperando comprador…",
+    "more_slot": "Espacio extra",
+    "slot_unlocked": "¡Nuevo espacio en el puesto!",
+    "storage_full": "¡No hay espacio en el almacén!",
+    "herald_sub": "Ofertas de tus vecinos",
+    "herald_empty": "No hay ofertas ahora.",
+    "stall_of": "Puesto de {name}",
+    "you_bought": "¡Compraste {n}× {item}!",
+    "bought_yours": "¡{name} compró tus {n}× {item}!",
+    "back": "Volver",
+    "nothing": "No hay nada que vender. Recoge productos de tus campos primero.",
+    "quantity": "Cantidad",
+    "price": "Precio",
+    "merchant_pays": "El mercader paga {n}",
+    "max": "Máx. {n}",
+    "speed_fast": "⚡ Se vende rápido",
+    "speed_normal": "🙂 Se vende normal",
+    "speed_slow": "🐢 Se vende despacio",
+    "instant": "Vender ya",
+    "put_on_sale": "Poner a la venta",
+    "listed": "¡Tus productos están a la venta!",
+    "merchant_bought": "El mercader compró {n}× {item} por {g}"
   },
   "tavern": {
     "title": "Salón de Hidromiel",
@@ -284,21 +824,82 @@
     "mentor": "Mentor",
     "mentee": "Aprendiz",
     "twin_isles": "Islas Gemelas",
-    "invite": "Invitar amigos"
+    "invite": "Invitar amigos",
+    "btn": "Amigos",
+    "title": "Invita a amigos",
+    "hero": "¡Trae a un amigo y gana tesoros raros!",
+    "hero_sub": "Cuando un amigo se une con tu enlace y termina el tutorial, los DOS recibís:",
+    "relic_short": "Pieza: {name}",
+    "relic_piece": "Pieza de reliquia: {name}",
+    "relic_full": "reliquia ya completa",
+    "ms_n": "{n} amigo",
+    "ms_builder": "Constructor extra",
+    "ms_builder_sub": "un constructor más, para siempre",
+    "only_invite": "solo por invitación",
+    "copy": "Copiar enlace",
+    "share": "Compartir",
+    "copied": "¡Enlace copiado!",
+    "share_text": "¡Construye conmigo un reino en el cielo en Starvane! Únete con mi enlace y los dos recibimos tesoros raros.",
+    "count": "Amigos recompensados: {n} / {max}",
+    "yours": "Tus amigos",
+    "none": "Aún no hay amigos. ¡Envía tu enlace a alguien con quien te guste jugar!",
+    "st_joined": "jugando el tutorial",
+    "st_done": "¡terminado!",
+    "st_rewarded": "recompensado",
+    "code_ph": "Código de invitación",
+    "code_go": "Usar código",
+    "err_bad_code": "Ese código de invitación no funciona.",
+    "rules": "Las recompensas llegan cuando tu amigo termina el tutorial. Recibes recompensa por hasta {max} amigos. Los códigos valen para cuentas nuevas (primeros 14 días).",
+    "need_account": "Crea una cuenta (Google, Facebook o correo) para tener tu propio enlace de invitación. Las islas de invitado no pueden invitar.",
+    "offline": "Las invitaciones necesitan conexión a internet. Inténtalo de nuevo en un momento.",
+    "joined_from": "¡Llegaste por la invitación de {name}!",
+    "pip_joined": "¡{name} te invitó! Termina el tutorial y los dos recibís tesoros raros.",
+    "by_wait": "Te invitó {name}. ¡Termina el tutorial y los dos recibís las recompensas!",
+    "by_done": "Te invitó {name}. ¡Los dos recibisteis vuestras recompensas!",
+    "got_friend": "¡Bonus de amigo!",
+    "got_inviter": "¡Tus amigos llegaron! ({n})",
+    "ms_ns": "{n} amigos"
   },
   "events": {
-    "daily_quests": "Misiones diarias",
-    "weekly_challenge": "Desafío semanal",
-    "login_reward": "Recompensa diaria",
-    "welcome_back": "¡Bienvenido de nuevo, Jarl!",
-    "harvest": "Fiesta de la Cosecha",
-    "ends_in": "Quedan {time}"
+    "how": "Cómo ganar",
+    "shop": "Tienda del evento",
+    "exclusive": "Solo en el evento",
+    "decor_got": "¡{name} te espera en el menú Construir (Decoración)!",
+    "earn": {
+      "deliver": "Entregar un pedido",
+      "research": "Terminar una investigación",
+      "upgrade": "Mejorar",
+      "clear": "Quitar un árbol o roca",
+      "bake": "Empezar a fabricar",
+      "daily": "Completar los encargos diarios",
+      "collect": "Recoger"
+    },
+    "yule": {
+      "name": "Fiesta de Yule",
+      "desc": "¡Nieve, luces y banquetes! Gana estrellas de Yule para el árbol de Yule.",
+      "tok": "Estrellas de Yule"
+    },
+    "runehunt": {
+      "name": "Caza de runas",
+      "desc": "Viejas runas despiertan en el cielo. Reúne fragmentos rúnicos para el arco rúnico.",
+      "tok": "Fragmentos rúnicos"
+    },
+    "regatta": {
+      "name": "Regata celeste",
+      "desc": "¡Los clanes compiten con sus drakkars! Gana banderines para el trofeo dorado.",
+      "tok": "Banderines"
+    },
+    "forge": {
+      "name": "Fiebre de la forja",
+      "desc": "Las forjas arden día y noche. Reúne ascuas para el monumento del yunque.",
+      "tok": "Ascuas"
+    }
   },
   "player": {
     "name": "Jarl"
   },
   "quests": {
-    "title": "Misiones diarias",
+    "title": "Misiones",
     "q_collect": "Recoge de {n} edificios",
     "q_upgrade": "Mejora un edificio",
     "q_boost": "Impulsa a {n} vecinos",
@@ -308,24 +909,266 @@
     "collected": "Recogido"
   },
   "goods": {
-    "flour": "Harina",
-    "vegetables": "Verduras",
-    "fruit": "Manzanas",
-    "bread": "Pan",
-    "veg_pie": "Pastel de verduras",
-    "apple_pie": "Tarta de manzana",
-    "honey_cake": "Pastel de miel",
-    "honey": "Miel",
-    "wool": "Lana",
+    "flour": "Harina estelar",
+    "vegetables": "Raíces brillantes",
+    "fruit": "Manzanas iónicas",
+    "bread": "Pan rúnico",
+    "veg_pie": "Pastel de raíces",
+    "apple_pie": "Tarta de manzana iónica",
+    "honey_cake": "Pastel de miel nova",
+    "honey": "Miel nova",
+    "wool": "Lana estática",
     "cheese": "Queso",
     "tools": "Herramientas",
-    "cloth": "Tela"
+    "cloth": "Tela",
+    "honey_loaf": "Hogaza nova",
+    "yarn": "Hilo brillante",
+    "feast": "Festín estelar del Jarl",
+    "glowcaps": "Setas brillantes",
+    "glowcap_stew": "Guiso de setas brillantes",
+    "rootbrew": "Licor de raíz",
+    "aether_cloth": "Tela de éter",
+    "rune_cloak": "Capa rúnica",
+    "festival_chest": "Cofre del festival escáldico",
+    "starore": "Mena estelar",
+    "miner_pie": "Pastel minero",
+    "rune_ingot": "Lingote rúnico",
+    "aether_lantern": "Farol de éter",
+    "rune_tools": "Herramientas rúnicas",
+    "skyforged_blade": "Espada forjada en el cielo",
+    "armory_crate": "Cofre de armería del Jarl",
+    "volt_milk": "Leche voltio",
+    "rune_butter": "Mantequilla rúnica",
+    "star_cheese": "Queso estelar",
+    "cream_cake": "Tarta de nata estelar",
+    "ion_preserve": "Conserva de manzana iónica",
+    "smoked_cheese": "Queso estelar ahumado",
+    "market_hamper": "Gran cesta del mercado",
+    "skytimber": "Madera celeste",
+    "rune_planks": "Tablas rúnicas",
+    "shieldbread": "Pan del escudo",
+    "rune_shield": "Escudo rúnico",
+    "skyship_rigging": "Aparejo de nave celeste",
+    "export_cargo": "Carga de exportación",
+    "aether_shard": "Fragmento de éter",
+    "rune_ring": "Anillo rúnico",
+    "jarl_circlet": "Diadema del Jarl",
+    "star_mead": "Hidromiel estelar",
+    "royal_mead": "Hidromiel real",
+    "honeyroast": "Asado de miel del Jarl",
+    "jarl_regalia": "Regalía del Jarl",
+    "emberstone": "Piedra ascua",
+    "starsteel_gear": "Engranaje de acero estelar",
+    "steam_core": "Núcleo de vapor de éter",
+    "rune_clockwork": "Mecanismo rúnico",
+    "guild_pasty": "Empanada gremial",
+    "guild_automaton": "Autómata gremial",
+    "cloud_silk": "Seda de nube",
+    "sky_sail": "Vela celeste",
+    "storm_canvas": "Lona de tormenta",
+    "aether_engine": "Motor de éter",
+    "sky_rations": "Raciones de navegante",
+    "rune_skyship": "Nave celeste rúnica",
+    "starbloom": "Flor estelar",
+    "seer_elixir": "Elixir del vidente",
+    "aether_ink": "Tinta de éter",
+    "rune_scroll": "Pergamino rúnico",
+    "star_atlas": "Atlas estelar",
+    "codex_stars": "Códice de las estrellas",
+    "skymarble": "Mármol celeste",
+    "marble_block": "Bloque de mármol",
+    "jarl_statue": "Estatua del Jarl",
+    "crown_jewels": "Joyas de la corona",
+    "royal_banquet": "Banquete real",
+    "starsteel_throne": "Trono de acero estelar",
+    "liquid_aether": "Éter líquido",
+    "aether_cell": "Celda de éter",
+    "vigor_elixir": "Elixir de vigor",
+    "rune_alloy": "Aleación rúnica",
+    "aether_tart": "Tartaleta de éter",
+    "philosopher_engine": "Motor filosofal",
+    "quicksilver": "Azogue",
+    "rune_circuit": "Circuito rúnico",
+    "servo_core": "Núcleo servo",
+    "drone_kit": "Kit de dron rúnico",
+    "gear_pie": "Pastel de engranaje",
+    "rune_golem": "Gólem rúnico",
+    "storm_charge": "Carga de tormenta",
+    "thunder_cell": "Celda de trueno",
+    "storm_lantern": "Farol de tormenta",
+    "stormsteel": "Acero de tormenta",
+    "thunderbread": "Pan de trueno",
+    "storm_engine": "Motor de tormenta",
+    "prism_sand": "Arena prismática",
+    "rune_glass": "Vidrio rúnico",
+    "stained_window": "Vitral rúnico",
+    "star_lens": "Lente estelar",
+    "prism_candy": "Caramelos prisma",
+    "grand_orrery": "Gran planetario",
+    "golden_honey": "Miel dorada",
+    "golden_mead": "Hidromiel dorado",
+    "sunfire_mead": "Hidromiel de fuego solar",
+    "gilded_relic": "Reliquia dorada",
+    "golden_honeycake": "Pastel de miel dorada",
+    "feast_of_ages": "Festín de las Edades",
+    "cloud_pearl": "Perla de nube",
+    "pearl_charm": "Amuleto de perla",
+    "raid_glider": "Planeador de asalto",
+    "sky_harpoon": "Arpón celeste",
+    "cloud_puffs": "Buñuelos de nube",
+    "corsair_flagship": "Buque insignia corsario",
+    "obsidian": "Obsidiana",
+    "obsidian_block": "Bloque de obsidiana",
+    "battle_standard": "Estandarte de guerra",
+    "dragonglass": "Vidrio de dragón",
+    "ember_bun": "Bollo de ascuas",
+    "obsidian_throne": "Trono de obsidiana",
+    "wyvern_scale": "Escama de guiverno",
+    "wyvern_saddle": "Silla de guiverno",
+    "rider_armor": "Armadura de jinete",
+    "scale_mail": "Cota de escamas",
+    "skyrider_pie": "Pastel del jinete",
+    "wyvern_armada": "Armada de guivernos",
+    "dragonfire": "Fuego de dragón",
+    "dragon_egg": "Huevo de dragón",
+    "egg_lantern": "Farol de huevo",
+    "dragonsteel": "Acero de dragón",
+    "dragonfire_roast": "Asado de fuego de dragón",
+    "dragon_crown": "Corona del dragón",
+    "star_crystal": "Cristal estelar",
+    "resonance_core": "Núcleo de resonancia",
+    "prism_heart": "Corazón prisma",
+    "crystal_chime": "Carillón de cristal",
+    "crystal_sugarcake": "Pastel de azúcar cristal",
+    "heart_of_sky": "Corazón del cielo",
+    "moonherb": "Hierba lunar",
+    "herb_salve": "Ungüento de hierbas",
+    "rune_bandage": "Venda rúnica",
+    "healing_tea": "Té curativo",
+    "vigor_tonic": "Tónico de vigor",
+    "field_medkit": "Botiquín de campaña",
+    "glowmoss": "Musgo luminoso",
+    "moss_poultice": "Cataplasma de musgo",
+    "starlight_draught": "Brebaje de luz estelar",
+    "skysick_cure": "Cura del mal celeste",
+    "seer_balm": "Bálsamo del vidente",
+    "royal_remedy": "Remedio real",
+    "aether_dew": "Rocío de éter",
+    "aether_serum": "Suero de éter",
+    "nano_salve": "Ungüento de trama rúnica",
+    "storm_antidote": "Antídoto de tormenta",
+    "prism_drops": "Gotas prisma",
+    "golden_elixir": "Elixir dorado",
+    "phoenix_bloom": "Flor de fénix",
+    "cloud_vapor": "Vapor de nube",
+    "obsidian_tincture": "Tintura de obsidiana",
+    "scale_ointment": "Pomada de escamas",
+    "dragonblood_potion": "Poción de sangre de dragón",
+    "elixir_of_ages": "Elixir de las Edades",
+    "deep_ore": "Mineral profundo",
+    "iron_nails": "Clavos de hierro",
+    "plough_blade": "Reja de arado",
+    "chain_links": "Eslabones",
+    "clan_helm": "Yelmo del clan",
+    "smiths_kit": "Kit del herrero",
+    "star_iron": "Hierro estelar",
+    "star_rivets": "Remaches estelares",
+    "gilded_lock": "Cerradura dorada",
+    "royal_blade": "Espada real",
+    "guard_armor": "Armadura de guardia",
+    "master_anvil": "Yunque maestro",
+    "volt_ore": "Mineral voltaico",
+    "coil_spring": "Muelle",
+    "rune_gearbox": "Caja de engranajes rúnica",
+    "volt_hammer": "Martillo voltaico",
+    "steam_piston": "Pistón de vapor",
+    "iron_sentinel": "Centinela de hierro",
+    "magma_ore": "Mineral de magma",
+    "lava_ingot": "Lingote de lava",
+    "ember_chain": "Cadena de ascuas",
+    "dragon_anvil": "Yunque de dragón",
+    "wyrm_plate": "Placa de wyrm",
+    "titan_engine": "Motor titán",
+    "sky_spice": "Especia celeste",
+    "spice_pouch": "Bolsita de especias",
+    "dyed_cloth": "Tela teñida",
+    "spiced_honey": "Miel especiada",
+    "merchant_scale": "Balanza de mercader",
+    "trade_chest": "Cofre comercial",
+    "silkworm_silk": "Hilo de seda lunar",
+    "silk_scarf": "Pañuelo de seda",
+    "star_perfume": "Perfume estelar",
+    "silver_goblet": "Copa de plata",
+    "noble_carpet": "Alfombra noble",
+    "treasure_caravan": "Caravana del tesoro",
+    "trade_crystal": "Cristal comercial",
+    "credit_rune": "Runa de crédito",
+    "aether_lamp": "Lámpara de éter",
+    "clockwork_bird": "Pájaro mecánico",
+    "storm_silk": "Seda de tormenta",
+    "merchant_airship": "Dirigible mercante",
+    "dragon_amber": "Ámbar de dragón",
+    "amber_beads": "Cuentas de ámbar",
+    "cloud_tapestry": "Tapiz de nubes",
+    "dragon_idol": "Ídolo del dragón",
+    "crystal_compass": "Brújula de cristal",
+    "golden_fleet": "Flota dorada",
+    "star_ink": "Tinta de luz estelar",
+    "rune_tablet": "Tablilla rúnica",
+    "luck_charm": "Amuleto de la suerte",
+    "fate_scroll": "Pergamino del destino",
+    "seer_candle": "Vela del vidente",
+    "book_of_runes": "Libro de runas",
+    "moonstone": "Piedra lunar",
+    "star_chart": "Carta estelar",
+    "dream_catcher": "Atrapasueños",
+    "moon_mirror": "Espejo lunar",
+    "oracle_cards": "Cartas del oráculo",
+    "celestial_globe": "Globo celeste",
+    "aether_glyph": "Glifo de éter",
+    "memory_crystal": "Cristal de memoria",
+    "storm_sigil": "Sello de tormenta",
+    "prophecy_codex": "Códice profético",
+    "prism_lens": "Prisma del vidente",
+    "astral_engine": "Motor astral",
+    "dragon_rune": "Runa de dragón",
+    "ember_scroll": "Pergamino de ascuas",
+    "wyrm_charm": "Amuleto de wyrm",
+    "dragon_eye": "Ojo de dragón",
+    "star_crown_chart": "Carta de la corona estelar",
+    "book_of_ages": "Libro de las Edades",
+    "sky_feed": "Pienso celeste",
+    "ox_horn": "Cuerno pulido",
+    "griffin_feather": "Pluma de grifo",
+    "leather_harness": "Arnés de cuero",
+    "beast_treats": "Premios para bestias",
+    "plough_ox": "Buey celeste adiestrado",
+    "griffin_down": "Plumón de grifo",
+    "down_pillow": "Almohada de plumón",
+    "griffin_egg": "Huevo de grifo",
+    "royal_saddle": "Silla real",
+    "falcon_hood": "Capirote de halcón",
+    "griffin_mount": "Montura de grifo",
+    "storm_wool": "Lana de tormenta",
+    "static_yarn": "Hilo estático",
+    "volt_collar": "Collar voltaico",
+    "thunderhound_pup": "Cachorro de trueno",
+    "aether_feed": "Pienso de éter",
+    "storm_steed": "Corcel de tormenta",
+    "wyrm_milk": "Leche de wyrm",
+    "hatchling_formula": "Fórmula para crías",
+    "wyvern_whistle": "Silbato de guiverno",
+    "dragon_harness": "Arnés de dragón",
+    "ember_egg": "Huevo de ascua",
+    "elder_dragon": "Vínculo con el dragón anciano"
   },
   "loading": {
     "t1": "Elevando la isla…",
     "t2": "Cargando los circuitos rúnicos…",
     "t3": "Despertando a Pip el cuervo…",
-    "t4": "Puliendo el Starvane…"
+    "t4": "Puliendo el Starvane…",
+    "t5": "Consejo: la decoración da encanto y más runamonedas.",
+    "t6": "Consejo: cuando llueve, los campos y huertos crecen más rápido."
   },
   "storage": {
     "title": "Almacén del Clan",
@@ -336,20 +1179,58 @@
     "upgrade": "Mejorar almacén",
     "needs": "Necesita",
     "upgraded": "¡Almacén mejorado! Espacio: {n}",
-    "missing": "Faltan piezas de bóveda. Consíguelas en la tienda o en regalos.",
+    "missing": "Faltan herramientas de bóveda. Encuéntralas en encargos diarios, pedidos raros, al despejar, en el mercado o en la tienda.",
     "you_have": "Tienes {n}",
-    "next": "Espacio {a} → {b}"
+    "next": "Espacio {a} → {b}",
+    "tools_only": "El almacén solo crece con herramientas de bóveda, y cada nivel necesita más. El Gran Salón añade +10 de espacio por nivel y +20 por era nueva.",
+    "split": "Almacén {a} (herramientas) + Gran Salón {b} + eras {c}"
   },
   "craft": {
     "bake": "Hornear",
     "baking": "Horneando…",
-    "started": "¡{item} está en el horno!"
+    "started": "¡Se está haciendo {item}!",
+    "spin": "Hilar",
+    "free_slot": "Libre",
+    "more_slots": "Investiga {name} para un 2.º hueco de horno",
+    "all_busy": "Todos los huecos están ocupados. Espera a que termine uno.",
+    "mastery_hint": "Fabrica un producto 25, 100 y 500 veces para ganar estrellas de maestría: cada estrella sube su valor un 10 % y da una recompensa.",
+    "brew": "Destilar",
+    "weave": "Tejer",
+    "more_slots2": "Investiga {name} para un 2.º hueco de destilería",
+    "smelt": "Fundir",
+    "forge": "Forjar",
+    "more_slots3": "Investiga {name} para un 2.º hueco de yunque",
+    "churn": "Batir",
+    "smoke": "Ahumar",
+    "more_slots4": "Investiga {name} para un 2.º hueco de lechería",
+    "craft": "Fabricar",
+    "rig": "Aparejar",
+    "more_slots5": "Investiga {name} para un 2.º hueco de muelle",
+    "more_slots_any": "Investiga {name} para un 2.º hueco",
+    "build": "Construir",
+    "write": "Escribir",
+    "carve": "Tallar",
+    "refine": "Refinar",
+    "transmute": "Transmutar",
+    "charge": "Cargar",
+    "mint": "Acuñar",
+    "double": "¡Suerte! Has conseguido {item} extra.",
+    "hatch": "Incubar",
+    "tune": "Afinar",
+    "pack": "Empaquetar",
+    "scribe": "Escribir",
+    "tend": "Criar",
+    "queue": "Encolar",
+    "queued": "{item} va a continuación.",
+    "queue_full": "La cola está llena (3).",
+    "next": "Después"
   },
   "orders": {
     "title": "Encargos del Jarl",
     "intro": "Entrega productos al Jarl a cambio de Runamonedas y XP.",
     "deliver": "Entregar",
-    "done": "¡Encargo entregado! +{gold} Runamonedas"
+    "done": "¡Encargo entregado! +{gold} Runamonedas",
+    "hard": "Pedido raro"
   },
   "notes": {
     "fast": "rápido, ingresos pequeños",
@@ -357,7 +1238,9 @@
     "to_storage": "va al Almacén del Clan",
     "feeds_windmill": "grano para el Molino de Éter",
     "storehouse": "+100 de espacio de almacén",
-    "town_hall": "corazón de tu clan"
+    "town_hall": "corazón de tu clan",
+    "stall": "vender y comprar productos",
+    "loom": "taller"
   },
   "gifts": {
     "title": "Regalos",
@@ -366,12 +1249,17 @@
     "empty": "No hay regalos ahora mismo. ¡Vuelve mañana!",
     "alliance": "tu alianza",
     "daily": "la recompensa diaria",
-    "all_collected": "¡{n} regalos recogidos!"
+    "all_collected": "¡{n} regalos recogidos!",
+    "crate": "un cofre misterioso",
+    "crate_found": "¡Has encontrado un cofre misterioso! Ábrelo en Regalos."
   },
   "vault": {
     "bolt": "Perno de Acero Estelar",
     "hinge": "Bisagra Rúnica",
-    "vlock": "Cerradura de Éter"
+    "vlock": "Cerradura de Éter",
+    "title": "Bóveda rúnica",
+    "note": "Almacén mágico para herramientas de bóveda. No ocupan espacio en el almacén. Máx. 1.000 de cada una.",
+    "full": "Tu bóveda rúnica está llena para esta herramienta (1.000)."
   },
   "knowledge": {
     "refill": "Rellenar",
@@ -388,14 +1276,21 @@
     "research": "Investigación de la era {a}/{b}",
     "enter": "Avanzar a: {name}",
     "need_research": "¡Primero termina la investigación de esta era!",
-    "needs_gh": "Necesita el Gran Salón de nivel {n}"
+    "needs_gh": "Necesita el Gran Salón de nivel {n}",
+    "max_this_era": "Nivel máximo de esta era",
+    "welcome": "¡Comienza una nueva era!",
+    "g_gh": "El Gran Salón puede llegar al nivel {n}",
+    "g_bld": "Los edificios pueden llegar al nivel {n}",
+    "g_land": "+{n} parcelas gratis (hasta {m})",
+    "g_store": "+20 de espacio de almacén",
+    "g_research": "Nuevas investigaciones",
+    "onward": "¡Adelante!",
+    "coming": "¡La próxima Edad está en camino. Tu clan está en la cima de su Edad!",
+    "n": "Era {n}"
   },
   "auth": {
-    "title": "Bienvenido a Starvane",
-    "sub": "Inicia sesión para guardar tu reino y jugar en cualquier dispositivo.",
     "google": "Continuar con Google",
     "facebook": "Continuar con Facebook",
-    "apple": "Continuar con Apple",
     "guest": "Jugar como invitado",
     "remember": "Mantener la sesión iniciada",
     "demo": "Vista previa: el inicio de sesión es simulado, no se envía nada.",
@@ -407,6 +1302,1428 @@
     "founded": "¡{name} ha sido fundado!",
     "signed_in": "Sesión iniciada con {p}",
     "guest_note": "Invitado: guardado solo en este dispositivo",
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "plate": "Iniciar sesión",
+    "pip": "¡Salve, Jarl! Inicia sesión para que tu reino nunca se pierda.",
+    "or_email": "o con correo",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "signin": "Iniciar sesión",
+    "register": "Crear cuenta",
+    "no_account": "¿Eres nuevo? Crea una cuenta",
+    "have_account": "¿Ya tienes cuenta? Inicia sesión",
+    "pw_hint": "Contraseña (mínimo 8 caracteres)",
+    "profile_title": "Tu perfil",
+    "username": "Nombre de usuario",
+    "username_hint": "3–16 letras, números o _ · debe ser único",
+    "kingdom": "Nombre del reino",
+    "free": "✔ Disponible",
+    "taken": "✖ Ya está en uso",
+    "err_bad_email": "Introduce un correo electrónico válido.",
+    "err_weak_password": "Usa al menos 8 caracteres para tu contraseña.",
+    "err_email_taken": "Ya existe una cuenta con este correo. Inicia sesión.",
+    "err_wrong_login": "Correo o contraseña incorrectos.",
+    "err_too_many": "Demasiados intentos. Espera 15 minutos.",
+    "err_bad_username": "Usuario: 3–16 letras, números o _.",
+    "err_bad_kingdom": "Reino: 3–20 letras o números.",
+    "err_username_taken": "Este nombre de usuario ya está en uso. Prueba otro.",
+    "err_server": "Algo salió mal. Inténtalo de nuevo.",
+    "err_google_not_set_up": "El inicio de sesión con Google aún no está configurado.",
+    "err_facebook_not_set_up": "El inicio de sesión con Facebook aún no está configurado.",
+    "err_cancelled": "Se canceló el inicio de sesión.",
+    "err_state": "El inicio de sesión caducó. Inténtalo de nuevo.",
+    "err_google": "Falló el inicio de sesión con Google. Inténtalo de nuevo.",
+    "err_facebook": "Falló el inicio de sesión con Facebook. Inténtalo de nuevo.",
+    "forgot": "¿Olvidaste tu contraseña?",
+    "forgot_title": "Contraseña olvidada",
+    "forgot_desc": "Escribe tu correo. Te enviaremos un enlace para elegir una contraseña nueva.",
+    "send_link": "Enviar enlace",
+    "back": "Volver a iniciar sesión",
+    "reset_title": "Contraseña nueva",
+    "pw_again": "Escríbela otra vez",
+    "save_pw": "Guardar contraseña",
+    "link_sent": "Si una cuenta usa este correo, el enlace va en camino. Revisa tu bandeja (y el spam).",
+    "pw_mismatch": "Las dos contraseñas no coinciden.",
+    "pw_saved": "Contraseña guardada. ¡Bienvenido de nuevo!",
+    "err_reset_not_set_up": "El restablecimiento por correo aún no está activado.",
+    "err_reset_expired": "Este enlace caducó o ya se usó. Pide uno nuevo.",
+    "err_pay_not_set_up": "Los pagos aún no están activados.",
+    "err_pay_failed": "No se pudo abrir la página de pago. Inténtalo de nuevo.",
+    "err_bad_pack": "Paquete desconocido.",
+    "err_not_signed_in": "Inicia sesión primero.",
+    "err_need_consent": "Marca la casilla primero."
+  },
+  "build": {
+    "title": "Construir",
+    "homes": "Casas",
+    "producers": "Producción",
+    "happiness": "Felicidad",
+    "storage": "Almacén",
+    "decor": "Decoración",
+    "limit": "Mejora el Gran Salón para construir más",
+    "max": "Máximo para esta era",
+    "limit_toast": "¡Límite alcanzado! Mejora el Gran Salón para construir más.",
+    "no_space": "No queda espacio libre. Tala árboles o añade terreno.",
+    "hint": "Arrástralo a un lugar libre y toca ✔",
+    "move_hint": "Arrástralo a un nuevo lugar y toca ✔",
+    "blocked": "¡No se puede colocar aquí!",
+    "moved": "¡Movido!",
+    "started": "Construyendo {name}",
+    "built": "¡{name} está listo!",
+    "busy": "Espera a que el constructor termine.",
+    "land": "Terreno",
+    "calling": "Vocación"
+  },
+  "land": {
+    "title": "Nuevo terreno",
+    "desc": "Una parcela de 3×3 se une a tu isla. Puedes construir en ella de inmediato.",
+    "expand": "Ampliar terreno",
+    "free_left": "{n} parcelas gratis",
+    "plots": "parcelas añadidas",
+    "hint": "Toca un + para añadir terreno allí",
+    "use_free": "Usar parcela gratis (quedan {n})",
+    "added": "¡Nuevo terreno para tu isla!",
+    "cap_reached": "No hay más tierra en esta era. Llega a la siguiente era para expandirte más.",
+    "this_era": "{a}/{b} en esta era"
+  },
+  "clear": {
+    "desc": "Despejar deja sitio para nuevos edificios y a menudo esconde una pequeña recompensa.",
+    "rewards": "XP, Acero Estelar, a veces una pieza de bóveda o una Gema Estelar",
+    "button": "Despejar",
+    "busy": "Despejando…",
+    "done": "¡Despejado!"
+  },
+  "decor": {
+    "info": "Las decoraciones se mueven gratis o se venden por la mitad de su precio.",
+    "sell": "Vender",
+    "sold": "Vendido por {n} Runamonedas",
+    "charm": "Encanto del pueblo: {n} → +{p}% runamonedas",
+    "charm_hint": "La decoración da encanto. Cada punto da +0,5% de runamonedas de las casas (hasta +20%)."
+  },
+  "daily": {
+    "title": "Encargos diarios",
+    "resets": "nuevos en {t}",
+    "reward": "Completa los {n} para ganar 1 herramienta de bóveda",
+    "claim": "Recoger herramienta",
+    "claimed": "Recogida, mañana habrá nuevos",
+    "all_done": "¡Encargos diarios completados! Recoge tu herramienta en Misiones.",
+    "got": "¡+1 {item}!",
+    "t_collect": "Recoge de {n} edificios",
+    "t_bake": "Hornea {n} productos",
+    "t_deliver": "Entrega {n} pedidos del Jarl",
+    "t_clear": "Despeja {n} árboles o piedras",
+    "t_sell": "Haz {n} ventas en el puesto",
+    "t_upgrade": "Termina {n} mejoras"
+  },
+  "mastery": {
+    "star": "¡Estrella de maestría {n} para {item}!"
+  },
+  "research": {
+    "title": "Investigación",
+    "progress": "{a}/{b} temas principales",
+    "side": "Extra",
+    "done": "Investigado",
+    "needs": "Requiere investigar: {name}",
+    "short": "Investigar",
+    "add": "Añadir {n}",
+    "finish": "Terminar",
+    "no_knowledge": "No te queda conocimiento. Tu Aguja del Vidente produce más con el tiempo.",
+    "complete": "¡Investigación completada!",
+    "try": "Probar ahora",
+    "nice": "¡Genial!",
+    "coming": "¡La investigación de esta era está en camino!",
+    "t": {
+      "r_mill": {
+        "name": "Muelas de plasma",
+        "desc": "Los molinos de éter hacen harina estelar el doble de rápido."
+      },
+      "r_bees": {
+        "name": "Apicultura nova",
+        "desc": "Desbloquea el colmenar nova, que produce miel nova."
+      },
+      "s_axes": {
+        "name": "Hachas de la suerte",
+        "desc": "Extra: doble probabilidad de encontrar herramientas al despejar árboles y piedras."
+      },
+      "r_sheep": {
+        "name": "Pastoreo voltio",
+        "desc": "Desbloquea el redil voltio, que produce lana estática."
+      },
+      "r_honeybake": {
+        "name": "Repostería de miel",
+        "desc": "Nuevas recetas: pastel de miel nova y hogaza nova."
+      },
+      "s_criers": {
+        "name": "Pregoneros",
+        "desc": "Extra: +1 hueco en el puesto comercial."
+      },
+      "r_spin": {
+        "name": "Hilado brillante",
+        "desc": "Desbloquea el telar: lana estática → hilo brillante."
+      },
+      "r_oven": {
+        "name": "Horno rúnico",
+        "desc": "La panadería gana un 2.º hueco de horno y hornea un 25 % más rápido."
+      },
+      "r_feast": {
+        "name": "Festín del clan",
+        "desc": "Nuevo producto de lujo: Festín estelar del Jarl, vale 600 runamonedas."
+      },
+      "r_stars": {
+        "name": "Cartas estelares",
+        "desc": "Traza el camino a la siguiente era. Necesario para dejar esta era."
+      },
+      "e2_glowcap": {
+        "name": "Cultivo de setas",
+        "desc": "Desbloquea la arboleda de setas, que produce setas brillantes."
+      },
+      "e2_stew": {
+        "name": "Guiso de setas",
+        "desc": "Nueva receta de panadería: guiso de setas brillantes."
+      },
+      "s2_lens": {
+        "name": "Lentes del vidente",
+        "desc": "Extra: +2 de almacén de conocimiento."
+      },
+      "e2_weave": {
+        "name": "Tejido de éter",
+        "desc": "Desbloquea el salón del tejedor: hilo brillante → tela de éter."
+      },
+      "e2_brew": {
+        "name": "Destilado de raíz",
+        "desc": "Desbloquea la destilería: raíces brillantes + miel nova → licor de raíz."
+      },
+      "s2_turf": {
+        "name": "Aislamiento de turba",
+        "desc": "Extra: las casas producen un 10 % más de runamonedas."
+      },
+      "e2_cloak": {
+        "name": "Sastrería rúnica",
+        "desc": "Nueva receta del salón del tejedor: capa rúnica."
+      },
+      "e2_coils": {
+        "name": "Serpentines de presión",
+        "desc": "La destilería gana un 2.º hueco y destila un 25 % más rápido."
+      },
+      "e2_festival": {
+        "name": "Festival escáldico",
+        "desc": "Nuevo producto de lujo: cofre del festival escáldico, vale 2.400 runamonedas."
+      },
+      "e2_compass": {
+        "name": "Brújula celeste",
+        "desc": "Señala el camino a la siguiente era. Necesario para dejar esta era."
+      },
+      "e3_drill": {
+        "name": "Perforación profunda",
+        "desc": "Desbloquea la perforadora estelar, que extrae mena estelar."
+      },
+      "e3_smelt": {
+        "name": "Fundición de éter",
+        "desc": "Desbloquea la fundición: mena estelar → lingotes rúnicos."
+      },
+      "s3_veins": {
+        "name": "Vetas ricas",
+        "desc": "Extra: las perforadoras extraen un 50 % más de mena."
+      },
+      "e3_pie": {
+        "name": "Raciones mineras",
+        "desc": "Nueva receta de panadería: pastel minero."
+      },
+      "e3_smith": {
+        "name": "Herrería rúnica",
+        "desc": "Desbloquea la herrería: lingotes → herramientas rúnicas."
+      },
+      "s3_haggle": {
+        "name": "Lengua de plata",
+        "desc": "Extra: los pedidos del Jarl pagan un 10 % más de runamonedas."
+      },
+      "e3_lantern": {
+        "name": "Arte del farol",
+        "desc": "Nueva receta de la fundición: farol de éter."
+      },
+      "e3_anvil": {
+        "name": "Yunque estelar",
+        "desc": "La herrería gana un 2.º hueco y forja un 25 % más rápido."
+      },
+      "e3_blade": {
+        "name": "Forja celeste",
+        "desc": "Nuevas recetas: espada forjada en el cielo y cofre de armería del Jarl, vale 5.200 runamonedas."
+      },
+      "e3_gate": {
+        "name": "Cartas de mercado",
+        "desc": "Abre el camino a la siguiente era. Necesario para dejar esta era."
+      },
+      "e4_pasture": {
+        "name": "Pastoreo celeste",
+        "desc": "Desbloquea el pasto de bueyes celestes, que da leche voltio."
+      },
+      "e4_cream": {
+        "name": "Lechería rúnica",
+        "desc": "Desbloquea la lechería: leche voltio → mantequilla rúnica y queso estelar."
+      },
+      "s4_herd": {
+        "name": "Grandes rebaños",
+        "desc": "Extra: los pastos dan un 50 % más de leche."
+      },
+      "e4_cake": {
+        "name": "Repostería de nata",
+        "desc": "Nueva receta de panadería: tarta de nata estelar."
+      },
+      "e4_smoke": {
+        "name": "Ahumar y conservar",
+        "desc": "Desbloquea el ahumadero: manzanas iónicas + miel nova → conserva de manzana iónica."
+      },
+      "s4_fair": {
+        "name": "Feria del mercado rúnico",
+        "desc": "Extra: los vecinos compran en tu puesto el doble de rápido."
+      },
+      "e4_delicacy": {
+        "name": "Delicias ahumadas",
+        "desc": "Nueva receta del ahumadero: queso estelar ahumado."
+      },
+      "e4_cellar": {
+        "name": "Bodega fría",
+        "desc": "La lechería gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e4_hamper": {
+        "name": "Gran mercado",
+        "desc": "Nuevo producto de lujo: gran cesta del mercado, vale 8.800 runamonedas."
+      },
+      "e4_oath": {
+        "name": "Juramentos del escudo",
+        "desc": "Jura al clan en el muro de escudos. Necesario para dejar esta era."
+      },
+      "e5_lumber": {
+        "name": "Tala celeste",
+        "desc": "Desbloquea el aserradero celeste, que corta madera celeste."
+      },
+      "e5_wright": {
+        "name": "Escuderos",
+        "desc": "Desbloquea el escudero: madera celeste → tablas rúnicas."
+      },
+      "s5_saws": {
+        "name": "Sierras rúnicas",
+        "desc": "Extra: los aserraderos cortan un 50 % más de madera."
+      },
+      "e5_bread": {
+        "name": "Raciones de guerrero",
+        "desc": "Nueva receta de panadería: pan del escudo."
+      },
+      "e5_shields": {
+        "name": "Escudos rúnicos",
+        "desc": "Nueva receta del escudero: escudo rúnico."
+      },
+      "s5_feasts": {
+        "name": "Banquetes en la casa larga",
+        "desc": "Extra: los pedidos del Jarl dan un 25 % más de XP."
+      },
+      "e5_dock": {
+        "name": "Muelles celestes",
+        "desc": "Desbloquea el muelle: tablas rúnicas + tela de éter → aparejo."
+      },
+      "e5_keel": {
+        "name": "Quillas rúnicas",
+        "desc": "El muelle gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e5_cargo": {
+        "name": "Comercio de drakkares",
+        "desc": "Nuevo producto: carga de exportación, vale 22.000 runamonedas."
+      },
+      "e5_crown": {
+        "name": "Corona del Jarl",
+        "desc": "Corona a tu Jarl y termina la Edad I. Necesario para la Era de los Jarls."
+      },
+      "e6_mine": {
+        "name": "Minería de cristal",
+        "desc": "Desbloquea la mina de cristal de éter, que extrae fragmentos de éter."
+      },
+      "e6_jewel": {
+        "name": "Joyería rúnica",
+        "desc": "Desbloquea el salón del joyero: fragmentos + lingote → anillo rúnico."
+      },
+      "s6_tithe": {
+        "name": "Diezmo real",
+        "desc": "Extra: las casas producen un 15 % más de runamonedas."
+      },
+      "e6_mead": {
+        "name": "Salón del hidromiel",
+        "desc": "Desbloquea el salón real (hidromiel estelar) y el asado de miel del Jarl."
+      },
+      "e6_circlet": {
+        "name": "Diademas",
+        "desc": "Nueva receta del joyero: diadema del Jarl."
+      },
+      "s6_luck": {
+        "name": "Suerte de gemas",
+        "desc": "Extra: los cofres misteriosos aparecen el doble."
+      },
+      "e6_royalmead": {
+        "name": "Elaboración real",
+        "desc": "Nueva receta del salón: hidromiel real."
+      },
+      "e6_cutters": {
+        "name": "Maestros talladores",
+        "desc": "El salón del joyero gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e6_regalia": {
+        "name": "Regalía del Jarl",
+        "desc": "Nuevo producto de lujo: regalía del Jarl, vale 40.000 runamonedas."
+      },
+      "e6_charter": {
+        "name": "Cartas gremiales",
+        "desc": "Concede cartas a los gremios. Necesario para la era de los gremios."
+      },
+      "e7_pit": {
+        "name": "Minería de ascuas",
+        "desc": "Desbloquea el pozo de ascuas, que extrae piedra ascua."
+      },
+      "e7_foundry": {
+        "name": "Fundición gremial",
+        "desc": "Desbloquea la fundición: lingotes + piedra ascua → engranaje."
+      },
+      "s7_bellows": {
+        "name": "Fuelles gremiales",
+        "desc": "Extra: todos los talleres trabajan un 10 % más rápido."
+      },
+      "e7_pasty": {
+        "name": "Cocinas gremiales",
+        "desc": "Nueva receta de panadería: empanada gremial."
+      },
+      "e7_core": {
+        "name": "Núcleos de vapor",
+        "desc": "Nueva receta de la fundición: núcleo de vapor."
+      },
+      "s7_dues": {
+        "name": "Cuotas gremiales",
+        "desc": "Extra: producción de acero estelar +20 %."
+      },
+      "e7_clock": {
+        "name": "Relojeros",
+        "desc": "Desbloquea al relojero: engranajes + fragmentos → mecanismo rúnico."
+      },
+      "e7_pistons": {
+        "name": "Pistones rúnicos",
+        "desc": "La fundición gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e7_automaton": {
+        "name": "Autómatas",
+        "desc": "Nuevo producto de lujo: autómata gremial, vale 65.000 runamonedas."
+      },
+      "e7_winds": {
+        "name": "Vientos celestes",
+        "desc": "Traza los vientos altos. Necesario para la era de las naves."
+      },
+      "e8_harvest": {
+        "name": "Cosecha de nubes",
+        "desc": "Desbloquea el cosechador de nubes, que hila seda de nube."
+      },
+      "e8_sails": {
+        "name": "Veleros",
+        "desc": "Desbloquea el taller de velas: seda + tela de éter → vela celeste."
+      },
+      "s8_couriers": {
+        "name": "Correos celestes",
+        "desc": "Extra: los pedidos del Jarl pagan un 10 % más."
+      },
+      "e8_rations": {
+        "name": "Raciones de navegante",
+        "desc": "Nueva receta de panadería: raciones de navegante."
+      },
+      "e8_canvas": {
+        "name": "Lona de tormenta",
+        "desc": "Nueva receta del taller: lona de tormenta."
+      },
+      "s8_scouts": {
+        "name": "Exploradores",
+        "desc": "Extra: completar los encargos diarios da 2 herramientas en vez de 1."
+      },
+      "e8_yard": {
+        "name": "Astilleros celestes",
+        "desc": "Desbloquea el astillero: núcleo + fragmentos + engranajes → motor de éter."
+      },
+      "e8_drydock": {
+        "name": "Dique celeste",
+        "desc": "El astillero gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e8_skyship": {
+        "name": "Naves rúnicas",
+        "desc": "Nuevo producto de lujo: nave celeste rúnica, vale 100.000 runamonedas."
+      },
+      "e8_seers": {
+        "name": "Llamada del vidente",
+        "desc": "Los videntes convocan al clan. Necesario para la era de los videntes."
+      },
+      "e9_bloom": {
+        "name": "Jardines estelares",
+        "desc": "Desbloquea el jardín de flores estelares."
+      },
+      "e9_alchemy": {
+        "name": "Alquimia",
+        "desc": "Desbloquea la torre del alquimista: flor estelar + miel → elixir."
+      },
+      "s9_dreams": {
+        "name": "Sueños del vidente",
+        "desc": "Extra: +3 de almacén de saber."
+      },
+      "e9_scribe": {
+        "name": "Scriptorium",
+        "desc": "Desbloquea el scriptorium: tinta + tela de éter → pergamino rúnico."
+      },
+      "e9_ink": {
+        "name": "Tinta de éter",
+        "desc": "Nueva receta del alquimista: tinta de éter."
+      },
+      "s9_insight": {
+        "name": "Visión del vidente",
+        "desc": "Extra: las investigaciones necesitan un 10 % menos de saber."
+      },
+      "e9_atlas": {
+        "name": "Atlas estelares",
+        "desc": "Nueva receta del scriptorium: atlas estelar."
+      },
+      "e9_lenses": {
+        "name": "Alambiques de cristal",
+        "desc": "La torre gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e9_codex": {
+        "name": "Códice de las estrellas",
+        "desc": "Nuevo producto de lujo: códice, vale 150.000 runamonedas."
+      },
+      "e9_crown": {
+        "name": "Corona estelar",
+        "desc": "Forja una corona bajo las estrellas. Necesario para el Alto Reino."
+      },
+      "e10_quarry": {
+        "name": "Cantera celeste",
+        "desc": "Desbloquea la cantera de mármol celeste."
+      },
+      "e10_mason": {
+        "name": "Canteros reales",
+        "desc": "Desbloquea al cantero real: mármol → bloque de mármol."
+      },
+      "s10_treasury": {
+        "name": "Alto tesoro",
+        "desc": "Extra: almacén de runamonedas +25 %."
+      },
+      "e10_court": {
+        "name": "Corte real",
+        "desc": "Desbloquea el taller de la corte: diademas + fragmentos → joyas de la corona."
+      },
+      "e10_statue": {
+        "name": "Estatuaria",
+        "desc": "Nueva receta del cantero: estatua del Jarl."
+      },
+      "s10_court": {
+        "name": "Constructores reales",
+        "desc": "Extra: +1 constructor, para siempre."
+      },
+      "e10_banquet": {
+        "name": "Banquetes reales",
+        "desc": "Nueva receta de panadería: banquete real."
+      },
+      "e10_guilds": {
+        "name": "Gremios de canteros",
+        "desc": "El cantero gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e10_throne": {
+        "name": "Trono de acero estelar",
+        "desc": "Nuevo producto de lujo: trono, vale 240.000 runamonedas."
+      },
+      "e10_ascend": {
+        "name": "Rito de ascensión",
+        "desc": "El rito que abre la Edad III. La Edad III llegará en una actualización."
+      },
+      "e11_well": {
+        "name": "Pozos de éter",
+        "desc": "Desbloquea el manantial de éter, que bombea éter líquido."
+      },
+      "e11_refine": {
+        "name": "Refinado de éter",
+        "desc": "Desbloquea la refinería: éter líquido + núcleo de vapor → celda de éter."
+      },
+      "s11_flux": {
+        "name": "Flujo de éter",
+        "desc": "Extra: todos los productores se llenan un 20 % más rápido."
+      },
+      "e11_tart": {
+        "name": "Repostería de éter",
+        "desc": "Nueva receta de panadería: tartaleta de éter."
+      },
+      "e11_vigor": {
+        "name": "Elixir de vigor",
+        "desc": "Nueva receta de la refinería: elixir de vigor."
+      },
+      "s11_luck": {
+        "name": "Transmutación afortunada",
+        "desc": "Extra: 10 % de probabilidad de obtener el doble al fabricar."
+      },
+      "e11_transmuter": {
+        "name": "Transmutación",
+        "desc": "Desbloquea el transmutador: lingotes + éter líquido → aleación rúnica."
+      },
+      "e11_pressure": {
+        "name": "Cubas a presión",
+        "desc": "La refinería gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e11_philosopher": {
+        "name": "Motor filosofal",
+        "desc": "Nuevo producto de lujo: motor filosofal, vale 400.000 runamonedas."
+      },
+      "e11_gate": {
+        "name": "Pacto mecánico",
+        "desc": "Une runas y engranajes. Necesario para la era de las runas mecánicas."
+      },
+      "e12_spring": {
+        "name": "Manantiales de azogue",
+        "desc": "Desbloquea el manantial de azogue."
+      },
+      "e12_lab": {
+        "name": "Circuitos rúnicos",
+        "desc": "Desbloquea el laboratorio: azogue + engranajes → circuito rúnico."
+      },
+      "s12_drones": {
+        "name": "Enjambre de drones",
+        "desc": "Extra: tu dron recoge el doble de a menudo."
+      },
+      "e12_pie": {
+        "name": "Cocina del inventor",
+        "desc": "Nueva receta de panadería: pastel de engranaje."
+      },
+      "e12_servo": {
+        "name": "Núcleos servo",
+        "desc": "Nueva receta del laboratorio: núcleo servo."
+      },
+      "s12_ovens": {
+        "name": "Hornos automáticos",
+        "desc": "Extra: la panadería gana otro hueco de horno."
+      },
+      "e12_golemworks": {
+        "name": "Talleres de gólems",
+        "desc": "Desbloquea la fundición de gólems: circuitos + aleación → kit de dron."
+      },
+      "e12_microrunes": {
+        "name": "Microrunas",
+        "desc": "El laboratorio gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e12_golem": {
+        "name": "Gólems rúnicos",
+        "desc": "Nuevo producto de lujo: gólem rúnico, vale 640.000 runamonedas."
+      },
+      "e12_gate": {
+        "name": "Llamada de tormenta",
+        "desc": "Atrae las tormentas a la isla. Necesario para la Era de las Tormentas."
+      },
+      "e13_catcher": {
+        "name": "Captura de tormentas",
+        "desc": "Desbloquea el atrapatormentas, que captura carga de tormenta."
+      },
+      "e13_capacitor": {
+        "name": "Condensadores",
+        "desc": "Desbloquea la sala de condensadores: carga + celda de éter → celda de trueno."
+      },
+      "s13_surge": {
+        "name": "Oleada de tormenta",
+        "desc": "Extra: producción de acero estelar +25 %."
+      },
+      "e13_bread": {
+        "name": "Horneado de tormenta",
+        "desc": "Nueva receta de panadería: pan de trueno."
+      },
+      "e13_lantern": {
+        "name": "Faroles de tormenta",
+        "desc": "Nueva receta: farol de tormenta."
+      },
+      "s13_rods": {
+        "name": "Pararrayos",
+        "desc": "Extra: cada fabricación tiene un 2 % de dar una herramienta."
+      },
+      "e13_forge": {
+        "name": "Forja de trueno",
+        "desc": "Desbloquea la forja del trueno: aleación + carga → acero de tormenta."
+      },
+      "e13_superconduct": {
+        "name": "Superconductores",
+        "desc": "La sala gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e13_engine": {
+        "name": "Motores de tormenta",
+        "desc": "Nuevo producto de lujo: motor de tormenta, vale 1.000.000 runamonedas."
+      },
+      "e13_gate": {
+        "name": "Cartas de maravillas",
+        "desc": "Traza las maravillas del cielo. Necesario para la Era de las Maravillas."
+      },
+      "e14_sands": {
+        "name": "Arenas prisma",
+        "desc": "Desbloquea las dunas prismáticas, que recogen arena prismática."
+      },
+      "e14_glassworks": {
+        "name": "Vidriería rúnica",
+        "desc": "Desbloquea la vidriería: arena + piedra ascua → vidrio rúnico."
+      },
+      "s14_tourism": {
+        "name": "Turismo de maravillas",
+        "desc": "Extra: las casas producen un 25 % más de runamonedas."
+      },
+      "e14_candy": {
+        "name": "Confitería prisma",
+        "desc": "Nueva receta de panadería: caramelos prisma."
+      },
+      "e14_window": {
+        "name": "Vitrales rúnicos",
+        "desc": "Nueva receta de la vidriería: vitral rúnico."
+      },
+      "s14_lens": {
+        "name": "Grandes lentes",
+        "desc": "Extra: +5 de almacén de saber."
+      },
+      "e14_orrery_ws": {
+        "name": "Taller del planetario",
+        "desc": "Desbloquea el taller: vidrio + celda + azogue → lente estelar."
+      },
+      "e14_furnace": {
+        "name": "Horno de cristal",
+        "desc": "La vidriería gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e14_orrery": {
+        "name": "Gran planetario",
+        "desc": "Nuevo producto de lujo: gran planetario, vale 1.600.000 runamonedas."
+      },
+      "e14_gate": {
+        "name": "Carta dorada",
+        "desc": "Proclama una edad dorada. Necesario para la Era del Hidromiel Dorado."
+      },
+      "e15_hives": {
+        "name": "Colmenas doradas",
+        "desc": "Desbloquea las colmenas doradas, torres de cristal que producen miel dorada."
+      },
+      "e15_meadery": {
+        "name": "Hidromielería dorada",
+        "desc": "Desbloquea la hidromielería: miel dorada + hidromiel real → hidromiel dorado."
+      },
+      "s15_gold": {
+        "name": "Bóvedas doradas",
+        "desc": "Extra: almacén de runamonedas +25 %."
+      },
+      "e15_cake": {
+        "name": "Repostería dorada",
+        "desc": "Nueva receta de panadería: pastel de miel dorada."
+      },
+      "e15_sunfire": {
+        "name": "Hidromiel de fuego solar",
+        "desc": "Nueva receta: hidromiel de fuego solar."
+      },
+      "s15_feastday": {
+        "name": "Días de fiesta",
+        "desc": "Extra: completar los encargos diarios también da 5 gemas estelares."
+      },
+      "e15_mint": {
+        "name": "Ceca rúnica",
+        "desc": "Desbloquea la ceca: miel dorada + joyas → reliquia dorada."
+      },
+      "e15_cellars": {
+        "name": "Bodegas profundas",
+        "desc": "La hidromielería gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e15_feast": {
+        "name": "Festín de las Edades",
+        "desc": "Nuevo producto de lujo: festín de las Edades, vale 2.500.000 runamonedas."
+      },
+      "e15_ascend": {
+        "name": "Rito estelar",
+        "desc": "El rito que abre la Edad IV, la Edad de los Dragones."
+      },
+      "e16_nets": {
+        "name": "Redes de perlas",
+        "desc": "Desbloquea las redes de perlas, que atrapan perlas de nube."
+      },
+      "e16_hangar": {
+        "name": "Hangar corsario",
+        "desc": "Desbloquea el hangar: perlas de nube + anillo rúnico → amuleto de perla."
+      },
+      "s16_raids": {
+        "name": "Asaltos celestes",
+        "desc": "Extra: las expediciones traen un 25 % más de runamonedas."
+      },
+      "e16_puffs": {
+        "name": "Repostería de nube",
+        "desc": "Nueva receta de panadería: buñuelos de nube."
+      },
+      "e16_glider": {
+        "name": "Planeadores de asalto",
+        "desc": "Nueva receta del hangar: planeador de asalto."
+      },
+      "s16_winds": {
+        "name": "Vientos corsarios",
+        "desc": "Extra: las expediciones son un 15 % más rápidas."
+      },
+      "e16_arsenal": {
+        "name": "Arsenal corsario",
+        "desc": "Desbloquea el arsenal: acero de tormenta + perlas → arpón celeste."
+      },
+      "e16_rigging": {
+        "name": "Aparejo veloz",
+        "desc": "El hangar corsario gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e16_flagship": {
+        "name": "Buque insignia",
+        "desc": "Nuevo producto de lujo: buque insignia corsario, vale 3.500.000 runamonedas."
+      },
+      "e16_gate": {
+        "name": "Pacto del vidrio negro",
+        "desc": "Jura el voto de las ciudadelas. Necesario para la era de las ciudadelas de obsidiana."
+      },
+      "e17_quarry": {
+        "name": "Cantera de obsidiana",
+        "desc": "Desbloquea la cantera, que corta obsidiana."
+      },
+      "e17_works": {
+        "name": "Obras de ciudadela",
+        "desc": "Desbloquea las obras: obsidiana + aleación → bloque de obsidiana."
+      },
+      "s17_walls": {
+        "name": "Murallas de ciudadela",
+        "desc": "Extra: +100 de espacio en el almacén."
+      },
+      "e17_bun": {
+        "name": "Hornos de ascuas",
+        "desc": "Nueva receta de panadería: bollo de ascuas."
+      },
+      "e17_standard": {
+        "name": "Estandartes",
+        "desc": "Nueva receta de las obras: estandarte de guerra."
+      },
+      "s17_masons": {
+        "name": "Maestros canteros",
+        "desc": "Extra: las mejoras de edificios terminan un 15 % antes."
+      },
+      "e17_lapidary": {
+        "name": "Lapidario de vidrio de dragón",
+        "desc": "Desbloquea el lapidario: obsidiana + vidrio rúnico → vidrio de dragón."
+      },
+      "e17_cranes": {
+        "name": "Grandes grúas",
+        "desc": "Las obras de ciudadela gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e17_throne": {
+        "name": "Trono de obsidiana",
+        "desc": "Nuevo producto de lujo: trono de obsidiana, vale 5.000.000 runamonedas."
+      },
+      "e17_gate": {
+        "name": "Vínculo de guivernos",
+        "desc": "Doma a los guivernos salvajes. Necesario para la era de los jinetes."
+      },
+      "e18_aerie": {
+        "name": "Nido de guivernos",
+        "desc": "Desbloquea el nido, donde los guivernos sueltan escamas."
+      },
+      "e18_saddlery": {
+        "name": "Talabartería",
+        "desc": "Desbloquea la talabartería: escamas + tela de éter → silla de guiverno."
+      },
+      "s18_patrol": {
+        "name": "Patrullas de guivernos",
+        "desc": "Extra: árboles y rocas se quitan un 50 % más rápido."
+      },
+      "e18_pie": {
+        "name": "Raciones de jinete",
+        "desc": "Nueva receta de panadería: pastel del jinete."
+      },
+      "e18_armor": {
+        "name": "Armadura de jinete",
+        "desc": "Nueva receta: armadura de jinete."
+      },
+      "s18_couriers": {
+        "name": "Mensajeros celestes",
+        "desc": "Extra: los pedidos pagan un 10 % más de runamonedas."
+      },
+      "e18_barracks": {
+        "name": "Cuartel de jinetes",
+        "desc": "Desbloquea el cuartel: escamas + aleación → cota de escamas."
+      },
+      "e18_tannery": {
+        "name": "Curtiduría rúnica",
+        "desc": "La talabartería gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e18_armada": {
+        "name": "Armada de guivernos",
+        "desc": "Nuevo producto de lujo: armada de guivernos, vale 7.000.000 runamonedas."
+      },
+      "e18_gate": {
+        "name": "Llamada de los dragones",
+        "desc": "Responde a la llamada. Necesario para el nido de dragones."
+      },
+      "e19_nest": {
+        "name": "Nido de dragón",
+        "desc": "Desbloquea el nido de dragón, que brilla con fuego de dragón."
+      },
+      "e19_hatchery": {
+        "name": "Criadero de dragones",
+        "desc": "Desbloquea el criadero: fuego de dragón + reliquia → huevo de dragón."
+      },
+      "s19_hoard": {
+        "name": "Tesoro del dragón",
+        "desc": "Extra: almacén de runamonedas +25 %."
+      },
+      "e19_roast": {
+        "name": "Cocina de dragón",
+        "desc": "Nueva receta de panadería: asado de fuego de dragón."
+      },
+      "e19_lantern": {
+        "name": "Faroles de huevo",
+        "desc": "Nueva receta del criadero: farol de huevo."
+      },
+      "s19_breath": {
+        "name": "Aliento de dragón",
+        "desc": "Extra: toda la fabricación es un 10 % más rápida."
+      },
+      "e19_dforge": {
+        "name": "Forja de dragón",
+        "desc": "Desbloquea la forja: acero de tormenta + fuego → acero de dragón."
+      },
+      "e19_warmth": {
+        "name": "Calor de ascuas",
+        "desc": "El criadero de dragones gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e19_crown": {
+        "name": "Corona del dragón",
+        "desc": "Nuevo producto de lujo: corona del dragón, vale 10.000.000 runamonedas."
+      },
+      "e19_gate": {
+        "name": "Canto de cristal",
+        "desc": "Escucha el canto de los cristales. Necesario para la Era de Cristal."
+      },
+      "e20_garden": {
+        "name": "Jardín de cristal",
+        "desc": "Desbloquea el jardín, donde crecen cristales estelares."
+      },
+      "e20_resonator": {
+        "name": "Resonador de cristal",
+        "desc": "Desbloquea el resonador: cristales + celda de trueno → núcleo de resonancia."
+      },
+      "s20_harmony": {
+        "name": "Armonía de cristal",
+        "desc": "Extra: todos los productores se llenan un 15 % más rápido."
+      },
+      "e20_cake": {
+        "name": "Azúcar de cristal",
+        "desc": "Nueva receta de panadería: pastel de azúcar cristal."
+      },
+      "e20_heart": {
+        "name": "Corazones prisma",
+        "desc": "Nueva receta del resonador: corazón prisma."
+      },
+      "s20_insight": {
+        "name": "Visión de cristal",
+        "desc": "Extra: el conocimiento se recarga un 25 % más rápido."
+      },
+      "e20_sanctum": {
+        "name": "Santuario de cristal",
+        "desc": "Desbloquea el santuario: cristales + vidrio rúnico → carillón de cristal."
+      },
+      "e20_tuning": {
+        "name": "Afinación perfecta",
+        "desc": "El resonador de cristal gana un 2.º hueco y trabaja un 25 % más rápido."
+      },
+      "e20_skyheart": {
+        "name": "Corazón del cielo",
+        "desc": "Nuevo producto de lujo: corazón del cielo, vale 15.000.000 runamonedas."
+      },
+      "e20_ascend": {
+        "name": "Rito del Bifrost",
+        "desc": "El rito que abre la Edad V. La Edad V llegará en una actualización."
+      },
+      "e1_calling": {
+        "name": "Era 1",
+        "desc": "Llega a la era 1 con tu vocación."
+      },
+      "e2_calling": {
+        "name": "Era 2",
+        "desc": "Llega a la era 2 con tu vocación."
+      },
+      "e3_calling": {
+        "name": "Era 3",
+        "desc": "Llega a la era 3 con tu vocación."
+      },
+      "e4_calling": {
+        "name": "Era 4",
+        "desc": "Llega a la era 4 con tu vocación."
+      },
+      "e5_calling": {
+        "name": "Era 5",
+        "desc": "Llega a la era 5 con tu vocación."
+      },
+      "e6_calling": {
+        "name": "Era 6",
+        "desc": "Llega a la era 6 con tu vocación."
+      },
+      "e7_calling": {
+        "name": "Era 7",
+        "desc": "Llega a la era 7 con tu vocación."
+      },
+      "e8_calling": {
+        "name": "Era 8",
+        "desc": "Llega a la era 8 con tu vocación."
+      },
+      "e9_calling": {
+        "name": "Era 9",
+        "desc": "Llega a la era 9 con tu vocación."
+      },
+      "e10_calling": {
+        "name": "Era 10",
+        "desc": "Llega a la era 10 con tu vocación."
+      },
+      "e11_calling": {
+        "name": "Era 11",
+        "desc": "Llega a la era 11 con tu vocación."
+      },
+      "e12_calling": {
+        "name": "Era 12",
+        "desc": "Llega a la era 12 con tu vocación."
+      },
+      "e13_calling": {
+        "name": "Era 13",
+        "desc": "Llega a la era 13 con tu vocación."
+      },
+      "e14_calling": {
+        "name": "Era 14",
+        "desc": "Llega a la era 14 con tu vocación."
+      },
+      "e15_calling": {
+        "name": "Era 15",
+        "desc": "Llega a la era 15 con tu vocación."
+      },
+      "e16_calling": {
+        "name": "Era 16",
+        "desc": "Llega a la era 16 con tu vocación."
+      },
+      "e17_calling": {
+        "name": "Era 17",
+        "desc": "Llega a la era 17 con tu vocación."
+      },
+      "e18_calling": {
+        "name": "Era 18",
+        "desc": "Llega a la era 18 con tu vocación."
+      },
+      "e19_calling": {
+        "name": "Era 19",
+        "desc": "Llega a la era 19 con tu vocación."
+      },
+      "e20_calling": {
+        "name": "Era 20",
+        "desc": "Llega a la era 20 con tu vocación."
+      }
+    }
+  },
+  "age": {
+    "new_age": "COMIENZA UNA NUEVA EDAD",
+    "n2": "Edad II",
+    "sub2": "La Era de los Jarls",
+    "desc2": "Tu clan reconstruye en piedra clara y pizarra azul. Se alzan torres, el oro adorna los salones y las runas brillan más. Cada edificio principal adopta su nueva forma.",
+    "claim": "Recoger recompensas",
+    "done": "¡Bienvenido a la {name}!",
+    "rw_gem": "Gemas Estelares",
+    "rw_gold": "Runamonedas",
+    "rw_supplies": "Acero Estelar",
+    "rw_bolt": "Pernos de acero estelar",
+    "rw_hinge": "Bisagras rúnicas",
+    "rw_vlock": "Cerraduras de éter",
+    "rw_builder": "Constructor (para siempre)",
+    "rw_plots": "Parcelas gratis",
+    "rw_kcap": "Almacén de saber",
+    "rw_space": "Espacio de almacén",
+    "rw_crate": "Cofres misteriosos",
+    "n3": "Edad III",
+    "sub3": "La Edad del Acero Estelar",
+    "desc3": "Placas de acero estelar, vidrio rúnico y bobinas de tormenta sustituyen a la piedra. Pilones rúnicos rodean la isla y un dron mensajero recoge Runamonedas y Acero Estelar por ti.",
+    "rw_drone": "Dron mensajero",
+    "n4": "Edad IV",
+    "sub4": "La Edad de los Dragones",
+    "desc4": "Ciudadelas de obsidiana negra con oro, tejados de escamas carmesí y ventanas de ascuas. Ascua, un joven dragón, se une a tu clan y quema árboles y rocas por ti.",
+    "rw_dragon": "Dragón compañero",
+    "n1": "Edad I"
+  },
+  "weather": {
+    "rain": "¡Llueve! Campos, huertos y pastos crecen un 10% más rápido.",
+    "snow": "Nieva sobre la isla ❄"
+  },
+  "pip": {
+    "level": "¡Nivel {n}! ¡Creces rápido, jefe!"
+  },
+  "login": {
+    "title": "Recompensa diaria",
+    "desc": "Entra cada día para conseguir una recompensa. ¡El día 7 es el mejor!",
+    "day": "Día {n}",
+    "claim": "Reclamar",
+    "come_back": "¡Vuelve mañana!",
+    "streak": "Racha: {n} días",
+    "tool": "Herramienta de la cámara"
+  },
+  "exp": {
+    "title": "Expediciones",
+    "relic": "Reliquia",
+    "may_find": "Puede encontrar:",
+    "send": "Enviar tripulación",
+    "away": "Tripulación fuera",
+    "no_crew": "Todas las tripulaciones ocupadas",
+    "crew_ready": "Tripulación lista",
+    "back": "¡De vuelta de {name}!",
+    "collect": "Abrir botín",
+    "need": "¡No hay suficientes provisiones!",
+    "sent": "¡El drakkar zarpa hacia {name}!",
+    "relic_piece": "Pieza de reliquia",
+    "relic_done": "¡Reliquia completa: {name}! Su bono ya está activo.",
+    "isle": {
+      "moss": {
+        "name": "Isla Musgoluz",
+        "desc": "Una isla verde y tranquila donde crece musgo brillante sobre piedras antiguas."
+      },
+      "ember": {
+        "name": "Riscos de Ascuas",
+        "desc": "Rocas ardientes y pozas de lava. A los herreros les encanta lo que se encuentra aquí."
+      },
+      "whale": {
+        "name": "Arrecife del Canto",
+        "desc": "Donde cantan las ballenas celestes. Conchas y perlas llegan a las nubes."
+      },
+      "frost": {
+        "name": "Aguja de Escarcha",
+        "desc": "Un pico helado sobre las nubes, hogar de los viejos gigantes de hielo."
+      },
+      "gilded": {
+        "name": "Atolón Dorado",
+        "desc": "Un anillo de arena dorada y torres reales olvidadas."
+      },
+      "storm": {
+        "name": "Ojo de la Tormenta",
+        "desc": "Una roca flotante dentro de una tormenta eterna. Rayos por todas partes."
+      },
+      "prism": {
+        "name": "Páramo Prisma",
+        "desc": "Dunas de cristal que dividen la luz del sol en arcoíris."
+      },
+      "starfall": {
+        "name": "Cráter Estelar",
+        "desc": "Una estrella caída aún brilla en el fondo de este cráter."
+      }
+    },
+    "relics": {
+      "moss": "Ídolo de musgo",
+      "ember": "Corazón de ascua",
+      "whale": "Perla de ballena",
+      "frost": "Corona de escarcha",
+      "gilded": "Brújula dorada",
+      "storm": "Runa de tormenta",
+      "prism": "Ojo prisma",
+      "starfall": "Núcleo estelar"
+    },
+    "bonus": {
+      "farm": "Bono de reliquia: campos, huertos y pastos crecen un 5% más rápido.",
+      "craft": "Bono de reliquia: fabricación un 5% más rápida.",
+      "gold": "Bono de reliquia: +5% de runamonedas de las casas.",
+      "store": "Bono de reliquia: +5% de almacén del clan.",
+      "speed": "Bono de reliquia: expediciones un 10% más rápidas.",
+      "know": "Bono de reliquia: +2 de almacén de conocimiento.",
+      "orders": "Bono de reliquia: +5% de runamonedas de los pedidos.",
+      "crew": "Bono de reliquia: +1 tripulación de expedición."
+    }
+  },
+  "legal": {
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "imprint": "Aviso legal"
+  },
+  "callings": {
+    "title": "Elige tu vocación",
+    "intro": "Todos los clanes comparten la misma isla, pero tu vocación te da edificios y productos propios que solo tú puedes hacer. Cada Edad trae dos edificios nuevos y cada era un producto nuevo. Elige bien: podrás cambiar más tarde por {n} gemas estelares.",
+    "switch_intro": "Cambiar cuesta {n} gemas estelares. Tus edificios de vocación se convierten en los de la nueva (se mantienen los niveles) y los productos que tengas se quedan en el almacén.",
+    "choose": "Elegir vocación",
+    "become": "Ser {name}",
+    "switch_to": "Cambiar a {name}",
+    "current": "Tu vocación",
+    "label": "Vocación",
+    "change": "Cambiar",
+    "welcome": "¡Ahora eres {name}! Tus edificios de vocación están en el menú Construir.",
+    "switched": "Ahora eres {name}.",
+    "none": "Aún no tienes vocación.",
+    "build_hint": "Edificios de vocación: dos nuevos en cada Edad y una receta nueva en cada era.",
+    "storage": "Productos de vocación",
+    "patron_none": "Elige una vocación para recibir pedidos de tu mecenas.",
+    "patron_paid": "¡Tu mecenas pagó {gold} runamonedas!",
+    "pip_healer": "¡Sanador! Planta primero el huerto de hierbas y luego prepara ungüentos en la botica.",
+    "pip_forge": "¡Maestro forjador! Excava la mina profunda y luego a martillar en la herrería.",
+    "pip_trader": "¡Mercader celeste! Cultiva especias en el campo y vende en el puesto comercial.",
+    "pip_seer": "¡Vidente rúnico! Llena el estanque de tinta y escribe runas en el escritorio.",
+    "pip_beast": "¡Domador! Siembra el prado de pienso y cría bestias en el establo.",
+    "healer": {
+      "name": "Sanador",
+      "title": "La senda de la völva",
+      "desc": "Cultiva hierbas curativas y prepara ungüentos, elixires y pociones. La medicina es valiosa: se vende más cara y la Logia de Sanadores paga bien.",
+      "perk": "Bonus de vocación: todos los productores se llenan un 8 % más rápido y los pedidos del mecenas pagan un 25 % más.",
+      "patron": "Logia de Sanadores"
+    },
+    "forge": {
+      "name": "Maestro forjador",
+      "title": "La senda del yunque",
+      "desc": "Extrae mineral profundo y forja herramientas, armaduras y máquinas. Los constructores adoran tu trabajo: las mejoras cuestan menos y terminan antes.",
+      "perk": "Bonus de vocación: las mejoras cuestan un 10 % menos y terminan un 10 % antes; al despejar encuentras herramientas el doble de veces.",
+      "patron": "Gremio de forjadores"
+    },
+    "trader": {
+      "name": "Mercader celeste",
+      "title": "La senda del viento",
+      "desc": "Gestiona rutas comerciales entre islas y comercia con especias, seda, perfume y tesoros. Consigues mejores precios en todos los mercados.",
+      "perk": "Bonus de vocación: vender en el mercado paga un 20 % más y los pedidos del jarl pagan un 10 % más.",
+      "patron": "Consejo de mercaderes"
+    },
+    "seer": {
+      "name": "Vidente rúnico",
+      "title": "La senda de las estrellas",
+      "desc": "Lee las estrellas y escribe runas: tintas, pergaminos, amuletos y cartas estelares. Tu conocimiento fluye más rápido y la investigación cuesta menos.",
+      "perk": "Bonus de vocación: el conocimiento se recarga un 20 % más rápido y la investigación cuesta un 10 % menos.",
+      "patron": "Círculo de videntes"
+    },
+    "beast": {
+      "name": "Domador de bestias",
+      "title": "La senda salvaje",
+      "desc": "Cría bueyes celestes, grifos y guivernos, y comercia con plumas, sillas y pienso. Campos y pastos prosperan con tu cuidado y las expediciones traen más.",
+      "perk": "Bonus de vocación: campos, huertos y pastos producen un 15 % más a menudo y las expediciones traen un 20 % más de botín.",
+      "patron": "Guardianes de bestias"
+    }
+  },
+  "item": {
+    "title": "Objeto",
+    "have": "En el almacén: {n}",
+    "worth": "vale {n}",
+    "how": "Cómo conseguirlo",
+    "produced_by": "Lo produce: {name}",
+    "go": "Ir",
+    "used": "Se usa para hacer",
+    "wanted": "Lo piden ahora",
+    "no_src": "Llega con regalos, eventos y expediciones.",
+    "part_src": "Las herramientas salen de los encargos diarios, pedidos difíciles, al despejar, en eventos y en la tienda.",
+    "build_first": "Construye primero: {name}."
+  },
+  "away": {
+    "title": "¡Bienvenido de nuevo!",
+    "desc": "Estuviste fuera {t}. Mientras tanto:",
+    "ready": "cosechas listas para recoger",
+    "crafted": "terminado",
+    "builds": "construcciones o mejoras terminadas",
+    "exp": "tripulaciones de expedición han vuelto",
+    "collect_all": "Recoger todo",
+    "ok": "¡Vamos!"
+  },
+  "status": {
+    "full": "¡El almacén está lleno! Vende en el mercado o amplía el almacén con herramientas."
+  },
+  "goal": {
+    "calling": "Elige tu vocación",
+    "collect": "Recoge {n} cosechas listas",
+    "patron": "Entrega a: {name}",
+    "deliver": "Un pedido del jarl está listo para entregar",
+    "exp_back": "Tu expedición ha vuelto. ¡Abre el botín!",
+    "research_finish": "Termina la investigación: {name}",
+    "daily_claim": "Reclama tu recompensa diaria",
+    "craft": "Empieza a fabricar en: {name}",
+    "upgrade": "Mejora: {name}",
+    "build": "Construye: {name}",
+    "research": "Usa conocimiento en investigación",
+    "daily": "Encargos diarios: {a}/{b} hechos"
+  },
+  "profile": {
+    "title": "Tu reino",
+    "tab_profile": "Perfil",
+    "tab_achievements": "Logros",
+    "tab_album": "Álbum",
+    "level": "Nivel {n}",
+    "s_collected": "cosechas recogidas",
+    "s_delivered": "pedidos entregados",
+    "s_crafted": "objetos fabricados",
+    "s_upgraded": "mejoras",
+    "s_research": "investigaciones",
+    "s_explore": "expediciones",
+    "s_relics": "reliquias completas",
+    "s_album": "productos descubiertos",
+    "s_ach": "medallas de logro",
+    "s_streak": "racha de entradas",
+    "s_charm": "encanto del pueblo",
+    "s_days": "días jugados"
+  },
+  "ach": {
+    "collect": "Cosechador",
+    "deliver": "Proveedor real",
+    "craft": "Maestro artesano",
+    "upgrade": "Constructor",
+    "research": "Erudito",
+    "era": "A través de las Edades",
+    "explore": "Explorador celeste",
+    "relics": "Cazarreliquias",
+    "streak": "Jefe fiel",
+    "charm": "Pueblo encantador",
+    "album": "Coleccionista",
+    "level": "Leyenda",
+    "goal": "Siguiente: {n}",
+    "all_done": "¡Todas las medallas conseguidas!"
+  },
+  "album": {
+    "desc": "Aquí queda registrado cada producto que hayas tenido. Completa un set para ganar gemas. Toca un objeto descubierto para ver de dónde sale."
+  },
+  "preview": {
+    "speed": "Velocidad de fabricación +{a}% → <b>+{b}%</b>",
+    "gh": "+10 de espacio y más niveles de edificios"
+  },
+  "trailer": {
+    "label": "Historia",
+    "replay": "Ver la intro",
+    "skip": "Saltar",
+    "i1": "Hace mucho tiempo, el Árbol del Mundo se resquebrajó y las viejas tierras se elevaron al cielo.",
+    "i2": "Nuestro clan se refugió en una pequeña isla que flota sobre las nubes.",
+    "i3": "Sobre el Gran Salón gira el Starvane. Siempre señala hacia los cielos perdidos.",
+    "i4": "Amigos llegaron en barco vikingo para hacer de la isla su hogar.",
+    "i5": "Salón a salón, empezó a crecer una nueva aldea.",
+    "i5b": "Construye bien y algún día tu reino podría verse así.",
+    "i6": "Ahora te toca a ti, jarl. ¡Haz crecer tu clan y sigue al Starvane hasta las estrellas!",
+    "a2_1": "Nuestra aldea se hizo famosa y llegaron barcos de todas partes.",
+    "a2_2": "Mercaderes, herreros y nobles construyeron grandes salones.",
+    "a2_3": "¡Los clanes se reunieron y te coronaron Gran Jarl!",
+    "a3_1": "En lo profundo de la roca encontré la forja de los antiguos herreros rúnicos, aún brillando...",
+    "a3_2": "¡Ahora podemos forjar edificios enteros de Acero Estelar, no solo monedas y pernos!",
+    "a3_3": "Los pilones rúnicos zumban y un dron mensajero recoge Runamonedas y Acero Estelar por ti.",
+    "a4_1": "Una noche de tormenta, algo cayó de las nubes...",
+    "a4_2": "¡Un huevo! Está eclosionando... ¡hola, pequeña Ember!",
+    "a4_3": "¡Ember se une a nuestro clan y los dragones de antaño vuelven al cielo!"
+  },
+  "screen": {
+    "full": "Pantalla completa",
+    "how": "¿Cómo?",
+    "rotate": "Gira tu móvil",
+    "rotate_sub": "Starvane se juega en horizontal.",
+    "play_full": "Jugar en pantalla completa",
+    "ios": "En iPhone: toca Compartir y luego «Añadir a pantalla de inicio». Así Starvane se abre en pantalla completa."
+  },
+  "hint": {
+    "build": {
+      "t": "Construir",
+      "a": "Elige un edificio y ponlo en tu isla.",
+      "g": "Las casas dan monedas. Las granjas dan comida. La panadería la cocina."
+    },
+    "quests": {
+      "t": "Misiones",
+      "a": "Pequeñas tareas mías. Termínalas y gana premios.",
+      "g": "¿No sabes qué hacer? ¡Haz una misión!"
+    },
+    "research": {
+      "t": "Investigación",
+      "a": "Aprende cosas nuevas y desbloquea edificios y recetas.",
+      "g": "Aprender usa Conocimiento. Se vuelve a llenar solo."
+    },
+    "expeditions": {
+      "t": "Expediciones",
+      "a": "Manda un barco a explorar.",
+      "g": "Vuelve más tarde. ¡Trae tesoros!"
+    },
+    "market": {
+      "t": "Mercado",
+      "a": "Vende lo que te sobra. Compra lo que necesitas.",
+      "g": "¿Te falta algo para una receta? Cómpralo aquí."
+    },
+    "storage": {
+      "t": "Almacén",
+      "a": "Aquí se guardan tu comida y tus bienes.",
+      "g": "Si se llena, las granjas paran. ¡Hazlo más grande!"
+    },
+    "gifts": {
+      "t": "Regalos",
+      "a": "¡Regalos gratis para ti!",
+      "g": "Mira cada día. A veces hay Gemas Estelares dentro."
+    },
+    "events": {
+      "t": "Eventos",
+      "a": "Juegos especiales que duran unas semanas.",
+      "g": "Gana premios que no hay en ningún otro sitio."
+    },
+    "shop": {
+      "t": "Tienda de Gemas",
+      "a": "Las Gemas Estelares son el dinero morado y brillante.",
+      "g": "Con Gemas Estelares terminas las esperas al instante."
+    },
+    "orders": {
+      "t": "Tablón de pedidos",
+      "a": "Aquí la gente pide cosas.",
+      "g": "Dales lo que quieren y gana monedas y XP."
+    },
+    "craft": {
+      "t": "Fabricar",
+      "a": "Mete cosas, espera un poco y saca algo mejor.",
+      "g": "Las cosas mejores se venden por más monedas."
+    },
+    "obs": {
+      "t": "Árboles y rocas",
+      "a": "Ocupan espacio.",
+      "g": "Quítalos para hacer sitio a edificios."
+    },
+    "plot": {
+      "t": "Tierra nueva",
+      "a": "Haz tu isla más grande.",
+      "g": "Más tierra es más sitio para construir."
+    },
+    "b_hall": {
+      "t": "Gran Salón",
+      "a": "Tu edificio más importante.",
+      "g": "Mejóralo para desbloquear más edificios y mejoras."
+    },
+    "b_home": {
+      "t": "Casas",
+      "a": "Aquí vive tu gente y gana monedas.",
+      "g": "Toca la burbuja para recogerlas. Mejora para ganar más."
+    },
+    "b_steel": {
+      "t": "Forja Rúnica",
+      "a": "Hace Acero Estelar.",
+      "g": "Necesitas Acero Estelar para las mejoras grandes."
+    },
+    "b_spire": {
+      "t": "Aguja del Vidente",
+      "a": "Hace Conocimiento para investigar.",
+      "g": "Mejórala para guardar más Conocimiento."
+    },
+    "b_store": {
+      "t": "Bóveda del Clan",
+      "a": "Guarda tus monedas y tu Acero Estelar.",
+      "g": "Mejórala para poder ahorrar más."
+    },
+    "b_farm": {
+      "t": "Granjas",
+      "a": "Cultivan comida como harina y verduras.",
+      "g": "Cocínala en la panadería y valdrá más."
+    },
+    "b_decor": {
+      "t": "Lugares felices",
+      "a": "Hacen feliz a tu gente.",
+      "g": "¡Y tu isla se ve más bonita!"
+    },
+    "ok": "¡Entendido!"
+  },
+  "a2hs": {
+    "title": "Juega a Starvane como una app",
+    "settings": "Pantalla de inicio",
+    "add": "Añadir a inicio",
+    "pitch": "¡Pon Starvane en tu pantalla de inicio! Se abre a pantalla completa con un toque, como una app de verdad.",
+    "p_full": "Pantalla completa",
+    "p_tap": "Un toque para jugar",
+    "p_gift": "+{n} Gemas Estelares la primera vez",
+    "ios1": "Toca el botón Compartir abajo en Safari",
+    "ios2": "Desliza y toca “Añadir a pantalla de inicio”",
+    "ios3": "Toca “Añadir” y abre Starvane desde tu pantalla de inicio",
+    "ios_note": "Hazlo en Safari. En otras apps, abre primero la página en Safari.",
+    "and1": "Toca el menú ⋮ arriba a la derecha del navegador",
+    "and2": "Toca “Añadir a pantalla de inicio” o “Instalar app”",
+    "and3": "Toca “Instalar” y abre Starvane desde tu pantalla de inicio",
+    "install": "Instalar",
+    "later": "Ahora no",
+    "got_it": "Entendido",
+    "installed": "¡Starvane ya está en tu pantalla de inicio!",
+    "thanks": "¡Gracias por añadir Starvane a tu pantalla de inicio! +{n} 💎"
   }
 }

@@ -61,7 +61,16 @@
     "prod_boost": "+20 % Ertrag",
     "not_enough_gems": "Nicht genug Sternjuwelen!",
     "not_enough_supplies": "Nicht genug Sternenstahl!",
-    "buy": "Kaufen"
+    "buy": "Kaufen",
+    "full": "VOLL",
+    "station_speed": "Stellt {n} % schneller her · nächste Stufe {m} %",
+    "manage": "Bewegen · Ausbauen",
+    "effects": "Effekte",
+    "fx_full": "Voll",
+    "fx_low": "Leicht",
+    "music": "Musik",
+    "on": "AN",
+    "off": "AUS"
   },
   "time": {
     "seconds": "{count} s",
@@ -168,6 +177,494 @@
     "pylon": {
       "name": "Äther-Pylon",
       "desc": "Ein schwebender Kristall, der die Runenleitungen speist."
+    },
+    "pine": {
+      "name": "Kiefer",
+      "desc": "Eine hohe Kiefer für nordisches Flair."
+    },
+    "oak": {
+      "name": "Eiche",
+      "desc": "Eine schattige Eiche. Das Clanvolk liebt Picknicks."
+    },
+    "trading_stall": {
+      "name": "Marktstand",
+      "desc": "Verkaufe deine Waren zu deinem Preis an Nachbarn oder kaufe, was dir fehlt."
+    },
+    "rock": {
+      "name": "Felsbrocken",
+      "desc": "Ein großer Stein, der vom Himmel fiel."
+    },
+    "bush": {
+      "name": "Busch",
+      "desc": "Ein wilder Busch."
+    },
+    "apiary": {
+      "name": "Nova-Bienenhaus",
+      "desc": "Runenbeleuchtete Stöcke, in denen Sternbienen Nova-Honig machen."
+    },
+    "sheep_pen": {
+      "name": "Volt-Schafpferch",
+      "desc": "Flauschige Schafe, deren Wolle vor Statik knistert. Macht Statikwolle."
+    },
+    "loom": {
+      "name": "Glühfaden-Webstuhl",
+      "desc": "Spinnt Statikwolle zu schimmerndem Glühfaden."
+    },
+    "glowcap_grove": {
+      "name": "Glühkappen-Hain",
+      "desc": "Riesige leuchtende Pilze auf moosigem Grund. Lässt Glühkappen wachsen."
+    },
+    "rootbrew_still": {
+      "name": "Wurzelbräu-Brennerei",
+      "desc": "Ein Brauhaus mit Torfdach und Kupferkessel. Braut Wurzelbräu und packt Festtruhen."
+    },
+    "weavers_hall": {
+      "name": "Weberhalle",
+      "desc": "Webt Glühfaden zu Ätherstoff und schneidert Runenumhänge."
+    },
+    "ore_drill": {
+      "name": "Sternerz-Bohrturm",
+      "desc": "Ein runenbetriebener Bohrturm auf einem Felsen. Fördert Sternerz."
+    },
+    "aether_smelter": {
+      "name": "Ätherschmelze",
+      "desc": "Ein Steinofen mit leuchtender Schmelzrinne. Schmilzt Runenbarren und Ätherlaternen."
+    },
+    "runesmith": {
+      "name": "Runenschmiede",
+      "desc": "Eine offene Schmiede mit blauem Runenfeuer. Schmiedet Runenwerkzeug, Klingen und Waffenkisten."
+    },
+    "skyox_pasture": {
+      "name": "Himmelsochsen-Weide",
+      "desc": "Zottelige Himmelsochsen mit leuchtenden Runenhörnern. Gibt Voltmilch."
+    },
+    "creamery": {
+      "name": "Runen-Molkerei",
+      "desc": "Eine weiß gekalkte Molkerei. Buttert Runenbutter und reift Sternkäse."
+    },
+    "smokehouse": {
+      "name": "Runen-Räucherei",
+      "desc": "Räuchert und konserviert Waren für den Markt: Konfitüre, Räucherkäse und Marktkörbe."
+    },
+    "skywood_lumberyard": {
+      "name": "Himmelsholz-Sägewerk",
+      "desc": "Himmelsbäume, ein Holzstapel und eine Runensäge. Schlägt Himmelsholz."
+    },
+    "shieldwright": {
+      "name": "Schildmacher",
+      "desc": "Eine Holzwerkstatt voller bemalter Schilde. Macht Runenbretter und Runenschilde."
+    },
+    "skyship_dock": {
+      "name": "Himmelsschiff-Dock",
+      "desc": "Ein Steg mit schwebendem Langschiff. Takelt Himmelsschiffe und verschifft Exportfracht."
+    },
+    "crystal_mine": {
+      "name": "Ätherkristall-Mine",
+      "desc": "Eine kristallbesetzte Hangmine. Fördert Ätherscherben."
+    },
+    "jewelers_hall": {
+      "name": "Juwelierhalle",
+      "desc": "Fertigt Ringe, Reifen und die Jarlsinsignien unter einem schwebenden Juwel."
+    },
+    "royal_meadhall": {
+      "name": "Königliche Methalle",
+      "desc": "Braut Sternenmet und Königlichen Sternenmet."
+    },
+    "ember_pit": {
+      "name": "Glutsteingrube",
+      "desc": "Eine glühende Grube mit Eisenwinde. Fördert Glutstein."
+    },
+    "guild_foundry": {
+      "name": "Gildengießerei",
+      "desc": "Drei Schlote und ein tosender Ofen. Gießt Zahnräder und Dampfkerne."
+    },
+    "clockwright": {
+      "name": "Uhrmacher",
+      "desc": "Eine Uhrturm-Werkstatt. Baut Runen-Uhrwerke und Gilden-Automaten."
+    },
+    "cloud_harvester": {
+      "name": "Wolkensammler",
+      "desc": "Ein Turm, der Wolken fängt und Wolkenseide spinnt."
+    },
+    "sailmakers_loft": {
+      "name": "Segelmacher-Speicher",
+      "desc": "Näht Himmelssegel und Sturmtuch."
+    },
+    "skyship_yard": {
+      "name": "Himmelswerft",
+      "desc": "Ein Gerüst, in dem ein Himmelsschiff entsteht. Baut Äthermotoren und Runen-Himmelsschiffe."
+    },
+    "starbloom_garden": {
+      "name": "Sternblütengarten",
+      "desc": "Sternförmige Blüten um ein Mondsteinbecken. Lässt Sternblüten wachsen."
+    },
+    "alchemist_tower": {
+      "name": "Alchemistenturm",
+      "desc": "Braut Seherelixier und Äthertinte."
+    },
+    "scriptorium": {
+      "name": "Skriptorium",
+      "desc": "Schreibt Runenschriftrollen, Sternatlanten und den Kodex der Sterne."
+    },
+    "marble_quarry": {
+      "name": "Himmelsmarmor-Bruch",
+      "desc": "Weiße Marmorklippen und ein Runenkran. Bricht Himmelsmarmor."
+    },
+    "royal_mason": {
+      "name": "Königlicher Steinmetz",
+      "desc": "Meißelt Marmorblöcke und Jarlsstatuen."
+    },
+    "court_workshop": {
+      "name": "Hofwerkstatt",
+      "desc": "Eine Werkstatt mit goldener Kuppel. Fertigt Kronjuwelen und den Sternenstahl-Thron."
+    },
+    "aether_well": {
+      "name": "Ätherquelle",
+      "desc": "Ein leuchtender Ätherteich mit Runenpumpe. Pumpt flüssigen Äther."
+    },
+    "aether_refinery": {
+      "name": "Ätherraffinerie",
+      "desc": "Glastanks voller blubberndem Äther. Macht Ätherzellen und Elixier der Kraft."
+    },
+    "transmuter": {
+      "name": "Transmutator",
+      "desc": "Ein Runenkreis, der Metalle zu Runenlegierung macht und die Maschine der Weisen baut."
+    },
+    "quicksilver_spring": {
+      "name": "Quecksilberquelle",
+      "desc": "Ein spiegelblanker Teich mit Chrompumpe. Zapft Quecksilber."
+    },
+    "runecircuit_lab": {
+      "name": "Runenschaltkreis-Labor",
+      "desc": "Leuchtende Schaltrunen auf einem Glasdach. Ätzt Schaltkreise und Servokerne."
+    },
+    "golem_foundry": {
+      "name": "Golemgießerei",
+      "desc": "Eine große Halle mit einem wachenden Runengolem. Baut Drohnen-Bausätze und Golems."
+    },
+    "storm_catcher": {
+      "name": "Sturmfänger",
+      "desc": "Ein Blitzableiter-Turm unter seiner eigenen Sturmwolke. Fängt Sturmladung."
+    },
+    "capacitor_hall": {
+      "name": "Kondensatorhalle",
+      "desc": "Riesige funkensprühende Glasgefäße. Lädt Donnerzellen und Sturmlaternen."
+    },
+    "thunder_forge": {
+      "name": "Donnerschmiede",
+      "desc": "Hier schlägt der Blitz in den Amboss. Schmiedet Sturmstahl und Sturmmaschinen."
+    },
+    "prism_dunes": {
+      "name": "Prismadünen",
+      "desc": "Regenbogensand um singende Prismakristalle. Sammelt Prismasand."
+    },
+    "rune_glassworks": {
+      "name": "Runenglashütte",
+      "desc": "Ein Glasofen und Gestelle mit bunten Scheiben. Macht Runenglas und Buntglasfenster."
+    },
+    "orrery_workshop": {
+      "name": "Planetariumswerkstatt",
+      "desc": "Eine Kuppelwerkstatt mit kreisenden Planeten. Schleift Sternenlinsen und baut das Große Planetarium."
+    },
+    "golden_hives": {
+      "name": "Goldene Stöcke",
+      "desc": "Gläserne Bienentürme voller goldener Bienen. Machen Goldhonig."
+    },
+    "golden_meadery": {
+      "name": "Goldmet-Kellerei",
+      "desc": "Goldene Fässer und ein Kupfer-Gold-Kessel. Braut Goldmet und Sonnenfeuer-Met."
+    },
+    "rune_mint": {
+      "name": "Runenmünzstätte",
+      "desc": "Eine Münzpresse und Türme aus Gold. Macht Reliquien und das Fest der Zeitalter."
+    },
+    "flower_bed": {
+      "name": "Himmelsblüten-Beet",
+      "desc": "Leuchtende Himmelsblüten im Steinring. +1 Charme."
+    },
+    "rune_lantern": {
+      "name": "Runenlaterne",
+      "desc": "Eiserner Laternenpfahl mit Runenkristall, der nachts leuchtet. +1 Charme."
+    },
+    "viking_statue": {
+      "name": "Heldenstatue",
+      "desc": "Ein steinerner Clanheld auf eine Runenaxt gestützt. +3 Charme."
+    },
+    "rune_fountain": {
+      "name": "Runenbrunnen",
+      "desc": "Ätherwasser plätschert um einen schwebenden Kristall. +5 Charme."
+    },
+    "dragon_prow": {
+      "name": "Drachenbug",
+      "desc": "Der geschnitzte Drachenkopf eines alten Langschiffs. +4 Charme."
+    },
+    "gold_obelisk": {
+      "name": "Goldobelisk",
+      "desc": "Weißer Marmor mit Goldbändern und Saphirspitze. +4 Charme."
+    },
+    "topiary": {
+      "name": "Königlicher Formschnitt",
+      "desc": "Geschnittene Heckenkugeln im Marmorkübel. +3 Charme."
+    },
+    "royal_fountain": {
+      "name": "Königsbrunnen",
+      "desc": "Marmorbecken und eine goldene Krone. +8 Charme."
+    },
+    "crystal_tree": {
+      "name": "Kristallbaum",
+      "desc": "Ein Sternstahlbaum mit leuchtenden Kristallblättern. +6 Charme."
+    },
+    "star_fountain": {
+      "name": "Sternenbrunnen",
+      "desc": "Ein schwebender Stern über einem Ring aus Runenlicht. +12 Charme."
+    },
+    "yule_tree": {
+      "name": "Julbaum",
+      "desc": "Eine verschneite Kiefer mit Runenlichtern und goldenem Stern. Event-Deko. +6 Charme."
+    },
+    "rune_arch": {
+      "name": "Runenbogen",
+      "desc": "Stehende Steine mit einer leuchtenden Rune dazwischen. Event-Deko. +6 Charme."
+    },
+    "regatta_trophy": {
+      "name": "Regatta-Trophäe",
+      "desc": "Der goldene Pokal der Himmelsregatta. Event-Deko. +6 Charme."
+    },
+    "anvil_monument": {
+      "name": "Amboss-Denkmal",
+      "desc": "Ein riesiger Runenamboss mit glühender Glut. Event-Deko. +6 Charme."
+    },
+    "pearl_nets": {
+      "name": "Perlennetze",
+      "desc": "Über einem Wolkenteich gespannte Netze fangen leuchtende Wolkenperlen."
+    },
+    "raider_hangar": {
+      "name": "Räuberhangar",
+      "desc": "Ein großer Hangar für Raubgleiter. Macht Perlenamulette und Raubgleiter."
+    },
+    "corsair_arsenal": {
+      "name": "Korsarenarsenal",
+      "desc": "Harpunen und Ausrüstung für Himmelsraubzüge. Macht Himmelsharpunen und das Flaggschiff."
+    },
+    "obsidian_quarry": {
+      "name": "Obsidianbruch",
+      "desc": "Schwarze Glasklippen und ein goldener Kran. Baut Obsidian ab."
+    },
+    "citadel_works": {
+      "name": "Zitadellenbau",
+      "desc": "Ein Steinmetzhof mit Tretradkran. Macht Obsidianblöcke und Kriegsbanner."
+    },
+    "dragonglass_lapidary": {
+      "name": "Drachenglas-Schleiferei",
+      "desc": "Ein goldenes Schleifrad poliert violettes Glas. Macht Drachenglas und den Obsidianthron."
+    },
+    "wyvern_aerie": {
+      "name": "Wyvernhorst",
+      "desc": "Ein hoher Felsenhorst, wo ein Wyvern ruht und Schuppen verliert."
+    },
+    "saddlery": {
+      "name": "Sattlerei",
+      "desc": "Leder und Runennähte. Macht Wyvernsättel und Reiterrüstungen."
+    },
+    "rider_barracks": {
+      "name": "Reiterkaserne",
+      "desc": "Heim der Wyvernreiter. Macht Schuppenpanzer und die Wyvern-Armada."
+    },
+    "dragon_nest": {
+      "name": "Drachennest",
+      "desc": "Ein riesiges Nest aus glühender Glut und Eiern. Gibt Drachenfeuer ab."
+    },
+    "dragon_hatchery": {
+      "name": "Drachenbrüterei",
+      "desc": "Eine warme Glaskuppel über Eiern in Feuerschalen. Macht Dracheneier und Eierlaternen."
+    },
+    "dragonforge": {
+      "name": "Drachenschmiede",
+      "desc": "Ein Ofen in Form eines Drachenkopfes. Macht Drachenstahl und die Drachenkrone."
+    },
+    "crystal_garden": {
+      "name": "Kristallgarten",
+      "desc": "Hier wachsen Sternkristalle wie Blumen."
+    },
+    "crystal_resonator": {
+      "name": "Kristallresonator",
+      "desc": "Goldene Stimmgabeln bringen einen Kristall zum Klingen. Macht Resonanzkerne und Prismenherzen."
+    },
+    "crystal_sanctum": {
+      "name": "Kristallheiligtum",
+      "desc": "Ein Tempel aus Drachenglas. Macht Kristallglockenspiele und das Herz des Himmels."
+    },
+    "cl_healer_1_farm": {
+      "name": "Kräutergarten",
+      "desc": "Ein Gebäude für Heiler. Produziert Mondkraut."
+    },
+    "cl_healer_1_lab": {
+      "name": "Apotheke",
+      "desc": "Eine Werkstatt für Heiler. Macht Kräutersalbe, Runenverband, Heiltee, Kräftigungstrunk und Feldarztkoffer."
+    },
+    "cl_healer_2_farm": {
+      "name": "Moosgrotte",
+      "desc": "Ein Gebäude für Heiler. Produziert Leuchtmoos."
+    },
+    "cl_healer_2_lab": {
+      "name": "Krankenstube",
+      "desc": "Eine Werkstatt für Heiler. Macht Moosumschlag, Sternenlicht-Trank, Himmelskrankheits-Kur, Seherbalsam und Königliches Heilmittel."
+    },
+    "cl_healer_3_farm": {
+      "name": "Taukondensator",
+      "desc": "Ein Gebäude für Heiler. Produziert Ätherthau."
+    },
+    "cl_healer_3_lab": {
+      "name": "Alchemistische Klinik",
+      "desc": "Eine Werkstatt für Heiler. Macht Äther-Serum, Runengeflecht-Salbe, Sturm-Gegengift, Prisma-Augentropfen und Goldenes Elixier."
+    },
+    "cl_healer_4_farm": {
+      "name": "Phönix-Gewächshaus",
+      "desc": "Ein Gebäude für Heiler. Produziert Phönixblüte."
+    },
+    "cl_healer_4_lab": {
+      "name": "Drachen-Sanatorium",
+      "desc": "Eine Werkstatt für Heiler. Macht Wolkendampf, Obsidian-Tinktur, Schuppensalbe, Drachenbluttrank und Elixier der Zeitalter."
+    },
+    "cl_forge_1_farm": {
+      "name": "Tiefe Mine",
+      "desc": "Ein Gebäude für Schmiedemeister. Produziert Tiefenerz."
+    },
+    "cl_forge_1_lab": {
+      "name": "Clanschmiede",
+      "desc": "Eine Werkstatt für Schmiedemeister. Macht Eisennägel, Pflugschar, Kettenglieder, Clanhelm und Schmiedekasten."
+    },
+    "cl_forge_2_farm": {
+      "name": "Sterneneisen-Grube",
+      "desc": "Ein Gebäude für Schmiedemeister. Produziert Sterneneisen."
+    },
+    "cl_forge_2_lab": {
+      "name": "Gildenschmiede",
+      "desc": "Eine Werkstatt für Schmiedemeister. Macht Sternnieten, Vergoldetes Schloss, Königsklinge, Gardistenrüstung und Meisteramboss."
+    },
+    "cl_forge_3_farm": {
+      "name": "Voltbohrer",
+      "desc": "Ein Gebäude für Schmiedemeister. Produziert Volterz."
+    },
+    "cl_forge_3_lab": {
+      "name": "Maschinenwerk",
+      "desc": "Eine Werkstatt für Schmiedemeister. Macht Spiralfeder, Runengetriebe, Volthammer, Dampfkolben und Eiserner Wächter."
+    },
+    "cl_forge_4_farm": {
+      "name": "Magmaschlot",
+      "desc": "Ein Gebäude für Schmiedemeister. Produziert Magmaerz."
+    },
+    "cl_forge_4_lab": {
+      "name": "Wurmgießerei",
+      "desc": "Eine Werkstatt für Schmiedemeister. Macht Lavabarren, Glutkette, Drachenamboss, Wurmplatte und Titanenmaschine."
+    },
+    "cl_trader_1_farm": {
+      "name": "Gewürzfeld",
+      "desc": "Ein Gebäude für Himmelshändler. Produziert Himmelsgewürz."
+    },
+    "cl_trader_1_lab": {
+      "name": "Handelsposten",
+      "desc": "Eine Werkstatt für Himmelshändler. Macht Gewürzbeutel, Gefärbtes Tuch, Gewürzhonig, Händlerwaage und Handelstruhe."
+    },
+    "cl_trader_2_farm": {
+      "name": "Seidenhain",
+      "desc": "Ein Gebäude für Himmelshändler. Produziert Mondseidenfaden."
+    },
+    "cl_trader_2_lab": {
+      "name": "Großer Basar",
+      "desc": "Eine Werkstatt für Himmelshändler. Macht Seidenschal, Sternenparfüm, Silberpokal, Edler Teppich und Schatzkarawane."
+    },
+    "cl_trader_3_farm": {
+      "name": "Kristallbörse",
+      "desc": "Ein Gebäude für Himmelshändler. Produziert Handelskristall."
+    },
+    "cl_trader_3_lab": {
+      "name": "Himmelsmarkthalle",
+      "desc": "Eine Werkstatt für Himmelshändler. Macht Kreditrune, Ätherlampe, Uhrwerkvogel, Sturmseide und Handelsluftschiff."
+    },
+    "cl_trader_4_farm": {
+      "name": "Bernsteinhain",
+      "desc": "Ein Gebäude für Himmelshändler. Produziert Drachenbernstein."
+    },
+    "cl_trader_4_lab": {
+      "name": "Drachenbörse",
+      "desc": "Eine Werkstatt für Himmelshändler. Macht Bernsteinperlen, Wolkenteppich, Drachenidol, Kristallkompass und Goldene Flotte."
+    },
+    "cl_seer_1_farm": {
+      "name": "Tintenteich",
+      "desc": "Ein Gebäude für Runenseher. Produziert Sternlichttinte."
+    },
+    "cl_seer_1_lab": {
+      "name": "Runenschreibstube",
+      "desc": "Eine Werkstatt für Runenseher. Macht Runentafel, Glücksamulett, Schicksalsrolle, Seherkerze und Buch der Runen."
+    },
+    "cl_seer_2_farm": {
+      "name": "Mondsteinschrein",
+      "desc": "Ein Gebäude für Runenseher. Produziert Mondstein."
+    },
+    "cl_seer_2_lab": {
+      "name": "Sternwarte",
+      "desc": "Eine Werkstatt für Runenseher. Macht Sternkarte, Traumfänger, Mondspiegel, Orakelkarten und Himmelsglobus."
+    },
+    "cl_seer_3_farm": {
+      "name": "Glyphenmaschine",
+      "desc": "Ein Gebäude für Runenseher. Produziert Ätherglyphe."
+    },
+    "cl_seer_3_lab": {
+      "name": "Runenarchiv",
+      "desc": "Eine Werkstatt für Runenseher. Macht Erinnerungskristall, Sturmsiegel, Prophezeiungs-Kodex, Seherprisma und Astralmaschine."
+    },
+    "cl_seer_4_farm": {
+      "name": "Runenmonolith",
+      "desc": "Ein Gebäude für Runenseher. Produziert Drachenrune."
+    },
+    "cl_seer_4_lab": {
+      "name": "Drachenorakel",
+      "desc": "Eine Werkstatt für Runenseher. Macht Glutrolle, Wurmamulett, Drachenauge, Sternenkronen-Karte und Buch der Zeitalter."
+    },
+    "cl_beast_1_farm": {
+      "name": "Futterwiese",
+      "desc": "Ein Gebäude für Tierbändiger. Produziert Himmelsfutter."
+    },
+    "cl_beast_1_lab": {
+      "name": "Tierstall",
+      "desc": "Eine Werkstatt für Tierbändiger. Macht Polierter Horn, Greifenfeder, Ledergeschirr, Tierleckerli und Abgerichteter Himmelsochse."
+    },
+    "cl_beast_2_farm": {
+      "name": "Greifenhorst",
+      "desc": "Ein Gebäude für Tierbändiger. Produziert Greifendaunen."
+    },
+    "cl_beast_2_lab": {
+      "name": "Königliche Menagerie",
+      "desc": "Eine Werkstatt für Tierbändiger. Macht Daunenkissen, Greifenei, Königssattel, Falkenhaube und Greifenreittier."
+    },
+    "cl_beast_3_farm": {
+      "name": "Sturmranch",
+      "desc": "Ein Gebäude für Tierbändiger. Produziert Sturmwolle."
+    },
+    "cl_beast_3_lab": {
+      "name": "Tierlabor",
+      "desc": "Eine Werkstatt für Tierbändiger. Macht Statikgarn, Voltgeschirr, Donnerhund-Welpe, Ätherfutter und Sturmross."
+    },
+    "cl_beast_4_farm": {
+      "name": "Wurmweide",
+      "desc": "Ein Gebäude für Tierbändiger. Produziert Wurmmilch."
+    },
+    "cl_beast_4_lab": {
+      "name": "Drachenzwinger",
+      "desc": "Eine Werkstatt für Tierbändiger. Macht Jungdrachen-Nahrung, Wyvernpfeife, Drachengeschirr, Gluteier und Bund mit dem Altdrachen."
+    },
+    "raven_stone": {
+      "name": "Rabenstein",
+      "desc": "Odins zwei Raben auf einem Freundschafts-Runenstein. Nur durch Freundes-Einladungen. +12 Charme."
+    },
+    "golden_longship": {
+      "name": "Goldenes Langschiff",
+      "desc": "Ein vergoldetes Langschiff auf Holzböcken. Nur für 5 eingeladene Freunde. +25 Charme."
+    },
+    "bifrost_arch": {
+      "name": "Bifröst-Bogen",
+      "desc": "Die Regenbogenbrücke zwischen zwei Runensäulen. Nur für 10 eingeladene Freunde. +40 Charme."
     }
   },
   "eras": {
@@ -187,8 +684,8 @@
     "14": "Zeitalter der Wunder",
     "15": "Goldene Metzeit",
     "16": "Wolkenräuber",
-    "17": "Sternenstahl-Zitadellen",
-    "18": "Donnerfürsten",
+    "17": "Obsidian-Zitadellen",
+    "18": "Wyvernreiter",
     "19": "Drachenhorst",
     "20": "Kristallzeitalter",
     "21": "Bifröst-Tor",
@@ -222,7 +719,14 @@
     "best_value": "Bestes Angebot",
     "once_only": "Nur einmal!",
     "payments_soon": "Zahlungen sind noch nicht verbunden.",
-    "vault_parts": "Tresorteile"
+    "vault_parts": "Tresorteile",
+    "need_account": "Melde dich mit einem Konto an (nicht als Gast), um Sternjuwelen zu kaufen, damit sie nie verloren gehen.",
+    "cancelled": "Zahlung abgebrochen. Es wurde nichts berechnet.",
+    "thanks": "Danke! +{n} Sternjuwelen",
+    "legal": "Zahlung über Stripe. Preise inkl. MwSt. Sternjuwelen werden direkt nach der Zahlung gutgeschrieben.",
+    "confirm_title": "Sternjuwelen kaufen",
+    "waiver": "Ich möchte meine Sternjuwelen sofort erhalten. Mir ist bekannt, dass dadurch mein 14-tägiges Widerrufsrecht erlischt.",
+    "pay": "{p} bezahlen"
   },
   "tutorial": {
     "intro": "Heil dir, Jarl! Unsere kleine Insel braucht eine Anführerin oder einen Anführer. Wollen wir beginnen?",
@@ -230,7 +734,17 @@
     "build_hint": "Öffne „Bauen“ und platziere eine Sodenhütte.",
     "pip_hello": "Kraa! Ich bin Pip, der Rabe des Clans. Ich helfe dir!",
     "tip_buildings": "Super! Tippe jetzt auf ein Gebäude, um zu sehen, was es tut.",
-    "tip_drag": "Ziehen zum Umsehen, scrollen oder zwei Finger zum Zoomen."
+    "tip_drag": "Ziehen zum Umsehen, scrollen oder zwei Finger zum Zoomen.",
+    "t_collect": "Willkommen, Häuptling! Tippe auf die leuchtenden Blasen zum Sammeln.",
+    "t_build": "Lass uns bauen! Tippe auf den Hammer und wähle ein Gebäude.",
+    "t_place": "Zieh es an die gewünschte Stelle und tippe auf ✔.",
+    "t_upgrade": "Tippe auf ein Haus und verbessere es. Bessere Häuser bringen mehr Runenmünzen!",
+    "t_bake": "Tippe auf die Bäckerei und backe etwas.",
+    "t_research": "Öffne die Forschung und setze Wissen ein.",
+    "t_quests": "Zum Schluss: Öffne die Quests, um deine Ziele zu sehen.",
+    "t_done": "Du bist ein Naturtalent! Hier sind 10 Sternjuwelen für den Start.",
+    "t_reward": "Tutorial geschafft: +10 Sternjuwelen",
+    "skip": "Überspringen"
   },
   "expansion": {
     "title": "Erweitern",
@@ -261,7 +775,7 @@
     "chat": "Chat"
   },
   "market": {
-    "title": "Markt",
+    "title": "Marktstand",
     "post_offer": "Angebot erstellen",
     "give": "Du gibst",
     "want": "Du möchtest",
@@ -269,7 +783,33 @@
     "fee": "Gebühr: {percent} %",
     "no_fee": "Keine Gebühr (Verbündete)",
     "limit": "{count} von {max} Tauschgeschäften heute",
-    "kesh": "Mit dem alten Kesh handeln"
+    "kesh": "Mit dem alten Kesh handeln",
+    "tab_stall": "Mein Stand",
+    "tab_herald": "Himmelsbote",
+    "sell_goods": "Waren verkaufen",
+    "sold_to": "An {name} verkauft!",
+    "waiting": "Wartet auf einen Käufer…",
+    "more_slot": "Extra-Platz",
+    "slot_unlocked": "Neuer Standplatz!",
+    "storage_full": "Nicht genug Lagerplatz!",
+    "herald_sub": "Angebote deiner Nachbarn",
+    "herald_empty": "Gerade keine Angebote.",
+    "stall_of": "Stand von {name}",
+    "you_bought": "Du hast {n}× {item} gekauft!",
+    "bought_yours": "{name} hat deine {n}× {item} gekauft!",
+    "back": "Zurück",
+    "nothing": "Nichts zu verkaufen. Ernte zuerst Waren von deinen Feldern.",
+    "quantity": "Menge",
+    "price": "Preis",
+    "merchant_pays": "Händler zahlt {n}",
+    "max": "Max. {n}",
+    "speed_fast": "⚡ Verkauft sich schnell",
+    "speed_normal": "🙂 Verkauft sich normal",
+    "speed_slow": "🐢 Verkauft sich langsam",
+    "instant": "Sofort verkaufen",
+    "put_on_sale": "Anbieten",
+    "listed": "Deine Waren werden angeboten!",
+    "merchant_bought": "Der Händler kaufte {n}× {item} für {g}"
   },
   "tavern": {
     "title": "Methalle",
@@ -284,21 +824,82 @@
     "mentor": "Mentor",
     "mentee": "Lehrling",
     "twin_isles": "Zwillingsinseln",
-    "invite": "Freunde einladen"
+    "invite": "Freunde einladen",
+    "btn": "Freunde",
+    "title": "Freunde einladen",
+    "hero": "Bring einen Freund mit, hol dir seltene Schätze!",
+    "hero_sub": "Wenn ein Freund über deinen Link beitritt und das Tutorial schafft, bekommt ihr BEIDE:",
+    "relic_short": "Teil: {name}",
+    "relic_piece": "Reliktteil: {name}",
+    "relic_full": "Relikt schon vollständig",
+    "ms_n": "{n} Freund",
+    "ms_builder": "Extra-Baumeister",
+    "ms_builder_sub": "ein Baumeister mehr, für immer",
+    "only_invite": "nur durch Einladungen",
+    "copy": "Link kopieren",
+    "share": "Teilen",
+    "copied": "Einladungslink kopiert!",
+    "share_text": "Bau mit mir ein Himmelskönigreich in Starvane! Tritt über meinen Link bei und wir bekommen beide seltene Schätze.",
+    "count": "Belohnte Freunde: {n} / {max}",
+    "yours": "Deine Freunde",
+    "none": "Noch keine Freunde. Schick deinen Link an jemanden, mit dem du gern spielst!",
+    "st_joined": "spielt das Tutorial",
+    "st_done": "geschafft!",
+    "st_rewarded": "belohnt",
+    "code_ph": "Einladungscode",
+    "code_go": "Code nutzen",
+    "err_bad_code": "Dieser Einladungscode funktioniert nicht.",
+    "rules": "Die Belohnungen kommen, sobald dein Freund das Tutorial schafft. Du wirst für bis zu {max} Freunde belohnt. Codes gelten für neue Konten (erste 14 Tage).",
+    "need_account": "Erstelle ein Konto (Google, Facebook oder E-Mail), um deinen eigenen Einladungslink zu bekommen. Gast-Inseln können keine Freunde einladen.",
+    "offline": "Einladungen brauchen eine Internetverbindung. Versuch es gleich noch einmal.",
+    "joined_from": "Du bist über die Einladung von {name} gekommen!",
+    "pip_joined": "{name} hat dich eingeladen! Schaff das Tutorial und ihr bekommt beide seltene Schätze.",
+    "by_wait": "{name} hat dich eingeladen. Schaff das Tutorial und ihr bekommt beide die Belohnungen!",
+    "by_done": "{name} hat dich eingeladen. Ihr habt beide eure Belohnungen bekommen!",
+    "got_friend": "Freundes-Bonus!",
+    "got_inviter": "Deine Freunde sind da! ({n})",
+    "ms_ns": "{n} Freunde"
   },
   "events": {
-    "daily_quests": "Tägliche Aufgaben",
-    "weekly_challenge": "Wochenherausforderung",
-    "login_reward": "Tagesbelohnung",
-    "welcome_back": "Willkommen zurück, Jarl!",
-    "harvest": "Erntefest",
-    "ends_in": "Noch {time}"
+    "how": "So verdienst du",
+    "shop": "Event-Laden",
+    "exclusive": "Nur im Event",
+    "decor_got": "{name} wartet in deinem Baumenü (Deko)!",
+    "earn": {
+      "deliver": "Auftrag liefern",
+      "research": "Forschung abschließen",
+      "upgrade": "Verbessern",
+      "clear": "Baum oder Fels räumen",
+      "bake": "Herstellung starten",
+      "daily": "Tagesaufträge erledigen",
+      "collect": "Sammeln"
+    },
+    "yule": {
+      "name": "Julfest",
+      "desc": "Schnee, Lichter und Festmahl! Sammle Julsterne für den Julbaum.",
+      "tok": "Julsterne"
+    },
+    "runehunt": {
+      "name": "Runenjagd",
+      "desc": "Alte Runen erwachen am Himmel. Sammle Runensplitter für den leuchtenden Runenbogen.",
+      "tok": "Runensplitter"
+    },
+    "regatta": {
+      "name": "Himmelsregatta",
+      "desc": "Die Clans lassen ihre Langschiffe um die Wette fahren! Verdiene Wimpel für die goldene Regatta-Trophäe.",
+      "tok": "Wimpel"
+    },
+    "forge": {
+      "name": "Schmiedefieber",
+      "desc": "Die Essen brennen Tag und Nacht. Sammle Glut für das Amboss-Denkmal.",
+      "tok": "Glut"
+    }
   },
   "player": {
     "name": "Jarl"
   },
   "quests": {
-    "title": "Tägliche Aufgaben",
+    "title": "Quests",
     "q_collect": "Sammle bei {n} Gebäuden ein",
     "q_upgrade": "Baue ein Gebäude aus",
     "q_boost": "Booste {n} Nachbarn",
@@ -308,24 +909,266 @@
     "collected": "Abgeholt"
   },
   "goods": {
-    "flour": "Mehl",
-    "vegetables": "Gemüse",
-    "fruit": "Äpfel",
-    "bread": "Brot",
-    "veg_pie": "Gemüsepastete",
-    "apple_pie": "Apfelkuchen",
-    "honey_cake": "Honigkuchen",
-    "honey": "Honig",
-    "wool": "Wolle",
+    "flour": "Sternmehl",
+    "vegetables": "Glühwurzeln",
+    "fruit": "Ionenäpfel",
+    "bread": "Runenbrot",
+    "veg_pie": "Glühwurzel-Pastete",
+    "apple_pie": "Ionenapfel-Kuchen",
+    "honey_cake": "Nova-Honigkuchen",
+    "honey": "Nova-Honig",
+    "wool": "Statikwolle",
     "cheese": "Käse",
     "tools": "Werkzeug",
-    "cloth": "Stoff"
+    "cloth": "Stoff",
+    "honey_loaf": "Nova-Laib",
+    "yarn": "Glühfaden",
+    "feast": "Sternenfest des Jarls",
+    "glowcaps": "Glühkappen",
+    "glowcap_stew": "Glühkappen-Eintopf",
+    "rootbrew": "Wurzelbräu",
+    "aether_cloth": "Ätherstoff",
+    "rune_cloak": "Runenumhang",
+    "festival_chest": "Skaldenfest-Truhe",
+    "starore": "Sternerz",
+    "miner_pie": "Bergmannspastete",
+    "rune_ingot": "Runenbarren",
+    "aether_lantern": "Ätherlaterne",
+    "rune_tools": "Runenwerkzeug",
+    "skyforged_blade": "Himmelsgeschmiedete Klinge",
+    "armory_crate": "Waffenkiste des Jarls",
+    "volt_milk": "Voltmilch",
+    "rune_butter": "Runenbutter",
+    "star_cheese": "Sternkäse",
+    "cream_cake": "Sternsahne-Torte",
+    "ion_preserve": "Ionenapfel-Konfitüre",
+    "smoked_cheese": "Geräucherter Sternkäse",
+    "market_hamper": "Großer Marktkorb",
+    "skytimber": "Himmelsholz",
+    "rune_planks": "Runenbretter",
+    "shieldbread": "Schildbrot",
+    "rune_shield": "Runenschild",
+    "skyship_rigging": "Himmelsschiff-Takelage",
+    "export_cargo": "Langschiff-Exportfracht",
+    "aether_shard": "Ätherscherbe",
+    "rune_ring": "Runenring",
+    "jarl_circlet": "Jarlsreif",
+    "star_mead": "Sternenmet",
+    "royal_mead": "Königlicher Sternenmet",
+    "honeyroast": "Jarls Honigbraten",
+    "jarl_regalia": "Jarlsinsignien",
+    "emberstone": "Glutstein",
+    "starsteel_gear": "Sternenstahl-Zahnrad",
+    "steam_core": "Äther-Dampfkern",
+    "rune_clockwork": "Runen-Uhrwerk",
+    "guild_pasty": "Gildenpastete",
+    "guild_automaton": "Gilden-Automat",
+    "cloud_silk": "Wolkenseide",
+    "sky_sail": "Himmelssegel",
+    "storm_canvas": "Sturmtuch",
+    "aether_engine": "Äthermotor",
+    "sky_rations": "Himmelsfahrer-Proviant",
+    "rune_skyship": "Runen-Himmelsschiff",
+    "starbloom": "Sternblüte",
+    "seer_elixir": "Seherelixier",
+    "aether_ink": "Äthertinte",
+    "rune_scroll": "Runenschriftrolle",
+    "star_atlas": "Sternatlas",
+    "codex_stars": "Kodex der Sterne",
+    "skymarble": "Himmelsmarmor",
+    "marble_block": "Marmorblock",
+    "jarl_statue": "Jarlsstatue",
+    "crown_jewels": "Kronjuwelen",
+    "royal_banquet": "Königliches Bankett",
+    "starsteel_throne": "Sternenstahl-Thron",
+    "liquid_aether": "Flüssiger Äther",
+    "aether_cell": "Ätherzelle",
+    "vigor_elixir": "Elixier der Kraft",
+    "rune_alloy": "Runenlegierung",
+    "aether_tart": "Äthertörtchen",
+    "philosopher_engine": "Maschine der Weisen",
+    "quicksilver": "Quecksilber",
+    "rune_circuit": "Runenschaltkreis",
+    "servo_core": "Servokern",
+    "drone_kit": "Runendrohnen-Bausatz",
+    "gear_pie": "Zahnradkuchen",
+    "rune_golem": "Runengolem",
+    "storm_charge": "Sturmladung",
+    "thunder_cell": "Donnerzelle",
+    "storm_lantern": "Sturmlaterne",
+    "stormsteel": "Sturmstahl",
+    "thunderbread": "Donnerbrot",
+    "storm_engine": "Sturmmaschine",
+    "prism_sand": "Prismasand",
+    "rune_glass": "Runenglas",
+    "stained_window": "Runen-Buntglasfenster",
+    "star_lens": "Sternenlinse",
+    "prism_candy": "Prismabonbons",
+    "grand_orrery": "Großes Planetarium",
+    "golden_honey": "Goldhonig",
+    "golden_mead": "Goldmet",
+    "sunfire_mead": "Sonnenfeuer-Met",
+    "gilded_relic": "Vergoldete Reliquie",
+    "golden_honeycake": "Goldener Honigkuchen",
+    "feast_of_ages": "Fest der Zeitalter",
+    "cloud_pearl": "Wolkenperle",
+    "pearl_charm": "Perlenamulett",
+    "raid_glider": "Raubgleiter",
+    "sky_harpoon": "Himmelsharpune",
+    "cloud_puffs": "Wolkenkrapfen",
+    "corsair_flagship": "Korsaren-Flaggschiff",
+    "obsidian": "Obsidian",
+    "obsidian_block": "Obsidianblock",
+    "battle_standard": "Kriegsbanner",
+    "dragonglass": "Drachenglas",
+    "ember_bun": "Glutbrötchen",
+    "obsidian_throne": "Obsidianthron",
+    "wyvern_scale": "Wyvernschuppe",
+    "wyvern_saddle": "Wyvernsattel",
+    "rider_armor": "Reiterrüstung",
+    "scale_mail": "Schuppenpanzer",
+    "skyrider_pie": "Himmelsreiter-Pastete",
+    "wyvern_armada": "Wyvern-Armada",
+    "dragonfire": "Drachenfeuer",
+    "dragon_egg": "Drachenei",
+    "egg_lantern": "Eierlaterne",
+    "dragonsteel": "Drachenstahl",
+    "dragonfire_roast": "Drachenfeuer-Braten",
+    "dragon_crown": "Drachenkrone",
+    "star_crystal": "Sternkristall",
+    "resonance_core": "Resonanzkern",
+    "prism_heart": "Prismenherz",
+    "crystal_chime": "Kristallglockenspiel",
+    "crystal_sugarcake": "Kristall-Zuckerkuchen",
+    "heart_of_sky": "Herz des Himmels",
+    "moonherb": "Mondkraut",
+    "herb_salve": "Kräutersalbe",
+    "rune_bandage": "Runenverband",
+    "healing_tea": "Heiltee",
+    "vigor_tonic": "Kräftigungstrunk",
+    "field_medkit": "Feldarztkoffer",
+    "glowmoss": "Leuchtmoos",
+    "moss_poultice": "Moosumschlag",
+    "starlight_draught": "Sternenlicht-Trank",
+    "skysick_cure": "Himmelskrankheits-Kur",
+    "seer_balm": "Seherbalsam",
+    "royal_remedy": "Königliches Heilmittel",
+    "aether_dew": "Ätherthau",
+    "aether_serum": "Äther-Serum",
+    "nano_salve": "Runengeflecht-Salbe",
+    "storm_antidote": "Sturm-Gegengift",
+    "prism_drops": "Prisma-Augentropfen",
+    "golden_elixir": "Goldenes Elixier",
+    "phoenix_bloom": "Phönixblüte",
+    "cloud_vapor": "Wolkendampf",
+    "obsidian_tincture": "Obsidian-Tinktur",
+    "scale_ointment": "Schuppensalbe",
+    "dragonblood_potion": "Drachenbluttrank",
+    "elixir_of_ages": "Elixier der Zeitalter",
+    "deep_ore": "Tiefenerz",
+    "iron_nails": "Eisennägel",
+    "plough_blade": "Pflugschar",
+    "chain_links": "Kettenglieder",
+    "clan_helm": "Clanhelm",
+    "smiths_kit": "Schmiedekasten",
+    "star_iron": "Sterneneisen",
+    "star_rivets": "Sternnieten",
+    "gilded_lock": "Vergoldetes Schloss",
+    "royal_blade": "Königsklinge",
+    "guard_armor": "Gardistenrüstung",
+    "master_anvil": "Meisteramboss",
+    "volt_ore": "Volterz",
+    "coil_spring": "Spiralfeder",
+    "rune_gearbox": "Runengetriebe",
+    "volt_hammer": "Volthammer",
+    "steam_piston": "Dampfkolben",
+    "iron_sentinel": "Eiserner Wächter",
+    "magma_ore": "Magmaerz",
+    "lava_ingot": "Lavabarren",
+    "ember_chain": "Glutkette",
+    "dragon_anvil": "Drachenamboss",
+    "wyrm_plate": "Wurmplatte",
+    "titan_engine": "Titanenmaschine",
+    "sky_spice": "Himmelsgewürz",
+    "spice_pouch": "Gewürzbeutel",
+    "dyed_cloth": "Gefärbtes Tuch",
+    "spiced_honey": "Gewürzhonig",
+    "merchant_scale": "Händlerwaage",
+    "trade_chest": "Handelstruhe",
+    "silkworm_silk": "Mondseidenfaden",
+    "silk_scarf": "Seidenschal",
+    "star_perfume": "Sternenparfüm",
+    "silver_goblet": "Silberpokal",
+    "noble_carpet": "Edler Teppich",
+    "treasure_caravan": "Schatzkarawane",
+    "trade_crystal": "Handelskristall",
+    "credit_rune": "Kreditrune",
+    "aether_lamp": "Ätherlampe",
+    "clockwork_bird": "Uhrwerkvogel",
+    "storm_silk": "Sturmseide",
+    "merchant_airship": "Handelsluftschiff",
+    "dragon_amber": "Drachenbernstein",
+    "amber_beads": "Bernsteinperlen",
+    "cloud_tapestry": "Wolkenteppich",
+    "dragon_idol": "Drachenidol",
+    "crystal_compass": "Kristallkompass",
+    "golden_fleet": "Goldene Flotte",
+    "star_ink": "Sternlichttinte",
+    "rune_tablet": "Runentafel",
+    "luck_charm": "Glücksamulett",
+    "fate_scroll": "Schicksalsrolle",
+    "seer_candle": "Seherkerze",
+    "book_of_runes": "Buch der Runen",
+    "moonstone": "Mondstein",
+    "star_chart": "Sternkarte",
+    "dream_catcher": "Traumfänger",
+    "moon_mirror": "Mondspiegel",
+    "oracle_cards": "Orakelkarten",
+    "celestial_globe": "Himmelsglobus",
+    "aether_glyph": "Ätherglyphe",
+    "memory_crystal": "Erinnerungskristall",
+    "storm_sigil": "Sturmsiegel",
+    "prophecy_codex": "Prophezeiungs-Kodex",
+    "prism_lens": "Seherprisma",
+    "astral_engine": "Astralmaschine",
+    "dragon_rune": "Drachenrune",
+    "ember_scroll": "Glutrolle",
+    "wyrm_charm": "Wurmamulett",
+    "dragon_eye": "Drachenauge",
+    "star_crown_chart": "Sternenkronen-Karte",
+    "book_of_ages": "Buch der Zeitalter",
+    "sky_feed": "Himmelsfutter",
+    "ox_horn": "Polierter Horn",
+    "griffin_feather": "Greifenfeder",
+    "leather_harness": "Ledergeschirr",
+    "beast_treats": "Tierleckerli",
+    "plough_ox": "Abgerichteter Himmelsochse",
+    "griffin_down": "Greifendaunen",
+    "down_pillow": "Daunenkissen",
+    "griffin_egg": "Greifenei",
+    "royal_saddle": "Königssattel",
+    "falcon_hood": "Falkenhaube",
+    "griffin_mount": "Greifenreittier",
+    "storm_wool": "Sturmwolle",
+    "static_yarn": "Statikgarn",
+    "volt_collar": "Voltgeschirr",
+    "thunderhound_pup": "Donnerhund-Welpe",
+    "aether_feed": "Ätherfutter",
+    "storm_steed": "Sturmross",
+    "wyrm_milk": "Wurmmilch",
+    "hatchling_formula": "Jungdrachen-Nahrung",
+    "wyvern_whistle": "Wyvernpfeife",
+    "dragon_harness": "Drachengeschirr",
+    "ember_egg": "Gluteier",
+    "elder_dragon": "Bund mit dem Altdrachen"
   },
   "loading": {
     "t1": "Die Insel steigt auf…",
     "t2": "Runenleitungen werden geladen…",
     "t3": "Pip der Rabe wird geweckt…",
-    "t4": "Der Starvane wird poliert…"
+    "t4": "Der Starvane wird poliert…",
+    "t5": "Tipp: Deko bringt Dorfcharme und mehr Runenmünzen.",
+    "t6": "Tipp: Bei Regen wachsen Felder und Obstgärten schneller."
   },
   "storage": {
     "title": "Clanlager",
@@ -336,20 +1179,58 @@
     "upgrade": "Lager ausbauen",
     "needs": "Benötigt",
     "upgraded": "Lager ausgebaut! Platz: {n}",
-    "missing": "Es fehlen Tresorteile. Hol sie im Shop oder aus Geschenken.",
+    "missing": "Tresorwerkzeuge fehlen. Du findest sie in Tagesaufträgen, seltenen Aufträgen, beim Roden, auf dem Markt oder im Shop.",
     "you_have": "Du hast {n}",
-    "next": "Platz {a} → {b}"
+    "next": "Platz {a} → {b}",
+    "tools_only": "Lager wächst nur mit Tresorwerkzeugen, und jede Stufe braucht mehr. Die Große Halle gibt +10 Platz pro Stufe und +20 pro neuer Ära.",
+    "split": "Lager {a} (Werkzeuge) + Große Halle {b} + Ären {c}"
   },
   "craft": {
     "bake": "Backen",
     "baking": "Backt …",
-    "started": "{item} ist im Ofen!"
+    "started": "{item} wird hergestellt!",
+    "spin": "Spinnen",
+    "free_slot": "Frei",
+    "more_slots": "Erforsche {name} für einen 2. Ofenplatz",
+    "all_busy": "Alle Plätze sind belegt. Warte, bis einer fertig ist.",
+    "mastery_hint": "Stelle eine Ware 25, 100 und 500 Mal her, um Meistersterne zu verdienen: Jeder Stern macht sie 10 % mehr wert und gibt eine Belohnung.",
+    "brew": "Brauen",
+    "weave": "Weben",
+    "more_slots2": "Erforsche {name} für einen 2. Brennplatz",
+    "smelt": "Schmelzen",
+    "forge": "Schmieden",
+    "more_slots3": "Erforsche {name} für einen 2. Ambossplatz",
+    "churn": "Buttern",
+    "smoke": "Räuchern",
+    "more_slots4": "Erforsche {name} für einen 2. Molkereiplatz",
+    "craft": "Fertigen",
+    "rig": "Takeln",
+    "more_slots5": "Erforsche {name} für einen 2. Dockplatz",
+    "more_slots_any": "Erforsche {name} für einen 2. Platz",
+    "build": "Bauen",
+    "write": "Schreiben",
+    "carve": "Meißeln",
+    "refine": "Raffinieren",
+    "transmute": "Umwandeln",
+    "charge": "Laden",
+    "mint": "Prägen",
+    "double": "Glück! Du hast ein zusätzliches {item} bekommen.",
+    "hatch": "Ausbrüten",
+    "tune": "Stimmen",
+    "pack": "Packen",
+    "scribe": "Schreiben",
+    "tend": "Aufziehen",
+    "queue": "Einreihen",
+    "queued": "{item} ist als Nächstes dran.",
+    "queue_full": "Die Warteschlange ist voll (3).",
+    "next": "Danach"
   },
   "orders": {
     "title": "Aufträge des Jarls",
     "intro": "Liefere Waren an den Jarl für Runenmünzen und EP.",
     "deliver": "Liefern",
-    "done": "Auftrag geliefert! +{gold} Runenmünzen"
+    "done": "Auftrag geliefert! +{gold} Runenmünzen",
+    "hard": "Seltener Auftrag"
   },
   "notes": {
     "fast": "schnell, kleines Einkommen",
@@ -357,7 +1238,9 @@
     "to_storage": "kommt ins Clanlager",
     "feeds_windmill": "Korn für die Äthermühle",
     "storehouse": "+100 Lagerplatz",
-    "town_hall": "Herz deines Clans"
+    "town_hall": "Herz deines Clans",
+    "stall": "Waren verkaufen & kaufen",
+    "loom": "Werkstatt"
   },
   "gifts": {
     "title": "Geschenke",
@@ -366,12 +1249,17 @@
     "empty": "Gerade keine Geschenke. Schau morgen wieder vorbei!",
     "alliance": "deinem Bündnis",
     "daily": "der Tagesbelohnung",
-    "all_collected": "{n} Geschenke abgeholt!"
+    "all_collected": "{n} Geschenke abgeholt!",
+    "crate": "eine Mysterykiste",
+    "crate_found": "Du hast eine Mysterykiste gefunden! Öffne sie bei Geschenke."
   },
   "vault": {
     "bolt": "Sternenstahl-Bolzen",
     "hinge": "Runen-Scharnier",
-    "vlock": "Äther-Schloss"
+    "vlock": "Äther-Schloss",
+    "title": "Runentresor",
+    "note": "Magisches Lager für Tresorwerkzeuge. Sie belegen keinen Lagerplatz. Max. 1.000 pro Sorte.",
+    "full": "Dein Runentresor ist für dieses Werkzeug voll (1.000)."
   },
   "knowledge": {
     "refill": "Auffüllen",
@@ -388,14 +1276,21 @@
     "research": "Ära-Forschung {a}/{b}",
     "enter": "Weiter zu: {name}",
     "need_research": "Schließe zuerst die Forschung dieser Ära ab!",
-    "needs_gh": "Benötigt Große Halle Stufe {n}"
+    "needs_gh": "Benötigt Große Halle Stufe {n}",
+    "max_this_era": "Höchststufe für diese Ära",
+    "welcome": "Eine neue Ära beginnt!",
+    "g_gh": "Große Halle bis Stufe {n}",
+    "g_bld": "Gebäude bis Stufe {n}",
+    "g_land": "+{n} kostenlose Landstücke (bis zu {m})",
+    "g_store": "+20 Lagerplatz",
+    "g_research": "Neue Forschungen",
+    "onward": "Auf geht’s!",
+    "coming": "Das nächste Zeitalter ist unterwegs. Dein Clan steht auf dem Gipfel seines Zeitalters!",
+    "n": "Ära {n}"
   },
   "auth": {
-    "title": "Willkommen bei Starvane",
-    "sub": "Melde dich an, um dein Königreich zu speichern und auf jedem Gerät zu spielen.",
     "google": "Weiter mit Google",
     "facebook": "Weiter mit Facebook",
-    "apple": "Weiter mit Apple",
     "guest": "Als Gast spielen",
     "remember": "Angemeldet bleiben",
     "demo": "Vorschau: Die Anmeldung ist simuliert, es wird nichts gesendet.",
@@ -407,6 +1302,1428 @@
     "founded": "{name} wurde gegründet!",
     "signed_in": "Angemeldet mit {p}",
     "guest_note": "Gast: nur auf diesem Gerät gespeichert",
-    "logout": "Abmelden"
+    "logout": "Abmelden",
+    "plate": "Anmelden",
+    "pip": "Heil dir, Jarl! Melde dich an, damit dein Königreich nie verloren geht.",
+    "or_email": "oder mit E-Mail",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "signin": "Anmelden",
+    "register": "Konto erstellen",
+    "no_account": "Neu hier? Konto erstellen",
+    "have_account": "Schon ein Konto? Anmelden",
+    "pw_hint": "Passwort (mindestens 8 Zeichen)",
+    "profile_title": "Dein Profil",
+    "username": "Benutzername",
+    "username_hint": "3–16 Buchstaben, Zahlen oder _ · muss einzigartig sein",
+    "kingdom": "Name des Königreichs",
+    "free": "✔ Verfügbar",
+    "taken": "✖ Schon vergeben",
+    "err_bad_email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+    "err_weak_password": "Dein Passwort braucht mindestens 8 Zeichen.",
+    "err_email_taken": "Mit dieser E-Mail gibt es schon ein Konto. Melde dich an.",
+    "err_wrong_login": "E-Mail oder Passwort falsch.",
+    "err_too_many": "Zu viele Versuche. Bitte warte 15 Minuten.",
+    "err_bad_username": "Benutzername: 3–16 Buchstaben, Zahlen oder _.",
+    "err_bad_kingdom": "Königreich: 3–20 Buchstaben oder Zahlen.",
+    "err_username_taken": "Dieser Benutzername ist vergeben. Probier einen anderen.",
+    "err_server": "Etwas ist schiefgelaufen. Bitte versuch es noch einmal.",
+    "err_google_not_set_up": "Die Google-Anmeldung ist noch nicht eingerichtet.",
+    "err_facebook_not_set_up": "Die Facebook-Anmeldung ist noch nicht eingerichtet.",
+    "err_cancelled": "Die Anmeldung wurde abgebrochen.",
+    "err_state": "Die Anmeldung ist abgelaufen. Bitte versuch es noch einmal.",
+    "err_google": "Google-Anmeldung fehlgeschlagen. Bitte versuch es noch einmal.",
+    "err_facebook": "Facebook-Anmeldung fehlgeschlagen. Bitte versuch es noch einmal.",
+    "forgot": "Passwort vergessen?",
+    "forgot_title": "Passwort vergessen",
+    "forgot_desc": "Gib deine E-Mail ein. Wir schicken dir einen Link, um ein neues Passwort zu wählen.",
+    "send_link": "Link senden",
+    "back": "Zurück zur Anmeldung",
+    "reset_title": "Neues Passwort",
+    "pw_again": "Noch einmal eingeben",
+    "save_pw": "Passwort speichern",
+    "link_sent": "Wenn ein Konto diese E-Mail nutzt, ist ein Link unterwegs. Schau in dein Postfach (und in den Spam).",
+    "pw_mismatch": "Die beiden Passwörter stimmen nicht überein.",
+    "pw_saved": "Neues Passwort gespeichert. Willkommen zurück!",
+    "err_reset_not_set_up": "Das Zurücksetzen per E-Mail ist noch nicht eingeschaltet.",
+    "err_reset_expired": "Dieser Link ist abgelaufen oder wurde schon benutzt. Fordere einen neuen an.",
+    "err_pay_not_set_up": "Zahlungen sind noch nicht eingeschaltet.",
+    "err_pay_failed": "Die Bezahlseite konnte nicht geöffnet werden. Bitte versuche es noch einmal.",
+    "err_bad_pack": "Unbekanntes Paket.",
+    "err_not_signed_in": "Bitte melde dich zuerst an.",
+    "err_need_consent": "Bitte setze zuerst das Häkchen."
+  },
+  "build": {
+    "title": "Bauen",
+    "homes": "Häuser",
+    "producers": "Produktion",
+    "happiness": "Zufriedenheit",
+    "storage": "Lager",
+    "decor": "Deko",
+    "limit": "Baue die Große Halle aus, um mehr zu bauen",
+    "max": "Maximum für diese Ära",
+    "limit_toast": "Limit erreicht! Baue die Große Halle aus, um mehr zu bauen.",
+    "no_space": "Kein freier Platz mehr. Fälle Bäume oder füge Land hinzu.",
+    "hint": "Zieh es auf einen freien Platz und tippe auf ✔",
+    "move_hint": "Zieh es an einen neuen Platz und tippe auf ✔",
+    "blocked": "Hier kann es nicht stehen!",
+    "moved": "Verschoben!",
+    "started": "{name} wird gebaut",
+    "built": "{name} ist fertig!",
+    "busy": "Warte, bis der Baumeister fertig ist.",
+    "land": "Land",
+    "calling": "Berufung"
+  },
+  "land": {
+    "title": "Neues Land",
+    "desc": "Ein 3×3-Stück Land wird Teil deiner Insel. Du kannst sofort darauf bauen.",
+    "expand": "Land erweitern",
+    "free_left": "{n} freie Stücke",
+    "plots": "Stücke hinzugefügt",
+    "hint": "Tippe auf ein +, um dort Land hinzuzufügen",
+    "use_free": "Freies Stück nutzen (noch {n})",
+    "added": "Neues Land für deine Insel!",
+    "cap_reached": "In dieser Ära gibt es kein Land mehr. Erreiche die nächste Ära, um weiter zu erweitern.",
+    "this_era": "{a}/{b} in dieser Ära"
+  },
+  "clear": {
+    "desc": "Räumen schafft Platz für neue Gebäude und versteckt oft eine kleine Belohnung.",
+    "rewards": "EP, Sternenstahl, manchmal ein Tresorteil oder ein Sternjuwel",
+    "button": "Räumen",
+    "busy": "Wird geräumt…",
+    "done": "Geräumt!"
+  },
+  "decor": {
+    "info": "Deko kannst du kostenlos verschieben oder für die Hälfte verkaufen.",
+    "sell": "Verkaufen",
+    "sold": "Für {n} Runenmünzen verkauft",
+    "charm": "Dorfcharme: {n} → +{p}% Runenmünzen",
+    "charm_hint": "Deko bringt Charme. Jeder Punkt gibt +0,5% Runenmünzen aus Häusern (bis +20%)."
+  },
+  "daily": {
+    "title": "Tägliche Aufträge",
+    "resets": "neu in {t}",
+    "reward": "Schaffe alle {n} für 1 Tresorwerkzeug",
+    "claim": "Werkzeug holen",
+    "claimed": "Abgeholt, morgen gibt es neue",
+    "all_done": "Alle Tagesaufträge erledigt! Hol dein Tresorwerkzeug bei den Quests.",
+    "got": "+1 {item}!",
+    "t_collect": "Bei {n} Gebäuden einsammeln",
+    "t_bake": "{n} Waren backen",
+    "t_deliver": "{n} Jarl-Aufträge liefern",
+    "t_clear": "{n} Bäume oder Steine entfernen",
+    "t_sell": "{n} Verkäufe am Handelsstand",
+    "t_upgrade": "{n} Verbesserungen abschließen"
+  },
+  "mastery": {
+    "star": "Meisterstern {n} für {item}!"
+  },
+  "research": {
+    "title": "Forschung",
+    "progress": "{a}/{b} Hauptthemen",
+    "side": "Bonus",
+    "done": "Erforscht",
+    "needs": "Braucht Forschung: {name}",
+    "short": "Forschung",
+    "add": "{n} einsetzen",
+    "finish": "Abschließen",
+    "no_knowledge": "Kein Wissen mehr. Dein Seherturm macht mit der Zeit neues.",
+    "complete": "Forschung abgeschlossen!",
+    "try": "Gleich ausprobieren",
+    "nice": "Super!",
+    "coming": "Neue Forschung für diese Ära ist unterwegs!",
+    "t": {
+      "r_mill": {
+        "name": "Plasma-Mühlsteine",
+        "desc": "Äthermühlen machen Sternmehl doppelt so schnell."
+      },
+      "r_bees": {
+        "name": "Nova-Imkerei",
+        "desc": "Schaltet das Nova-Bienenhaus frei, das Nova-Honig macht."
+      },
+      "s_axes": {
+        "name": "Glücksäxte",
+        "desc": "Bonus: doppelte Chance auf Tresorwerkzeuge beim Roden von Bäumen und Steinen."
+      },
+      "r_sheep": {
+        "name": "Volt-Schäferei",
+        "desc": "Schaltet den Volt-Schafpferch frei, der Statikwolle macht."
+      },
+      "r_honeybake": {
+        "name": "Honigbäckerei",
+        "desc": "Neue Rezepte: Nova-Honigkuchen und Nova-Laib."
+      },
+      "s_criers": {
+        "name": "Marktschreier",
+        "desc": "Bonus: +1 Platz am Handelsstand."
+      },
+      "r_spin": {
+        "name": "Glühfaden-Spinnen",
+        "desc": "Schaltet den Glühfaden-Webstuhl frei: Statikwolle → Glühfaden."
+      },
+      "r_oven": {
+        "name": "Runenofen",
+        "desc": "Die Bäckerei bekommt einen 2. Ofenplatz und backt 25 % schneller."
+      },
+      "r_feast": {
+        "name": "Clanfest",
+        "desc": "Neue Luxusware: Sternenfest des Jarls, 600 Runenmünzen wert."
+      },
+      "r_stars": {
+        "name": "Sternkarten",
+        "desc": "Zeigt den Weg in die nächste Ära. Nötig, um diese Ära zu verlassen."
+      },
+      "e2_glowcap": {
+        "name": "Glühkappen-Zucht",
+        "desc": "Schaltet den Glühkappen-Hain frei, der Glühkappen wachsen lässt."
+      },
+      "e2_stew": {
+        "name": "Glühkappen-Eintopf",
+        "desc": "Neues Bäckerei-Rezept: Glühkappen-Eintopf."
+      },
+      "s2_lens": {
+        "name": "Seherlinsen",
+        "desc": "Bonus: +2 Wissensspeicher."
+      },
+      "e2_weave": {
+        "name": "Ätherweberei",
+        "desc": "Schaltet die Weberhalle frei: Glühfaden → Ätherstoff."
+      },
+      "e2_brew": {
+        "name": "Wurzelbräu-Brennen",
+        "desc": "Schaltet die Wurzelbräu-Brennerei frei: Glühwurzeln + Nova-Honig → Wurzelbräu."
+      },
+      "s2_turf": {
+        "name": "Torfdämmung",
+        "desc": "Bonus: Häuser bringen 10 % mehr Runenmünzen."
+      },
+      "e2_cloak": {
+        "name": "Runenschneiderei",
+        "desc": "Neues Rezept der Weberhalle: Runenumhang."
+      },
+      "e2_coils": {
+        "name": "Druckspulen",
+        "desc": "Die Brennerei bekommt einen 2. Platz und braut 25 % schneller."
+      },
+      "e2_festival": {
+        "name": "Skaldenfest",
+        "desc": "Neue Luxusware: Skaldenfest-Truhe, 2.400 Runenmünzen wert."
+      },
+      "e2_compass": {
+        "name": "Himmelskompass",
+        "desc": "Zeigt den Weg in die nächste Ära. Nötig, um diese Ära zu verlassen."
+      },
+      "e3_drill": {
+        "name": "Tiefbohrung",
+        "desc": "Schaltet den Sternerz-Bohrturm frei, der Sternerz fördert."
+      },
+      "e3_smelt": {
+        "name": "Ätherschmelzen",
+        "desc": "Schaltet die Ätherschmelze frei: Sternerz → Runenbarren."
+      },
+      "s3_veins": {
+        "name": "Reiche Adern",
+        "desc": "Bonus: Bohrtürme fördern 50 % mehr Erz."
+      },
+      "e3_pie": {
+        "name": "Bergmannskost",
+        "desc": "Neues Bäckerei-Rezept: Bergmannspastete."
+      },
+      "e3_smith": {
+        "name": "Runenschmieden",
+        "desc": "Schaltet die Runenschmiede frei: Runenbarren → Runenwerkzeug."
+      },
+      "s3_haggle": {
+        "name": "Silberzunge",
+        "desc": "Bonus: Jarl-Aufträge zahlen 10 % mehr Runenmünzen."
+      },
+      "e3_lantern": {
+        "name": "Laternenkunst",
+        "desc": "Neues Rezept der Schmelze: Ätherlaterne."
+      },
+      "e3_anvil": {
+        "name": "Sternenamboss",
+        "desc": "Die Runenschmiede bekommt einen 2. Platz und schmiedet 25 % schneller."
+      },
+      "e3_blade": {
+        "name": "Himmelsschmieden",
+        "desc": "Neue Rezepte: Himmelsgeschmiedete Klinge und Waffenkiste des Jarls, 5.200 Runenmünzen wert."
+      },
+      "e3_gate": {
+        "name": "Marktbriefe",
+        "desc": "Öffnet den Weg in die nächste Ära. Nötig, um diese Ära zu verlassen."
+      },
+      "e4_pasture": {
+        "name": "Himmelsochsen-Zucht",
+        "desc": "Schaltet die Himmelsochsen-Weide frei, die Voltmilch gibt."
+      },
+      "e4_cream": {
+        "name": "Runen-Molkerei",
+        "desc": "Schaltet die Molkerei frei: Voltmilch → Runenbutter und Sternkäse."
+      },
+      "s4_herd": {
+        "name": "Große Herden",
+        "desc": "Bonus: Weiden geben 50 % mehr Milch."
+      },
+      "e4_cake": {
+        "name": "Sahnebäckerei",
+        "desc": "Neues Bäckerei-Rezept: Sternsahne-Torte."
+      },
+      "e4_smoke": {
+        "name": "Räuchern & Einmachen",
+        "desc": "Schaltet die Räucherei frei: Ionenäpfel + Nova-Honig → Ionenapfel-Konfitüre."
+      },
+      "s4_fair": {
+        "name": "Runenmarkt-Messe",
+        "desc": "Bonus: Nachbarn kaufen doppelt so schnell an deinem Handelsstand."
+      },
+      "e4_delicacy": {
+        "name": "Räucherfeinkost",
+        "desc": "Neues Rezept der Räucherei: Geräucherter Sternkäse."
+      },
+      "e4_cellar": {
+        "name": "Kühlkeller",
+        "desc": "Die Molkerei bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e4_hamper": {
+        "name": "Großer Markt",
+        "desc": "Neue Luxusware: Großer Marktkorb, 8.800 Runenmünzen wert."
+      },
+      "e4_oath": {
+        "name": "Schildschwüre",
+        "desc": "Schwöre den Clan auf den Schildwall ein. Nötig, um diese Ära zu verlassen."
+      },
+      "e5_lumber": {
+        "name": "Himmelsholz-Fällen",
+        "desc": "Schaltet das Himmelsholz-Sägewerk frei, das Himmelsholz schlägt."
+      },
+      "e5_wright": {
+        "name": "Schildmacherei",
+        "desc": "Schaltet den Schildmacher frei: Himmelsholz → Runenbretter."
+      },
+      "s5_saws": {
+        "name": "Runensägen",
+        "desc": "Bonus: Sägewerke schlagen 50 % mehr Himmelsholz."
+      },
+      "e5_bread": {
+        "name": "Kriegerkost",
+        "desc": "Neues Bäckerei-Rezept: Schildbrot."
+      },
+      "e5_shields": {
+        "name": "Runenschilde",
+        "desc": "Neues Rezept des Schildmachers: Runenschild."
+      },
+      "s5_feasts": {
+        "name": "Langhausfeste",
+        "desc": "Bonus: Jarl-Aufträge geben 25 % mehr EP."
+      },
+      "e5_dock": {
+        "name": "Himmelsschiff-Docks",
+        "desc": "Schaltet das Dock frei: Runenbretter + Ätherstoff → Takelage."
+      },
+      "e5_keel": {
+        "name": "Runenkiele",
+        "desc": "Das Dock bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e5_cargo": {
+        "name": "Langschiffhandel",
+        "desc": "Neue Handelsware: Langschiff-Exportfracht, 22.000 Runenmünzen wert."
+      },
+      "e5_crown": {
+        "name": "Jarlskrone",
+        "desc": "Kröne deinen Jarl und beende Zeitalter I. Nötig für das Zeitalter der Jarle."
+      },
+      "e6_mine": {
+        "name": "Kristallbergbau",
+        "desc": "Schaltet die Ätherkristall-Mine frei, die Ätherscherben fördert."
+      },
+      "e6_jewel": {
+        "name": "Runen-Juwelierkunst",
+        "desc": "Schaltet die Juwelierhalle frei: Ätherscherben + Runenbarren → Runenring."
+      },
+      "s6_tithe": {
+        "name": "Königlicher Zehnt",
+        "desc": "Bonus: Häuser bringen 15 % mehr Runenmünzen."
+      },
+      "e6_mead": {
+        "name": "Königliche Methalle",
+        "desc": "Schaltet die Königliche Methalle (Sternenmet) und den Jarls Honigbraten frei."
+      },
+      "e6_circlet": {
+        "name": "Stirnreifen",
+        "desc": "Neues Rezept der Juwelierhalle: Jarlsreif."
+      },
+      "s6_luck": {
+        "name": "Juwelenglück",
+        "desc": "Bonus: Mysterykisten tauchen doppelt so oft auf."
+      },
+      "e6_royalmead": {
+        "name": "Königliches Brauen",
+        "desc": "Neues Rezept der Methalle: Königlicher Sternenmet."
+      },
+      "e6_cutters": {
+        "name": "Meisterschleifer",
+        "desc": "Die Juwelierhalle bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e6_regalia": {
+        "name": "Jarlsinsignien",
+        "desc": "Neue Luxusware: Jarlsinsignien, 40.000 Runenmünzen wert."
+      },
+      "e6_charter": {
+        "name": "Gildenbriefe",
+        "desc": "Verleihe den Schmiedegilden ihre Briefe. Nötig für die Ära der Schmiedegilden."
+      },
+      "e7_pit": {
+        "name": "Glutbergbau",
+        "desc": "Schaltet die Glutsteingrube frei, die Glutstein fördert."
+      },
+      "e7_foundry": {
+        "name": "Gildengießerei",
+        "desc": "Schaltet die Gildengießerei frei: Runenbarren + Glutstein → Zahnrad."
+      },
+      "s7_bellows": {
+        "name": "Gildenblasebälge",
+        "desc": "Bonus: alle Werkstätten arbeiten 10 % schneller."
+      },
+      "e7_pasty": {
+        "name": "Gildenküchen",
+        "desc": "Neues Bäckerei-Rezept: Gildenpastete."
+      },
+      "e7_core": {
+        "name": "Dampfkerne",
+        "desc": "Neues Rezept der Gießerei: Äther-Dampfkern."
+      },
+      "s7_dues": {
+        "name": "Gildenbeiträge",
+        "desc": "Bonus: Sternenstahl-Produktion +20 %."
+      },
+      "e7_clock": {
+        "name": "Uhrmacher",
+        "desc": "Schaltet den Uhrmacher frei: Zahnräder + Ätherscherben → Runen-Uhrwerk."
+      },
+      "e7_pistons": {
+        "name": "Runenkolben",
+        "desc": "Die Gießerei bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e7_automaton": {
+        "name": "Automaten",
+        "desc": "Neue Luxusware: Gilden-Automat, 65.000 Runenmünzen wert."
+      },
+      "e7_winds": {
+        "name": "Himmelswinde",
+        "desc": "Kartiere die Höhenwinde. Nötig für das Himmelsschiff-Zeitalter."
+      },
+      "e8_harvest": {
+        "name": "Wolkenernte",
+        "desc": "Schaltet den Wolkensammler frei, der Wolkenseide gewinnt."
+      },
+      "e8_sails": {
+        "name": "Segelmacher",
+        "desc": "Schaltet den Segelmacher-Speicher frei: Wolkenseide + Ätherstoff → Himmelssegel."
+      },
+      "s8_couriers": {
+        "name": "Himmelsboten",
+        "desc": "Bonus: Jarl-Aufträge zahlen 10 % mehr Runenmünzen."
+      },
+      "e8_rations": {
+        "name": "Himmelsfahrer-Proviant",
+        "desc": "Neues Bäckerei-Rezept: Himmelsfahrer-Proviant."
+      },
+      "e8_canvas": {
+        "name": "Sturmtuch",
+        "desc": "Neues Rezept des Speichers: Sturmtuch."
+      },
+      "s8_scouts": {
+        "name": "Wolkenspäher",
+        "desc": "Bonus: alle Tagesaufträge geben 2 Tresorwerkzeuge statt 1."
+      },
+      "e8_yard": {
+        "name": "Himmelswerften",
+        "desc": "Schaltet die Himmelswerft frei: Dampfkern + Scherben + Zahnräder → Äthermotor."
+      },
+      "e8_drydock": {
+        "name": "Himmelsdock",
+        "desc": "Die Werft bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e8_skyship": {
+        "name": "Runen-Himmelsschiffe",
+        "desc": "Neue Luxusware: Runen-Himmelsschiff, 100.000 Runenmünzen wert."
+      },
+      "e8_seers": {
+        "name": "Ruf der Seher",
+        "desc": "Die Seher rufen den Clan. Nötig für das Zeitalter der Seher."
+      },
+      "e9_bloom": {
+        "name": "Sternblütengärten",
+        "desc": "Schaltet den Sternblütengarten frei, der Sternblüten wachsen lässt."
+      },
+      "e9_alchemy": {
+        "name": "Alchemie",
+        "desc": "Schaltet den Alchemistenturm frei: Sternblüte + Nova-Honig → Seherelixier."
+      },
+      "s9_dreams": {
+        "name": "Seherträume",
+        "desc": "Bonus: +3 Wissensspeicher."
+      },
+      "e9_scribe": {
+        "name": "Skriptorien",
+        "desc": "Schaltet das Skriptorium frei: Äthertinte + Ätherstoff → Runenschriftrolle."
+      },
+      "e9_ink": {
+        "name": "Äthertinte",
+        "desc": "Neues Alchemisten-Rezept: Äthertinte."
+      },
+      "s9_insight": {
+        "name": "Seherblick",
+        "desc": "Bonus: Forschungen brauchen 10 % weniger Wissen."
+      },
+      "e9_atlas": {
+        "name": "Sternatlanten",
+        "desc": "Neues Rezept des Skriptoriums: Sternatlas."
+      },
+      "e9_lenses": {
+        "name": "Kristallkolben",
+        "desc": "Der Alchemistenturm bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e9_codex": {
+        "name": "Kodex der Sterne",
+        "desc": "Neue Luxusware: Kodex der Sterne, 150.000 Runenmünzen wert."
+      },
+      "e9_crown": {
+        "name": "Sternengeborene Krone",
+        "desc": "Schmiede eine Krone unter den Sternen. Nötig für das Hochkönigreich."
+      },
+      "e10_quarry": {
+        "name": "Himmelsmarmor-Abbau",
+        "desc": "Schaltet den Himmelsmarmor-Bruch frei."
+      },
+      "e10_mason": {
+        "name": "Königliche Steinmetze",
+        "desc": "Schaltet den Königlichen Steinmetz frei: Himmelsmarmor → Marmorblock."
+      },
+      "s10_treasury": {
+        "name": "Hohe Schatzkammer",
+        "desc": "Bonus: Runenmünzen-Speicher +25 %."
+      },
+      "e10_court": {
+        "name": "Königshof",
+        "desc": "Schaltet die Hofwerkstatt frei: Reifen + Ätherscherben → Kronjuwelen."
+      },
+      "e10_statue": {
+        "name": "Bildhauerei",
+        "desc": "Neues Steinmetz-Rezept: Jarlsstatue."
+      },
+      "s10_court": {
+        "name": "Königliche Baumeister",
+        "desc": "Bonus: +1 Baumeister, für immer."
+      },
+      "e10_banquet": {
+        "name": "Königliche Bankette",
+        "desc": "Neues Bäckerei-Rezept: Königliches Bankett."
+      },
+      "e10_guilds": {
+        "name": "Steinmetzgilden",
+        "desc": "Der Steinmetz bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e10_throne": {
+        "name": "Sternenstahl-Thron",
+        "desc": "Neue Luxusware: Sternenstahl-Thron, 240.000 Runenmünzen wert."
+      },
+      "e10_ascend": {
+        "name": "Ritus des Aufstiegs",
+        "desc": "Der Ritus, der Zeitalter III öffnet. Zeitalter III kommt mit einem späteren Update."
+      },
+      "e11_well": {
+        "name": "Ätherquellen",
+        "desc": "Schaltet die Ätherquelle frei, die flüssigen Äther pumpt."
+      },
+      "e11_refine": {
+        "name": "Ätherraffination",
+        "desc": "Schaltet die Ätherraffinerie frei: flüssiger Äther + Dampfkern → Ätherzelle."
+      },
+      "s11_flux": {
+        "name": "Ätherfluss",
+        "desc": "Bonus: alle Produzenten füllen sich 20 % schneller."
+      },
+      "e11_tart": {
+        "name": "Ätherbäckerei",
+        "desc": "Neues Bäckerei-Rezept: Äthertörtchen."
+      },
+      "e11_vigor": {
+        "name": "Elixier der Kraft",
+        "desc": "Neues Raffinerie-Rezept: Elixier der Kraft."
+      },
+      "s11_luck": {
+        "name": "Glückliche Umwandlung",
+        "desc": "Bonus: 10 % Chance, dass ein hergestelltes Stück doppelt herauskommt."
+      },
+      "e11_transmuter": {
+        "name": "Umwandlung",
+        "desc": "Schaltet den Transmutator frei: Runenbarren + flüssiger Äther → Runenlegierung."
+      },
+      "e11_pressure": {
+        "name": "Druckkessel",
+        "desc": "Die Raffinerie bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e11_philosopher": {
+        "name": "Maschine der Weisen",
+        "desc": "Neue Luxusware: Maschine der Weisen, 400.000 Runenmünzen wert."
+      },
+      "e11_gate": {
+        "name": "Uhrwerk-Bund",
+        "desc": "Binde Runen an Zahnräder. Nötig für die Ära der Uhrwerk-Runen."
+      },
+      "e12_spring": {
+        "name": "Quecksilberquellen",
+        "desc": "Schaltet die Quecksilberquelle frei."
+      },
+      "e12_lab": {
+        "name": "Runenschaltungen",
+        "desc": "Schaltet das Runenschaltkreis-Labor frei: Quecksilber + Zahnräder → Runenschaltkreis."
+      },
+      "s12_drones": {
+        "name": "Drohnenschwarm",
+        "desc": "Bonus: deine Kurierdrohne sammelt doppelt so oft."
+      },
+      "e12_pie": {
+        "name": "Tüftlerküche",
+        "desc": "Neues Bäckerei-Rezept: Zahnradkuchen."
+      },
+      "e12_servo": {
+        "name": "Servokerne",
+        "desc": "Neues Labor-Rezept: Servokern."
+      },
+      "s12_ovens": {
+        "name": "Automatiköfen",
+        "desc": "Bonus: die Bäckerei bekommt einen weiteren Ofenplatz."
+      },
+      "e12_golemworks": {
+        "name": "Golemwerke",
+        "desc": "Schaltet die Golemgießerei frei: Schaltkreise + Runenlegierung → Drohnen-Bausatz."
+      },
+      "e12_microrunes": {
+        "name": "Mikrorunen",
+        "desc": "Das Labor bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e12_golem": {
+        "name": "Runengolems",
+        "desc": "Neue Luxusware: Runengolem, 640.000 Runenmünzen wert."
+      },
+      "e12_gate": {
+        "name": "Sturmruf",
+        "desc": "Rufe die Stürme auf die Insel. Nötig für das Sturmzeitalter."
+      },
+      "e13_catcher": {
+        "name": "Sturmfang",
+        "desc": "Schaltet den Sturmfänger frei, der Sturmladung einfängt."
+      },
+      "e13_capacitor": {
+        "name": "Kondensatoren",
+        "desc": "Schaltet die Kondensatorhalle frei: Sturmladung + Ätherzelle → Donnerzelle."
+      },
+      "s13_surge": {
+        "name": "Sturmflut",
+        "desc": "Bonus: Sternenstahl-Produktion +25 %."
+      },
+      "e13_bread": {
+        "name": "Sturmbacken",
+        "desc": "Neues Bäckerei-Rezept: Donnerbrot."
+      },
+      "e13_lantern": {
+        "name": "Sturmlaternen",
+        "desc": "Neues Rezept der Kondensatorhalle: Sturmlaterne."
+      },
+      "s13_rods": {
+        "name": "Blitzableiter",
+        "desc": "Bonus: jede fertige Herstellung hat 2 % Chance auf ein Tresorwerkzeug."
+      },
+      "e13_forge": {
+        "name": "Donnerschmieden",
+        "desc": "Schaltet die Donnerschmiede frei: Runenlegierung + Sturmladung → Sturmstahl."
+      },
+      "e13_superconduct": {
+        "name": "Supraleiter",
+        "desc": "Die Kondensatorhalle bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e13_engine": {
+        "name": "Sturmmaschinen",
+        "desc": "Neue Luxusware: Sturmmaschine, 1.000.000 Runenmünzen wert."
+      },
+      "e13_gate": {
+        "name": "Wunderkarten",
+        "desc": "Kartiere die Wunder des Himmels. Nötig für das Zeitalter der Wunder."
+      },
+      "e14_sands": {
+        "name": "Prismasande",
+        "desc": "Schaltet die Prismadünen frei, die Prismasand sammeln."
+      },
+      "e14_glassworks": {
+        "name": "Runenglashütte",
+        "desc": "Schaltet die Runenglashütte frei: Prismasand + Glutstein → Runenglas."
+      },
+      "s14_tourism": {
+        "name": "Wundertourismus",
+        "desc": "Bonus: Häuser bringen 25 % mehr Runenmünzen."
+      },
+      "e14_candy": {
+        "name": "Prisma-Konditorei",
+        "desc": "Neues Bäckerei-Rezept: Prismabonbons."
+      },
+      "e14_window": {
+        "name": "Runen-Buntglas",
+        "desc": "Neues Rezept der Glashütte: Runen-Buntglasfenster."
+      },
+      "s14_lens": {
+        "name": "Große Linsen",
+        "desc": "Bonus: +5 Wissensspeicher."
+      },
+      "e14_orrery_ws": {
+        "name": "Planetariumswerkstatt",
+        "desc": "Schaltet die Planetariumswerkstatt frei: Runenglas + Ätherzelle + Quecksilber → Sternenlinse."
+      },
+      "e14_furnace": {
+        "name": "Kristallofen",
+        "desc": "Die Glashütte bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e14_orrery": {
+        "name": "Großes Planetarium",
+        "desc": "Neue Luxusware: Großes Planetarium, 1.600.000 Runenmünzen wert."
+      },
+      "e14_gate": {
+        "name": "Goldene Urkunde",
+        "desc": "Rufe ein goldenes Zeitalter aus. Nötig für das Goldmet-Zeitalter."
+      },
+      "e15_hives": {
+        "name": "Goldene Stöcke",
+        "desc": "Schaltet die Goldenen Stöcke frei, gläserne Bienentürme für Goldhonig."
+      },
+      "e15_meadery": {
+        "name": "Goldmet-Kellerei",
+        "desc": "Schaltet die Goldmet-Kellerei frei: Goldhonig + Königlicher Sternenmet → Goldmet."
+      },
+      "s15_gold": {
+        "name": "Goldene Gewölbe",
+        "desc": "Bonus: Runenmünzen-Speicher +25 %."
+      },
+      "e15_cake": {
+        "name": "Goldbäckerei",
+        "desc": "Neues Bäckerei-Rezept: Goldener Honigkuchen."
+      },
+      "e15_sunfire": {
+        "name": "Sonnenfeuer-Met",
+        "desc": "Neues Rezept der Kellerei: Sonnenfeuer-Met."
+      },
+      "s15_feastday": {
+        "name": "Festtage",
+        "desc": "Bonus: alle Tagesaufträge geben zusätzlich 5 Sternjuwelen."
+      },
+      "e15_mint": {
+        "name": "Runenmünze",
+        "desc": "Schaltet die Runenmünzstätte frei: Goldhonig + Kronjuwelen → Vergoldete Reliquie."
+      },
+      "e15_cellars": {
+        "name": "Tiefe Metkeller",
+        "desc": "Die Kellerei bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e15_feast": {
+        "name": "Fest der Zeitalter",
+        "desc": "Neue Luxusware: Fest der Zeitalter, 2.500.000 Runenmünzen wert."
+      },
+      "e15_ascend": {
+        "name": "Ritus der Sterne",
+        "desc": "Der Ritus, der Zeitalter IV öffnet: das Drachenzeitalter."
+      },
+      "e16_nets": {
+        "name": "Perlennetze",
+        "desc": "Schaltet die Perlennetze frei, die Wolkenperlen fangen."
+      },
+      "e16_hangar": {
+        "name": "Räuberhangar",
+        "desc": "Schaltet den Räuberhangar frei: Wolkenperlen + Runenring → Perlenamulett."
+      },
+      "s16_raids": {
+        "name": "Himmelsraubzüge",
+        "desc": "Bonus: Expeditionen bringen 25 % mehr Runenmünzen."
+      },
+      "e16_puffs": {
+        "name": "Wolkenbäckerei",
+        "desc": "Neues Bäckerei-Rezept: Wolkenkrapfen."
+      },
+      "e16_glider": {
+        "name": "Raubgleiter",
+        "desc": "Neues Hangar-Rezept: Raubgleiter."
+      },
+      "s16_winds": {
+        "name": "Räuberwinde",
+        "desc": "Bonus: Expeditionen sind 15 % schneller."
+      },
+      "e16_arsenal": {
+        "name": "Korsarenarsenal",
+        "desc": "Schaltet das Korsarenarsenal frei: Sturmstahl + Wolkenperlen → Himmelsharpune."
+      },
+      "e16_rigging": {
+        "name": "Schnelle Takelage",
+        "desc": "Der Räuberhangar bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e16_flagship": {
+        "name": "Korsaren-Flaggschiff",
+        "desc": "Neue Luxusware: Korsaren-Flaggschiff, 3.500.000 Runenmünzen wert."
+      },
+      "e16_gate": {
+        "name": "Pakt des Schwarzglases",
+        "desc": "Leiste den Eid der Zitadellen. Nötig für die Ära der Obsidian-Zitadellen."
+      },
+      "e17_quarry": {
+        "name": "Obsidianbruch",
+        "desc": "Schaltet den Obsidianbruch frei, der Obsidian abbaut."
+      },
+      "e17_works": {
+        "name": "Zitadellenbau",
+        "desc": "Schaltet den Zitadellenbau frei: Obsidian + Runenlegierung → Obsidianblock."
+      },
+      "s17_walls": {
+        "name": "Zitadellenmauern",
+        "desc": "Bonus: +100 Platz im Clanlager."
+      },
+      "e17_bun": {
+        "name": "Glutöfen",
+        "desc": "Neues Bäckerei-Rezept: Glutbrötchen."
+      },
+      "e17_standard": {
+        "name": "Kriegsbanner",
+        "desc": "Neues Rezept: Kriegsbanner."
+      },
+      "s17_masons": {
+        "name": "Meistermaurer",
+        "desc": "Bonus: Gebäude-Verbesserungen sind 15 % schneller fertig."
+      },
+      "e17_lapidary": {
+        "name": "Drachenglas-Schleiferei",
+        "desc": "Schaltet die Schleiferei frei: Obsidian + Runenglas → Drachenglas."
+      },
+      "e17_cranes": {
+        "name": "Große Kräne",
+        "desc": "Der Zitadellenbau bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e17_throne": {
+        "name": "Obsidianthron",
+        "desc": "Neue Luxusware: Obsidianthron, 5.000.000 Runenmünzen wert."
+      },
+      "e17_gate": {
+        "name": "Wyvernbund",
+        "desc": "Zähme die wilden Wyvern. Nötig für die Ära der Wyvernreiter."
+      },
+      "e18_aerie": {
+        "name": "Wyvernhorst",
+        "desc": "Schaltet den Wyvernhorst frei, wo Wyvern ihre Schuppen verlieren."
+      },
+      "e18_saddlery": {
+        "name": "Sattlerei",
+        "desc": "Schaltet die Sattlerei frei: Wyvernschuppen + Ätherstoff → Wyvernsattel."
+      },
+      "s18_patrol": {
+        "name": "Wyvernpatrouillen",
+        "desc": "Bonus: Bäume und Felsen werden 50 % schneller geräumt."
+      },
+      "e18_pie": {
+        "name": "Reiterproviant",
+        "desc": "Neues Bäckerei-Rezept: Himmelsreiter-Pastete."
+      },
+      "e18_armor": {
+        "name": "Reiterrüstung",
+        "desc": "Neues Sattlerei-Rezept: Reiterrüstung."
+      },
+      "s18_couriers": {
+        "name": "Himmelsboten",
+        "desc": "Bonus: Aufträge zahlen 10 % mehr Runenmünzen."
+      },
+      "e18_barracks": {
+        "name": "Reiterkaserne",
+        "desc": "Schaltet die Reiterkaserne frei: Wyvernschuppen + Runenlegierung → Schuppenpanzer."
+      },
+      "e18_tannery": {
+        "name": "Runengerberei",
+        "desc": "Die Sattlerei bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e18_armada": {
+        "name": "Wyvern-Armada",
+        "desc": "Neue Luxusware: Wyvern-Armada, 7.000.000 Runenmünzen wert."
+      },
+      "e18_gate": {
+        "name": "Ruf der Drachen",
+        "desc": "Folge dem Ruf der Drachen. Nötig für den Drachenhorst."
+      },
+      "e19_nest": {
+        "name": "Drachennest",
+        "desc": "Schaltet das Drachennest frei, das vor Drachenfeuer glüht."
+      },
+      "e19_hatchery": {
+        "name": "Drachenbrüterei",
+        "desc": "Schaltet die Brüterei frei: Drachenfeuer + Vergoldete Reliquie → Drachenei."
+      },
+      "s19_hoard": {
+        "name": "Drachenhort",
+        "desc": "Bonus: Runenmünzen-Speicher +25 %."
+      },
+      "e19_roast": {
+        "name": "Drachenfeuerküche",
+        "desc": "Neues Bäckerei-Rezept: Drachenfeuer-Braten."
+      },
+      "e19_lantern": {
+        "name": "Eierlaternen",
+        "desc": "Neues Brüterei-Rezept: Eierlaterne."
+      },
+      "s19_breath": {
+        "name": "Drachenatem",
+        "desc": "Bonus: alles Herstellen ist 10 % schneller."
+      },
+      "e19_dforge": {
+        "name": "Drachenschmiede",
+        "desc": "Schaltet die Drachenschmiede frei: Sturmstahl + Drachenfeuer → Drachenstahl."
+      },
+      "e19_warmth": {
+        "name": "Glutwärme",
+        "desc": "Die Drachenbrüterei bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e19_crown": {
+        "name": "Drachenkrone",
+        "desc": "Neue Luxusware: Drachenkrone, 10.000.000 Runenmünzen wert."
+      },
+      "e19_gate": {
+        "name": "Kristallgesang",
+        "desc": "Höre das Lied in den Kristallen. Nötig für das Kristallzeitalter."
+      },
+      "e20_garden": {
+        "name": "Kristallgarten",
+        "desc": "Schaltet den Kristallgarten frei, in dem Sternkristalle wachsen."
+      },
+      "e20_resonator": {
+        "name": "Kristallresonator",
+        "desc": "Schaltet den Resonator frei: Sternkristalle + Donnerzelle → Resonanzkern."
+      },
+      "s20_harmony": {
+        "name": "Kristallharmonie",
+        "desc": "Bonus: alle Produzenten füllen sich 15 % schneller."
+      },
+      "e20_cake": {
+        "name": "Kristallzucker",
+        "desc": "Neues Bäckerei-Rezept: Kristall-Zuckerkuchen."
+      },
+      "e20_heart": {
+        "name": "Prismenherzen",
+        "desc": "Neues Resonator-Rezept: Prismenherz."
+      },
+      "s20_insight": {
+        "name": "Kristalleinsicht",
+        "desc": "Bonus: Wissen füllt sich 25 % schneller."
+      },
+      "e20_sanctum": {
+        "name": "Kristallheiligtum",
+        "desc": "Schaltet das Heiligtum frei: Sternkristalle + Runenglas → Kristallglockenspiel."
+      },
+      "e20_tuning": {
+        "name": "Perfekte Stimmung",
+        "desc": "Der Kristallresonator bekommt einen 2. Platz und arbeitet 25 % schneller."
+      },
+      "e20_skyheart": {
+        "name": "Herz des Himmels",
+        "desc": "Neue Luxusware: Herz des Himmels, 15.000.000 Runenmünzen wert."
+      },
+      "e20_ascend": {
+        "name": "Bifröst-Ritus",
+        "desc": "Der Ritus, der Zeitalter V öffnet. Zeitalter V kommt mit einem späteren Update."
+      },
+      "e1_calling": {
+        "name": "Ära 1",
+        "desc": "Erreiche Ära 1 mit deiner Berufung."
+      },
+      "e2_calling": {
+        "name": "Ära 2",
+        "desc": "Erreiche Ära 2 mit deiner Berufung."
+      },
+      "e3_calling": {
+        "name": "Ära 3",
+        "desc": "Erreiche Ära 3 mit deiner Berufung."
+      },
+      "e4_calling": {
+        "name": "Ära 4",
+        "desc": "Erreiche Ära 4 mit deiner Berufung."
+      },
+      "e5_calling": {
+        "name": "Ära 5",
+        "desc": "Erreiche Ära 5 mit deiner Berufung."
+      },
+      "e6_calling": {
+        "name": "Ära 6",
+        "desc": "Erreiche Ära 6 mit deiner Berufung."
+      },
+      "e7_calling": {
+        "name": "Ära 7",
+        "desc": "Erreiche Ära 7 mit deiner Berufung."
+      },
+      "e8_calling": {
+        "name": "Ära 8",
+        "desc": "Erreiche Ära 8 mit deiner Berufung."
+      },
+      "e9_calling": {
+        "name": "Ära 9",
+        "desc": "Erreiche Ära 9 mit deiner Berufung."
+      },
+      "e10_calling": {
+        "name": "Ära 10",
+        "desc": "Erreiche Ära 10 mit deiner Berufung."
+      },
+      "e11_calling": {
+        "name": "Ära 11",
+        "desc": "Erreiche Ära 11 mit deiner Berufung."
+      },
+      "e12_calling": {
+        "name": "Ära 12",
+        "desc": "Erreiche Ära 12 mit deiner Berufung."
+      },
+      "e13_calling": {
+        "name": "Ära 13",
+        "desc": "Erreiche Ära 13 mit deiner Berufung."
+      },
+      "e14_calling": {
+        "name": "Ära 14",
+        "desc": "Erreiche Ära 14 mit deiner Berufung."
+      },
+      "e15_calling": {
+        "name": "Ära 15",
+        "desc": "Erreiche Ära 15 mit deiner Berufung."
+      },
+      "e16_calling": {
+        "name": "Ära 16",
+        "desc": "Erreiche Ära 16 mit deiner Berufung."
+      },
+      "e17_calling": {
+        "name": "Ära 17",
+        "desc": "Erreiche Ära 17 mit deiner Berufung."
+      },
+      "e18_calling": {
+        "name": "Ära 18",
+        "desc": "Erreiche Ära 18 mit deiner Berufung."
+      },
+      "e19_calling": {
+        "name": "Ära 19",
+        "desc": "Erreiche Ära 19 mit deiner Berufung."
+      },
+      "e20_calling": {
+        "name": "Ära 20",
+        "desc": "Erreiche Ära 20 mit deiner Berufung."
+      }
+    }
+  },
+  "age": {
+    "new_age": "EIN NEUES ZEITALTER BEGINNT",
+    "n2": "Zeitalter II",
+    "sub2": "Das Zeitalter der Jarle",
+    "desc2": "Dein Clan baut neu in hellem Stein und blauem Schiefer. Türme wachsen, Gold schmückt die Hallen und die Runen leuchten heller. Jedes Kerngebäude bekommt seine neue Gestalt.",
+    "claim": "Belohnungen holen",
+    "done": "Willkommen im {name}!",
+    "rw_gem": "Sternjuwelen",
+    "rw_gold": "Runenmünzen",
+    "rw_supplies": "Sternenstahl",
+    "rw_bolt": "Sternenstahl-Bolzen",
+    "rw_hinge": "Runen-Scharniere",
+    "rw_vlock": "Äther-Schlösser",
+    "rw_builder": "Baumeister (für immer)",
+    "rw_plots": "Freie Landstücke",
+    "rw_kcap": "Wissensspeicher",
+    "rw_space": "Lagerplatz",
+    "rw_crate": "Mysterykisten",
+    "n3": "Zeitalter III",
+    "sub3": "Das Sternenstahl-Zeitalter",
+    "desc3": "Sternenstahlplatten, Runenglas und Sturmspulen ersetzen den Stein. Runenpylonen umringen die Insel, und eine Kurierdrohne sammelt Runenmünzen und Sternenstahl für dich.",
+    "rw_drone": "Kurierdrohne",
+    "n4": "Zeitalter IV",
+    "sub4": "Das Drachenzeitalter",
+    "desc4": "Schwarze Obsidian-Zitadellen mit Goldbesatz, purpurne Drachenschuppen-Dächer und glutrote Fenster. Glut, ein junger Drache, schließt sich deinem Clan an und brennt Bäume und Felsen für dich weg.",
+    "rw_dragon": "Drachengefährte",
+    "n1": "Zeitalter I"
+  },
+  "weather": {
+    "rain": "Es regnet! Felder, Obstgärten und Weiden wachsen 10% schneller.",
+    "snow": "Schnee fällt auf die Insel ❄"
+  },
+  "pip": {
+    "level": "Stufe {n}! Du wächst schnell, Häuptling!"
+  },
+  "login": {
+    "title": "Tägliche Belohnung",
+    "desc": "Logge dich jeden Tag ein und hole dir eine Belohnung. Tag 7 ist der große!",
+    "day": "Tag {n}",
+    "claim": "Abholen",
+    "come_back": "Komm morgen wieder!",
+    "streak": "Login-Serie: {n} Tage",
+    "tool": "Tresorwerkzeug"
+  },
+  "exp": {
+    "title": "Expeditionen",
+    "relic": "Relikt",
+    "may_find": "Mögliche Funde:",
+    "send": "Mannschaft senden",
+    "away": "Mannschaft unterwegs",
+    "no_crew": "Alle Mannschaften unterwegs",
+    "crew_ready": "Mannschaft bereit",
+    "back": "Zurück von {name}!",
+    "collect": "Beute öffnen",
+    "need": "Nicht genug Proviant!",
+    "sent": "Das Langschiff segelt nach {name}!",
+    "relic_piece": "Reliktteil",
+    "relic_done": "Relikt vollständig: {name}! Sein Bonus ist jetzt aktiv.",
+    "isle": {
+      "moss": {
+        "name": "Mooslichtinsel",
+        "desc": "Eine ruhige grüne Insel, auf der Leuchtmoos an alten Steinen wächst."
+      },
+      "ember": {
+        "name": "Glutfelsen",
+        "desc": "Heiße Felsen und Lavabecken. Die Schmiede lieben, was man hier findet."
+      },
+      "whale": {
+        "name": "Walsangriff",
+        "desc": "Hier singen die Himmelswale. Muscheln und Perlen treiben auf den Wolken an."
+      },
+      "frost": {
+        "name": "Frostspitze",
+        "desc": "Ein eisiger Gipfel über den Wolken, Heimat der alten Frostriesen."
+      },
+      "gilded": {
+        "name": "Goldatoll",
+        "desc": "Ein Ring aus goldenem Sand und vergessenen Königstürmen."
+      },
+      "storm": {
+        "name": "Sturmauge",
+        "desc": "Ein schwebender Fels in einem endlosen Sturm. Überall Blitze."
+      },
+      "prism": {
+        "name": "Prismenöde",
+        "desc": "Kristalldünen, die das Sonnenlicht in Regenbögen teilen."
+      },
+      "starfall": {
+        "name": "Sternfallkrater",
+        "desc": "Ein gefallener Stern glüht noch am Grund dieses Kraters."
+      }
+    },
+    "relics": {
+      "moss": "Moos-Idol",
+      "ember": "Glutherz",
+      "whale": "Walperle",
+      "frost": "Frostkrone",
+      "gilded": "Goldkompass",
+      "storm": "Sturmrune",
+      "prism": "Prismenauge",
+      "starfall": "Sternkern"
+    },
+    "bonus": {
+      "farm": "Relikt-Bonus: Felder, Obstgärten und Weiden wachsen 5% schneller.",
+      "craft": "Relikt-Bonus: Herstellen 5% schneller.",
+      "gold": "Relikt-Bonus: +5% Runenmünzen aus Häusern.",
+      "store": "Relikt-Bonus: +5% Clanlager.",
+      "speed": "Relikt-Bonus: Expeditionen 10% schneller.",
+      "know": "Relikt-Bonus: +2 Wissensspeicher.",
+      "orders": "Relikt-Bonus: +5% Runenmünzen aus Aufträgen.",
+      "crew": "Relikt-Bonus: +1 Expeditionsmannschaft."
+    }
+  },
+  "legal": {
+    "privacy": "Datenschutz",
+    "terms": "AGB",
+    "imprint": "Impressum"
+  },
+  "callings": {
+    "title": "Wähle deine Berufung",
+    "intro": "Alle Clans teilen dieselbe Insel, aber deine Berufung gibt dir eigene Gebäude und Waren, die nur du herstellen kannst. Jedes Zeitalter bringt zwei neue Berufungsgebäude, jede Ära eine neue Ware. Wähle weise: Du kannst später für {n} Sternjuwelen wechseln.",
+    "switch_intro": "Ein Wechsel kostet {n} Sternjuwelen. Deine Berufungsgebäude werden zu Gebäuden der neuen Berufung (Stufen bleiben), und vorhandene Waren bleiben im Lager.",
+    "choose": "Berufung wählen",
+    "become": "Werde {name}",
+    "switch_to": "Zu {name} wechseln",
+    "current": "Deine Berufung",
+    "label": "Berufung",
+    "change": "Ändern",
+    "welcome": "Du bist jetzt {name}! Deine Berufungsgebäude findest du im Baumenü.",
+    "switched": "Du bist jetzt {name}.",
+    "none": "Du hast noch keine Berufung.",
+    "build_hint": "Berufungsgebäude: zwei neue in jedem Zeitalter und in jeder Ära ein neues Rezept.",
+    "storage": "Berufungswaren",
+    "patron_none": "Wähle eine Berufung, um Aufträge von deinem Gönner zu erhalten.",
+    "patron_paid": "Dein Gönner hat {gold} Runenmünzen gezahlt!",
+    "pip_healer": "Ein Heiler! Leg zuerst den Kräutergarten an, dann braue Salben in der Apotheke.",
+    "pip_forge": "Ein Schmiedemeister! Grab die Tiefe Mine, dann ab in die Clanschmiede.",
+    "pip_trader": "Ein Himmelshändler! Bau Gewürze auf dem Gewürzfeld an und verkaufe über den Handelsposten.",
+    "pip_seer": "Ein Runenseher! Füll den Tintenteich, dann schreib Runen in der Schreibstube.",
+    "pip_beast": "Ein Tierbändiger! Säe die Futterwiese, dann zieh Tiere im Stall auf.",
+    "healer": {
+      "name": "Heiler",
+      "title": "Pfad der Völva",
+      "desc": "Baue Heilkräuter an und braue Salben, Elixiere und Tränke. Medizin ist kostbar: Sie bringt mehr ein, und die Heilerloge zahlt gut dafür.",
+      "perk": "Berufungsbonus: alle Produzenten füllen sich 8 % schneller, und Gönneraufträge zahlen 25 % mehr.",
+      "patron": "Heilerloge"
+    },
+    "forge": {
+      "name": "Schmiedemeister",
+      "title": "Pfad des Ambosses",
+      "desc": "Baue tiefes Erz ab und schmiede Werkzeuge, Rüstungen und Maschinen. Baumeister lieben deine Arbeit: Verbesserungen kosten weniger und sind schneller fertig.",
+      "perk": "Berufungsbonus: Verbesserungen kosten 10 % weniger und sind 10 % schneller fertig; beim Räumen findest du doppelt so oft Tresorwerkzeuge.",
+      "patron": "Schmiedegilde"
+    },
+    "trader": {
+      "name": "Himmelshändler",
+      "title": "Pfad des Windes",
+      "desc": "Betreibe Handelsrouten zwischen den Inseln und handle mit Gewürzen, Seide, Parfüm und Schätzen. Du bekommst auf jedem Markt bessere Preise.",
+      "perk": "Berufungsbonus: Verkäufe auf dem Markt bringen 20 % mehr, und Aufträge des Jarls zahlen 10 % mehr.",
+      "patron": "Händlerrat"
+    },
+    "seer": {
+      "name": "Runenseher",
+      "title": "Pfad der Sterne",
+      "desc": "Lies die Sterne und schreibe Runen: Tinten, Schriftrollen, Amulette und Sternkarten. Dein Wissen fließt schneller und Forschung kostet weniger.",
+      "perk": "Berufungsbonus: Wissen füllt sich 20 % schneller, und Forschung kostet 10 % weniger Runenmünzen und Sternenstahl.",
+      "patron": "Kreis der Seher"
+    },
+    "beast": {
+      "name": "Tierbändiger",
+      "title": "Pfad der Wildnis",
+      "desc": "Züchte Himmelsochsen, Greifen und Wyvern und handle mit Federn, Sätteln und Futter. Felder und Weiden gedeihen unter deiner Pflege, und Expeditionen bringen mehr heim.",
+      "perk": "Berufungsbonus: Felder, Obstgärten und Weiden liefern 15 % öfter, und Expeditionen bringen 20 % mehr Beute.",
+      "patron": "Tierhüter"
+    }
+  },
+  "item": {
+    "title": "Gegenstand",
+    "have": "Im Lager: {n}",
+    "worth": "Wert {n}",
+    "how": "So bekommst du es",
+    "produced_by": "Wird hergestellt von: {name}",
+    "go": "Hin",
+    "used": "Wird gebraucht für",
+    "wanted": "Wird gerade gesucht",
+    "no_src": "Kommt aus Geschenken, Events und Expeditionen.",
+    "part_src": "Tresorwerkzeuge gibt es bei Tagesaufträgen, schweren Aufträgen, beim Räumen, in Events und im Laden.",
+    "build_first": "Bau zuerst: {name}."
+  },
+  "away": {
+    "title": "Willkommen zurück!",
+    "desc": "Du warst {t} weg. In der Zwischenzeit:",
+    "ready": "Ernten bereit zum Einsammeln",
+    "crafted": "fertig",
+    "builds": "Bauten oder Verbesserungen fertig",
+    "exp": "Expeditionsmannschaften sind zurück",
+    "collect_all": "Alles einsammeln",
+    "ok": "Los geht's!"
+  },
+  "status": {
+    "full": "Das Lager ist voll! Verkaufe Waren auf dem Markt oder erweitere das Lager mit Tresorwerkzeugen."
+  },
+  "goal": {
+    "calling": "Wähle deine Berufung",
+    "collect": "{n} fertige Ernten einsammeln",
+    "patron": "An {name} liefern",
+    "deliver": "Ein Auftrag für den Jarl ist lieferbereit",
+    "exp_back": "Deine Expedition ist zurück. Öffne die Beute!",
+    "research_finish": "Forschung abschließen: {name}",
+    "daily_claim": "Tagesbelohnung abholen",
+    "craft": "Herstellung starten: {name}",
+    "upgrade": "Verbessern: {name}",
+    "build": "Bauen: {name}",
+    "research": "Wissen in Forschung stecken",
+    "daily": "Tagesaufträge: {a}/{b} erledigt"
+  },
+  "profile": {
+    "title": "Dein Königreich",
+    "tab_profile": "Profil",
+    "tab_achievements": "Erfolge",
+    "tab_album": "Album",
+    "level": "Stufe {n}",
+    "s_collected": "Ernten eingesammelt",
+    "s_delivered": "Aufträge geliefert",
+    "s_crafted": "Waren hergestellt",
+    "s_upgraded": "Verbesserungen",
+    "s_research": "Forschungen",
+    "s_explore": "Expeditionen",
+    "s_relics": "Relikte vollständig",
+    "s_album": "Waren entdeckt",
+    "s_ach": "Erfolgsmedaillen",
+    "s_streak": "Login-Serie",
+    "s_charm": "Dorfcharme",
+    "s_days": "Tage gespielt"
+  },
+  "ach": {
+    "collect": "Erntemeister",
+    "deliver": "Königlicher Lieferant",
+    "craft": "Meisterhandwerker",
+    "upgrade": "Baumeister",
+    "research": "Gelehrter",
+    "era": "Durch die Zeitalter",
+    "explore": "Himmelsentdecker",
+    "relics": "Reliktjäger",
+    "streak": "Treuer Häuptling",
+    "charm": "Charmantes Dorf",
+    "album": "Sammler",
+    "level": "Legende",
+    "goal": "Nächstes Ziel: {n}",
+    "all_done": "Alle Medaillen verdient!"
+  },
+  "album": {
+    "desc": "Jede Ware, die du je hattest, wird hier festgehalten. Vervollständige ein Set für Sternjuwelen. Tippe auf eine entdeckte Ware, um zu sehen, woher sie kommt."
+  },
+  "preview": {
+    "speed": "Herstellungstempo +{a}% → <b>+{b}%</b>",
+    "gh": "+10 Lagerplatz und mehr Gebäudestufen"
+  },
+  "trailer": {
+    "label": "Geschichte",
+    "replay": "Intro ansehen",
+    "skip": "Überspringen",
+    "i1": "Vor langer Zeit zerbrach der Weltenbaum, und die alten Lande rissen sich los und stiegen in den Himmel.",
+    "i2": "Unser Clan rettete sich auf eine kleine Insel, die über den Wolken treibt.",
+    "i3": "Über der Großen Halle dreht sich der Starvane. Er zeigt immer zum verlorenen Himmel.",
+    "i4": "Freunde kamen mit dem Langschiff, um die Insel zu ihrem Zuhause zu machen.",
+    "i5": "Halle um Halle entstand ein neues Dorf.",
+    "i5b": "Bau klug, und eines Tages könnte dein Königreich so aussehen!",
+    "i6": "Jetzt bist du dran, Jarl. Lass deinen Clan wachsen und folge dem Starvane zu den Sternen!",
+    "a2_1": "Unser Dorf wurde bekannt, und Langschiffe kamen von überall her.",
+    "a2_2": "Händler, Schmiede und Adlige bauten prächtige Hallen.",
+    "a2_3": "Die Clans versammelten sich und krönten dich zum Hochjarl!",
+    "a3_1": "Tief im Felsen fand ich die Schmiede der alten Runenschmiede, sie glüht noch ...",
+    "a3_2": "Jetzt können wir aus Sternenstahl ganze Gebäude schmieden, nicht nur Münzen und Bolzen!",
+    "a3_3": "Runenmasten summen, und eine Kurierdrohne sammelt Runenmünzen und Sternenstahl für dich.",
+    "a4_1": "In einer stürmischen Nacht fiel etwas aus den Wolken ...",
+    "a4_2": "Ein Ei! Es schlüpft ... hallo, kleine Ember!",
+    "a4_3": "Ember gehört jetzt zu unserem Clan, und die Drachen von einst kehren in den Himmel zurück!"
+  },
+  "screen": {
+    "full": "Vollbild",
+    "how": "Wie?",
+    "rotate": "Dreh dein Handy quer",
+    "rotate_sub": "Starvane wird im Querformat gespielt.",
+    "play_full": "Im Vollbild spielen",
+    "ios": "Auf dem iPhone: Tippe auf Teilen und dann auf „Zum Home-Bildschirm“. Dann öffnet sich Starvane im Vollbild."
+  },
+  "hint": {
+    "build": {
+      "t": "Bauen",
+      "a": "Wähle ein Gebäude und stell es auf deine Insel.",
+      "g": "Häuser bringen Münzen. Höfe bauen Essen an. Bäckereien backen es."
+    },
+    "quests": {
+      "t": "Aufgaben",
+      "a": "Kleine Aufgaben von mir. Schaff sie und gewinne Preise.",
+      "g": "Weißt du nicht weiter? Mach einfach eine Aufgabe!"
+    },
+    "research": {
+      "t": "Forschung",
+      "a": "Lerne Neues und schalte neue Gebäude und Rezepte frei.",
+      "g": "Lernen kostet Wissen. Es füllt sich von allein wieder auf."
+    },
+    "expeditions": {
+      "t": "Expeditionen",
+      "a": "Schick ein Schiff auf Entdeckungsreise.",
+      "g": "Komm später wieder. Es bringt Schätze mit!"
+    },
+    "market": {
+      "t": "Markt",
+      "a": "Verkaufe, was du zu viel hast. Kaufe, was du brauchst.",
+      "g": "Fehlt dir etwas für ein Rezept? Kauf es hier."
+    },
+    "storage": {
+      "t": "Lager",
+      "a": "Hier liegen all dein Essen und deine Waren.",
+      "g": "Ist es voll, hören die Höfe auf. Mach es größer!"
+    },
+    "gifts": {
+      "t": "Geschenke",
+      "a": "Gratis-Geschenke für dich!",
+      "g": "Schau jeden Tag vorbei. Manchmal sind Sternjuwelen drin."
+    },
+    "events": {
+      "t": "Events",
+      "a": "Besondere Spiele, die nur ein paar Wochen dauern.",
+      "g": "Gewinne Preise, die es sonst nirgends gibt."
+    },
+    "shop": {
+      "t": "Sternjuwelen-Laden",
+      "a": "Sternjuwelen sind das glänzende lila Geld.",
+      "g": "Mit Sternjuwelen ist Warten sofort vorbei."
+    },
+    "orders": {
+      "t": "Auftragstafel",
+      "a": "Hier wünschen sich Leute Waren.",
+      "g": "Gib ihnen, was sie wollen, und bekomm Münzen und EP."
+    },
+    "craft": {
+      "t": "Herstellen",
+      "a": "Waren hinein, kurz warten, etwas Besseres heraus.",
+      "g": "Bessere Sachen bringen mehr Münzen."
+    },
+    "obs": {
+      "t": "Bäume und Felsen",
+      "a": "Sie nehmen Platz weg.",
+      "g": "Räum sie weg, dann hast du Platz für Gebäude."
+    },
+    "plot": {
+      "t": "Neues Land",
+      "a": "Mach deine Insel größer.",
+      "g": "Mehr Land heißt mehr Platz zum Bauen."
+    },
+    "b_hall": {
+      "t": "Große Halle",
+      "a": "Dein wichtigstes Gebäude.",
+      "g": "Verbessere sie, dann kannst du mehr bauen und mehr verbessern."
+    },
+    "b_home": {
+      "t": "Häuser",
+      "a": "Hier wohnen deine Leute und verdienen Münzen.",
+      "g": "Tippe auf die Blase zum Einsammeln. Verbessern bringt mehr Münzen."
+    },
+    "b_steel": {
+      "t": "Runenschmiede",
+      "a": "Sie stellt Sternenstahl her.",
+      "g": "Sternenstahl brauchst du für große Verbesserungen."
+    },
+    "b_spire": {
+      "t": "Seherturm",
+      "a": "Er macht Wissen für die Forschung.",
+      "g": "Verbessere ihn, dann passt mehr Wissen hinein."
+    },
+    "b_store": {
+      "t": "Clan-Tresor",
+      "a": "Er bewahrt deine Münzen und deinen Sternenstahl auf.",
+      "g": "Verbessere ihn, dann kannst du mehr sparen."
+    },
+    "b_farm": {
+      "t": "Höfe",
+      "a": "Sie bauen Essen an, zum Beispiel Mehl und Gemüse.",
+      "g": "Back es in der Bäckerei, dann ist es mehr wert."
+    },
+    "b_decor": {
+      "t": "Schöne Orte",
+      "a": "Sie machen deine Leute glücklich.",
+      "g": "Und deine Insel sieht schöner aus!"
+    },
+    "ok": "Verstanden!"
+  },
+  "a2hs": {
+    "title": "Spiel Starvane wie eine App",
+    "settings": "Startbildschirm",
+    "add": "Zum Home-Bildschirm",
+    "pitch": "Leg Starvane auf deinen Home-Bildschirm! Dann öffnet es sich mit einem Tipp im Vollbild, wie eine echte App.",
+    "p_full": "Vollbild",
+    "p_tap": "Ein Tipp zum Spielen",
+    "p_gift": "+{n} Sternjuwelen beim ersten Mal",
+    "ios1": "Tippe unten in Safari auf das Teilen-Symbol",
+    "ios2": "Scrolle nach unten und tippe auf „Zum Home-Bildschirm“",
+    "ios3": "Tippe auf „Hinzufügen“ und öffne Starvane dann vom Home-Bildschirm",
+    "ios_note": "Nutze dafür Safari. In anderen Apps öffne die Seite zuerst in Safari.",
+    "and1": "Tippe oben rechts im Browser auf das ⋮-Menü",
+    "and2": "Tippe auf „Zum Startbildschirm hinzufügen“ oder „App installieren“",
+    "and3": "Tippe auf „Installieren“ und öffne Starvane dann vom Startbildschirm",
+    "install": "Installieren",
+    "later": "Nicht jetzt",
+    "got_it": "Alles klar",
+    "installed": "Starvane ist jetzt auf deinem Startbildschirm!",
+    "thanks": "Danke, dass du Starvane auf deinen Startbildschirm gelegt hast! +{n} 💎"
   }
 }

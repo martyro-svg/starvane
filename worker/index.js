@@ -2,9 +2,11 @@
 // Serves the game files and the /api/* routes for accounts:
 //   sign-in with Google, Facebook, or email + password; sessions; username + kingdom name.
 //
-// Needs (see docs/SETUP_ACCOUNTS.md):
+// Needs (see docs/SETUP_ACCOUNTS.md and docs/SETUP_PAYMENTS.md):
 //   D1 database bound as DB
 //   Secrets (optional per provider): GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, FACEBOOK_APP_ID, FACEBOOK_APP_SECRET
+//   Password-reset emails (optional): RESEND_API_KEY, MAIL_FROM (e.g. "Starvane <noreply@yourdomain.com>")
+//   Stargem purchases (optional): STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET
 
 const SESSION_DAYS = 30;
 const enc = new TextEncoder();
@@ -69,6 +71,17 @@ async function ensureSchema(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS sessions_user ON sessions(user_id)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS saves (
       user_id INTEGER PRIMARY KEY, data TEXT NOT NULL, updated_at INTEGER NOT NULL)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS resets (
+      token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires INTEGER NOT NULL)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS purchases (
+      session_id TEXT PRIMARY KEY, user_id INTEGER NOT NULL, pack TEXT NOT NULL, gems INTEGER NOT NULL,
+      amount INTEGER NOT NULL, currency TEXT NOT NULL, credited INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)`),
+    // Invites: every account gets one short code; a new player who joins with it is linked to the friend who invited them.
+    db.prepare(`CREATE TABLE IF NOT EXISTS invite_codes (user_id INTEGER PRIMARY KEY, code TEXT UNIQUE NOT NULL)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS referrals (
+      friend_id INTEGER PRIMARY KEY, inviter_id INTEGER NOT NULL, created_at INTEGER NOT NULL,
+      qualified_at INTEGER, inviter_got INTEGER NOT NULL DEFAULT 0, friend_got INTEGER NOT NULL DEFAULT 0)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS referrals_inviter ON referrals(inviter_id)`),
   ]);
   schemaReady = true;
 }
@@ -188,11 +201,60 @@ async function finishOAuth(req, url, provider, env) {
   return new Response(null, { status: 302, headers: h });
 }
 
+// ------------------------------------------------------------------ password reset (email via Resend)
+const RESET_MAIL = {
+  en: { subject: 'Reset your Starvane password', hi: 'Hail, Jarl!', body: 'Someone (hopefully you) asked to reset the password for your Starvane account. The link works for 1 hour.', btn: 'Choose a new password', ignore: "If you didn't ask for this, you can ignore this email. Your password stays the same." },
+  de: { subject: 'Dein Starvane-Passwort zurücksetzen', hi: 'Heil, Jarl!', body: 'Jemand (hoffentlich du) möchte das Passwort deines Starvane-Kontos zurücksetzen. Der Link gilt 1 Stunde.', btn: 'Neues Passwort wählen', ignore: 'Wenn du das nicht warst, ignoriere diese E-Mail einfach. Dein Passwort bleibt gleich.' },
+  es: { subject: 'Restablece tu contraseña de Starvane', hi: '¡Salve, Jarl!', body: 'Alguien (esperamos que tú) pidió restablecer la contraseña de tu cuenta de Starvane. El enlace vale 1 hora.', btn: 'Elegir una contraseña nueva', ignore: 'Si no lo pediste, ignora este correo. Tu contraseña no cambia.' },
+};
+async function sendResetMail(env, to, link, lang) {
+  const t = RESET_MAIL[lang] || RESET_MAIL.en;
+  const html = `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;background:#F8EFDA;border-radius:16px;color:#1E1A26">
+    <h2 style="margin:0 0 12px">${t.hi}</h2><p>${t.body}</p>
+    <p style="text-align:center;margin:28px 0"><a href="${link}" style="background:#3E9B1F;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:bold">${t.btn}</a></p>
+    <p style="font-size:13px;color:#5A5A6A">${t.ignore}</p></div>`;
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject: t.subject, html }),
+  });
+  return r.ok;
+}
+
+// ------------------------------------------------------------------ Stargem purchases (Stripe Checkout)
+// Prices live on the server so nobody can change them in the browser.
+const PACKS = { handful: [100, 199], pouch: [275, 499], chest: [600, 999], vault: [1300, 1999], hoard: [3500, 4999], treasury: [7500, 9999] };   // [Stargems, euro cents]
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+async function stripeSignatureOk(raw, header, secret) {
+  const parts = Object.fromEntries((header || '').split(',').map(p => p.split('=')).filter(p => p.length === 2).map(([k, v]) => [k, v]));
+  const sigs = (header || '').split(',').filter(p => p.startsWith('v1=')).map(p => p.slice(3));
+  const t = +parts.t;
+  if (!t || !sigs.length || Math.abs(Date.now() / 1000 - t) > 300) return false;
+  const key = await crypto.subtle.importKey('raw', enc.encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const want = hex(await crypto.subtle.sign('HMAC', key, enc.encode(`${t}.${raw}`)));
+  return sigs.some(sg => safeEqual(sg, want));
+}
+async function stripeWebhook(req, env) {
+  if (!env.STRIPE_WEBHOOK_SECRET) return json({ error: 'not_set_up' }, 503);
+  const raw = await req.text();
+  if (!(await stripeSignatureOk(raw, req.headers.get('stripe-signature'), env.STRIPE_WEBHOOK_SECRET))) return json({ error: 'bad_signature' }, 400);
+  const ev = JSON.parse(raw);
+  if (ev.type === 'checkout.session.completed' || ev.type === 'checkout.session.async_payment_succeeded') {
+    const cs = ev.data.object, m = cs.metadata || {}, pack = PACKS[m.pack];
+    if (cs.payment_status === 'paid' && pack && m.user_id) {
+      await env.DB.prepare(`INSERT OR IGNORE INTO purchases (session_id, user_id, pack, gems, amount, currency, credited, created_at) VALUES (?, ?, ?, ?, ?, ?, 0, ?)`)
+        .bind(cs.id, +m.user_id, m.pack, pack[0], cs.amount_total || pack[1], cs.currency || 'eur', Date.now()).run();
+    }
+  }
+  return json({ received: true });
+}
+
 // ------------------------------------------------------------------ API router
 async function api(req, env, url) {
   if (!env.DB) return json({ error: 'no_database' }, 503);
   await ensureSchema(env.DB);
   const path = url.pathname, method = req.method;
+  // Stripe calls this itself (no browser, signed with STRIPE_WEBHOOK_SECRET), so it skips the checks below.
+  if (path === '/api/pay/webhook' && method === 'POST') return stripeWebhook(req, env);
 
   // JSON POSTs must come from our own site (blocks cross-site form attacks).
   if (method === 'POST') {
@@ -203,7 +265,146 @@ async function api(req, env, url) {
   const body = method === 'POST' ? await req.json().catch(() => ({})) : {};
 
   if (path === '/api/config')
-    return json({ google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), facebook: !!(env.FACEBOOK_APP_ID && env.FACEBOOK_APP_SECRET), email: true });
+    return json({ google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET), facebook: !!(env.FACEBOOK_APP_ID && env.FACEBOOK_APP_SECRET), email: true,
+      reset: !!(env.RESEND_API_KEY && env.MAIL_FROM), pay: !!(env.STRIPE_SECRET_KEY && env.STRIPE_WEBHOOK_SECRET) });
+
+  // Forgot password: always answers "ok" so nobody can test which emails have accounts.
+  if (path === '/api/auth/forgot' && method === 'POST') {
+    if (!env.RESEND_API_KEY || !env.MAIL_FROM) return json({ error: 'reset_not_set_up' }, 503);
+    const email = String(body.email || '').trim().toLowerCase(), ip = req.headers.get('cf-connecting-ip') || 'ip';
+    if (!EMAIL_RE.test(email)) return json({ error: 'bad_email' }, 400);
+    if (await tooManyAttempts(env, 'f:' + email) || await tooManyAttempts(env, 'i:' + ip)) return json({ error: 'too_many' }, 429);
+    await noteFailure(env, 'f:' + email); await noteFailure(env, 'i:' + ip);
+    const u = await env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email).first();
+    if (u) {
+      const token = randomToken();
+      await env.DB.prepare('DELETE FROM resets WHERE user_id = ?').bind(u.id).run();
+      await env.DB.prepare('INSERT INTO resets (token_hash, user_id, expires) VALUES (?, ?, ?)').bind(await sha256(token), u.id, Date.now() + 3600000).run();
+      await sendResetMail(env, email, `${url.origin}/?reset=${token}`, String(body.lang || 'en'));
+    }
+    return json({ ok: true });
+  }
+
+  if (path === '/api/auth/reset' && method === 'POST') {
+    const token = String(body.token || ''), pw = String(body.password || '');
+    if (pw.length < 8 || pw.length > 200) return json({ error: 'weak_password' }, 400);
+    const row = await env.DB.prepare('SELECT user_id FROM resets WHERE token_hash = ? AND expires > ?').bind(await sha256(token), Date.now()).first();
+    if (!row) return json({ error: 'reset_expired' }, 400);
+    const { hash, salt } = await hashPassword(pw);
+    await env.DB.batch([
+      env.DB.prepare('UPDATE users SET pw_hash = ?, pw_salt = ? WHERE id = ?').bind(hash, salt, row.user_id),
+      env.DB.prepare('DELETE FROM resets WHERE user_id = ?').bind(row.user_id),
+      env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(row.user_id),   // sign out everywhere else
+    ]);
+    const u = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(row.user_id).first();
+    return json({ user: publicUser(u) }, 200, { 'set-cookie': await createSession(env, u.id, !!body.remember) });
+  }
+
+  // Start a Stripe Checkout for a Stargem pack (signed-in players only).
+  if (path === '/api/pay/checkout' && method === 'POST') {
+    if (!env.STRIPE_SECRET_KEY) return json({ error: 'pay_not_set_up' }, 503);
+    const u = await currentUser(req, env);
+    if (!u) return json({ error: 'not_signed_in' }, 401);
+    const key = String(body.pack || ''), pack = PACKS[key];
+    if (!pack) return json({ error: 'bad_pack' }, 400);
+    if (body.consent !== true) return json({ error: 'need_consent' }, 400);   // the player ticked: deliver now, right of withdrawal ends
+    const f = new URLSearchParams({
+      mode: 'payment', success_url: `${url.origin}/?paid=1`, cancel_url: `${url.origin}/?paid=0`,
+      'line_items[0][quantity]': '1', 'line_items[0][price_data][currency]': 'eur', 'line_items[0][price_data][unit_amount]': String(pack[1]),
+      'line_items[0][price_data][product_data][name]': `${pack[0]} Stargems`, 'metadata[user_id]': String(u.id), 'metadata[pack]': key, 'metadata[withdrawal_waiver]': new Date().toISOString(),
+      client_reference_id: String(u.id), locale: ['de', 'es'].includes(body.lang) ? body.lang : 'en',
+    });
+    if (u.email) f.set('customer_email', u.email);
+    const r = await fetch('https://api.stripe.com/v1/checkout/sessions', { method: 'POST', headers: { authorization: `Bearer ${env.STRIPE_SECRET_KEY}`, 'content-type': 'application/x-www-form-urlencoded' }, body: f });
+    const cs = await r.json();
+    if (!r.ok || !cs.url) return json({ error: 'pay_failed' }, 502);
+    return json({ url: cs.url });
+  }
+
+  // The game asks for paid Stargems that it hasn't added yet; each purchase is handed out exactly once.
+  if (path === '/api/pay/claim' && method === 'POST') {
+    const u = await currentUser(req, env);
+    if (!u) return json({ error: 'not_signed_in' }, 401);
+    const rows = (await env.DB.prepare('SELECT session_id, gems FROM purchases WHERE user_id = ? AND credited = 0').bind(u.id).all()).results || [];
+    let gems = 0;
+    for (const p of rows) {
+      const r = await env.DB.prepare('UPDATE purchases SET credited = 1 WHERE session_id = ? AND credited = 0').bind(p.session_id).run();
+      if (r.meta.changes) gems += p.gems;
+    }
+    return json({ gems });
+  }
+
+  // ---- invites: a friend who joins with your link and finishes the tutorial earns you both the invite rewards
+  if (path.startsWith('/api/invite')) {
+    const u = await currentUser(req, env);
+    if (!u) return json({ error: 'not_signed_in' }, 401);
+    const INVITE_MAX = 10, JOIN_WINDOW = 14 * 86400000;
+    const myCode = async () => {
+      const row = await env.DB.prepare('SELECT code FROM invite_codes WHERE user_id = ?').bind(u.id).first();
+      if (row) return row.code;
+      const AB = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+      for (let k = 0; k < 8; k++) {
+        const bytes = crypto.getRandomValues(new Uint8Array(6)), code = [...bytes].map(b => AB[b % AB.length]).join('');
+        const r = await env.DB.prepare('INSERT OR IGNORE INTO invite_codes (user_id, code) VALUES (?, ?)').bind(u.id, code).run();
+        if (r.meta.changes) return code;
+      }
+      return null;
+    };
+    // a referral qualifies once the friend's saved game shows the tutorial is finished
+    const qualify = async rows => {
+      for (const r of rows) {
+        if (r.qualified_at) continue;
+        const sv = await env.DB.prepare('SELECT data FROM saves WHERE user_id = ?').bind(r.friend_id).first();
+        let done = false; try { const d = JSON.parse(sv ? sv.data : 'null'), s = d && (d.S || d); done = !!s && (s.tutDone === 1 || (+s.tut || 0) >= 7); } catch (e) {}
+        if (done) { await env.DB.prepare('UPDATE referrals SET qualified_at = ? WHERE friend_id = ? AND qualified_at IS NULL').bind(Date.now(), r.friend_id).run(); r.qualified_at = Date.now(); }
+      }
+    };
+    if (path === '/api/invite' && method === 'GET') {
+      const code = await myCode();
+      const rows = (await env.DB.prepare(`SELECT r.friend_id, r.created_at, r.qualified_at, r.inviter_got, u.username, u.kingdom FROM referrals r
+        LEFT JOIN users u ON u.id = r.friend_id WHERE r.inviter_id = ? ORDER BY r.created_at DESC LIMIT 50`).bind(u.id).all()).results || [];
+      await qualify(rows);
+      const mine = await env.DB.prepare(`SELECT r.*, u.username, u.kingdom FROM referrals r LEFT JOIN users u ON u.id = r.inviter_id WHERE r.friend_id = ?`).bind(u.id).first();
+      return json({ code, max: INVITE_MAX,
+        canEnter: !mine && Date.now() - u.created_at < JOIN_WINDOW,
+        invitedBy: mine ? { name: mine.username, kingdom: mine.kingdom, qualified: !!mine.qualified_at } : null,
+        friends: rows.map(r => ({ name: r.username, kingdom: r.kingdom, joined: r.created_at, done: !!r.qualified_at, rewarded: !!r.inviter_got })) });
+    }
+    if (path === '/api/invite/accept' && method === 'POST') {
+      const code = String(body.code || '').trim().toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(code)) return json({ error: 'bad_code' }, 400);
+      if (Date.now() - u.created_at > JOIN_WINDOW) return json({ error: 'too_old' }, 409);
+      const owner = await env.DB.prepare('SELECT user_id FROM invite_codes WHERE code = ?').bind(code).first();
+      if (!owner) return json({ error: 'bad_code' }, 404);
+      if (owner.user_id === u.id) return json({ error: 'own_code' }, 409);
+      // no swapping codes back and forth: someone you invited can't invite you
+      const loop = await env.DB.prepare('SELECT 1 FROM referrals WHERE friend_id = ? AND inviter_id = ?').bind(owner.user_id, u.id).first();
+      if (loop) return json({ error: 'own_code' }, 409);
+      const r = await env.DB.prepare('INSERT OR IGNORE INTO referrals (friend_id, inviter_id, created_at) VALUES (?, ?, ?)').bind(u.id, owner.user_id, Date.now()).run();
+      if (!r.meta.changes) return json({ error: 'already' }, 409);
+      const inv = await env.DB.prepare('SELECT username, kingdom FROM users WHERE id = ?').bind(owner.user_id).first();
+      return json({ ok: true, inviter: { name: inv && inv.username, kingdom: inv && inv.kingdom } });
+    }
+    // rewards are handed out exactly once per side; the inviter is rewarded for at most INVITE_MAX friends
+    if (path === '/api/invite/claim' && method === 'POST') {
+      const asInv = (await env.DB.prepare('SELECT friend_id, qualified_at, inviter_got FROM referrals WHERE inviter_id = ?').bind(u.id).all()).results || [];
+      const asFr = (await env.DB.prepare('SELECT friend_id, qualified_at, friend_got FROM referrals WHERE friend_id = ?').bind(u.id).all()).results || [];
+      await qualify([...asInv, ...asFr]);
+      let done = asInv.filter(r => r.inviter_got).length, inviter = 0, friend = 0;
+      for (const r of asInv) {
+        if (!r.qualified_at || r.inviter_got || done >= INVITE_MAX) continue;
+        const x = await env.DB.prepare('UPDATE referrals SET inviter_got = 1 WHERE friend_id = ? AND inviter_got = 0').bind(r.friend_id).run();
+        if (x.meta.changes) { inviter++; done++; }
+      }
+      for (const r of asFr) {
+        if (!r.qualified_at || r.friend_got) continue;
+        const x = await env.DB.prepare('UPDATE referrals SET friend_got = 1 WHERE friend_id = ? AND friend_got = 0').bind(r.friend_id).run();
+        if (x.meta.changes) friend++;
+      }
+      return json({ inviter, friend, total: done });
+    }
+    return json({ error: 'not_found' }, 404);
+  }
 
   if (path === '/api/me') {
     const u = await currentUser(req, env);

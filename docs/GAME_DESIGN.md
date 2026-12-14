@@ -455,7 +455,7 @@ The **Great Hall** is the centre of progression, like the Town Hall in Clash of 
 | 9 | Age of Seers | Ink, Vellum, Lenses | ~6 weeks |
 | 10 | High Kingdom | Silk, Silverware, Crowns | ~7 weeks |
 
-### Age III — The Rune Awakening
+### Age III — The Starsteel Age
 
 | # | Era | Example goods | Target time |
 |---|---|---|---|
@@ -465,13 +465,13 @@ The **Great Hall** is the centre of progression, like the Town Hall in Clash of 
 | 14 | Age of Wonders | Gilded Statues, Mosaics, Relics | ~11 weeks |
 | 15 | Golden Mead Age | Gold Leaf, Perfume, Golden Mead | ~12 weeks |
 
-### Age IV — The Sky Realms
+### Age IV — The Dragon Age
 
 | # | Era | Example goods | Target time |
 |---|---|---|---|
 | 16 | Cloud Raiders | Cloud Silk, Sky Hulls, Wind Crystals | ~13 weeks |
-| 17 | Starsteel Citadels | Skystone, Floatwood, Sun Mirrors | ~13 weeks |
-| 18 | Thunder Lords | Lightning Glass, Thunder Cores, Storm Charts | ~14 weeks |
+| 17 | Obsidian Citadels | Skystone, Floatwood, Sun Mirrors | ~13 weeks |
+| 18 | Wyvern Riders | Lightning Glass, Thunder Cores, Storm Charts | ~14 weeks |
 | 19 | Dragon Roost | Dragon Scales, Ember Eggs, Saddles | ~14 weeks |
 | 20 | Crystal Age | Prisms, Star Quartz, Glow Moss | ~15 weeks |
 
@@ -1039,3 +1039,438 @@ Spanish uses neutral wording (*tú*, no regional slang) so it works for Spain an
 ---
 
 *This is a living document. Update it as the game evolves.*
+
+## Vault tools, daily requests and era limits (v0.10)
+- **Each era has its own look** (like Clash of Clans Town Hall levels): every building gets an era-specific variant on top of its age design. Planned for the art pass (step 3).
+- **Building upgrades are capped per era** by the Great Hall level (3 Great Hall levels per era).
+- **Land is capped per era:** 8 plots per era (era 1: 8, era 2: 16, …). Free plots come with each era; extra plots cost Runecoin or Stargems.
+- **Storage grows ONLY with vault tools** (Starsteel Bolt, Rune Hinge, Aether Lock). No Runecoin price. Tool cost rises ~30% per storage level: level 1 needs 3/2/1, level 10 needs 32/22/11, level 20 needs 439/293/147.
+- **Rune Vault:** the tools' own magic storage. Tools never use Clan Storage space. Max 1,000 of each.
+- **Bonus room on top:** +10 storage space per Great Hall level, +20 for every new era. Runecoin/Starsteel limits get +5% per Great Hall level.
+- **Where tools come from (all rare):**
+  - Daily requests: 4 medium tasks a day (collect, bake, deliver, clear, sell, upgrade). Finishing ALL of them gives 1 tool.
+  - Rare Jarl's Orders (bigger orders) give 1 tool.
+  - Harder quests give a tool.
+  - Clearing trees and stones: 4% chance.
+  - Trading Stall: sell tools to neighbours (Hay Day style) and sometimes buy them from the Sky Herald (about 1 offer in 8).
+  - Shop: buy with Stargems (bolt 8, hinge 12, aether lock 20).
+  - Drop weights: bolt 50%, hinge 35%, aether lock 15%.
+
+## Research and eras (v0.11)
+- **Forge of Empires–style research:** put Knowledge into a topic bit by bit. When it's full, pay Runecoin + Starsteel to finish it. Every topic unlocks something real.
+- **Topics per era:** 8 main topics (all needed for the next era) plus 2 bonus side topics.
+- **Era 1 tree:**
+  - Plasma Millstones: mills twice as fast
+  - Nova Beekeeping: Nova Apiary, which makes Nova Honey
+  - Volt Shepherding: Volt Sheep Pen, which makes Static Wool
+  - Honey Baking: Nova Honey Cake and Nova Loaf
+  - Glowthread Spinning: Glowthread Loom
+  - Rune Oven: 2nd oven slot, 25% faster baking
+  - Clan Feast: Jarl's Star Feast (600)
+  - Star Charts: opens the next era
+  - Bonus: Lucky Axes (double tool chance when clearing)
+  - Bonus: Market Criers (+1 stall slot)
+- **Light sci-fi names:**
+  - Starflour, Glowroots, Ion Apples, Rune Bread, Glowroot Pie, Ion Apple Pie
+  - Nova Honey, Nova Honey Cake, Nova Loaf
+  - Static Wool, Glowthread
+  - Jarl's Star Feast
+- **Value ladder:** Starflour 10 → Rune Bread 30 → Nova Loaf 150 → Star Feast 600.
+- **Crafting stations:** Bakery and Loom, each with slots. Jobs keep running while you're offline.
+- **Mastery stars:** craft an item 25 / 100 / 500 times. Each star adds +10% to its value and gives a reward: 300 Runecoin, then a vault tool, then 5 Stargems.
+- **Mystery crates:** 4% chance from crafting, 6% from orders. They arrive in Gifts.
+- **Entering a new era** (Great Hall maxed + all main topics done):
+  - Great Hall gets +3 levels
+  - Buildings get +5 levels (max level = 5 × era)
+  - +3 free land plots and +8 land slots
+  - +20 storage space
+  - Building limits grow by 1 every 3 eras
+  - A new research tree
+
+## Era 2 · Turf Village (v0.12)
+- **New buildings:**
+  - Glowcap Grove (makes Glowcaps)
+  - Rootbrew Still (crafting: Rootbrew, Festival Chest)
+  - Weaver's Hall (crafting: Aether Cloth, Rune Cloak)
+- **New goods and values:**
+  - Glowcaps 12
+  - Glowcap Stew 85
+  - Rootbrew 110
+  - Aether Cloth 170
+  - Rune Cloak 420
+  - Skald's Festival Chest 2,400
+- **Research:**
+  - Main topics: Glowcap Cultivation → Glowcap Stew → Rootbrew Distilling → Pressure Coils, and Aether Weaving → Rune Tailoring. Both lines lead to Skald Festival → Sky Compass.
+  - Bonus: Seer Lenses (+2 Knowledge storage)
+  - Bonus: Turf Insulation (homes +10% Runecoin)
+- **Era look:**
+  - Every building gets a stone-and-turf plinth and a rune menhir.
+  - Homes and the Great Hall get blue clan pennants.
+  - A floating aether crystal hovers over the Great Hall.
+  - Later eras add their own kits.
+
+## Era 3 · Longhouse Age: metalwork (v0.13)
+- **New buildings:**
+  - Starore Drill (digs Starore)
+  - Aether Smelter (crafting: Rune Ingot, Aether Lantern)
+  - Runesmith (crafting: Rune Tools, Skyforged Blade, Jarl's Armory Crate)
+- **New goods and values:**
+  - Starore 14
+  - Miner's Pie 160
+  - Rune Ingot 120
+  - Aether Lantern 300
+  - Rune Tools 380
+  - Skyforged Blade 1,100
+  - Jarl's Armory Crate 5,200
+- **Research:**
+  - Main topics: Deep Drilling → Aether Smelting → Runesmithing → Star Anvil, and Miner's Rations → Lanterncraft. Both lines lead to Skyforging → Market Charters.
+  - Bonus: Rich Veins (+50% ore)
+  - Bonus: Silver Tongue (orders +10% Runecoin)
+- **Era look:**
+  - Dark slate plinth with a copper band and a rune line.
+  - Iron lampposts with rune lanterns.
+  - Teal pennants.
+  - Copper shards orbit the Great Hall crystal.
+
+## Era 4 · Rune Market: dairy and preserving (v0.14)
+- **New buildings:**
+  - Skyox Pasture (gives Volt Milk)
+  - Rune Creamery (crafting: Rune Butter, Star Cheese)
+  - Rune Smokehouse (crafting: Ion Apple Preserve, Smoked Star Cheese, Grand Market Hamper)
+- **New goods and values:**
+  - Volt Milk 16
+  - Rune Butter 110
+  - Star Cheese 200
+  - Ion Apple Preserve 260
+  - Starcream Cake 300
+  - Smoked Star Cheese 480
+  - Grand Market Hamper 8,800
+- **Research:**
+  - Main topics: Skyox Herding → Rune Dairy → Smoke & Preserve → Cold Cellar, and Cream Baking → Smoked Delicacies. Both lines lead to Grand Market → Shield Oaths.
+  - Bonus: Big Herds (+50% milk)
+  - Bonus: Rune Market Fair (stall sales twice as fast)
+- **Era look:**
+  - Violet plinth with gold trim.
+  - Violet crystal posts.
+  - Purple-and-gold pennants.
+  - A golden rune halo around the Great Hall crystal.
+
+## Era 5 · Shieldwall: timber, shields and skyships (v0.15). Age I complete.
+- **New buildings:**
+  - Skywood Lumberyard (cuts Skytimber)
+  - Shieldwright (crafting: Rune Planks, Rune Shield)
+  - Skyship Dock (crafting: Skyship Rigging, Longship Export Cargo)
+- **New goods and values:**
+  - Skytimber 18
+  - Rune Planks 75
+  - Shieldbread 380
+  - Rune Shield 520
+  - Skyship Rigging 700
+  - Longship Export Cargo 22,000. Its order pays 36,000, a vault tool and 3 Stargems.
+- **Research:**
+  - Main topics: Skywood Felling → Shieldwrights → Rune Shields → Rune Keels, and Warrior Rations → Skyship Docks. Both lines lead to Longship Trade → Jarl's Crown.
+  - Bonus: Rune Saws (+50% timber)
+  - Bonus: Longhouse Feasts (+25% order XP)
+- **Era look:**
+  - Timber palisade plinth with a row of painted round shields.
+  - Spear posts with rune shields.
+  - Red-and-gold pennants.
+  - Shields orbit the Great Hall crystal.
+- **Age I value ladder:** Starflour 10 → … → Longship Export Cargo 22,000. Each era's luxury good uses goods from earlier eras.
+
+## Age II · The Age of Jarls (eras 6–10) (v0.16)
+- **Age-up event (era 5 → 6):** a full-screen cinematic ("A NEW AGE BEGINS · AGE II"), a white flash, and the whole village is rebuilt at once.
+  - Rewards:
+    - 60 Stargems
+    - 80,000 Runecoin and 15,000 Starsteel
+    - 6 bolts, 4 hinges and 3 aether locks
+    - +1 builder forever
+    - 8 extra free land plots
+    - +5 Knowledge storage
+    - +100 storage space
+    - 3 Mystery Crates
+    - 500 XP
+- **Age II redesign:** Great Hall, homes, Jarl's Longhouse, Rune Forge, Aether Mill, Clan Vault, Seer's Spire and Bakery are redrawn in pale stone, blue slate and gold, with towers, turrets, an observatory dome and a stone tower mill.
+- **Resource limits per era:** Runecoin ×1, 1.6, 2.4, 3.6, 5 | 9, 12, 16, 21, 28. Starsteel ×1, 1.5, 2.2, 3.2, 4.4 | 7, 9.5, 12.5, 16, 21. The resource bar turns red and shows FULL when it's full.
+- **Era looks:**
+  - 6, Jarls: marble, gold, set gems, braziers, a gold crown over the Hall.
+  - 7, Forge Guilds: riveted iron, an ember line, steam vents, a turning gear ring.
+  - 8, Skyship Age: a hover-glow plinth, balloon masts, streamers, a skyship circling the Hall.
+  - 9, Seers: a midnight plinth with stars, floating seer orbs, a constellation over the Hall.
+  - 10, High Kingdom: white and gold, statues with gold orbs, a double halo and crown.
+- **Chains (each era's luxury good contains the previous era's luxury good):**
+  - 6, Age of Jarls:
+    - Aether Crystal Mine → Aether Shard
+    - Jeweler's Hall: Rune Ring 900 → Jarl's Circlet 2,600 → **Jarl's Regalia 40,000** (needs Export Cargo)
+    - Royal Meadhall: Starmead 420 → Royal Starmead 1,300
+    - Bakery: Jarl's Honeyroast 1,100
+  - 7, Forge Guilds:
+    - Emberstone Pit → Emberstone
+    - Guild Foundry: Starsteel Gear 700 → Aether Steam Core 2,200
+    - Clockwright: Rune Clockwork 2,800 → **Guild Automaton 65,000** (needs Regalia)
+    - Bakery: Guild Pasty 900
+  - 8, Skyship Age:
+    - Cloud Harvester → Cloud Silk
+    - Sailmaker's Loft: Sky Sail 1,200 → Storm Canvas 2,600
+    - Skyship Yard: Aether Engine 5,200 → **Rune Skyship 100,000** (needs Automaton)
+    - Bakery: Skyfarer Rations 1,500
+  - 9, Age of Seers:
+    - Starbloom Garden → Starbloom
+    - Alchemist's Tower: Seer's Elixir 1,100, Aether Ink 1,500
+    - Scriptorium: Rune Scroll 2,800 → Star Atlas 9,000 → **Codex of the Stars 150,000** (needs Skyship)
+  - 10, High Kingdom:
+    - Skymarble Quarry → Skymarble
+    - Royal Stonemason: Marble Block 600 → Jarl Statue 4,800
+    - Court Workshop: Crown Jewels 9,000 → **Starsteel Throne 240,000** (needs Codex)
+    - Bakery: Royal Banquet 4,200
+- **Bonus topics:**
+  - Royal Tithe (homes +15%)
+  - Gem Luck (crates ×2)
+  - Guild Bellows (all stations 10% faster)
+  - Guild Dues (Starsteel +20%)
+  - Skyship Couriers (orders +10%)
+  - Cloud Scouts (daily requests give 2 tools)
+  - Seer's Dreams (+3 Knowledge storage)
+  - Seer's Insight (research −10% Knowledge)
+  - High Treasury (Runecoin storage +25%)
+  - Royal Builders (+1 builder)
+- **Luxury orders** pay much more than the item and include a vault tool and Stargems: 5, 6, 8, 10 and 15 Stargems for eras 6–10.
+- **Age III** isn't built yet. Era 10's last topic (Ascension Rite) can be researched, but the Great Hall says Age III is on its way.
+
+## Age III · The Starsteel Age (eras 11–15) (v0.17)
+- **Age-up (era 10 → 11):**
+  - Rewards:
+    - 120 Stargems
+    - 400,000 Runecoin and 60,000 Starsteel
+    - 12 bolts, 8 hinges and 6 aether locks
+    - +1 builder forever
+    - **Rune Courier Drone**
+    - 10 extra free land plots
+    - +8 Knowledge storage (13 in total from Ages)
+    - +150 storage space (250 in total)
+    - 5 Mystery Crates
+  - The **Courier Drone** flies to ready Runecoin and Starsteel bubbles and collects them by itself (about every 24 s in the demo, every 12 s with Drone Swarm).
+  - **Rune pylons** float around the island's edge, linked by energy beams.
+- **Age III redesign:**
+  - Starsteel plating with rivets and rune bands, teal rune-glass, steel roofs, copper storm coils, glass domes, hovering crystals.
+  - Great Hall: a storm tower with a needle, a glass observatory dome and a glass upper floor.
+  - Mill: a rune wind turbine.
+  - Vault: a round gold vault door and hovering crates.
+  - Seer's Needle: counter-rotating rings.
+  - Bakery: a glass shop front and a copper steam oven.
+  - Forge: a robotic arm.
+- **Resource limits:** Runecoin ×45, 65, 95, 135, 190. Starsteel ×32, 45, 62, 85, 115.
+- **Era looks:**
+  - 11, Aether Alchemy: teal glass with a green aether line, bubbling tanks, an alchemy sigil.
+  - 12, Clockwork Runes: brass with gear teeth, rune-golem sentinels, interlocking gears.
+  - 13, Storm Age: storm-dark with lightning, mini tesla coils, a storm cloud over the Hall.
+  - 14, Age of Wonders: prism glass, rainbow obelisks, an orrery.
+  - 15, Golden Mead Age: a golden honeycomb base, golden hive lanterns, a radiant sun.
+- **Chains:**
+  - 11:
+    - Aether Wellspring → Liquid Aether
+    - Aether Refinery: Aether Cell 6k, Elixir of Vigor 3.8k
+    - Transmuter: Rune Alloy 4.5k → **Philosopher's Engine 400k** (needs Starsteel Throne)
+    - Bakery: Aether Tart
+  - 12:
+    - Quicksilver Spring
+    - Runecircuit Lab: Rune Circuit 3.8k → Servo Core 12k
+    - Golem Foundry: Drone Kit 9k → **Rune Golem 640k**
+    - Bakery: Gearwheel Pie
+  - 13:
+    - Storm Catcher
+    - Capacitor Hall: Thunder Cell 10k → Storm Lantern 14k
+    - Thunder Forge: Stormsteel 9.5k → **Storm Engine 1M**
+    - Bakery: Thunderbread
+  - 14:
+    - Prism Dunes
+    - Rune Glassworks: Rune Glass 2.6k → Stained Rune Window 15k
+    - Orrery Workshop: Star Lens 18k → **Grand Orrery 1.6M**
+    - Bakery: Prism Candy
+  - 15:
+    - Golden Hives
+    - Golden Meadery: Golden Mead 6k → Sunfire Mead 24k
+    - Rune Mint: Gilded Relic 16k → **Feast of Ages 2.5M**
+    - Bakery: Golden Honeycake
+- **Bonus topics:**
+  - Aether Flux (producers 20% faster)
+  - Lucky Transmutation (10% double crafts)
+  - Drone Swarm (drone twice as often)
+  - Auto-Ovens (+1 bakery slot)
+  - Storm Surge (Starsteel +25%)
+  - Lightning Rods (2% tool per craft)
+  - Wonder Tourism (homes +25%)
+  - Great Lenses (+5 Knowledge storage)
+  - Golden Vaults (Runecoin storage +25%)
+  - Feast Days (daily requests +5 Stargems)
+- **Luxury orders** pay 1.5× the item's value, plus a tool and 20, 25, 30, 35 and 50 Stargems for eras 11–15.
+- **Age IV** isn't built yet. The Great Hall says the next Age is on its way.
+
+## Real-time pacing (v0.18)
+- **Live game uses real timers.** Add `?fast` to the address for the quick demo speed used in testing.
+  - Building refills ×15: a home refills in about 5 minutes.
+  - Crafting ×12: Rune Bread 2 minutes, Feast of Ages about 11 hours.
+  - Construction and upgrades ×10. Upgrades are capped at 24 hours (Great Hall 48 hours).
+  - Clearing ×10, new trees ×5, stall buyers ×6.
+- **Knowledge refills by itself:** 1 point every 15 minutes at Seer's Spire level 1, 10% faster per Spire level. It keeps filling while you're offline, up to Knowledge storage (10 + 2 per Spire level + Age bonus). The Spire bubble is a bonus on top.
+- **Income per era:** Runecoin +30% and Starsteel +50% per era.
+- **Upgrade costs:** steep for levels 1–5, then +25% per level and +30% per era of that level, so they keep pace with income.
+- **Crafting buildings can be upgraded:** 5% faster per level, up to 50%. The gear button in a crafting window opens Move/Upgrade; the same goes for the Trading Stall and Order Board.
+- **Pacing model** (8 check-ins a day): Era 1 about 1 day, Era 5 about 2–3 days, Era 10 about 4 days, Era 15 about 6 days. All 15 eras take about 3½ months.
+
+## v0.19 — Tutorial, sound and juice
+- **Guided start:** Pip walks new players through 7 steps (collect, build, place, upgrade, bake, research, quests) with a pulsing finger pointing at the next tap. Each step finishes on its own; reward +10 Stargems and XP. Skippable; old saves skip it automatically.
+- **Sound:** all effects synthesised with Web Audio (coins, goods, taps, panels, building, finish chime, level-up fanfare, error, Age-up swell). Gentle generative background music. Sound and Music have separate ON/OFF switches in Settings, saved on the device.
+- **Juice:** buildings flash and throw confetti when an upgrade finishes; resource counters bump when they rise; level-ups get a fanfare and confetti.
+
+## v0.20 — Design pass: a living, themed world
+- **Living island:** villagers (and a sky-fox) walk the roads; their clothes change each Age (wool and horned helmets → royal colours and gold → starsteel with glowing visors), and they carry lanterns at night. Dirt trails wear in from any building that isn't next to a road. Chimney smoke puffs, pennants and banners wave, and a sky-whale with her calf drifts past now and then.
+- **Construction and work states:** building and upgrading shows scaffolding with a hammering worker (a worker with a pick when clearing); new buildings stay see-through until done, then pop with a squash-and-stretch. Crafting stations show smoke, sparks or rune motes while working, and a "Zzz" when idle.
+- **Menus per Age:** wood, bronze studs and parchment (Age I); white marble, gold and sapphires (Age II); starsteel with teal light strips (Age III). Panels bounce open; quest and order rewards fly into the counters.
+- **Decorations and Village Charm:** 10 new decorations unlock across the eras (Skybloom Bed, Rune Lantern, Hero Statue, Rune Fountain, Dragon Prow, Gold Obelisk, Royal Topiary, Royal Fountain, Crystal Tree, Star Fountain). Decorations (and wells, bonfires, beacons, runestones, pylons) add Charm: +0.5% Runecoin from homes per point, up to +20%.
+- **Characters:** Pip has faces (happy, surprised, sleepy) and pops up to cheer level-ups; the Jarl now has a portrait on the order board.
+- **Weather:** rain and snow come and go (snow is likelier in winter). Rain makes fields, orchards and pastures grow 10% faster.
+- **Loading screen:** a floating island with the Great Hall, a passing sky-whale, and Pip flying along the loading bar; new tips.
+- Light-effects mode turns off the weather streaks and the whale, and uses fewer walkers.
+
+## v0.21 — Login rewards, live events, expeditions, Age IV
+- **Daily login calendar:** 7 days (Runecoin, Starsteel, Stargems, Knowledge, a vault tool, more Runecoin, then 8 Stargems + an Aether Lock). Missing a day starts over at day 1. Rewards scale with the era.
+- **Live events:** Yule Festival (1 Dec – 6 Jan), and otherwise a weekly event from Monday: Rune Hunt, Sky Regatta, Forge Frenzy. Normal play earns event tokens (orders 6, research 5, upgrades 4, clearing 3, crafting 2, daily requests 15, collecting ⅓). Six milestones (Stargems, tools, Runecoin, an exclusive decoration) and an event shop (the event's decoration, vault tools, Stargems).
+- **Expeditions:** 8 sky islands unlock from era 1 to 14. Send a longship crew with Starsteel and baked goods; it returns with Runecoin, goods and sometimes tools, Stargems or relic pieces. Three pieces complete an island's relic, which gives a lasting bonus (+5% farm speed, crafting, Runecoin, storage, orders; faster expeditions; more Knowledge; +1 crew). Crews: 1, +1 Skyship Dock, +1 Skyship Yard, +1 Star Core relic.
+- **Age IV · The Dragon Age (eras 16–20):** Cloud Raiders, Obsidian Citadels, Wyvern Riders, Dragon Roost, Crystal Age. Obsidian citadels with gold trim, crimson dragon-scale roofs, gold horns and ember windows. 15 new buildings, 30 goods (5 luxury goods from 3.5M to 15M Runecoin), 50 research topics with 10 bonuses, 30 orders. Age-up reward: Ember, a young dragon that burns away trees and rocks for free (rewards still drop). Age V gate at the end of era 20.
+
+## v0.22 — Launch pieces
+- **Forgot password:** sign-in screen link → email with a 1-hour, single-use link (sent with Resend, in the player's language) → choose a new password; all other sessions are signed out. The server never reveals whether an email has an account, and requests are rate-limited.
+- **Stargem purchases:** Stripe Checkout. Prices live on the server. Before paying, the player ticks that Stargems are delivered right away and the 14-day right of withdrawal ends. A signed Stripe webhook records each payment; the game claims new Stargems on load (and retries a few times right after returning from Stripe), each payment exactly once. Guests must sign in with an account to buy.
+- **Legal pages:** `privacy.html`, `terms.html`, `imprint.html` in English, German and Spanish, linked from the sign-in screen, Settings and the shop. Owner details are placeholders to fill in.
+- **Private source:** `.assetsignore` stops the server from handing out `worker/`, `tools/`, `docs/` and settings files.
+- Setup steps: `docs/SETUP_PAYMENTS.md`.
+
+## v0.23 — Callings (player classes)
+Every clan shares the same island, buildings and story. A **Calling** adds a class chain on top:
+- **Healer** (herbs → salves, elixirs, potions), **Forgemaster** (ore → tools, armour, machines), **Skytrader** (spices, silk, crystals, amber → luxury trade goods), **Runeseer** (ink, moonstone, glyphs → scrolls, charms, star charts), **Beastmaster** (feed, griffin down, storm wool, wyrm milk → beasts, saddles, mounts).
+- Per Age each Calling gets 2 buildings: a **producer** (makes the Age's class ingredient, up to 2) and a **workshop** (1). Every era unlocks one new class recipe; the workshop gets a 2nd slot in the 3rd era of its Age. 8 buildings and 24 goods per Calling (40 buildings, 120 goods in total), each restyled for its Age.
+- Class goods are worth about 1.55× their ingredients. The Calling's **patron** (Healers' Lodge, Forgemasters' Guild, Merchant Council, Circle of Seers, Beast Wardens) has a permanent slot on the order board, wants class goods and pays about twice their value, sometimes with Stargems.
+- **Bonuses:** Healer: producers +8% faster, patron pays +25%. Forgemaster: upgrades −10% cost and time, double vault-tool finds when clearing. Skytrader: market +20%, Jarl orders +10%. Runeseer: Knowledge +20% faster, research −10%. Beastmaster: farms +15% more often, expeditions +20% loot.
+- Chosen right after the tutorial (older saves are asked on load). **Switching** costs 150 Stargems in Settings; Calling buildings turn into the new Calling's buildings of the same Age with their levels, goods stay in storage. Other Callings' goods never appear in expedition loot.
+
+## v0.24 — Cleaner, more minimal buildings
+- No more extra pieces around buildings: removed the per-era lamp posts and pennant poles, and the level-up props (banner pole with barrels, lantern posts, flower kerb). Each era now shows only as a subtle coloured base plate; the Great Hall keeps its era crown. Level 5 buildings keep a soft glow.
+- Age II redesigned to be simpler: houses are a pale stone ground floor, a smooth upper floor, a plain slate roof and one chimney (no flower box or lamp post). Removed the manor's side tower, the storehouse crane and turret, the bakery's yard oven, the windmill's granary hut, the Seer's annex and the yard banners. Only the Great Hall keeps the horned ridge.
+- Age III and IV houses no longer have a lamp or brazier standing beside them.
+- **No attached towers:** the Great Hall (all four Ages) and the Age III/IV manors lost their towers. The Great Hall is now one hall with the Starvane (crystal, ring and vane) floating just above its roof; the separate era "crown" over the Great Hall is gone. Stand-alone tower buildings (Seer's Spire, windmill, watchtower) keep their shape.
+
+## v0.25 — Friendlier play
+- **Next-goal guide:** a banner under the Builders chip always shows the single most useful next step (choose a Calling, collect, deliver, open expedition loot, finish research, claim the daily reward, start crafting at an idle workshop, upgrade, build something new, spend Knowledge, daily requests). Tap it to go there. Hidden during the tutorial and while a panel is open.
+- **Item lookup:** tap any good anywhere (orders, recipes, storage, album) to see how much you have, its value, which building makes it (with a Go button that focuses and opens it, or opens the Build menu if it isn't built yet), what it is used for, and which orders want it right now.
+- **Collect all:** a green button appears when 3+ harvests are ready and collects them all in one tap.
+- **Crafting queue:** when every slot is busy, up to 3 more items can be queued per workshop (ingredients are taken when queued and returned if you cancel). Queued items start the moment a slot frees up, including while you are away.
+- **Welcome back:** after 10+ minutes away, a summary shows ready harvests, finished crafts, builds and expeditions, and Knowledge gained, with a Collect-all button.
+- **Status icons:** a green arrow over the 3 cheapest upgrades you can start right now, and a red “!” over the storehouse when storage is full. Upgrade info now also shows workshop speed gains and the Great Hall's storage bonus.
+- **Your Kingdom (tap your name/level):** Profile (portrait, Calling, level, era, 12 stats), Achievements (12 achievements × bronze/silver/gold medals: 5/10/25 Stargems), Album (every good you have ever had, grouped by era and by your Calling's Ages; completing a set gives Stargems and XP). A badge shows unclaimed rewards.
+
+## v0.26 — Rune-forged interface
+- New look for the whole UI: warm parchment panels in a gold-and-iron frame with rune corner ornaments; titles on forged ribbon plaques.
+- Buttons are chamfered plates: gold leaf for the main action, forged metal with a rune-light line for secondary, crimson for close.
+- HUD: forged dock with a hexagonal gold Build stone, engraved resource plaques with gem sockets, medallion side buttons, gold-leaf Collect-all, forged toasts.
+- Each Age tints the metal and glow (oak/bronze, sapphire/gold, starsteel/teal, obsidian/ember) inside the same frame.
+- Type: Cinzel for titles, buttons and numbers; Alegreya Sans for body text; Lilita One kept only for in-world labels.
+- Emoji replaced by drawn glyphs (clock, lock, check, star, medals and more); toasts are emoji-free text.
+- The whole style hangs off `body.forged`, so removing that class restores the old look.
+
+## v0.27 — Phone performance
+- Panning and pinching move the last drawn picture of the island as one GPU layer and only redraw the SVG when the finger pauses (160 ms) or lifts, plus a refresh every 600 ms during long drags.
+- Touch devices get `body.touch`: the island bob, clouds, aurora, ships, whales, stars and birds stand still, the aurora blur and the multiply night tint are off.
+- Touch devices start in light effects (all scenery animation off, villagers still walk) unless the player picked full effects in Settings.
+- Outlined text uses text-shadow rings instead of `-webkit-text-stroke` (Safari paints the stroke over the letters, which made small text unreadable on iPhone). Dark labels on parchment have no outline.
+- The world SVG is fixed to the large viewport (`100lvh`) so Safari's toolbars showing or hiding no longer resize and jump the island; gesture maths uses the size measured at the last commit.
+- Pinch zoom keeps the point between the fingers in place, and two fingers can pan while zooming.
+- Landscape phones: Collect All sits left of the side buttons and is smaller.
+
+## v0.28 — Key art and characters
+- Loading screen is a Clash-style key art (`tools/keyart.py`): sunset sky, the home island, a longship, and the Jarl and a shieldmaiden standing on a floating rock; gold logo, forged gold loading bar, tips. Sign-in uses the same art, dimmed, with a parchment card.
+- Villagers are redrawn larger (about 46 units) with faces, cheeks, hair or helmets per Age, swinging arms and legs, and a wave plus head nod when they stop.
+- Calling portraits, the patron portraits and the Jarl in Jarl's Orders share one shaded portrait builder (gold ring, lit background, shaded face, eyes with highlights).
+- Pip the raven is redrawn with shaded feathers, gold beak, shiny helmet and a rune pendant; all four moods kept.
+- The goal banner honours `hidden` (it used to show an empty box while menus were open).
+
+## v0.29 — Anime battle theme ("brawl")
+- Whole look switched to an anime battle-game style (Bakugan / Beyblade feel). `body.brawl` replaces the rune-forged CSS: bright halftone cards with thick navy outlines, slanted energy headers and buttons, neon glow in each Age's energy colour (I cyan, II volt gold, III violet, IV ember), spinning-top rings on the side buttons, a round launcher for Build. Fonts: Russo One (titles, buttons, numbers) and Exo 2 (text).
+- Loading screen (`tools/anime.py`): versus-split energy sky with speed lines, the young Jarl with a Storm Dragon spirit and the shieldmaiden with a Star Wolf spirit; eyes blink, scarf and ponytail sway, spirits float (still on phones).
+- Buildings and icons: navy line art, bolder outlines and hard cel shading (two-tone bands instead of soft gradients), brighter palette.
+- Villagers, portraits and Pip get anime eyes and navy line art.
+- Motion-comic trailers (`#trailer`): a 6-scene intro plays once on a player's first login (skippable, replay in Settings → Story), and each Age-up plays a 3-scene trailer (island surge, spirit beast evolves in the Age colour, title card) before the reward card. Seen trailers are stored in `S.movies`.
+
+## v0.30 — Back to the original look, polished, with story scenes
+- The parchment, forged, key-art, brawl and anime themes are removed. Art, buildings, villagers, Pip, portraits and loading screen are the original style again (as of v0.25).
+- Kept from the later work: phone performance (GPU-layer panning, still scenery on touch screens), iPhone text outlines, `100lvh` world, pinch around the fingers.
+- Polish pass on the controls (one `<style>` block marked POLISH in `tools/ui.py`):
+  - every button, tab, card and round button has a quick press-down and a soft hover; the close and gem `+` buttons have bigger touch areas than they look;
+  - resource bars show a full glossy gauge in a dark groove instead of a thin line;
+  - the player name sits on a plate and the XP bar has a shine;
+  - Collect all is a green pill with the count on a red badge; on landscape phones it moves to the bottom left;
+  - `[hidden]` always hides (the next-goal guide and Collect all no longer show as empty boxes);
+  - the chosen tab is gold; on phones the tab row scrolls sideways instead of stacking;
+  - build cards use dark readable names and price chips;
+  - panels fade and pop without `transition: all`, and scroll without dragging the page.
+- Story (`tools/story.py`, `#trailer`): short motion-comic scenes drawn with the game's own islands, buildings, longships and Pip, narrated by Pip in a speech box.
+  - Intro (6 scenes) plays once on the first visit, skippable, replay in Settings → Story.
+  - A 3-scene micro story plays before each Age-up card: Age II (longships arrive, grand halls, the High Jarl is crowned), Age III (Pip finds glowing ore, Starsteel is forged, rune machines hum), Age IV (an egg falls in a storm, it hatches, the dragons return).
+  - Scenes sit in a `<template>` and are only built the first time a story plays; every animation uses transforms and opacity. Portrait phones get a taller crop of each scene.
+
+## v0.31 — Full screen and landscape phones
+- Phones are played in landscape. Held upright, a phone shows a "Turn your phone sideways" screen with a turning-phone animation (not on tablets or desktop).
+- On phones the first tap opens full screen and locks landscape where the browser allows it (Android Chrome and others). Settings → Full screen switches it on or off and remembers the choice; desktop has a small full-screen button next to the player name.
+- iPhone Safari cannot put a web page in full screen, so there Settings shows "How?" and the sideways screen explains Share → "Add to Home Screen"; the home-screen app opens full screen (manifest `display: fullscreen`, `orientation: landscape`).
+- Short landscape screens: smaller logo and sign-in card, Pip's tutorial box stays visible next to the left buttons, smaller story captions.
+
+## v0.32 — An honest fresh start and a calmer tutorial
+- New kingdoms (no save yet) start at level 1 with 2,500 Runecoin, 600 Starsteel and 25 Stargems, and a small village at level 1:
+  the Great Hall, two Turf Huts, a field, the mill, the workshop, a vegetable garden, the bakery, the Seer's Spire, storage, the stall, the order board, the well, a bonfire and two runestones.
+  Trees, rocks and bushes stay to be cleared. The rest of the showcase village is removed (`freshStart()`, stored in `S.removed`). Existing saves are untouched.
+- One welcome gift instead of six gifts from made-up neighbours; the fake "5" badge on Neighbours is gone.
+- While Pip's tutorial runs (`body.tut`), red badges, the event timer, the next-goal bar and Collect all stay hidden, so the only thing asking for attention is Pip's finger.
+
+## v0.33 — First-time explainers
+- The first time a player opens a screen (Build, Quests, Research, Expeditions, Market, Storage, Gifts, Events, Shop, Order Board, production buildings, trees and rocks, new land) or taps a kind of building (Great Hall, homes, Rune Forge, Seer's Spire, Clan Vault, farms, happy places), Pip shows a short card: what it does, and ★ what it can grow into.
+- Shown once per player (`S.seen['h_<key>']`, saved with the island), never during the tutorial or a story. A blue **?** in the corner of each of those screens shows it again.
+- Texts live in `hint.*` in EN/DE/ES. v0.35: rewritten in very simple words, one short sentence for what it does and one short tip (about 6–10 words each).
+
+## v0.34 — Bold game text (style B)
+- Lilita One with a full black ring and a hard drop for titles, numbers, buttons and labels; **Nunito ExtraBold** (bundled, OFL) replaces the device's default font for all sentences, so text looks the same on iPhone, Android and PC.
+- Panels: warm sand card, full-width title bar in the Age colour (slate, royal blue, steel teal, crimson), close and help buttons inside the bar.
+- Rows and cards: light cards with a tan rim; dark gauges with bright fills; squarer, brighter buttons with a deeper drop.
+- HUD: bare outlined player name and round-button labels, darker resource gauges, bigger outlined numbers; toasts are big outlined words (gold for rewards, red for warnings).
+- Pip's speech, explainer cards and story captions use the same sand card with a black rim and an orange title.
+- Research map: bigger topics (128×98) with outlined 14.5 px names.
+
+## v0.36 — Smooth, cartoony story scenes
+- Each story scene is still authored as one SVG (`tools/story.py`), but the first time it plays the game turns it into stacked pictures: every element with an `st-*` class becomes its own `<div>` layer and the still parts between them become `<img>`s (`trBuildScene` in `tools/ui.py`). The browser only slides and scales these layers on the graphics chip, so scenes run at full frame rate on phones instead of redrawing the whole SVG every frame. The next scene is prepared while the current one plays.
+- Intro scene 1: one whole island floats in a storm; at 1.2 s lightning strikes its World Tree (flash, bolt, shake, thunder) and it splits along two glowing cracks into three pieces (the same island clipped three ways) that drift apart while rocks fall.
+- Cartoon motion: buildings pop in with squash and stretch, islands float, ships rock, Pip bobs with a squash, flaps his wing and blinks, the camera slowly pushes in, and a white cloud wipes across between scenes.
+- `window.__story` (open/set/build) lets the recorder step scenes frame by frame for a perfectly smooth preview video (60 fps).
+
+## v0.37 — Clash-style loading screen
+- Full-screen key art (`story.keyart`): a big busy village island (every building on whole tiles inside the island; the build stops if a story building hangs over an edge or overlaps another), Pip waving, longships, little isles and a cloud bank, with slowly turning sun rays behind.
+- Chunky gold **STARVANE** logo in Lilita One: dark outline and extrusion, a gold face drawn on top (`.logo::after`) with a shine sweeping across, the star above, and a red ribbon "Raise Your Sky Clan".
+- Fat dark loading bar with a striped green fill at the bottom and the tip in a dark pill.
+- The intro's last scene uses the same key art (as moving layers) with the logo popping in.
+
+- Intro scene 6 (new, before the title): a glimpse of a fully grown Dragon-Age kingdom — Age IV hall ringed by roads and late-game buildings, side isles, longships, dragons and fireworks — so new players see what they can grow into.
+
+- Story islands grow with the story the way islands grow in play: the Age I village is the plain square start island; Age II adds 2–3 fused 3×3 land plots, Age III five plots and a crystal islet on a rope bridge, Age IV seven plots and a dragon islet, and the 'one day' kingdom has plots on every side and three bridged islets. Villagers in walker style walk and chat on the clan's first isle.
+- Story score: every story scene has its own short music cue timed to the picture (storm with a thunder hit on the lightning, a lonely lyre and flute on the clan's isle, bells when Pip finds the Starvane, a rowing drum for the longship, building lyre and choir as the village rises, horns, choir and timpani for the grown kingdom and crowning, a big final chord on the title). All cues share one Starvane melody, use synthesised lyre, flute, horn, choir, bells, drums and a hall reverb, follow the Music switch and fade back to the village music.
+
+## Invites (v0.38)
+- Friends button on the bottom bar opens **Invite Friends**: a personal link (`/?invite=CODE`), Copy and Share buttons, the rewards, milestones and the list of invited friends.
+- When a new player joins with the link (account needed, within 14 days of creating it) and **finishes the tutorial**, BOTH players get: **75 Stargems, 3 Aether Locks** (the rarest vault part) and **1 Star Core relic piece** (otherwise only from the Starfall Crater expedition; if the relic is already complete, 25 Stargems instead).
+- Milestones for the inviter: 1 friend → **Raven Stone** decoration (the invited friend gets one too), 3 friends → **a permanent extra builder**, 5 friends → **Golden Longship**, 10 friends → **Bifröst Arch**. These decorations exist only through invites.
+- Rules enforced by the server: one code per account; you can't use your own code or swap codes with the friend you invited; each side is rewarded once per friend; the inviter is rewarded for at most 10 friends; qualification is read from the friend's saved game.
+- Server: tables `invite_codes` and `referrals`; endpoints `GET /api/invite`, `POST /api/invite/accept`, `POST /api/invite/claim`. They are created automatically on first use, no manual database step.
+
+## Add to Home Screen (v0.39)
+- On phones that don't have Starvane installed, Pip suggests "Play Starvane like an app" once, about 45 seconds after the tutorial (never during a story or with a window open).
+- Android: one **Install** button that opens the browser's own install prompt; without it, three picture steps (⋮ menu → Add to Home screen / Install app → Install).
+- iPhone: three picture steps (Share → Add to Home Screen → Add), with a note to use Safari.
+- Settings has a "Home screen" row to open the steps again; it hides once the game runs from the home screen.
+- The first time the game is opened from the home screen the player gets +10 Stargems, once per kingdom.
