@@ -41,7 +41,7 @@ def export_assets():
 # ------------------------------------------------------------ island
 def island(n=12, seed=7, waterfall=True, detail=True):
     rnd = random.Random(seed)
-    o = -0.5
+    o = 0
     L, T, R, Bm = P(o, n + o), P(o, o), P(n + o, o), P(n + o, n + o)
     lip = 16
     s = ""
@@ -138,7 +138,7 @@ def island(n=12, seed=7, waterfall=True, detail=True):
     s += f'<g clip-path="url(#{gid})">'
     if detail:
         for _ in range(int(n * n * 0.55)):
-            gx, gy = rnd.uniform(-0.5, n - 0.5), rnd.uniform(-0.5, n - 0.5)
+            gx, gy = rnd.uniform(0, n), rnd.uniform(0, n)
             x, y = P(gx, gy)
             col = rnd.choice([PAL["grass_dk"], PAL["grass_lt"], shade(PAL["grass"], -0.08)])
             s += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rnd.uniform(14, 34):.1f}" ry="{rnd.uniform(6, 14):.1f}" fill="{col}" opacity="{rnd.uniform(0.25, 0.45):.2f}"/>'
@@ -232,8 +232,7 @@ def scene():
              ("pine", 14.6, 9.0, 1, 1), ("bush", 9.0, 14.5, 1, 1), ("pine", 13.0, 14.6, 1, 1), ("rock", -1.5, 8.0, 1, 1)]
     objs = [(n, gx + OFF, gy + OFF, w, d) for n, gx, gy, w, d in objs]
     roads = [(x + OFF, y + OFF) for x, y in roads]
-    for gx, gy in roads:
-        body += B.road(gx, gy)
+    # roads are no longer baked into the island: they are the player's own paths (drawn and edited in the game)
     objs.sort(key=lambda o: (o[1] + o[3] + o[2] + o[4], o[1]))
     bubbles = ""
     # Stable ids (name + starting tile) so saves keep working when new objects are added to the island.
@@ -244,6 +243,7 @@ def scene():
         LEGACY[f"b{i}"] = sid(o[0], o[1], o[2])
     for i, (name, gx, gy, w, d) in enumerate(objs):
         oid = sid(name, gx, gy)
+        gx, gy = max(gx, 0), max(gy, 0)      # the land starts at tile 0: nothing hangs over the edge (the id keeps the old spot so saves still match)
         art = B.CATALOG[name][0](gx, gy)
         pos = f'data-n="{name}" data-gx="{gx}" data-gy="{gy}" data-ax="{gx}" data-ay="{gy}" data-w="{w}" data-d="{d}"'
         if name in CLICKABLE:

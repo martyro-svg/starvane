@@ -82,6 +82,23 @@ async function ensureSchema(db) {
       friend_id INTEGER PRIMARY KEY, inviter_id INTEGER NOT NULL, created_at INTEGER NOT NULL,
       qualified_at INTEGER, inviter_got INTEGER NOT NULL DEFAULT 0, friend_got INTEGER NOT NULL DEFAULT 0)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS referrals_inviter ON referrals(inviter_id)`),
+    // Friends added by username (always both ways) — friends can visit (look at) each other's villages.
+    db.prepare(`CREATE TABLE IF NOT EXISTS friends (user_id INTEGER NOT NULL, friend_id INTEGER NOT NULL, created_at INTEGER NOT NULL, PRIMARY KEY (user_id, friend_id))`),
+    // Alliances: up to 30 players with a shared chat, trading, a treasury that levels the alliance up, and a daily chest.
+    db.prepare(`CREATE TABLE IF NOT EXISTS alliances (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, name_lc TEXT UNIQUE NOT NULL, tag TEXT NOT NULL,
+      emblem INTEGER NOT NULL DEFAULT 0, color INTEGER NOT NULL DEFAULT 0, descr TEXT NOT NULL DEFAULT '', open INTEGER NOT NULL DEFAULT 1,
+      min_era INTEGER NOT NULL DEFAULT 1, xp INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS ally_members (user_id INTEGER PRIMARY KEY, alliance_id INTEGER NOT NULL, role TEXT NOT NULL,
+      joined_at INTEGER NOT NULL, given INTEGER NOT NULL DEFAULT 0, chest_day TEXT NOT NULL DEFAULT '')`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS ally_members_a ON ally_members(alliance_id)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS ally_requests (user_id INTEGER NOT NULL, alliance_id INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY (user_id, alliance_id))`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS ally_chat (id INTEGER PRIMARY KEY AUTOINCREMENT, alliance_id INTEGER NOT NULL, user_id INTEGER, kind TEXT NOT NULL, text TEXT NOT NULL, at INTEGER NOT NULL)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS ally_chat_a ON ally_chat(alliance_id, id)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS ally_trades (id INTEGER PRIMARY KEY AUTOINCREMENT, alliance_id INTEGER NOT NULL, user_id INTEGER NOT NULL,
+      give_k TEXT NOT NULL, give_n INTEGER NOT NULL, want_k TEXT NOT NULL, want_n INTEGER NOT NULL, at INTEGER NOT NULL, taken_by INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS ally_trades_a ON ally_trades(alliance_id, done)`),
+    // goods waiting for a player (a trade partner paid them, or their own offer came back)
+    db.prepare(`CREATE TABLE IF NOT EXISTS ally_deliv (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, from_name TEXT, why TEXT NOT NULL, at INTEGER NOT NULL)`),
   ]);
   schemaReady = true;
 }
@@ -248,6 +265,254 @@ async function stripeWebhook(req, env) {
   return json({ received: true });
 }
 
+// ------------------------------------------------------------------ friends, visits, alliances
+const ALLY_MAX = 30, FRIENDS_MAX = 100, TRADES_PER_PLAYER = 3;
+// alliance level from its treasury xp; level n needs ALLY_XP[n - 1] xp (max level 10)
+const ALLY_XP = [0, 2000, 6000, 14000, 30000, 60000, 110000, 190000, 310000, 480000];
+const allyLevel = xp => { let l = 1; while (l < ALLY_XP.length && xp >= ALLY_XP[l]) l++; return l; };
+const GOOD_RE = /^[a-z][a-z0-9_]{1,30}$/;
+const today = () => new Date().toISOString().slice(0, 10);
+const ALLY_NAME_RE = /^[\p{L}\p{N}][\p{L}\p{N} '\-]{1,18}[\p{L}\p{N}]$/u;
+const cleanText = (s, max) => String(s || '').replace(/[\u0000-\u001f\u007f‪-‮⁦-⁩]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
+
+async function social(env, u, path, method, body, url) {
+  const DB = env.DB, now = Date.now();
+  const one = (sql, ...a) => DB.prepare(sql).bind(...a).first();
+  const all = async (sql, ...a) => (await DB.prepare(sql).bind(...a).all()).results || [];
+  const run = (sql, ...a) => DB.prepare(sql).bind(...a).run();
+  const userByName = n => one('SELECT id, username, kingdom FROM users WHERE username_lc = ?', String(n || '').toLowerCase());
+  const membership = id => one('SELECT m.*, a.name, a.xp FROM ally_members m JOIN alliances a ON a.id = m.alliance_id WHERE m.user_id = ?', id);
+  const say = (aid, kind, text, uid = null) => run('INSERT INTO ally_chat (alliance_id, user_id, kind, text, at) VALUES (?, ?, ?, ?, ?)', aid, uid, kind, text, now);
+  const deliver = (uid, k, n, from, why) => run('INSERT INTO ally_deliv (user_id, k, n, from_name, why, at) VALUES (?, ?, ?, ?, ?, ?)', uid, k, n, from, why, now);
+  // a player leaving (or kicked): their open offers are taken down and the goods go back to them
+  const dropTrades = async (uid, aid) => {
+    for (const t of await all('SELECT * FROM ally_trades WHERE user_id = ? AND alliance_id = ? AND done = 0', uid, aid)) {
+      const r = await run('UPDATE ally_trades SET done = 2 WHERE id = ? AND done = 0', t.id);
+      if (r.meta.changes) await deliver(uid, t.give_k, t.give_n, null, 'back');
+    }
+  };
+  const addXp = async (aid, n) => {
+    const before = await one('SELECT xp FROM alliances WHERE id = ?', aid);
+    await run('UPDATE alliances SET xp = xp + ? WHERE id = ?', n, aid);
+    const l0 = allyLevel(before ? before.xp : 0), l1 = allyLevel((before ? before.xp : 0) + n);
+    if (l1 > l0) await say(aid, 'level', JSON.stringify({ l: l1 }));
+  };
+
+  // ---- friends
+  if (path === '/api/friends' && method === 'GET') {
+    const rows = await all(`SELECT u.username, u.kingdom, 'added' AS via, json_extract(s.data, '$.S.era') AS era, s.updated_at AS seen FROM friends f
+        JOIN users u ON u.id = f.friend_id LEFT JOIN saves s ON s.user_id = u.id WHERE f.user_id = ?
+      UNION SELECT u.username, u.kingdom, 'invite', json_extract(s.data, '$.S.era'), s.updated_at FROM referrals r
+        JOIN users u ON u.id = r.friend_id LEFT JOIN saves s ON s.user_id = u.id WHERE r.inviter_id = ?
+      UNION SELECT u.username, u.kingdom, 'invite', json_extract(s.data, '$.S.era'), s.updated_at FROM referrals r
+        JOIN users u ON u.id = r.inviter_id LEFT JOIN saves s ON s.user_id = u.id WHERE r.friend_id = ?`, u.id, u.id, u.id);
+    const seen = new Map();
+    for (const r of rows) if (r.username && !seen.has(r.username)) seen.set(r.username, { name: r.username, kingdom: r.kingdom, via: r.via, era: +r.era || 1, seen: r.seen || 0 });
+    return json({ friends: [...seen.values()].sort((a, b) => b.seen - a.seen) });
+  }
+  if (path === '/api/friends/add' && method === 'POST') {
+    const f = await userByName(body.name);
+    if (!f || !f.username) return json({ error: 'no_player' }, 404);
+    if (f.id === u.id) return json({ error: 'self' }, 409);
+    const n = await one('SELECT COUNT(*) AS n FROM friends WHERE user_id = ?', u.id);
+    if (n && n.n >= FRIENDS_MAX) return json({ error: 'friends_full' }, 409);
+    await run('INSERT OR IGNORE INTO friends (user_id, friend_id, created_at) VALUES (?, ?, ?)', u.id, f.id, now);
+    await run('INSERT OR IGNORE INTO friends (user_id, friend_id, created_at) VALUES (?, ?, ?)', f.id, u.id, now);
+    return json({ ok: true, friend: { name: f.username, kingdom: f.kingdom } });
+  }
+  if (path === '/api/friends/remove' && method === 'POST') {
+    const f = await userByName(body.name);
+    if (f) { await run('DELETE FROM friends WHERE user_id = ? AND friend_id = ?', u.id, f.id); await run('DELETE FROM friends WHERE user_id = ? AND friend_id = ?', f.id, u.id); }
+    return json({ ok: true });
+  }
+  // ---- visit: friends (added or invited) and alliance mates can look at each other's village
+  if (path === '/api/visit' && method === 'GET') {
+    const f = await userByName(url.searchParams.get('u'));
+    if (!f) return json({ error: 'no_player' }, 404);
+    const ok = f.id === u.id || await one('SELECT 1 AS x FROM friends WHERE user_id = ? AND friend_id = ?', u.id, f.id)
+      || await one('SELECT 1 AS x FROM referrals WHERE (friend_id = ? AND inviter_id = ?) OR (friend_id = ? AND inviter_id = ?)', u.id, f.id, f.id, u.id)
+      || await one('SELECT 1 AS x FROM ally_members a JOIN ally_members b ON a.alliance_id = b.alliance_id WHERE a.user_id = ? AND b.user_id = ?', u.id, f.id);
+    if (!ok) return json({ error: 'not_friends' }, 403);
+    const s = await one('SELECT data FROM saves WHERE user_id = ?', f.id);
+    return json({ name: f.username, kingdom: f.kingdom, save: s ? JSON.parse(s.data) : null });
+  }
+
+  // ---- alliances
+  const me = await membership(u.id);
+  if (path === '/api/ally' && method === 'GET') {
+    if (!me) {
+      const reqs = await all('SELECT alliance_id FROM ally_requests WHERE user_id = ?', u.id);
+      return json({ mine: null, requested: reqs.map(r => r.alliance_id) });
+    }
+    const a = await one('SELECT * FROM alliances WHERE id = ?', me.alliance_id);
+    const members = await all(`SELECT u.username AS name, u.kingdom, m.role, m.given, m.joined_at AS joined, json_extract(s.data, '$.S.era') AS era, s.updated_at AS seen
+      FROM ally_members m JOIN users u ON u.id = m.user_id LEFT JOIN saves s ON s.user_id = m.user_id WHERE m.alliance_id = ?`, a.id);
+    const chat = (await all(`SELECT c.id, c.kind, c.text, c.at, u.username AS name FROM ally_chat c LEFT JOIN users u ON u.id = c.user_id
+      WHERE c.alliance_id = ? ORDER BY c.id DESC LIMIT 60`, a.id)).reverse();
+    const trades = await all(`SELECT t.id, t.give_k, t.give_n, t.want_k, t.want_n, t.at, u.username AS name FROM ally_trades t JOIN users u ON u.id = t.user_id
+      WHERE t.alliance_id = ? AND t.done = 0 ORDER BY t.id DESC LIMIT 60`, a.id);
+    const requests = me.role === 'member' ? [] : await all(`SELECT u.username AS name, u.kingdom, json_extract(s.data, '$.S.era') AS era FROM ally_requests r
+      JOIN users u ON u.id = r.user_id LEFT JOIN saves s ON s.user_id = r.user_id WHERE r.alliance_id = ?`, a.id);
+    return json({ mine: { id: a.id, name: a.name, tag: a.tag, emblem: a.emblem, color: a.color, descr: a.descr, open: !!a.open, minEra: a.min_era,
+      xp: a.xp, level: allyLevel(a.xp), next: ALLY_XP[allyLevel(a.xp)] || null, prev: ALLY_XP[allyLevel(a.xp) - 1], role: me.role, me: u.username, max: ALLY_MAX,
+      chest: me.chest_day === today(),
+      members: members.map(m => ({ ...m, era: +m.era || 1, seen: m.seen || 0 })), chat, trades, requests: requests.map(r => ({ ...r, era: +r.era || 1 })) } });
+  }
+  if (path === '/api/ally/list' && method === 'GET') {
+    const q = cleanText(url.searchParams.get('q'), 20).toLowerCase();
+    const rows = await all(`SELECT a.id, a.name, a.tag, a.emblem, a.color, a.descr, a.open, a.min_era AS minEra, a.xp, (SELECT COUNT(*) FROM ally_members m WHERE m.alliance_id = a.id) AS n
+      FROM alliances a WHERE a.name_lc LIKE ? ORDER BY a.xp DESC, a.id LIMIT 30`, '%' + q.replace(/[%_]/g, '') + '%');
+    return json({ list: rows.map(r => ({ ...r, open: !!r.open, level: allyLevel(r.xp) })), max: ALLY_MAX });
+  }
+  const myEra = async () => { const s = await one(`SELECT json_extract(data, '$.S.era') AS era FROM saves WHERE user_id = ?`, u.id); return +(s && s.era) || 1; };
+  if (path === '/api/ally/create' && method === 'POST') {
+    if (me) return json({ error: 'in_alliance' }, 409);
+    const name = cleanText(body.name, 20), tag = String(body.tag || '').toUpperCase();
+    if (!ALLY_NAME_RE.test(name)) return json({ error: 'bad_name' }, 400);
+    if (!/^[A-Z0-9]{2,4}$/.test(tag)) return json({ error: 'bad_tag' }, 400);
+    const r = await run(`INSERT OR IGNORE INTO alliances (name, name_lc, tag, emblem, color, descr, open, min_era, xp, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
+      name, name.toLowerCase(), tag, Math.max(0, Math.min(11, body.emblem | 0)), Math.max(0, Math.min(7, body.color | 0)), cleanText(body.descr, 140),
+      body.open === false ? 0 : 1, Math.max(1, Math.min(20, body.minEra | 0 || 1)), now);
+    if (!r.meta.changes) return json({ error: 'name_taken' }, 409);
+    const a = await one('SELECT id FROM alliances WHERE name_lc = ?', name.toLowerCase());
+    await run('INSERT INTO ally_members (user_id, alliance_id, role, joined_at) VALUES (?, ?, ?, ?)', u.id, a.id, 'leader', now);
+    await run('DELETE FROM ally_requests WHERE user_id = ?', u.id);
+    await say(a.id, 'create', JSON.stringify({ u: u.username }));
+    return json({ ok: true, id: a.id });
+  }
+  if (path === '/api/ally/join' && method === 'POST') {
+    if (me) return json({ error: 'in_alliance' }, 409);
+    const a = await one('SELECT * FROM alliances WHERE id = ?', body.id | 0);
+    if (!a) return json({ error: 'no_alliance' }, 404);
+    const n = await one('SELECT COUNT(*) AS n FROM ally_members WHERE alliance_id = ?', a.id);
+    if (n.n >= ALLY_MAX) return json({ error: 'ally_full' }, 409);
+    if (await myEra() < a.min_era) return json({ error: 'ally_era', era: a.min_era }, 409);
+    if (!a.open) { await run('INSERT OR IGNORE INTO ally_requests (user_id, alliance_id, at) VALUES (?, ?, ?)', u.id, a.id, now); return json({ ok: true, requested: true }); }
+    const r = await run('INSERT OR IGNORE INTO ally_members (user_id, alliance_id, role, joined_at) VALUES (?, ?, ?, ?)', u.id, a.id, 'member', now);
+    if (!r.meta.changes) return json({ error: 'in_alliance' }, 409);
+    await run('DELETE FROM ally_requests WHERE user_id = ?', u.id);
+    await say(a.id, 'join', JSON.stringify({ u: u.username }));
+    return json({ ok: true });
+  }
+  // goods waiting for you (paid trades, offers that came back); handed out once
+  if (path === '/api/ally/claim' && method === 'POST') {
+    const rows = await all('SELECT * FROM ally_deliv WHERE user_id = ? ORDER BY id LIMIT 50', u.id), got = [];
+    for (const d of rows) { const r = await run('DELETE FROM ally_deliv WHERE id = ?', d.id); if (r.meta.changes) got.push({ k: d.k, n: d.n, from: d.from_name, why: d.why }); }
+    return json({ got });
+  }
+  if (!me) return json({ error: 'no_alliance' }, 409);
+  const aid = me.alliance_id, boss = me.role === 'leader', elder = boss || me.role === 'elder';
+  if (path === '/api/ally/leave' && method === 'POST') {
+    await dropTrades(u.id, aid);
+    await run('DELETE FROM ally_members WHERE user_id = ?', u.id);
+    const left = await all("SELECT user_id, role FROM ally_members WHERE alliance_id = ? ORDER BY CASE role WHEN 'elder' THEN 0 ELSE 1 END, joined_at", aid);
+    if (!left.length) {    // the last one out closes the alliance
+      for (const t of ['ally_chat', 'ally_requests']) await run(`DELETE FROM ${t} WHERE alliance_id = ?`, aid);
+      await run('DELETE FROM ally_trades WHERE alliance_id = ?', aid); await run('DELETE FROM alliances WHERE id = ?', aid);
+      return json({ ok: true, closed: true });
+    }
+    if (boss) { await run("UPDATE ally_members SET role = 'leader' WHERE user_id = ?", left[0].user_id); const nl = await one('SELECT username FROM users WHERE id = ?', left[0].user_id); await say(aid, 'leader', JSON.stringify({ u: nl.username })); }
+    await say(aid, 'leave', JSON.stringify({ u: u.username }));
+    return json({ ok: true });
+  }
+  if (path === '/api/ally/chat' && method === 'POST') {
+    const text = cleanText(body.text, 200);
+    if (!text) return json({ error: 'empty' }, 400);
+    const last = await one("SELECT at FROM ally_chat WHERE alliance_id = ? AND user_id = ? AND kind = 'msg' ORDER BY id DESC LIMIT 1", aid, u.id);
+    if (last && now - last.at < 1500) return json({ error: 'slow_down' }, 429);
+    await say(aid, 'msg', text, u.id);
+    await run('DELETE FROM ally_chat WHERE alliance_id = ? AND id < (SELECT MIN(id) FROM (SELECT id FROM ally_chat WHERE alliance_id = ? ORDER BY id DESC LIMIT 200))', aid, aid);
+    return json({ ok: true });
+  }
+  if (path === '/api/ally/donate' && method === 'POST') {
+    const coins = Math.floor(+body.coins || 0);
+    if (!(coins >= 100 && coins <= 1e9)) return json({ error: 'bad_amount' }, 400);
+    await run('UPDATE ally_members SET given = given + ? WHERE user_id = ?', coins, u.id);
+    if (coins >= 1000) await say(aid, 'donate', JSON.stringify({ u: u.username, n: coins }));
+    await addXp(aid, Math.floor(coins / 10));
+    return json({ ok: true });
+  }
+  if (path === '/api/ally/chest' && method === 'POST') {
+    const r = await run('UPDATE ally_members SET chest_day = ? WHERE user_id = ? AND chest_day != ?', today(), u.id, today());
+    if (!r.meta.changes) return json({ error: 'chest_done' }, 409);
+    await addXp(aid, 20);
+    return json({ ok: true, level: allyLevel(me.xp) });
+  }
+  if (path === '/api/ally/trade' && method === 'POST') {
+    const gk = String(body.give_k || ''), wk = String(body.want_k || ''), gn = body.give_n | 0, wn = body.want_n | 0;
+    if (!GOOD_RE.test(gk) || !GOOD_RE.test(wk) || gk === wk || gn < 1 || wn < 1 || gn > 999 || wn > 999) return json({ error: 'bad_trade' }, 400);
+    const n = await one('SELECT COUNT(*) AS n FROM ally_trades WHERE user_id = ? AND done = 0', u.id);
+    if (n.n >= TRADES_PER_PLAYER) return json({ error: 'trades_full' }, 409);
+    await run('INSERT INTO ally_trades (alliance_id, user_id, give_k, give_n, want_k, want_n, at) VALUES (?, ?, ?, ?, ?, ?, ?)', aid, u.id, gk, gn, wk, wn, now);
+    return json({ ok: true });
+  }
+  if (path === '/api/ally/take' && method === 'POST') {
+    const t = await one('SELECT * FROM ally_trades WHERE id = ? AND alliance_id = ? AND done = 0', body.id | 0, aid);
+    if (!t) return json({ error: 'trade_gone' }, 409);
+    if (t.user_id === u.id) return json({ error: 'own_trade' }, 409);
+    const r = await run('UPDATE ally_trades SET done = 1, taken_by = ? WHERE id = ? AND done = 0', u.id, t.id);
+    if (!r.meta.changes) return json({ error: 'trade_gone' }, 409);
+    await deliver(t.user_id, t.want_k, t.want_n, u.username, 'trade');
+    const by = await one('SELECT username FROM users WHERE id = ?', t.user_id);
+    await say(aid, 'traded', JSON.stringify({ u: u.username, v: by && by.username, gk: t.give_k, gn: t.give_n, wk: t.want_k, wn: t.want_n }));
+    await addXp(aid, 50);
+    return json({ ok: true, give_k: t.give_k, give_n: t.give_n, want_k: t.want_k, want_n: t.want_n });
+  }
+  if (path === '/api/ally/cancel' && method === 'POST') {
+    const t = await one('SELECT * FROM ally_trades WHERE id = ? AND user_id = ? AND done = 0', body.id | 0, u.id);
+    if (!t) return json({ error: 'trade_gone' }, 409);
+    const r = await run('UPDATE ally_trades SET done = 2 WHERE id = ? AND done = 0', t.id);
+    if (!r.meta.changes) return json({ error: 'trade_gone' }, 409);
+    return json({ ok: true, give_k: t.give_k, give_n: t.give_n });
+  }
+  // ---- leader & elders
+  const target = body.name ? await userByName(body.name) : null;
+  const tm = target ? await one('SELECT * FROM ally_members WHERE user_id = ? AND alliance_id = ?', target.id, aid) : null;
+  if (path === '/api/ally/answer' && method === 'POST') {
+    if (!elder) return json({ error: 'not_allowed' }, 403);
+    if (!target) return json({ error: 'no_player' }, 404);
+    const rq = await one('SELECT 1 AS x FROM ally_requests WHERE user_id = ? AND alliance_id = ?', target.id, aid);
+    await run('DELETE FROM ally_requests WHERE user_id = ? AND alliance_id = ?', target.id, aid);
+    if (!rq || !body.yes) return json({ ok: true });
+    const n = await one('SELECT COUNT(*) AS n FROM ally_members WHERE alliance_id = ?', aid);
+    if (n.n >= ALLY_MAX) return json({ error: 'ally_full' }, 409);
+    const r = await run('INSERT OR IGNORE INTO ally_members (user_id, alliance_id, role, joined_at) VALUES (?, ?, ?, ?)', target.id, aid, 'member', now);
+    if (!r.meta.changes) return json({ error: 'in_alliance' }, 409);
+    await run('DELETE FROM ally_requests WHERE user_id = ?', target.id);
+    await say(aid, 'join', JSON.stringify({ u: target.username }));
+    return json({ ok: true });
+  }
+  if (path === '/api/ally/kick' && method === 'POST') {
+    if (!tm || target.id === u.id) return json({ error: 'no_player' }, 404);
+    if (!(boss || (elder && tm.role === 'member'))) return json({ error: 'not_allowed' }, 403);
+    await dropTrades(target.id, aid);
+    await run('DELETE FROM ally_members WHERE user_id = ?', target.id);
+    await say(aid, 'kick', JSON.stringify({ u: target.username }));
+    return json({ ok: true });
+  }
+  if (path === '/api/ally/role' && method === 'POST') {
+    if (!boss) return json({ error: 'not_allowed' }, 403);
+    if (!tm || target.id === u.id) return json({ error: 'no_player' }, 404);
+    const role = body.role;
+    if (role === 'leader') {
+      await run("UPDATE ally_members SET role = 'elder' WHERE user_id = ?", u.id);
+      await run("UPDATE ally_members SET role = 'leader' WHERE user_id = ?", target.id);
+      await say(aid, 'leader', JSON.stringify({ u: target.username }));
+    } else if (role === 'elder' || role === 'member') {
+      await run('UPDATE ally_members SET role = ? WHERE user_id = ?', role, target.id);
+      if (role === 'elder') await say(aid, 'elder', JSON.stringify({ u: target.username }));
+    } else return json({ error: 'bad_request' }, 400);
+    return json({ ok: true });
+  }
+  if (path === '/api/ally/edit' && method === 'POST') {
+    if (!boss) return json({ error: 'not_allowed' }, 403);
+    await run('UPDATE alliances SET descr = ?, open = ?, min_era = ?, emblem = ?, color = ? WHERE id = ?', cleanText(body.descr, 140), body.open === false ? 0 : 1,
+      Math.max(1, Math.min(20, body.minEra | 0 || 1)), Math.max(0, Math.min(11, body.emblem | 0)), Math.max(0, Math.min(7, body.color | 0)), aid);
+    return json({ ok: true });
+  }
+  return json({ error: 'not_found' }, 404);
+}
+
 // ------------------------------------------------------------------ API router
 async function api(req, env, url) {
   if (!env.DB) return json({ error: 'no_database' }, 503);
@@ -406,6 +671,13 @@ async function api(req, env, url) {
     return json({ error: 'not_found' }, 404);
   }
 
+
+  // ---- friends, visits and alliances
+  if (path.startsWith('/api/friends') || path.startsWith('/api/visit') || path.startsWith('/api/ally')) {
+    const u = await currentUser(req, env);
+    if (!u) return json({ error: 'not_signed_in' }, 401);
+    return social(env, u, path, method, body, url);
+  }
   if (path === '/api/me') {
     const u = await currentUser(req, env);
     return u ? json({ user: publicUser(u) }) : json({ user: null }, 401);

@@ -710,7 +710,50 @@
     "postcard": "Postal",
     "share_kingdom": "Comparte tu isla del cielo",
     "start_your_own": "Funda tu propio clan",
-    "invite_reward": "Invita a un amigo: cuando llegue a la era 3, cada uno recibirá {amount} Gemas Estelares."
+    "invite_reward": "Invita a un amigo: cuando llegue a la era 3, cada uno recibirá {amount} Gemas Estelares.",
+    "title": "Amigos",
+    "tab_mine": "Mis amigos",
+    "tab_invite": "Invitar",
+    "mine_intro": "Añade amigos por su nombre de usuario. Los amigos pueden visitar las aldeas del otro (solo mirar).",
+    "add_ph": "Nombre de usuario",
+    "add": "Añadir",
+    "added": "¡{name} ya es tu amigo!",
+    "none": "Aún no tienes amigos. Añade a alguien por su nombre de usuario o invítalo con tu enlace.",
+    "remove": "Quitar",
+    "via_invite": "invitación",
+    "online": "en línea",
+    "seen": "hace {t}",
+    "sure": "¿Seguro?",
+    "need_account": "Crea una cuenta (Google, Facebook o correo) para añadir amigos y visitar aldeas.",
+    "flying": "Volando a {name}…",
+    "visiting": "Aldea de {name}",
+    "look_only": "solo de visita",
+    "home": "Mi isla",
+    "nb_many": "{n} amigos",
+    "nb_need_account": "Crea una cuenta para visitar las aldeas de tus amigos.",
+    "nb_none": "¡Añade amigos para visitar sus aldeas!",
+    "err_server": "Algo salió mal. Inténtalo de nuevo en un momento.",
+    "err_no_player": "No hay ningún jugador con ese nombre.",
+    "err_self": "¡Ese eres tú!",
+    "err_friends_full": "Ya tienes el máximo de amigos (100).",
+    "err_not_friends": "Solo puedes visitar a amigos y miembros de tu alianza.",
+    "err_bad_name": "El nombre necesita 3–20 letras o números.",
+    "err_bad_tag": "La etiqueta necesita 2–4 letras o números.",
+    "err_name_taken": "Ya existe una alianza con ese nombre.",
+    "err_in_alliance": "Ya estás en una alianza.",
+    "err_no_alliance": "Esa alianza ya no existe.",
+    "err_ally_full": "Esa alianza está llena (30 miembros).",
+    "err_ally_era": "Primero tienes que llegar a la Era {n}.",
+    "err_slow_down": "¡No tan rápido!",
+    "err_trades_full": "Puedes tener 3 ofertas a la vez.",
+    "err_trade_gone": "Alguien fue más rápido: esa oferta ya no está.",
+    "err_own_trade": "Es tu propia oferta.",
+    "err_chest_done": "Ya abriste el cofre de hoy.",
+    "err_not_allowed": "Solo el líder (o un anciano) puede hacerlo.",
+    "err_bad_trade": "Elige dos bienes distintos.",
+    "err_empty": "Escribe algo primero.",
+    "err_bad_amount": "Elige una cantidad.",
+    "err_not_signed_in": "Vuelve a iniciar sesión."
   },
   "shop": {
     "title": "Tienda de Gemas Estelares",
@@ -1379,8 +1422,8 @@
     "started": "Construyendo {name}",
     "built": "¡{name} está listo!",
     "busy": "Espera a que el constructor termine.",
-    "land": "Terreno",
-    "calling": "Vocación"
+    "land": "Tierra y caminos",
+    "calling": "Profesión"
   },
   "land": {
     "title": "Nuevo terreno",
@@ -2243,83 +2286,83 @@
       },
       "e1_calling": {
         "name": "Era 1",
-        "desc": "Llega a la era 1 con tu vocación."
+        "desc": "Llega a la era 1 con tu profesión."
       },
       "e2_calling": {
         "name": "Era 2",
-        "desc": "Llega a la era 2 con tu vocación."
+        "desc": "Llega a la era 2 con tu profesión."
       },
       "e3_calling": {
         "name": "Era 3",
-        "desc": "Llega a la era 3 con tu vocación."
+        "desc": "Llega a la era 3 con tu profesión."
       },
       "e4_calling": {
         "name": "Era 4",
-        "desc": "Llega a la era 4 con tu vocación."
+        "desc": "Llega a la era 4 con tu profesión."
       },
       "e5_calling": {
         "name": "Era 5",
-        "desc": "Llega a la era 5 con tu vocación."
+        "desc": "Llega a la era 5 con tu profesión."
       },
       "e6_calling": {
         "name": "Era 6",
-        "desc": "Llega a la era 6 con tu vocación."
+        "desc": "Llega a la era 6 con tu profesión."
       },
       "e7_calling": {
         "name": "Era 7",
-        "desc": "Llega a la era 7 con tu vocación."
+        "desc": "Llega a la era 7 con tu profesión."
       },
       "e8_calling": {
         "name": "Era 8",
-        "desc": "Llega a la era 8 con tu vocación."
+        "desc": "Llega a la era 8 con tu profesión."
       },
       "e9_calling": {
         "name": "Era 9",
-        "desc": "Llega a la era 9 con tu vocación."
+        "desc": "Llega a la era 9 con tu profesión."
       },
       "e10_calling": {
         "name": "Era 10",
-        "desc": "Llega a la era 10 con tu vocación."
+        "desc": "Llega a la era 10 con tu profesión."
       },
       "e11_calling": {
         "name": "Era 11",
-        "desc": "Llega a la era 11 con tu vocación."
+        "desc": "Llega a la era 11 con tu profesión."
       },
       "e12_calling": {
         "name": "Era 12",
-        "desc": "Llega a la era 12 con tu vocación."
+        "desc": "Llega a la era 12 con tu profesión."
       },
       "e13_calling": {
         "name": "Era 13",
-        "desc": "Llega a la era 13 con tu vocación."
+        "desc": "Llega a la era 13 con tu profesión."
       },
       "e14_calling": {
         "name": "Era 14",
-        "desc": "Llega a la era 14 con tu vocación."
+        "desc": "Llega a la era 14 con tu profesión."
       },
       "e15_calling": {
         "name": "Era 15",
-        "desc": "Llega a la era 15 con tu vocación."
+        "desc": "Llega a la era 15 con tu profesión."
       },
       "e16_calling": {
         "name": "Era 16",
-        "desc": "Llega a la era 16 con tu vocación."
+        "desc": "Llega a la era 16 con tu profesión."
       },
       "e17_calling": {
         "name": "Era 17",
-        "desc": "Llega a la era 17 con tu vocación."
+        "desc": "Llega a la era 17 con tu profesión."
       },
       "e18_calling": {
         "name": "Era 18",
-        "desc": "Llega a la era 18 con tu vocación."
+        "desc": "Llega a la era 18 con tu profesión."
       },
       "e19_calling": {
         "name": "Era 19",
-        "desc": "Llega a la era 19 con tu vocación."
+        "desc": "Llega a la era 19 con tu profesión."
       },
       "e20_calling": {
         "name": "Era 20",
-        "desc": "Llega a la era 20 con tu vocación."
+        "desc": "Llega a la era 20 con tu profesión."
       }
     },
     "gets": "Consigues:"
@@ -2451,21 +2494,21 @@
     "imprint": "Aviso legal"
   },
   "callings": {
-    "title": "Elige tu vocación",
-    "intro": "Todos los clanes comparten la misma isla, pero tu vocación te da edificios y productos propios que solo tú puedes hacer. Cada Edad trae dos edificios nuevos y cada era un producto nuevo. Elige bien: podrás cambiar más tarde por {n} gemas estelares.",
-    "switch_intro": "Cambiar cuesta {n} gemas estelares. Tus edificios de vocación se convierten en los de la nueva (se mantienen los niveles) y los productos que tengas se quedan en el almacén.",
-    "choose": "Elegir vocación",
+    "title": "Elige tu profesión",
+    "intro": "Todos los clanes comparten la misma isla, pero tu profesión te da edificios y productos propios que solo tú puedes hacer. Cada Edad trae dos edificios nuevos y cada era un producto nuevo. Elige bien: podrás cambiar más tarde por {n} gemas estelares.",
+    "switch_intro": "Cambiar cuesta {n} gemas estelares. Tus edificios de profesión se convierten en los de la nueva (se mantienen los niveles) y los productos que tengas se quedan en el almacén.",
+    "choose": "Elegir profesión",
     "become": "Ser {name}",
     "switch_to": "Cambiar a {name}",
-    "current": "Tu vocación",
-    "label": "Vocación",
+    "current": "Tu profesión",
+    "label": "Profesión",
     "change": "Cambiar",
-    "welcome": "¡Ahora eres {name}! Tus edificios de vocación están en el menú Construir.",
+    "welcome": "¡Ahora eres {name}! Tus edificios de profesión están en el menú Construir.",
     "switched": "Ahora eres {name}.",
-    "none": "Aún no tienes vocación.",
-    "build_hint": "Edificios de vocación: dos nuevos en cada Edad y una receta nueva en cada era.",
-    "storage": "Productos de vocación",
-    "patron_none": "Elige una vocación para recibir pedidos de tu mecenas.",
+    "none": "Aún no tienes profesión.",
+    "build_hint": "Edificios de profesión: dos nuevos en cada Edad y una receta nueva en cada era.",
+    "storage": "Productos de profesión",
+    "patron_none": "Elige una profesión para recibir pedidos de tu mecenas.",
     "patron_paid": "¡Tu mecenas pagó {gold} runamonedas!",
     "pip_healer": "¡Sanador! Planta primero el huerto de hierbas y luego prepara ungüentos en la botica.",
     "pip_forge": "¡Maestro forjador! Excava la mina profunda y luego a martillar en la herrería.",
@@ -2476,35 +2519,35 @@
       "name": "Sanador",
       "title": "La senda de la völva",
       "desc": "Cultiva hierbas curativas y prepara ungüentos, elixires y pociones. La medicina es valiosa: se vende más cara y la Logia de Sanadores paga bien.",
-      "perk": "Bonus de vocación: todos los productores se llenan un 8 % más rápido y los pedidos del mecenas pagan un 25 % más.",
+      "perk": "Bonus de profesión: todos los productores se llenan un 8 % más rápido y los pedidos del mecenas pagan un 25 % más.",
       "patron": "Logia de Sanadores"
     },
     "forge": {
       "name": "Maestro forjador",
       "title": "La senda del yunque",
       "desc": "Extrae mineral profundo y forja herramientas, armaduras y fino trabajo enano. Los constructores adoran tu trabajo: las mejoras cuestan menos y terminan antes.",
-      "perk": "Bonus de vocación: las mejoras cuestan un 10 % menos y terminan un 10 % antes; al despejar encuentras herramientas el doble de veces.",
+      "perk": "Bonus de profesión: las mejoras cuestan un 10 % menos y terminan un 10 % antes; al despejar encuentras herramientas el doble de veces.",
       "patron": "Gremio de forjadores"
     },
     "trader": {
       "name": "Mercader celeste",
       "title": "La senda del viento",
       "desc": "Gestiona rutas comerciales entre islas y comercia con especias, seda, perfume y tesoros. Consigues mejores precios en todos los mercados.",
-      "perk": "Bonus de vocación: vender en el mercado paga un 20 % más y los pedidos del jarl pagan un 10 % más.",
+      "perk": "Bonus de profesión: vender en el mercado paga un 20 % más y los pedidos del jarl pagan un 10 % más.",
       "patron": "Consejo de mercaderes"
     },
     "seer": {
       "name": "Vidente rúnico",
       "title": "La senda de las estrellas",
       "desc": "Lee las estrellas y escribe runas: tintas, pergaminos, amuletos y cartas estelares. Tu conocimiento fluye más rápido y la investigación cuesta menos.",
-      "perk": "Bonus de vocación: el conocimiento se recarga un 20 % más rápido y la investigación cuesta un 10 % menos.",
+      "perk": "Bonus de profesión: el conocimiento se recarga un 20 % más rápido y la investigación cuesta un 10 % menos.",
       "patron": "Círculo de videntes"
     },
     "beast": {
       "name": "Domador de bestias",
       "title": "La senda salvaje",
       "desc": "Cría bueyes celestes, grifos y guivernos, y comercia con plumas, sillas y pienso. Campos y pastos prosperan con tu cuidado y las expediciones traen más.",
-      "perk": "Bonus de vocación: campos, huertos y pastos producen un 15 % más a menudo y las expediciones traen un 20 % más de botín.",
+      "perk": "Bonus de profesión: campos, huertos y pastos producen un 15 % más a menudo y las expediciones traen un 20 % más de botín.",
       "patron": "Guardianes de bestias"
     }
   },
@@ -2535,7 +2578,7 @@
     "full": "¡El almacén está lleno! Vende en el mercado o amplía el almacén con herramientas."
   },
   "goal": {
-    "calling": "Elige tu vocación",
+    "calling": "Elige tu profesión",
     "collect": "Recoge {n} cosechas listas",
     "patron": "Entrega a: {name}",
     "deliver": "Un pedido del jarl está listo para entregar",
@@ -2742,5 +2785,113 @@
     "got_it": "Entendido",
     "installed": "¡Starvane ya está en tu pantalla de inicio!",
     "thanks": "¡Gracias por añadir Starvane a tu pantalla de inicio! +{n} 💎"
+  },
+  "paths": {
+    "title": "Caminos",
+    "card": "Trazar caminos",
+    "free": "Gratis",
+    "n": "{n} casillas de camino",
+    "hint": "Arrastra sobre las casillas para trazar un camino. Empieza sobre un camino para quitarlo. Con dos dedos mueves la vista.",
+    "saved": "Caminos guardados"
+  },
+  "ally": {
+    "title": "Alianza",
+    "need_account": "Crea una cuenta (Google, Facebook o correo) para unirte a una alianza.",
+    "hero": "¡Une fuerzas con otros vikingos!",
+    "p_members": "Hasta {n} jugadores en un clan",
+    "p_chat": "Chat de la alianza",
+    "p_trade": "Intercambia bienes con tu clan",
+    "p_chest": "Un cofre de alianza gratis cada día",
+    "p_bonus": "Producción más rápida: +1 % por nivel de alianza",
+    "create": "Fundar una alianza",
+    "search_ph": "Buscar por nombre",
+    "search": "Buscar",
+    "lvl": "Nivel {n}",
+    "members_n": "{n}/{max} miembros",
+    "open": "Abierta",
+    "closed": "Cerrada",
+    "min_era": "desde la Era {n}",
+    "full": "Llena",
+    "asked": "Solicitado",
+    "join": "Unirse",
+    "ask": "Solicitar",
+    "asked_toast": "¡Solicitud enviada! El líder decidirá.",
+    "joined": "¡Bienvenido a tu nueva alianza!",
+    "none_found": "No hay ninguna alianza con ese nombre.",
+    "none_yet": "Aún no hay alianzas. ¡Funda la primera!",
+    "name_ph": "Nombre de la alianza",
+    "f_name": "Nombre",
+    "f_tag": "Etiqueta (2–4 letras)",
+    "f_emblem": "Estandarte",
+    "f_desc": "Descripción",
+    "desc_ph": "¿De qué va tu clan?",
+    "f_min": "Entrada desde",
+    "back": "Atrás",
+    "create_go": "Fundar",
+    "founded": "¡{name} ha sido fundada!",
+    "role_leader": "Líder",
+    "role_elder": "Anciano",
+    "role_member": "Miembro",
+    "max_lvl": "¡Nivel máximo!",
+    "bonus_short": "producción",
+    "tab_sky": "Nuestro cielo",
+    "tab_chat": "Chat",
+    "tab_trade": "Comercio",
+    "tab_members": "Miembros",
+    "tab_hall": "Salón",
+    "sky_tip": "Toca una isla para visitar esa aldea",
+    "thats_you": "¡Esa es tu isla!",
+    "sys_create": "{u} fundó la alianza",
+    "sys_join": "{u} se unió a la alianza",
+    "sys_leave": "{u} dejó la alianza",
+    "sys_kick": "{u} fue expulsado",
+    "sys_leader": "{u} es el nuevo líder",
+    "sys_elder": "{u} ahora es anciano",
+    "sys_donate": "{u} dio {n} Runamonedas al tesoro",
+    "sys_level": "¡La alianza llegó al nivel {l}!",
+    "sys_traded": "{u} comerció con {v}: {gn} {gk} por {wn} {wk}",
+    "chat_empty": "Aún no hay mensajes. ¡Saluda!",
+    "chat_ph": "Escribe a tu alianza…",
+    "send": "Enviar",
+    "offers": "ofrece",
+    "your_offer": "Tu oferta — esperando a alguien del clan",
+    "you_pay": "Pagas {n} {good} (tienes {have})",
+    "take_down": "Retirar",
+    "trade_go": "Cambiar",
+    "no_offers": "No hay ofertas ahora. ¡Publica una!",
+    "post_title": "Publicar una oferta",
+    "you_give": "Das",
+    "you_get": "Quieres",
+    "post": "Publicar",
+    "nothing_to_trade": "Tu almacén está vacío. ¡Produce algo primero!",
+    "trade_note": "Tus bienes se guardan hasta que alguien del clan acepte. Retira la oferta cuando quieras para recuperarlos.",
+    "not_enough": "No tienes suficiente {good}.",
+    "posted": "¡Oferta publicada!",
+    "traded": "¡Hecho! +{n} {good}",
+    "got_back": "Te han vuelto {n} {good}",
+    "got_trade": "+{n} {good} de {name}",
+    "requests": "Quieren unirse",
+    "accept": "Aceptar",
+    "promote": "Hacer anciano",
+    "demote": "Hacer miembro",
+    "kick": "Expulsar",
+    "perks_title": "Recompensas del nivel {n}",
+    "perk_prod": "Toda la producción es un {n} % más rápida",
+    "perk_chest": "Cofre diario:",
+    "perk_trade": "Comercio y chat con hasta 30 miembros",
+    "next_lvl": "Nivel {n}: producción +{p} % y un cofre mayor",
+    "chest_done": "Cofre abierto — vuelve mañana",
+    "chest_open": "Abrir el cofre de hoy",
+    "chest_got": "¡Cofre abierto! Tus recompensas están en Regalos.",
+    "treasury": "Tesoro",
+    "treasury_note": "Da Runamonedas para subir de nivel la alianza. Cada 10 Runamonedas = 1 PX de alianza.",
+    "settings": "Ajustes del líder",
+    "save": "Guardar",
+    "saved": "¡Guardado!",
+    "leave": "Dejar la alianza",
+    "leave_boss": "Si te vas, un anciano (o el miembro más antiguo) será el líder.",
+    "leave_note": "Puedes unirte a otra alianza cuando quieras.",
+    "left": "Has dejado la alianza.",
+    "donated": "¡Gracias! {n} Runamonedas dadas (+{xp} PX)"
   }
 }

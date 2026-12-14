@@ -313,7 +313,7 @@ button{font-family:inherit;cursor:pointer;border:0;padding:0;background:none;col
 
 <!-- ======================= WORLD ======================= -->
 <style>
-svg.world{position:fixed;left:0;top:0;width:100vw;height:100vh;height:var(--apph,100lvh);display:block;cursor:grab;transform-origin:0 0;will-change:transform}
+svg.world{position:fixed;left:0;top:0;width:100vw;height:100vh;height:var(--apph,100lvh);display:block;cursor:grab;transform-origin:0 0;will-change:transform}svg.world.ovs{width:auto;height:auto}#pathgrid{fill:none;stroke:#fff;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:5 4;pointer-events:none}body.pathing #world{cursor:crosshair}
 html,body{height:100%;height:var(--apph,100dvh)}body{position:relative}
 svg.world.drag{cursor:grabbing}
 /* the sky is a fixed background of its own: moving or zooming the island can never reveal an edge */
@@ -433,10 +433,10 @@ body[data-age="4"] .rb .disc{background:radial-gradient(circle at 35% 30%,#6A5A7
 #paygo{width:100%}
 .clgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:700px){.clgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .clcard{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border-radius:16px;background:linear-gradient(var(--pc),var(--pd));border:3px solid var(--ink);color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .15s}
-.clcard svg:first-child{width:min(70px,100%);height:auto}.clcard b{font-size:16px}.clcard small{font-size:11px;opacity:.9;text-align:center;line-height:1.2;min-height:26px}
+.clcard>svg:first-child{width:min(70px,100%);height:auto}.clcard b{font-size:16px}.clcard small{font-size:11px;opacity:.9;text-align:center;line-height:1.2;min-height:26px}
 .clcard.sel{transform:translateY(-4px);box-shadow:0 0 0 4px #FFE15A,0 8px 0 rgba(0,0,0,.25)}.clgoods{display:flex;gap:1px;margin-top:4px;background:#fff8;border-radius:10px;padding:2px}.clgoods svg{width:20px;height:20px}
 .clcur{position:absolute;top:-8px;right:-6px;font-size:11px;background:#3E9B1F;border-radius:8px;padding:1px 6px;border:2px solid var(--ink)}
-.cldet{margin-top:12px;padding:12px 14px;border-radius:16px;background:#fffc;border:3px solid var(--pc);font-size:14.5px;line-height:1.4}.cldet p{margin:0 0 8px}.cldet .btn{width:100%}
+.cldet{margin-top:12px;padding:12px 14px;border-radius:16px;background:#fffc;border:3px solid var(--pc);font:700 15px/1.4 Nunito,system-ui,sans-serif;color:#2B3446}.cldet p{margin:0 0 8px}.cldet p b{font-weight:800;color:#1E2738}.cldet p b::before{content:'★ ';color:var(--pc)}@media (max-height:520px){#p-calling #clbox>.desc{font-size:12.5px;margin:-8px 0 8px!important;line-height:1.3}.clcard{padding:5px 4px;border-radius:13px}.clcard>svg:first-child{width:46px}.clcard b{font-size:14px}.clcard small{font-size:10px;min-height:0}.clgoods{margin-top:2px}.clgoods svg{width:15px;height:15px}.cldet{margin-top:8px;padding:7px 10px;font-size:13px;line-height:1.3}.cldet p{margin:0 0 4px}.cldet .btn.big{padding:6px;font-size:16px;min-height:0}}.cldet .btn{width:100%}
 .ord.patron{background:linear-gradient(90deg,color-mix(in srgb,var(--pc,#56627A) 30%,#fff),#fff);border:3px solid var(--pc,#56627A);display:flex;align-items:center;gap:10px}
 .ord.patron .pport svg{width:58px;height:58px}.ord.patron .pinfo{flex:1}.ord.patron .pinfo b{font-size:16px;font-family:'Lilita One',sans-serif;color:var(--pd,#1E1A26)}.ord.patron.none{justify-content:space-between}
 .charm{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:linear-gradient(#2B3556,#161C30);color:#FFE7A0;font-size:18px;border:3px solid var(--ink)}
@@ -622,12 +622,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .toast.gold{background:linear-gradient(#FFE27A,#F29A1E)}.toast.red{background:linear-gradient(var(--red1),var(--red2))}
 /* weather: rain and snow layers that slide down on the GPU (transform only) */
 .weather{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 3s;overflow:hidden}.weather.rain,.weather.snow{opacity:1}
-.wsky{position:absolute;inset:0}.rain .wsky{background:rgba(28,44,84,.22)}.snow .wsky{background:rgba(220,235,255,.12)}
-.wrot{position:absolute;inset:-20%;transform:rotate(12deg)}.snow .wrot{transform:rotate(4deg)}
+.wsky{position:absolute;inset:0}.rain .wsky{background:rgba(40,58,96,.13)}.snow .wsky{background:rgba(220,235,255,.12)}
+.wrot{position:absolute;inset:-20%;transform:rotate(7deg)}.snow .wrot{transform:rotate(4deg)}
 .wrot i{position:absolute;left:0;right:0;bottom:0;will-change:transform}
-.rain .w1{top:-159px;background:radial-gradient(1px 10px at 12px 12px,rgba(225,238,255,.75),#0000) 0 0/37px 53px;animation:wfall .32s linear infinite;--h:159px}
-.rain .w2{top:-213px;background:radial-gradient(1px 12px at 30px 20px,rgba(225,238,255,.6),#0000) 0 0/53px 71px;animation:wfall .42s linear infinite;--h:213px}
-.rain .w3{top:-183px;background:radial-gradient(1.4px 14px at 8px 30px,rgba(225,238,255,.5),#0000) 0 0/29px 61px;animation:wfall .3s linear infinite;--h:183px}
+.rain .w1{top:-262px;background:radial-gradient(1px 9px at 14px 14px,rgba(225,238,255,.42),#0000) 0 0/97px 131px;animation:wfall 1.15s linear infinite;--h:262px}
+.rain .w2{top:-334px;background:radial-gradient(1px 11px at 50px 40px,rgba(225,238,255,.34),#0000) 0 0/139px 167px;animation:wfall 1.5s linear infinite;--h:334px}
+.rain .w3{top:-226px;background:radial-gradient(.8px 7px at 30px 60px,rgba(225,238,255,.28),#0000) 0 0/71px 113px;animation:wfall 1.3s linear infinite;--h:226px}
 .snow .w1{top:-212px;background:radial-gradient(circle at 20px 20px,#fff 0 2.4px,#0000 3px) 0 0/61px 53px;animation:wfall 5s linear infinite;--h:212px}
 .snow .w2{top:-284px;background:radial-gradient(circle at 40px 30px,#fffd 0 3.2px,#0000 3.8px) 0 0/89px 71px;animation:wfall 7s linear infinite;--h:284px}
 .snow .w3{top:-176px;background:radial-gradient(circle at 10px 10px,#fffb 0 1.6px,#0000 2.2px) 0 0/43px 44px;animation:wfall 4s linear infinite;--h:176px}
@@ -667,7 +667,7 @@ body.lowfx .wrot{display:none}
   <div class="side r">
     <button class="rb" data-open="storage" id="storebtn"><div class="disc">%I_BARN%</div><small class="t3" data-i18n="ui.storage">Storage</small><span class="badge t3" id="sbadge" style="display:none"></span></button>
     <button class="rb" data-open="settings"><div class="disc">%I_GEAR%</div><small class="t3" data-i18n="ui.settings">Settings</small></button>
-    <button class="rb" data-soon><div class="disc">%I_SHIELD%</div><small class="t3" data-i18n="ui.alliance">Alliance</small></button>
+    <button class="rb" data-open="ally" id="allybtn"><div class="disc">%I_SHIELD%</div><small class="t3" data-i18n="ui.alliance">Alliance</small></button>
     <button class="rb" data-open="market"><div class="disc">%I_MARKET%</div><small class="t3" data-i18n="ui.market">Market</small><span class="badge t3" id="mbadge" style="display:none">0</span></button>
   </div>
   <div class="pipbox hide" id="pipbox">%PIP%<div class="say" id="say" data-i18n="tutorial.collect_hint">Tap the bubbles to collect!</div><button class="tskip" id="tskip" data-i18n="tutorial.skip">Skip</button></div>
@@ -681,6 +681,7 @@ body.lowfx .wrot{display:none}
   </div>
   <div class="toast t3" id="toast"></div>
 </div>
+<div class="visitbar" id="visitbar"></div>
 
 <!-- ======================= PANELS ======================= -->
 <style>
@@ -750,7 +751,7 @@ body.lowfx .wrot{display:none}
 .q .done{font-size:15px;color:#3E9B1F;white-space:nowrap}
 .a2-top{display:flex;gap:12px;align-items:center;margin-bottom:8px}.a2-top .pipa{width:64px;flex:none}.a2-top p{margin:0;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:15px;color:#2C3A55}.a2-perks{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}.a2-perks span{background:#fffb;border:2px solid #9FB3C8;border-radius:12px;padding:4px 10px;font:800 13px Nunito,system-ui,sans-serif;color:#2C3A55}.a2-perks span.gem{background:#F1E8FF;border-color:#9D7BFF}.a2-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.a2-step{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:#fff;border:3px solid #9FB3C8;border-radius:14px;padding:8px 8px 10px;font:800 14px/1.25 Nunito,system-ui,sans-serif;color:#1E1A26}.a2-step .ic{display:flex;align-items:center;gap:6px}.a2-step .num{width:28px;height:28px;border-radius:50%;background:#2F63D6;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Lilita One',system-ui,sans-serif;font-size:16px;flex:none;border:2px solid #1E1A26}.a2-step svg{width:34px;height:34px;flex:none}.a2-step b{color:#2F63D6}.a2-btns{display:flex;gap:10px;justify-content:center}.a2-btns .btn{min-height:46px;font-size:18px;padding:4px 18px}
 .bprow{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:8px;border-radius:14px;background:#fffc;border:3px solid #9FB3C8}.bprow.free{border-style:dashed;background:#ffffff80}.bprow .bpi svg{width:34px;height:34px;display:block}.bprow .bpt{flex:1;min-width:0;font:800 13px Nunito,system-ui,sans-serif;color:#4A5670}.bprow .bpt b{display:block;font:400 17px 'Lilita One',system-ui;color:#1E1A26}.bprow .qbar{margin-top:4px;height:8px}.bprow .bpl{font:400 16px 'Lilita One',system-ui;color:#2C3A55;white-space:nowrap}.bprow .btn.mini{min-height:36px;padding:2px 10px;font-size:15px}.bprow .btn.mini svg{width:20px;height:20px}
-.fr-hero{border-radius:18px;padding:14px 16px;margin-bottom:12px;color:#fff;text-align:center;background:linear-gradient(160deg,#6B3FD6,#2F63D6 60%,#1C8FB0);border:3px solid #1E1A26;box-shadow:inset 0 -5px 0 #0003}.fr-hero h3{margin:0;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:24px;text-shadow:0 2px 0 #1E1A26,2px 0 0 #1E1A26,-2px 0 0 #1E1A26,0 -2px 0 #1E1A26}.fr-hero p{margin:6px 0 10px;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:15px}.fr-rw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.fr-rw div{background:#fff;color:#1E1A26;border:3px solid #1E1A26;border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-family:'Lilita One',system-ui,sans-serif;font-size:17px}.fr-rw svg{width:30px;height:30px}.fr-rw small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:11px;color:#4A5670}.fr-link{display:flex;gap:8px;align-items:center;margin:0 0 12px}.fr-link input{flex:1;min-width:0;height:44px;border-radius:12px;border:3px solid #9FB3C8;padding:0 12px;font:800 15px Nunito,system-ui,sans-serif;color:#1E1A26;background:#fff}.fr-link .btn{min-height:44px;font-size:17px;padding:4px 14px}.fr-ms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.fr-ms>div{position:relative;border-radius:14px;background:#fffb;border:3px solid #9FB3C8;text-align:center;padding:6px 4px 8px;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:12px;color:#2C3A55}.fr-ms>div.got{border-color:#3E9B1F;background:#E6F7D9}.fr-ms svg.frt{width:100%;height:64px;display:block}.fr-ms .frh{height:64px;display:flex;align-items:center;justify-content:center}.fr-ms .frh svg{width:50px;height:50px}.fr-ms b{display:block;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:15px;color:#1E1A26}.fr-ms .n{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#FFD84A;border:2px solid #1E1A26;border-radius:10px;padding:0 8px;font-family:'Lilita One',system-ui,sans-serif;font-size:13px;color:#1E1A26;white-space:nowrap}.fr-ms .got .n{background:#7ED957}.fr-list .gift .st{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:13px;color:#4A5670}.fr-list .gift .ok{color:#2E7D14}.fr-h{margin:12px 0 6px;font-family:'Lilita One',system-ui,sans-serif;font-size:18px;color:#2C3A55}.fr-note{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:13px;color:#4A5670;text-align:center;margin:8px 0 0}.fr-code{display:flex;gap:8px;margin-top:10px}.fr-code input{flex:1;height:40px;border-radius:12px;border:3px solid #9FB3C8;padding:0 10px;font:800 15px Nunito,system-ui,sans-serif;text-transform:uppercase}.fr-code .btn{min-height:40px;font-size:15px;padding:2px 12px}.fr-in{border-radius:14px;padding:8px 12px;margin-bottom:12px;background:#FFF6D6;border:3px solid #E8B23A;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:14px;color:#5A4410;text-align:center}
+.fr-hero{border-radius:18px;padding:14px 16px;margin-bottom:12px;color:#fff;text-align:center;background:linear-gradient(160deg,#6B3FD6,#2F63D6 60%,#1C8FB0);border:3px solid #1E1A26;box-shadow:inset 0 -5px 0 #0003}.fr-hero h3{margin:0;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:24px;text-shadow:0 2px 0 #1E1A26,2px 0 0 #1E1A26,-2px 0 0 #1E1A26,0 -2px 0 #1E1A26}.fr-hero p{margin:6px 0 10px;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:15px}.fr-rw{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.fr-rw div{background:#fff;color:#1E1A26;border:3px solid #1E1A26;border-radius:14px;padding:6px 10px;display:flex;align-items:center;gap:6px;font-family:'Lilita One',system-ui,sans-serif;font-size:17px}.fr-rw svg{width:30px;height:30px}.fr-rw small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:11px;color:#4A5670}.fr-link{display:flex;gap:8px;align-items:center;margin:0 0 12px}.fr-link input{flex:1;min-width:0;height:44px;border-radius:12px;border:3px solid #9FB3C8;padding:0 12px;font:800 15px Nunito,system-ui,sans-serif;color:#1E1A26;background:#fff}.fr-link .btn{min-height:44px;font-size:17px;padding:4px 14px}.fr-ms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 12px;row-gap:20px}.fr-ms>div{position:relative;border-radius:14px;background:#fffb;border:3px solid #9FB3C8;text-align:center;padding:6px 4px 8px;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:12px;color:#2C3A55}.fr-ms>div.got{border-color:#3E9B1F;background:#E6F7D9}.fr-ms svg.frt{width:100%;height:64px;display:block}.fr-ms .frh{height:64px;display:flex;align-items:center;justify-content:center}.fr-ms .frh svg{width:50px;height:50px}.fr-ms b{display:block;font-family:'Lilita One',system-ui,sans-serif;font-weight:400;font-size:15px;color:#1E1A26}.fr-ms .n{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:#FFD84A;border:2px solid #1E1A26;border-radius:10px;padding:0 8px;font-family:'Lilita One',system-ui,sans-serif;font-size:13px;color:#1E1A26;white-space:nowrap}.fr-ms .got .n{background:#7ED957}.fr-list .gift .st{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:13px;color:#4A5670}.fr-list .gift .ok{color:#2E7D14}.fr-h{margin:12px 0 6px;font-family:'Lilita One',system-ui,sans-serif;font-size:18px;color:#2C3A55}.fr-note{font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:13px;color:#4A5670;text-align:center;margin:8px 0 0}.fr-code{display:flex;gap:8px;margin-top:10px}.fr-code input{flex:1;height:40px;border-radius:12px;border:3px solid #9FB3C8;padding:0 10px;font:800 15px Nunito,system-ui,sans-serif;text-transform:uppercase}.fr-code .btn{min-height:40px;font-size:15px;padding:2px 12px}.fr-in{border-radius:14px;padding:8px 12px;margin-bottom:12px;background:#FFF6D6;border:3px solid #E8B23A;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:14px;color:#5A4410;text-align:center}
 .gift{display:flex;align-items:center;gap:12px;padding:10px;margin-bottom:10px;border-radius:16px;background:#fffb;border:3px solid #9FB3C8}
 .ava{width:48px;height:48px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:22px;color:#fff;border:3px solid var(--ink);box-shadow:inset 0 3px 0 rgba(255,255,255,.35)}
 .gift .gt{flex:1;font-size:17px}.gift .gt small{display:block;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:13px;color:#4A5670}
@@ -844,6 +845,95 @@ body.lowfx.night .rwin,body.lowfx.night .rglow,body.lowfx.night .win{filter:none
 .tab{padding:6px 14px;border-radius:12px;font-size:16px;color:#fff;background:linear-gradient(#8396AE,#56677F);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tab.on{background:linear-gradient(#5D8BD6,#243F86);box-shadow:inset 0 0 0 2px var(--rune),0 3px 0 var(--ink)}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:min(56vh,520px);overflow:auto;padding:2px}
+/* ---------- friends list, visiting, alliances ---------- */
+#p-friends{display:flex;flex-direction:column}#frtabs{margin:0 0 10px;flex:none}
+.frm-intro{margin:0 0 8px;text-align:left}
+.fradd{display:flex;gap:8px;margin-bottom:10px}.fradd input,.alq input,.alsend input,.alcreate input,.alhall2 input,.alpost select,.alpost input{flex:1;min-width:0;height:44px;border-radius:12px;border:3px solid #9FB3C8;padding:0 12px;font:800 16px Nunito,system-ui,sans-serif;color:#1E2738;background:#fff}
+.fradd .btn,.alq .btn,.alsend .btn{min-height:44px;padding:4px 16px;font-size:17px}
+.frow{gap:8px}.frow .gt{flex:1;min-width:0}.frow .gt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.frow .btn{min-height:40px;padding:4px 12px;font-size:16px}
+.frx{width:40px;padding:0!important}.btn.sure{background:linear-gradient(#FF8A5A,#D8342F)!important}
+.onl{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ED35A;border:1.5px solid #1E1A26;margin:0 4px 0 1px;vertical-align:0}
+.visitbar{display:none}
+body.visiting .hud>:not(.prof):not(.toast){display:none!important}body.visiting #pipbox,body.visiting #tutptr{display:none!important}
+body.visiting .visitbar{display:flex;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:20px;
+  background:linear-gradient(#2B3A63,#18213D);border:3px solid #1E1A26;box-shadow:inset 0 0 0 2px #E8B23A,0 6px 0 rgba(0,0,0,.3);color:#fff;max-width:94vw}
+.vbt{display:flex;flex-direction:column;min-width:0}.vbt b{font-size:19px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vbt small{font:700 12.5px Nunito,system-ui,sans-serif;color:#CFE0FF}
+.visitbar .btn{min-height:44px;font-size:17px;flex:none}
+.neighbour .lbl{font-family:'Lilita One',system-ui,sans-serif}
+#p-ally{width:min(980px,96vw);height:min(calc(var(--apph,100vh) - 70px),640px);display:flex;flex-direction:column;overflow:hidden}
+#albox{flex:1;min-height:0;display:flex;flex-direction:column;font-family:Nunito,system-ui,sans-serif;font-weight:700}
+#albox .empty,#albox .fr-in{margin:auto}
+.emb{width:44px;height:50px;flex:none;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}.emb.big{width:110px;height:126px}
+.tag{font:800 .8em Nunito,system-ui,sans-serif;color:#5A6B8A}
+.alfind{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:14px;flex:1;min-height:0}
+.alhero{border-radius:18px;padding:14px 16px;color:#fff;background:linear-gradient(160deg,#6B3FD6,#2F63D6 60%,#1C8FB0);border:3px solid #1E1A26;box-shadow:inset 0 -5px 0 #0003;display:flex;flex-direction:column;overflow:auto}
+.alh-emb{display:flex;justify-content:center;gap:4px;margin-bottom:4px}.alh-emb .emb{width:38px;height:44px}.alh-emb .emb:nth-child(2){width:48px;height:56px;margin-top:-6px}
+.alhero h3{margin:0 0 6px;text-align:center;font:400 22px 'Lilita One',system-ui,sans-serif}
+.alhero ul{margin:0 0 10px;padding-left:20px;font-size:14px;line-height:1.35}.alhero li{margin:2px 0}
+.alhero .btn{margin-top:auto}.alcost{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:2px 8px;border-radius:10px;background:#0003;font:800 15px Nunito,system-ui,sans-serif}.alcost svg{width:18px;height:18px}
+.alsrch{display:flex;flex-direction:column;min-height:0}.alq{display:flex;gap:8px;margin-bottom:8px}
+.allist{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.alrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fffc;border:3px solid #9FB3C8}
+.alrt{flex:1;min-width:0;display:flex;flex-direction:column}.alrt b{font:400 18px 'Lilita One',system-ui,sans-serif;color:#1E1A26}.alrt small{font-size:12.5px;color:#4A5670}.alrt em{font-size:12.5px;color:#2C3A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alrow .btn{min-height:42px;font-size:16px;padding:4px 14px}.btn[disabled]{filter:grayscale(.7);opacity:.7}
+.alcreate{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;flex:1;min-height:0}
+.alc-l{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border-radius:18px;background:radial-gradient(#fff9,#fff0 70%);text-align:center}.alc-n{font:400 22px 'Lilita One',system-ui,sans-serif;word-break:break-word}
+.alc-r{display:flex;flex-direction:column;gap:8px;overflow:auto;padding:2px 4px 4px}
+.alc-r label,.alhall2 label{display:flex;flex-direction:column;gap:3px;font-size:13px;color:#4A5670}.alnt{display:flex;gap:8px}.alnt label:first-child{flex:1}.alnt .short{flex:0 0 130px}.alc-r label.short input{max-width:140px;text-transform:uppercase}.lab{font-size:13px;color:#4A5670}
+.alpick{display:flex;flex-direction:column;gap:6px}.alsyms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}.alsyms button{border-radius:10px;padding:2px;border:2px solid transparent}.alsyms button.on{border-color:#1E1A26;background:#FFE7A0}.alsyms .emb{width:100%;height:auto;max-height:40px}
+.alcols{display:flex;gap:6px}.alcols button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #1E1A26}.alcols button.on{box-shadow:0 0 0 2px #1E1A26,0 0 0 5px #FFD84A}
+.alrow2{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.alseg{display:inline-flex;border:3px solid #1E1A26;border-radius:12px;overflow:hidden}.alseg button{padding:8px 14px;font:800 14px Nunito,system-ui,sans-serif;background:#fff;color:#2C3A55}.alseg button.on{background:#3E9B1F;color:#fff}
+.alme{display:flex;align-items:center;gap:8px}.alme small{font-size:13px;color:#4A5670}.alstep{display:flex;align-items:center;gap:6px}.alstep b{min-width:64px;text-align:center;font:400 16px 'Lilita One',system-ui,sans-serif}.alstep .btn{min-height:36px;width:36px;padding:0;font-size:20px}
+.alhome{display:flex;flex-direction:column;flex:1;min-height:0}
+.alhead{display:flex;align-items:center;gap:12px;margin:-6px 0 6px}.alt{flex:1;min-width:0}.alt b{font:400 21px 'Lilita One',system-ui,sans-serif}.alt small{display:block;font-size:13px;color:#4A5670}
+.albar{position:relative;height:16px;border-radius:9px;background:#1E1A2633;border:2px solid #1E1A26;overflow:hidden;margin-top:3px;max-width:420px}.albar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#FFE27A,#E8A21B)}.albar span{position:relative;display:block;text-align:center;font:800 11px/12px Nunito,system-ui,sans-serif;color:#1E1A26}
+.albonus{flex:none;text-align:center;padding:6px 12px;border-radius:14px;background:linear-gradient(#5FD35A,#2E9A2A);border:3px solid #1E1A26;color:#fff;font-size:22px;line-height:1}.albonus small{display:block;font:800 11px Nunito,system-ui,sans-serif;margin-top:2px}
+.altabs{margin:0 0 8px;flex:none}.tab .dot{display:inline-grid;place-items:center;min-width:18px;height:18px;border-radius:9px;background:#D8342F;color:#fff;font-size:12px;padding:0 4px}
+.albody{flex:1;min-height:0;display:flex;flex-direction:column}
+.alsky{position:relative;flex:1;min-height:0;border-radius:18px;border:3px solid #1E1A26;background:linear-gradient(#2A4C8F,#6FA7DA 70%,#BFE1F2);overflow:hidden}
+.alsky svg{position:absolute;inset:0;width:100%;height:100%}.alis{cursor:pointer;animation:alb 5s ease-in-out infinite alternate;animation-delay:var(--d)}@keyframes alb{to{transform:translateY(-6px)}}
+.alis:hover path,.alis:active path{filter:brightness(1.1)}.alil{font:400 22px 'Lilita One',system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#1E1A26;stroke-width:4px}.alis.me .alil{fill:#FFE27A}.alcr{font-size:18px}
+.alsky-tip{position:absolute;left:10px;bottom:8px;padding:3px 10px;border-radius:10px;background:#0006;color:#fff;font-size:12.5px}
+body.touch .alis{animation:none}
+.alchatw{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}
+.alchat{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:8px;border-radius:14px;background:#fff8;border:3px solid #9FB3C8}
+.almsg{display:flex;align-items:flex-end;gap:6px;max-width:80%}.almsg .ava{width:30px;height:30px;font-size:15px;flex:none}.almsg.me{align-self:flex-end;flex-direction:row-reverse}
+.alb{padding:6px 10px;border-radius:14px 14px 14px 4px;background:#fff;border:2px solid #C9D6E4;font-size:15px;color:#1E2738;word-break:break-word}.almsg.me .alb{border-radius:14px 14px 4px 14px;background:#DFF3FF;border-color:#9FCBE8}
+.alb small{display:block;font-size:11px;color:#6A7894}
+.alsys{align-self:center;max-width:90%;text-align:center;font-size:12.5px;color:#5A4A1E;background:#FFF3C9;border:2px solid #E8C66A;border-radius:10px;padding:3px 10px}
+.alsend{display:flex;gap:8px}
+.altrade{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;flex:1;min-height:0}
+.alpost{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:#fffc;border:3px solid #9FB3C8;overflow:auto}.alpost>b{font:400 18px 'Lilita One',system-ui,sans-serif}
+.alpost label{display:flex;align-items:center;gap:8px;font-size:13px;color:#4A5670}.alpost label>.algrow{flex:1;min-width:0}.alpost label{white-space:nowrap}.algrow{display:flex;gap:6px}.algrow input{flex:0 0 58px!important;padding:0 6px!important;text-align:center}
+.aloffers{overflow:auto;display:flex;flex-direction:column;gap:8px;padding:2px}
+.altr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;background:#fffc;border:3px solid #9FB3C8}.altr.own{border-color:#E8B23A;background:#FFF8E1}
+.altt{flex:1;min-width:0}.altt>small{display:block;font-size:12px;color:#4A5670}.altx{display:flex;align-items:center;gap:6px;margin:2px 0}.arr{font-size:18px;color:#5A6B8A}
+.algd{display:inline-flex;align-items:center;gap:3px;padding:2px 8px 2px 4px;border-radius:10px;background:#fff;border:2px solid #C9D6E4}.algd svg{width:26px;height:26px}.algd b{font-size:15px}.algd small{font-size:11.5px;color:#4A5670;max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.altr .btn{min-height:40px;font-size:15px;padding:4px 12px}
+.almem{overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}.almem .fr-h{margin:4px 0 0}
+.rl{font:800 11px Nunito,system-ui,sans-serif;padding:1px 7px;border-radius:8px;background:#DDE5F0;color:#2C3A55;vertical-align:2px}.rl.leader{background:#FFD84A;color:#1E1A26}.rl.elder{background:#C9B5FF;color:#2A1460}
+.frow small svg{width:14px;height:14px;vertical-align:-2px}.alacts{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.alacts .btn{min-height:34px;padding:2px 10px;font-size:13.5px}.meh{border-color:#E8B23A!important;background:#FFF8E1!important}
+.alhall2{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;align-content:start;padding:2px}
+.alcard{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border-radius:16px;background:#fffc;border:3px solid #9FB3C8}.alcard>b,.alpost>b{font:400 18px 'Lilita One',system-ui,sans-serif;color:#2C3A55}.alcard .btn{min-height:42px;font-size:16px;padding:4px 12px}
+.alcard ul{margin:0;padding-left:20px;font-size:14px;line-height:1.45}.alcard>small{font-size:12.5px;color:#4A5670}.alchest svg{width:18px;height:18px;vertical-align:-4px}
+.aldon{display:flex;gap:6px;flex-wrap:wrap}.aldon .btn{flex:1;min-height:42px;font-size:15px;padding:4px 8px}.aldon svg{width:20px;height:20px}
+@media (max-height:520px){
+  #p-ally,#p-friends{height:calc(var(--apph,100vh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding-top:64px}
+  #p-friends #frbox{flex:1;min-height:0;overflow:auto}
+  .alhead{margin:0 0 4px}.alc-r .lab,.alc-r label{font-size:0;gap:0}.alc-r label input{font-size:15px}.alpost .fr-note{display:none}.alpost{gap:6px;padding:8px 10px}.alpost>b{font-size:16px}.alhead .emb{width:34px;height:40px}.alt b{font-size:17px}.alt small{font-size:11.5px}.albar{height:13px}.albar span{font-size:9.5px;line-height:9px}
+  .albonus{font-size:17px;padding:4px 8px}.altabs .tab{padding:5px 10px;font-size:14px}.altabs{margin-bottom:5px}
+  .alhero{padding:8px 10px}.alhero h3{font-size:17px}.alhero ul{font-size:12px;margin-bottom:6px}.alh-emb{display:none}
+  .alrow{padding:5px 8px}.alrow .emb{width:32px;height:38px}.alrt b{font-size:15px}.alrt small,.alrt em{font-size:11px}
+  .alcreate{grid-template-columns:130px minmax(0,1fr);gap:10px}.emb.big{width:80px;height:92px}.alc-n{font-size:17px}
+  .alsyms .emb{max-height:30px}.alcols button{width:24px;height:24px}
+  .fradd input,.alq input,.alsend input,.alcreate input,.alhall2 input,.alpost select,.alpost input{height:38px;font-size:15px}
+  .fradd .btn,.alq .btn,.alsend .btn{min-height:38px;font-size:15px}
+  .alil{font-size:26px}.alcr{font-size:24px}.alb{font-size:13.5px}.alcard{padding:8px 10px}.alcard ul{font-size:12.5px}
+  body.visiting .visitbar{bottom:calc(6px + env(safe-area-inset-bottom));padding:6px 8px 6px 14px}.vbt b{font-size:16px}.visitbar .btn{min-height:38px;font-size:15px}
+}
+/* the Build window keeps one size on every tab; tabs with more items scroll inside it */
+#p-build{width:min(760px,94vw);height:min(calc(var(--apph,100vh) - 70px),620px);display:flex;flex-direction:column;overflow:hidden}#p-build .bgrid{flex:1;min-height:0;max-height:none;align-content:start;overscroll-behavior:contain}@media (max-height:520px){#p-build{height:calc(var(--apph,100vh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
 .bcard{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:center;padding:8px 8px 10px;border-radius:16px;background:#fffb;border:3px solid #9FB3C8;color:var(--ink);transition:transform .1s}
 .bcard:hover{transform:translateY(-2px)}.bcard.off{opacity:.62;filter:grayscale(.5)}
 .bcard svg.thumb2{width:100%;height:96px;display:block;border-radius:12px;background:radial-gradient(circle at 50% 40%,#D2ECFF,#6FA6DA)}
@@ -1036,7 +1126,8 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
   <div class="row" id="o-btns"></div></div>
 <div class="panel" id="p-plot"><h2 class="t3" data-i18n="land.title">New land</h2><button class="x" data-close>%I_CLOSE%</button>
   <p class="desc" data-i18n="land.desc" style="text-align:center">A 3×3 plot joins your island. Build on it right away.</p><div class="row" id="plot-btns" style="flex-wrap:wrap"></div></div>
-<div class="panel wide" id="p-friends"><h2 class="t3" data-i18n="friends.title">Invite Friends</h2><button class="x" data-close>%I_CLOSE%</button><div id="frbox"></div></div>
+<div class="panel wide" id="p-friends"><h2 class="t3" data-i18n="social.title">Friends</h2><button class="x" data-close>%I_CLOSE%</button><div class="tabs" id="frtabs"></div><div id="frbox"></div></div>
+<div class="panel wide" id="p-ally"><h2 class="t3" data-i18n="ally.title">Alliance</h2><button class="x" data-close>%I_CLOSE%</button><div id="albox"></div></div>
 <div class="panel" id="p-a2hs"><h2 class="t3" data-i18n="a2hs.title">Play Starvane like an app</h2><button class="x" data-close>%I_CLOSE%</button><div id="a2box"></div></div>
 <div class="panel" id="p-builders"><h2 class="t3" data-i18n="ui.builders">Builders</h2><button class="x" data-close>%I_CLOSE%</button><div id="bpbox"></div></div>
 <div class="panel" id="p-gifts"><h2 class="t3" data-i18n="gifts.title">Gifts</h2><button class="x" data-close>%I_CLOSE%</button><div id="glist"></div>
@@ -1045,7 +1136,7 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
 <div class="panel wide" id="p-events"><h2 class="t3" id="evtitle">Event</h2><button class="x" data-close>%I_CLOSE%</button><div id="evbox"></div></div>
 <div class="panel wide" id="p-expeditions"><h2 class="t3" data-i18n="exp.title">Expeditions</h2><button class="x" data-close>%I_CLOSE%</button><div id="xbox"></div></div>
 <div class="panel" id="p-buy"><h2 class="t3" data-i18n="shop.confirm_title">Buy Stargems</h2><button class="x" data-close>%I_CLOSE%</button><div id="buybox"></div></div>
-<div class="panel wide" id="p-calling"><h2 class="t3" data-i18n="callings.title">Choose your Calling</h2><button class="x" data-close>%I_CLOSE%</button><div id="clbox"></div></div>
+<div class="panel wide" id="p-calling"><h2 class="t3" data-i18n="callings.title">Choose your Profession</h2><button class="x" data-close>%I_CLOSE%</button><div id="clbox"></div></div>
 <div class="panel" id="p-item"><h2 class="t3" data-i18n="item.title">Item</h2><button class="x" data-close>%I_CLOSE%</button><div id="itembox"></div></div>
 <div class="panel" id="p-away"><h2 class="t3" data-i18n="away.title">Welcome back!</h2><button class="x" data-close>%I_CLOSE%</button><div id="awaybox"></div></div>
 <div class="panel wide" id="p-profile"><h2 class="t3" data-i18n="profile.title">Your Kingdom</h2><button class="x" data-close>%I_CLOSE%</button><div class="tabs" id="pftabs"></div><div id="pfbox"></div></div>
@@ -1058,7 +1149,7 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
   <div class="set"><div class="lab">%I_MOON%<span id="dnlabel" data-i18n="ui.night_mode">Night</span></div><div class="seg">
     <button class="btn on" id="dayb">%I_SUN%</button><button class="btn" id="nightb">%I_MOON%</button></div></div>
   <div class="legal" style="margin:0 0 8px"><a href="/privacy.html" target="_blank" data-i18n="legal.privacy">Privacy</a> · <a href="/terms.html" target="_blank" data-i18n="legal.terms">Terms</a> · <a href="/imprint.html" target="_blank" data-i18n="legal.imprint">Imprint</a></div>
-  <div class="set"><div class="lab">%I_STAR%<span data-i18n="callings.label">Calling</span>: <b id="clname"></b></div><div class="seg"><button class="btn gold" id="clchange"><span class="t3" data-i18n="callings.change">Change</span></button></div></div>
+  <div class="set"><div class="lab">%I_STAR%<span data-i18n="callings.label">Profession</span>: <b id="clname"></b></div><div class="seg"><button class="btn gold" id="clchange"><span class="t3" data-i18n="callings.change">Change</span></button></div></div>
   <div class="set"><div class="lab">%I_BOOK%<span data-i18n="trailer.label">Story</span></div><div class="seg"><button class="btn blue" id="replayintro"><span class="t3" data-i18n="trailer.replay">Watch intro</span></button></div></div>
   <div class="set"><div class="lab">%I_PEOPLE%<span id="acct"></span></div><div class="seg"><button class="btn blue" id="logout"><span class="t3" data-i18n="auth.logout">Log out</span></button></div></div>
   <div class="set"><div class="lab">%I_GEAR%<span data-i18n="ui.effects">Effects</span></div><div class="seg"><button class="btn" data-fx="full"><span class="t3" data-i18n="ui.fx_full">Full</span></button><button class="btn" data-fx="low"><span class="t3" data-i18n="ui.fx_low">Light</span></button></div></div>
@@ -2562,7 +2653,7 @@ function setNight(on) { document.body.classList.toggle('night', on); $('#dayb').
 $('#dayb').onclick = () => setNight(false); $('#nightb').onclick = () => setNight(true);
 
 /* ---------- panels ---------- */
-function openPanel(id) { $('#tipsdd').hidden = true; if (HINT_PANELS.includes(id)) maybeHint(id); play('open'); tutFlag[id] = true; if (id === 'market') renderMarket(); if (id === 'build') renderBuild(); if (id === 'storage') renderStorage(); if (id === 'craft') renderCraft(); if (id === 'orders') renderOrders(); if (id === 'gifts') renderGifts(); if (id === 'friends') renderFriends(); if (id === 'quests') renderQuests(); if (id === 'events') renderEvent(); if (id === 'profile') renderProfile(); if (id === 'expeditions') { xSel = xSel || 'moss'; renderExp(); } if (id === 'login') renderLogin(); if (id === 'shop') renderShop(); if (id === 'settings') { syncFxButtons(); syncSndButtons(); $('#clname').textContent = S.cls ? tr('callings.' + S.cls + '.name') : '—'; $('#clchange span').textContent = tr(S.cls ? 'callings.change' : 'callings.choose'); $('#clchange').onclick = () => { closePanels(); openCalling(); }; }
+function openPanel(id) { if (document.body.classList.contains('visiting')) return; $('#tipsdd').hidden = true; if (HINT_PANELS.includes(id)) maybeHint(id); play('open'); tutFlag[id] = true; if (id === 'market') renderMarket(); if (id === 'build') renderBuild(); if (id === 'storage') renderStorage(); if (id === 'craft') renderCraft(); if (id === 'orders') renderOrders(); if (id === 'gifts') renderGifts(); if (id === 'friends') renderFriends(); if (id === 'ally') renderAlly(); if (id === 'quests') renderQuests(); if (id === 'events') renderEvent(); if (id === 'profile') renderProfile(); if (id === 'expeditions') { xSel = xSel || 'moss'; renderExp(); } if (id === 'login') renderLogin(); if (id === 'shop') renderShop(); if (id === 'settings') { syncFxButtons(); syncSndButtons(); $('#clname').textContent = S.cls ? tr('callings.' + S.cls + '.name') : '—'; $('#clchange span').textContent = tr(S.cls ? 'callings.change' : 'callings.choose'); $('#clchange').onclick = () => { closePanels(); openCalling(); }; }
   $$('#p-' + id + ' [data-info]').forEach(b => b.onclick = () => { const g = id === 'craft' ? stationEl(curSt) : id === 'orders' ? $('.bld[data-b=order_board]') : $('.bld[data-b=trading_stall]'); closePanels(); if (g) openBuilding(g, true); }); if (id === 'research') renderResearch(); $$('.panel').forEach(p => p.classList.remove('on')); $('#p-' + id).classList.add('on'); $('#veil').classList.add('on'); }
 /* Shrink long button labels (German/Spanish) until they fit instead of cutting them off. */
 function fitLabels() {
@@ -2634,7 +2725,7 @@ function collect(bub) {
   }
   S.collected++; dailyBump('collect');
 
-  const owner = bub.dataset.bid && $(`.obj[data-id="${bub.dataset.bid}"]`), fast = (owner && owner.dataset.n === 'windmill' && rDone('r_mill') ? 0.5 : 1) * (rDone('s11_flux') ? 0.8 : 1) * (S.wx && S.wx.k === 'rain' && owner && FARMS.has(owner.dataset.n) ? 0.9 : 1) * (relic('moss') && owner && FARMS.has(owner.dataset.n) ? 0.95 : 1) * (rDone('s20_harmony') ? 0.85 : 1) * (S.cls === 'healer' ? 0.92 : 1) * (S.cls === 'beast' && owner && FARMS.has(owner.dataset.n) ? 0.87 : 1);
+  const owner = bub.dataset.bid && $(`.obj[data-id="${bub.dataset.bid}"]`), fast = (owner && owner.dataset.n === 'windmill' && rDone('r_mill') ? 0.5 : 1) * (rDone('s11_flux') ? 0.8 : 1) * (S.wx && S.wx.k === 'rain' && owner && FARMS.has(owner.dataset.n) ? 0.9 : 1) * (relic('moss') && owner && FARMS.has(owner.dataset.n) ? 0.95 : 1) * (rDone('s20_harmony') ? 0.85 : 1) * allyFast() * (S.cls === 'healer' ? 0.92 : 1) * (S.cls === 'beast' && owner && FARMS.has(owner.dataset.n) ? 0.87 : 1);
   if (!bub.dataset.once) bub.dataset.ready = Date.now() + ((+bub.dataset.respawn || 20) * 1000 + Math.random() * 8000) * fast * TS.prod;  // production ready again (checked in tick)
   renderQuests();
 }
@@ -3732,17 +3823,30 @@ const W = $('#world'); let vb = { x: -960, y: -640, w: 1920, h: 1280 }; const ba
    While a gesture runs, the last drawn picture is only moved and scaled as one layer (cheap on the GPU),
    and the real viewBox is committed when the finger pauses or lifts. */
 let shownVB = { ...vb }, camT = 0, camLast = 0;
-let baseBox = null;  // the world's on-screen size without any gesture transform, measured when the view is committed
-const box = () => baseBox || (baseBox = W.getBoundingClientRect());
+/* The world is drawn a bit larger than the screen (a margin of OV on every side), so while a finger moves the picture
+   the land just outside the screen is already there: panning shows real land at once instead of empty sky.
+   The full redraw only happens when the finger stops or lifts, or when a gesture reaches the edge of the drawn margin. */
+const OV = document.body.classList.contains('touch') ? 0.35 : 0.2;
+let scr = null;
+function sizeWorld() {
+  const sw = innerWidth, sh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--apph')) || innerHeight;
+  scr = { left: 0, top: 0, width: sw, height: sh };
+  W.classList.add('ovs');
+  Object.assign(W.style, { left: -OV * sw + 'px', top: -OV * sh + 'px', width: sw * (1 + 2 * OV) + 'px', height: sh * (1 + 2 * OV) + 'px', transformOrigin: `${OV * sw}px ${OV * sh}px` });
+}
+const box = () => scr || (sizeWorld(), scr);
 const fitOf = v => { const r = box(), s = Math.max(r.width / v.w, r.height / v.h); return { s, ox: (r.width - v.w * s) / 2, oy: (r.height - v.h * s) / 2 }; };
-const applyVB = () => { clearTimeout(camT); camLast = performance.now(); shownVB = { ...vb }; W.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`); W.style.transform = ''; baseBox = null;
+const drawnVB = v => { const r = box(), s = fitOf(v).s, mx = OV * r.width / s, my = OV * r.height / s; return `${v.x - mx} ${v.y - my} ${v.w + 2 * mx} ${v.h + 2 * my}`; };
+const applyVB = () => { clearTimeout(camT); camLast = performance.now(); shownVB = { ...vb }; W.setAttribute('viewBox', drawnVB(vb)); W.style.transform = '';
   if (!pts.size) document.body.classList.remove('cammove'); };
 function previewVB() {
-  const a = fitOf(shownVB), b = fitOf(vb), k = b.s / a.s;
+  const a = fitOf(shownVB), b = fitOf(vb), k = b.s / a.s, r = box();
   const tx = b.ox - k * a.ox + (shownVB.x - vb.x) * b.s, ty = b.oy - k * a.oy + (shownVB.y - vb.y) * b.s;
+  // still inside the drawn margin? (the drawn picture spans -OV..1+OV of the screen before the move)
+  const inside = tx - k * OV * r.width <= 1 && tx + k * (1 + OV) * r.width >= r.width - 1 && ty - k * OV * r.height <= 1 && ty + k * (1 + OV) * r.height >= r.height - 1;
+  if (!inside || k > 2.4) { applyVB(); return; }
   W.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${k})`; document.body.classList.add('cammove');
-  clearTimeout(camT); camT = setTimeout(applyVB, pts.size ? 260 : 120);
-  if (k > 2.6 || k < 0.38) applyVB();
+  clearTimeout(camT); camT = setTimeout(applyVB, pts.size ? 320 : 120);
 }
 const scale = () => fitOf(vb).s;
 const pts = new Map(); let dragged = false, start = null, pinch = null;
@@ -3759,7 +3863,9 @@ W.addEventListener('pointermove', e => {
   if (Math.hypot(dx, dy) > 6) { dragged = true; W.classList.add('drag'); }
   if (dragged) { const s = scale(); vb.x = clampX(start.vb.x - dx / s); vb.y = clampY(start.vb.y - dy / s); previewVB(); }
 });
-const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; W.classList.remove('drag'); if (W.style.transform) applyVB(); else if (!pts.size) document.body.classList.remove('cammove'); setTimeout(() => dragged = false, 0); };
+const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null;
+  // one finger left after a pinch: keep panning from where that finger is now (not from where it first touched), so the view doesn't jump
+  if (pts.size === 1) { const [p] = [...pts.values()]; start = { x: p.x, y: p.y, vb: { ...vb } }; dragged = true; } W.classList.remove('drag'); if (W.style.transform) applyVB(); else if (!pts.size) document.body.classList.remove('cammove'); setTimeout(() => dragged = false, 0); };
 W.addEventListener('pointerup', end); W.addEventListener('pointercancel', end);
 W.addEventListener('wheel', e => { e.preventDefault(); zoomTo({ ...vb }, e.deltaY > 0 ? 1.1 : 0.9, true); }, { passive: false });
 function zoomTo(from, f, preview) {
@@ -3770,8 +3876,9 @@ function zoomTo(from, f, preview) {
 function clampX(x, w = vb.w) { return w >= 2600 ? -w / 2 : Math.max(-1300, Math.min(1300 - w, x)); }
 function clampY(y, h = vb.h) { return h >= 1800 ? -h / 2 + 60 : Math.max(-900, Math.min(900 - h, y)); }
 function fit() { const r = box(), asp = r.width / r.height; vb = { ...base }; applyVB(); if (asp < 1) zoomTo({ ...base, y: base.y + 120 }, Math.min(2, 860 / (base.h * asp))); }
-let lastAsp = box().width / box().height;
-addEventListener('resize', () => { if (!W.style.transform) baseBox = null; const a = box().width / box().height; if ((a < 1) !== (lastAsp < 1)) fit(); lastAsp = a; });
+let lastAsp = box().width / box().height; applyVB();
+if (window.visualViewport) visualViewport.addEventListener('resize', () => { setTimeout(() => { scr = null; sizeWorld(); applyVB(); }, 60); });
+addEventListener('resize', () => { scr = null; sizeWorld(); applyVB(); const a = box().width / box().height; if ((a < 1) !== (lastAsp < 1)) fit(); lastAsp = a; });
 
 /* ---------- build menu, placing & moving ---------- */
 const BUILD = %BUILD%, BUBTPL = %BUBTPL%, ROADS = %ROADS%, ISL = %ISLAND_N%;
@@ -3865,49 +3972,32 @@ function setPos(g) {   // move an object's baked art to its current grid positio
   g.setAttribute('transform', `translate(${x - ax},${y - ay})`);
 }
 /* ---------- a living island ----------
-   Trails: when a building isn't next to a road, a dirt trail is worn from its front to the nearest road or trail.
-   Walkers: villagers (and a sky-fox) wander the roads and trails. Their clothes change with the Age. */
-const LIFE = { trails: new Set(), road: new Set(ROADS.map(([x, y]) => x + ',' + y)), walkers: [], age: 0, tT: 0 };
-const onPath = k => LIFE.road.has(k) || LIFE.trails.has(k);
+   Paths: only the player lays them (free, from the Build menu); nothing is added automatically.
+   Walkers: villagers (and a sky-fox) wander the paths. Their clothes change with the Age. */
+const LIFE = { trails: new Set(), road: new Set(), walkers: [], age: 0, tT: 0 };
+const onPath = k => LIFE.road.has(k);
 function scheduleTrails() { clearTimeout(LIFE.tT); LIFE.tT = setTimeout(recomputeTrails, 250); }
 function recomputeTrails() {
   const c = charm(); if (c !== charmCache) { charmCache = c; $$('.bld').forEach(syncBubble); }
-  const occ = new Set();
-  $$('.obj').forEach(g => { const r = objRect(g); for (let x = Math.floor(r.gx); x < Math.ceil(r.gx + r.w); x++) for (let y = Math.floor(r.gy); y < Math.ceil(r.gy + r.d); y++)
-    if (x + 1 > r.gx + 0.05 && x < r.gx + r.w - 0.05 && y + 1 > r.gy + 0.05 && y < r.gy + r.d - 0.05) occ.add(x + ',' + y); });
-  const free = (x, y) => !occ.has(x + ',' + y) && !LIFE.road.has(x + ',' + y) && inLand(x + 0.5, y + 0.5);
-  const T = new Set(), has = k => LIFE.road.has(k) || T.has(k);
-  const blds = $$('.bld').map(objRect);
-  for (let pass = 0; pass < 2; pass++) for (const r of blds) {
-    const x0 = Math.floor(r.gx), y0 = Math.floor(r.gy), x1 = Math.ceil(r.gx + r.w), y1 = Math.ceil(r.gy + r.d);
-    const front = [], ring = [];
-    for (let y = y0; y < y1; y++) { front.push([x1, y]); ring.push([x0 - 1, y]); }
-    for (let x = x0; x < x1; x++) { front.push([x, y1]); ring.push([x, y0 - 1]); }
-    if ([...front, ...ring].some(([x, y]) => has(x + ',' + y))) continue;
-    for (const src of [front, ring]) {
-      const prev = new Map(), q = [];
-      for (const [x, y] of src) if (free(x, y)) { prev.set(x + ',' + y, null); q.push([x, y, 0]); }
-      let hit = null;
-      while (q.length && !hit) {
-        const [x, y, n] = q.shift(); if (n > 14) break;
-        for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-          const nx = x + dx, ny = y + dy, k = nx + ',' + ny;
-          if (has(k)) { hit = x + ',' + y; break; }
-          if (!prev.has(k) && free(nx, ny)) { prev.set(k, x + ',' + y); q.push([nx, ny, n + 1]); }
-        }
-      }
-      if (hit) { for (let k = hit; k; k = prev.get(k)) T.add(k); break; }
-    }
-  }
-  LIFE.trails = T;
-  let tg = $('#trails'); if (!tg) { tg = document.createElementNS(NS, 'g'); tg.id = 'trails'; $('#colony').insertBefore(tg, $('#colony .obj')); }
-  tg.innerHTML = [...T].map(k => { const [x, y] = k.split(',').map(Number), h = (x * 7 + y * 13) % 5;
-    const pt = (u, v) => PI(x + u, y + v, 1).map(n => n.toFixed(1)).join(',');
-    const pb = [[.3 + h * .08, .35], [.7, .3 + h * .07], [.45, .72]].map(([u, v]) => { const [cx, cy] = PI(x + u, y + v, 1); return `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="3" ry="1.6" fill="#B08452"/>`; }).join('');
-    return `<polygon points="${pt(.06, .06)} ${pt(.94, .06)} ${pt(.94, .94)} ${pt(.06, .94)}" fill="#D7B47E" stroke="#C29A63" stroke-width="2" stroke-linejoin="round"/>${pb}`; }).join('');
-  LIFE.walkers.forEach(w => { if (!onPath(w.c[0] + ',' + w.c[1])) placeWalker(w, randomPathCell()); });
+  const t = $('#trails'); if (t) t.remove();
 }
-function randomPathCell() { const all = [...LIFE.road, ...LIFE.trails]; return all[Math.random() * all.length | 0].split(',').map(Number); }
+function cobble(x, y) {      // one cobblestone path tile (same look as the village's first road)
+  const pt = (u, v) => PI(x + u, y + v, 1).map(n => n.toFixed(1)).join(',');
+  let s = `<polygon points="${pt(0, 0)} ${pt(1, 0)} ${pt(1, 1)} ${pt(0, 1)}" fill="#D8C9A8"/>`;
+  let h = (x * 73856093 ^ y * 19349663) >>> 0; const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    const [cx, cy] = PI(x + (i + .5) / 4 + (rnd() - .5) * .08, y + (j + .5) / 4 + (rnd() - .5) * .08, 1), l = Math.round(196 + rnd() * 30);
+    s += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="6.2" ry="3.3" fill="rgb(${l},${l - 14},${l - 40})" stroke="#8C7F64" stroke-width=".8"/>`;
+  }
+  return s;
+}
+function drawPaths() {
+  if (!Array.isArray(S.paths)) S.paths = ROADS.map(([x, y]) => [x, y]);   // older saves: the village's first road becomes the player's own path
+  LIFE.road = new Set(S.paths.map(([x, y]) => x + ',' + y));
+  let g = $('#roads'); if (!g) { g = document.createElementNS(NS, 'g'); g.id = 'roads'; $('#colony').insertBefore(g, $('#colony .obj')); }
+  g.innerHTML = S.paths.map(([x, y]) => cobble(x, y)).join('');
+}
+function randomPathCell() { const all = [...LIFE.road]; if (!all.length) { const h = $('.bld[data-b=town_hall]'); return h ? [+h.dataset.gx + 2, +h.dataset.gy + 4] : [9, 9]; } return all[Math.random() * all.length | 0].split(',').map(Number); }
 const WK_LOOK = {
   1: [['#2F63D6', '#E9C46A'], ['#D8342F', '#8A5A3A'], ['#3E9A4A', '#F2D27A'], ['#8A5AC8', '#5B3A26']],
   2: [['#1F3E9E', '#F2C14E'], ['#B0243A', '#F2C14E'], ['#F4F1EA', '#2F63D6'], ['#6B2F9E', '#F2C14E']],
@@ -4029,7 +4119,7 @@ function insertByDepth(g) {
 function fits(r, skip) {
   for (let a = 0.25; a < r.w; a += 0.5) for (let b = 0.25; b < r.d; b += 0.5) if (!inLand(r.gx + a, r.gy + b)) return false;
   const hit = o => r.gx < o.gx + o.w - 0.05 && r.gx + r.w > o.gx + 0.05 && r.gy < o.gy + o.d - 0.05 && r.gy + r.d > o.gy + 0.05;
-  if (ROADS.some(([x, y]) => hit({ gx: x, gy: y, w: 1, d: 1 }))) return false;
+  if ([...LIFE.road].some(k => { const [x, y] = k.split(',').map(Number); return hit({ gx: x, gy: y, w: 1, d: 1 }); })) return false;
   return !$$('.obj').some(g => g !== skip && hit(objRect(g)));
 }
 function freeSpot(w, d, skip) {
@@ -4045,7 +4135,10 @@ function renderBuild() {
   $$('[data-tab]').forEach(b => b.onclick = () => { btab = b.dataset.tab; renderBuild(); });
   if (btab === 'land') {
     $('#bgrid').innerHTML = `<button class="bcard" id="expand-card"><svg class="thumb2" viewBox="-110 -20 220 150">${plotSVG(0, 0, -48, -48, true)}</svg>
-      <div class="bn t3">${tr('land.expand')}</div><div class="meta"><span>${tr('land.free_left', { n: S.plotsFree })}</span><span>${tr('land.this_era', { a: S.plots.length, b: plotMax() })}</span></div></button>`;
+      <div class="bn t3">${tr('land.expand')}</div><div class="meta"><span>${tr('land.free_left', { n: S.plotsFree })}</span><span>${tr('land.this_era', { a: S.plots.length, b: plotMax() })}</span></div></button>
+      <button class="bcard" id="path-card"><svg class="thumb2" viewBox="-80 -10 160 110">${[[0, 0], [1, 0], [2, 0], [2, 1], [2, 2]].map(([x, y]) => cobble(x - 1, y - 1)).join('')}</svg>
+      <div class="bn t3">${tr('paths.card')}</div><div class="cost t3"><span>${tr('paths.free')}</span></div><div class="meta"><span>${tr('paths.n', { n: S.paths.length })}</span></div></button>`;
+    $('#path-card').onclick = startPaths;
     $('#expand-card').onclick = () => { closePanels(); startExpand(); };
     return;
   }
@@ -4143,7 +4236,67 @@ W.addEventListener('click', e => {   // tap an empty spot: the ghost jumps there
   place.gx = Math.round(gx - place.w / 2); place.gy = Math.round(gy - place.d / 2); updateGhost();
 }, { capture: true });
 $('#pl-no').onclick = endPlace;
+/* ---------- path tool: lay, remove and rearrange paths for free ----------
+   One finger (or the mouse) drags over tiles to lay a path; a stroke that starts on a path removes path instead.
+   A stroke that starts off the island pans the camera, and two fingers always pan and zoom. */
+let pathing = null;
+const pathFree = (x, y) => inLand(x + 0.5, y + 0.5) && !$$('.obj').some(g => { const r = objRect(g); return x < r.gx + r.w - 0.05 && x + 1 > r.gx + 0.05 && y < r.gy + r.d - 0.05 && y + 1 > r.gy + 0.05; });
+function drawPathGrid() {
+  let d = '';
+  for (let x = -12; x < ISL + 12; x++) for (let y = -12; y < ISL + 12; y++) if (pathFree(x, y) || LIFE.road.has(x + ',' + y)) {
+    const p = (u, v) => PI(x + u, y + v, 1).map(n => n.toFixed(1)).join(','); d += `M${p(.04, .04)}L${p(.96, .04)}L${p(.96, .96)}L${p(.04, .96)}Z`; }
+  let g = $('#pathgrid'); if (!g) { g = document.createElementNS(NS, 'path'); g.id = 'pathgrid'; $('#roads').after(g); }
+  g.setAttribute('d', d);
+}
+function startPaths() {
+  closePanels(); endPlace(); if (expanding) endExpand();
+  pathing = { before: S.paths.map(p => [...p]) };
+  document.body.classList.add('placing', 'pathing');
+  $('#pl-name').textContent = tr('paths.title'); $('#pl-hint').textContent = tr('paths.hint');
+  drawPathGrid(); play('click');
+}
+function endPaths(keep) {
+  if (!pathing) return;
+  if (!keep) { S.paths = pathing.before; drawPaths(); }
+  pathing = null; document.body.classList.remove('placing', 'pathing'); const g = $('#pathgrid'); if (g) g.remove();
+  LIFE.walkers.forEach(w => { if (!onPath(w.c[0] + ',' + w.c[1])) placeWalker(w, randomPathCell()); });
+  if (keep) { toast(tr('paths.saved'), 'gold'); scheduleSave(); }
+}
+function setPathCell(x, y, on) {
+  const k = x + ',' + y, has = LIFE.road.has(k);
+  if (on && !has && pathFree(x, y)) S.paths.push([x, y]);
+  else if (!on && has) S.paths = S.paths.filter(([a, b]) => a !== x || b !== y);
+  else return false;
+  return true;
+}
+let pstroke = null;
+const cellAt = e => toGrid(e).map(Math.floor);
+W.addEventListener('pointerdown', e => {
+  if (!pathing) return;
+  if (pstroke) {   // a second finger: undo this stroke and hand both fingers to the camera (pinch / pan)
+    S.paths = pstroke.snap; drawPaths(); drawPathGrid(); pts.set(pstroke.id, pstroke.pos); pstroke = null; return; }
+  if (pts.size) return;
+  const [x, y] = cellAt(e), k = x + ',' + y;
+  if (!LIFE.road.has(k) && !pathFree(x, y)) return;          // started off the island or on a building: this drag pans
+  e.stopImmediatePropagation(); W.setPointerCapture(e.pointerId);
+  pstroke = { id: e.pointerId, on: !LIFE.road.has(k), last: [x, y], snap: S.paths.map(p => [...p]), pos: { x: e.clientX, y: e.clientY } };
+  if (setPathCell(x, y, pstroke.on)) { drawPaths(); play('click'); }
+}, { capture: true });
+W.addEventListener('pointermove', e => {
+  if (!pstroke || e.pointerId !== pstroke.id) return; e.stopImmediatePropagation(); pstroke.pos = { x: e.clientX, y: e.clientY };
+  let [x, y] = pstroke.last; const [tx, ty] = cellAt(e); let ch = false;
+  while (x !== tx || y !== ty) {     // walk tile by tile so a fast swipe leaves no gaps
+    if (Math.abs(tx - x) >= Math.abs(ty - y)) x += Math.sign(tx - x); else y += Math.sign(ty - y);
+    ch = setPathCell(x, y, pstroke.on) || ch;
+  }
+  pstroke.last = [tx, ty]; if (ch) drawPaths();
+}, { capture: true });
+const pend = e => { if (pstroke && e.pointerId === pstroke.id) { pstroke = null; e.stopImmediatePropagation(); drawPathGrid(); } };
+W.addEventListener('pointerup', pend, { capture: true }); W.addEventListener('pointercancel', pend, { capture: true });
+W.addEventListener('click', e => { if (pathing) { e.stopPropagation(); e.preventDefault(); } }, { capture: true });
+$('#pl-no').addEventListener('click', () => endPaths(false));
 $('#pl-yes').onclick = () => {
+  if (pathing) { endPaths(true); return; }
   if (!place || !place.ok) { toast(tr('build.blocked'), 'red'); return; }
   if (place.kind === 'move') {
     const g = place.src, [ox, oy] = PI(+g.dataset.gx, +g.dataset.gy);
@@ -4182,9 +4335,9 @@ var expanding = false;
 const isIsland = (i, j) => i >= 0 && j >= 0 && i < IC && j < IC;
 const hasPlot = (i, j) => S.plots.some(([a, b]) => a === i && b === j);
 const isLand = (i, j) => isIsland(i, j) || hasPlot(i, j);
-const inLand = (x, y) => isLand(Math.floor((x + 0.5) / 3), Math.floor((y + 0.5) / 3));
+const inLand = (x, y) => isLand(Math.floor(x / 3), Math.floor(y / 3));   // land cells line up with the building grid: cell i covers tiles 3i..3i+3
 function plotSVG(i, j, ox = 0, oy = 0, solo = false) {
-  const gx = -0.5 + 3 * i + ox / 32, gy = -0.5 + 3 * j + oy / 32;
+  const gx = 3 * i + ox / 32, gy = 3 * j + oy / 32;
   const T = PI(gx, gy), R = PI(gx + 3, gy), B = PI(gx + 3, gy + 3), L = PI(gx, gy + 3);
   const nb = (a, b) => !solo && isLand(a, b), o = TER.out, f = p => p.map(q => q.join(',')).join(' ');
   let s = '';
@@ -4214,7 +4367,7 @@ function renderPlots() {
     const svg = `<g class="plot">${plotSVG(i, j)}</g>`;
     if (i < 0 || j < 0) bs += svg; else fs += svg;
     // cover the island's outline where a plot touches it
-    const gx = -0.5 + 3 * i, gy = -0.5 + 3 * j;
+    const gx = 3 * i, gy = 3 * j;
     const seam = (a, b) => { seams += `<path d="M${a.join(',')} L${b.join(',')}" stroke="${TER.grass_c}" stroke-width="5" stroke-linecap="round"/>`; };
     if (isIsland(i + 1, j)) seam(PI(gx + 3, gy + 0.08), PI(gx + 3, gy + 2.92));
     if (isIsland(i - 1, j)) seam(PI(gx, gy + 0.08), PI(gx, gy + 2.92));
@@ -4233,7 +4386,7 @@ function startExpand() {
   const g = document.createElementNS(NS, 'g'); g.id = 'expandG'; let h = '';
   for (let i = -3; i < IC + 3; i++) for (let j = -3; j < IC + 3; j++) {
     if (isLand(i, j) || !(isLand(i - 1, j) || isLand(i + 1, j) || isLand(i, j - 1) || isLand(i, j + 1))) continue;
-    const gx = -0.5 + 3 * i, gy = -0.5 + 3 * j, f = p => p.map(q => q.join(',')).join(' ');
+    const gx = 3 * i, gy = 3 * j, f = p => p.map(q => q.join(',')).join(' ');
     const [cx, cy] = PI(gx + 1.5, gy + 1.5);
     h += `<g class="cand" data-cell="${i},${j}"><polygon points="${f([PI(gx, gy), PI(gx + 3, gy), PI(gx + 3, gy + 3), PI(gx, gy + 3)])}" fill="#8FEA6A" fill-opacity=".35" stroke="#fff" stroke-width="3" stroke-dasharray="10 6"/>
       <circle cx="${cx}" cy="${cy}" r="17" fill="#23A05A" stroke="#1E1A26" stroke-width="3"/><path d="M${cx - 8},${cy} H${cx + 8} M${cx},${cy - 8} V${cy + 8}" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`;
@@ -4527,7 +4680,7 @@ function applySave(d) {
     if (!g && String(o.id).startsWith('n')) { const def = BUILD.find(x => x.key === o.n); if (def) g = createBuilding(def, o.gx, o.gy, o.id, o.lvl); }
     if (!g && String(o.id).startsWith('o') && OBST[o.n]) g = createObstacle(o.n, o.gx, o.gy, o.id);
     if (!g) continue;
-    keep.add(g); g.dataset.gx = o.gx; g.dataset.gy = o.gy; g.dataset.lvl = o.lvl;
+    keep.add(g); g.dataset.gx = o.gx < 0 && o.gx > -1 ? 0 : o.gx; g.dataset.gy = o.gy < 0 && o.gy > -1 ? 0 : o.gy; g.dataset.lvl = o.lvl;
     setPos(g); insertByDepth(g); placeBubble(g); syncBubble(g); decorate(g);
     const b = bubbleOf(g); if (b) b.style.display = o.lvl > 0 ? '' : 'none';
   }
@@ -4581,12 +4734,13 @@ function applyProfile() {
     (profile.provider === 'guest' ? tr('auth.guest_note') : tr('auth.signed_in', { p: profile.provider }));
 }
 async function enterWorld() {
+  if (VISIT) history.replaceState(null, '', location.pathname);   // only signed-in players can visit
   applyProfile();
   await loadSave().catch(() => { loaded = true; });
   $('#splash').classList.remove('auth-on');
   document.body.classList.add('loaded'); setTimeout(() => { if (!$('#splash').classList.contains('auth-on')) $('#splash').style.display = 'none'; }, 1800); setTimeout(checkFps, 2500);
   S.movies = S.movies || {}; if (!S.movies.intro && S.tut === 0 && !/[?&]fast/.test(location.search)) { S.movies.intro = 1; playTrailer('intro', flyIn); } else flyIn();
-  recomputeTrails(); spawnWalkers(); stationStates(); weatherTick(); evSync(); claimPaid(); a2hsWelcome(); $('#a2row').hidden = FS.app; inviteSync(); setInterval(inviteSync, 180000);
+  drawPaths(); recomputeTrails(); spawnWalkers(); stationStates(); weatherTick(); evSync(); claimPaid(); a2hsWelcome(); $('#a2row').hidden = FS.app; inviteSync(); setInterval(inviteSync, 180000); loadFriends(); allySync(); setInterval(allySync, 180000);
   if (AWAY && S.tut >= TUT.length) setTimeout(openAway, 1400);
   if (S.tut >= TUT.length && !S.cls) setTimeout(() => { if (!$('.panel.on')) openCalling(); }, 2000);
   else if (S.tut >= TUT.length && loginReady()) setTimeout(() => { if (!$('.panel.on')) openPanel('login'); }, 2200);
@@ -4619,7 +4773,7 @@ async function startAuth() {
     const me = await api('/api/me').catch(() => ({ status: 0 }));
     if (me.status === 200 && me.data.user) {
       profile = fromUser(me.data.user);
-      if (me.data.user.profileDone) { $('#ldtip').textContent = tr('auth.welcome_back', { name: profile.name }); setTimeout(enterWorld, 600); return; }
+      if (me.data.user.profileDone) { $('#ldtip').textContent = VISIT ? tr('social.flying', { name: VISIT }) : tr('auth.welcome_back', { name: profile.name }); setTimeout(VISIT ? enterVisit : enterWorld, 600); return; }
       showNameStep(); return;
     }
     const g = store.get();     // a guest on this device
@@ -4722,8 +4876,10 @@ function a2hsWelcome() {   // opened from the home screen for the first time: sa
 }
 $('#a2open').onclick = () => { closePanels(); openA2hs(); };
 window.__invSync = inviteSync;   // for tests
+window.__cam = { PI, set: v => { vb = v; applyVB(); }, get: () => vb };
+window.__soc = { saveNow, allyClaim, allySync, loadFriends };
 function frThumb(id) { const d = BUILD.find(b => b.key === id); return `<svg class="frt">${d ? d.art : ''}</svg>`; }
-async function renderFriends() {
+async function renderInvite() {
   const box = $('#frbox');
   const rw = INV_RW.map(r => r.k === 'gem' ? `<div>${ICON('gem')}<span>${r.n}<small>${tr('resources.stargems')}</small></span></div>`
     : r.k === 'vlock' ? `<div>${ICON('vlock')}<span>${r.n}×<small>${tr('vault.vlock')}</small></span></div>`
@@ -4759,6 +4915,403 @@ async function renderFriends() {
     localStorage.setItem('sv_invite', v); const before = S.invAccepted; await inviteSync(); if (!before && S.invAccepted) renderFriends(); else if (!S.invAccepted) toast(tr('friends.err_bad_code'), 'red'); };
 }
 function fitFr() { $$('#frbox svg.frt').forEach(sv => { const b = sv.getBBox(), m = Math.max(b.width, b.height * 1.4) + 12; sv.setAttribute('viewBox', `${b.x + b.width / 2 - m / 2} ${b.y + b.height / 2 - m / 2 / 1.4} ${m} ${m / 1.4}`); }); }
+/* ---------- friends list, visiting villages, alliances ---------- */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const AV_COLS = ['#2F63D6', '#D8342F', '#3E9B1F', '#7B45E0', '#E08A1E', '#1C8FB0', '#B0243A', '#5A6B8A'];
+const avatar = n => `<div class="ava t3" style="background:${AV_COLS[[...String(n || '?')].reduce((a, c) => a + c.charCodeAt(0), 0) % 8]}">${esc(String(n || '?')[0].toUpperCase())}</div>`;
+const ago = t => { const m = Math.max(1, Math.round((Date.now() - t) / 60000)); return m < 60 ? m + 'm' : m < 2880 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd'; };
+const seenTxt = t => !t ? '' : Date.now() - t < 5 * 60000 ? `<i class="onl"></i>${tr('social.online')}` : tr('social.seen', { t: ago(t) });
+const socErr = (d, x) => { const k = 'social.err_' + ((d && d.error) || 'server'); return tr(k, x || {}) !== k ? tr(k, x || {}) : tr('social.err_server'); };
+const twoTap = (b, fn) => { if (b.classList.contains('sure')) { b.classList.remove('sure'); fn(); return; }
+  b.classList.add('sure'); const t = b.innerHTML; b.dataset.t = t; b.innerHTML = `<span class="t3">${tr('social.sure')}</span>`; setTimeout(() => { if (b.isConnected && b.classList.contains('sure')) { b.classList.remove('sure'); b.innerHTML = t; } }, 3000); };
+
+// ---- Friends window: "My friends" (add by username, visit) and "Invite" (links and rewards)
+let frTab = 'mine', FRIENDS = null;
+async function renderFriends() {
+  $('#frtabs').innerHTML = ['mine', 'invite'].map(t => `<button class="tab t3 ${t === frTab ? 'on' : ''}" data-frt="${t}">${tr('social.tab_' + t)}</button>`).join('');
+  $$('[data-frt]').forEach(b => b.onclick = () => { frTab = b.dataset.frt; play('click'); renderFriends(); });
+  return frTab === 'invite' ? renderInvite() : renderMine();
+}
+async function loadFriends() {
+  if (!onServer()) { FRIENDS = []; return FRIENDS; }
+  const r = await api('/api/friends').catch(() => null);
+  if (r && r.status === 200) FRIENDS = r.data.friends;
+  nbLabel(); return FRIENDS || [];
+}
+function nbLabel() {   // the floating Neighbour island shows a friend's kingdom once you have friends
+  const l = $('.neighbour .lbl'); if (!l) return;
+  l.textContent = FRIENDS && FRIENDS.length ? (FRIENDS.length > 1 ? tr('social.nb_many', { n: FRIENDS.length }) : FRIENDS[0].kingdom || FRIENDS[0].name) : tr('social.neighbour');
+}
+async function renderMine() {
+  const box = $('#frbox');
+  if (!onServer()) { box.innerHTML = `<div class="fr-in">${tr(MODE === 'server' ? 'social.need_account' : 'friends.offline')}</div>`; return; }
+  box.innerHTML = `<div class="frm"><p class="fr-note frm-intro">${tr('social.mine_intro')}</p>
+    <div class="fradd"><input id="fradd" maxlength="17" placeholder="${tr('social.add_ph')}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+    <button class="btn" id="fraddgo"><span class="t3">${tr('social.add')}</span></button></div>
+    <div class="fr-list" id="frmine">${FRIENDS ? '' : '<div class="empty">…</div>'}</div></div>`;
+  const add = async () => {
+    const n = $('#fradd').value.trim().replace(/^@/, ''); if (!n) return;
+    const r = await api('/api/friends/add', { name: n }).catch(() => ({ status: 0, data: {} }));
+    if (r.status === 200) { toast(tr('social.added', { name: r.data.friend.kingdom || n }), 'gold'); $('#fradd').value = ''; await loadFriends(); fill(); }
+    else toast(socErr(r.data), 'red');
+  };
+  $('#fraddgo').onclick = add; $('#fradd').onkeydown = e => { if (e.key === 'Enter') add(); };
+  const fill = () => {
+    const list = FRIENDS || [];
+    $('#frmine').innerHTML = list.length ? list.map(f => `<div class="gift frow">${avatar(f.name)}<div class="gt">${esc(f.kingdom || f.name)}<small>@${esc(f.name)} · ${tr('era.n', { n: f.era })}${f.seen ? ' · ' + seenTxt(f.seen) : ''}${f.via === 'invite' ? ' · ' + tr('social.via_invite') : ''}</small></div>
+      <button class="btn blue" data-visit="${esc(f.name)}"><span class="t3">${tr('friends.visit')}</span></button>${f.via === 'added' ? `<button class="btn red mini frx" data-unf="${esc(f.name)}" aria-label="${tr('social.remove')}"><span class="t3">✖</span></button>` : ''}</div>`).join('')
+      : `<div class="empty">${tr('social.none')}</div>`;
+    $$('#frmine [data-visit]').forEach(b => b.onclick = () => visitPlayer(b.dataset.visit));
+    $$('#frmine [data-unf]').forEach(b => b.onclick = () => twoTap(b, async () => { await api('/api/friends/remove', { name: b.dataset.unf }).catch(() => {}); await loadFriends(); fill(); }));
+  };
+  if (FRIENDS) fill();
+  await loadFriends(); if ($('#frmine')) fill();
+}
+
+// ---- visiting: the page reloads into a look-only copy of a friend's village; nothing is saved while you are there
+const VISIT = new URLSearchParams(location.search).get('visit');
+function visitPlayer(name) {
+  if (!onServer()) { toast(tr('social.need_account'), 'red'); return; }
+  if (VISIT) { location.href = location.pathname + '?visit=' + encodeURIComponent(name); return; }
+  toast(tr('social.flying', { name }), 'gold'); closePanels();
+  Promise.resolve(saveNow()).catch(() => {}).finally(() => { location.href = location.pathname + '?visit=' + encodeURIComponent(name); });
+}
+async function enterVisit() {
+  const r = await api('/api/visit?u=' + encodeURIComponent(VISIT)).catch(() => null);
+  if (!r || r.status !== 200) { location.replace(location.pathname); return; }
+  history.replaceState(null, '', location.pathname);       // a refresh brings you home
+  if (r.data.save && r.data.save.S) { try { applySave(r.data.save); } catch (e) { console.warn(e); } }
+  S.tut = 99; document.body.classList.add('visiting');
+  $('#pname').textContent = r.data.kingdom || r.data.name;
+  $('#visitbar').innerHTML = `<div class="vbt"><b class="t3">${tr('social.visiting', { name: esc(r.data.kingdom || r.data.name) })}</b><small>@${esc(r.data.name)} · ${tr('era.n', { n: S.era })} · ${tr('social.look_only')}</small></div>
+    <button class="btn" id="vbhome"><span class="t3">${tr('social.home')}</span></button>`;
+  $('#vbhome').onclick = () => { location.href = location.pathname; };
+  $('#splash').classList.remove('auth-on'); document.body.classList.add('loaded');
+  setTimeout(() => { $('#splash').style.display = 'none'; }, 1800);
+  flyIn(); drawPaths(); recomputeTrails(); spawnWalkers(); stationStates(); weatherTick(); render();
+}
+W.addEventListener('click', e => {   // while visiting: look, don't touch (tapping a building shows its name)
+  if (!VISIT) return; e.stopPropagation(); e.preventDefault();
+  const g = !dragged && e.target.closest('.bld'); if (g) toast(tr('buildings.' + keyOf(g) + '.name') + (+g.dataset.lvl ? ' · ★' + g.dataset.lvl : ''));
+}, { capture: true });
+{ const nb = $('.neighbour'); if (nb) { nb.style.cursor = 'pointer';
+  nb.addEventListener('click', e => { if (dragged || VISIT || place || expanding) return; e.stopPropagation(); openNeighbours(); }); } }
+async function openNeighbours() {
+  if (!onServer()) { toast(tr('social.nb_need_account')); return; }
+  const list = FRIENDS || await loadFriends();
+  if (list.length === 1) { visitPlayer(list[0].name); return; }
+  if (!list.length) toast(tr('social.nb_none'));
+  frTab = 'mine'; openPanel('friends');
+}
+
+// ---- alliances
+const AL_COST = 1000;
+const AL_COLS = [['#2F63D6', '#173A8C'], ['#D8342F', '#7E1914'], ['#3E9B1F', '#1D560C'], ['#7B45E0', '#3E1F86'], ['#E8A21B', '#8E5806'], ['#1C8FB0', '#0B4E62'], ['#5A6B8A', '#27324A'], ['#E05A9A', '#82204F']];
+const AL_SYM = [
+  '<path d="M0,-11 L3,-3.5 11,-3.5 4.6,1.6 7,9.5 0,4.8 -7,9.5 -4.6,1.6 -11,-3.5 -3,-3.5Z"/>',                                         // star
+  '<path d="M-1.5,-11 h3 v22 h-3Z"/><path d="M1.5,-10 C9,-10 11,-4 10,1 C7,-1 4,-1 1.5,-1Z"/>',                                        // axe
+  '<path d="M3,-10 A10,10 0 1 0 3,10 A7.5,7.5 0 1 1 3,-10Z"/>',                                                                     // moon
+  '<circle r="5.5"/><path d="M0,-11 v3.5 M0,11 v-3.5 M-11,0 h3.5 M11,0 h-3.5 M-7.8,-7.8 l2.5,2.5 M7.8,7.8 l-2.5,-2.5 M-7.8,7.8 l2.5,-2.5 M7.8,-7.8 l-2.5,2.5" fill="none" stroke-width="2.2"/>', // sun
+  '<path d="M0,-11 L7,-2 H3.5 L9,5 H2 V10 H-2 V5 H-9 L-3.5,-2 H-7Z"/>',                                                             // pine
+  '<path d="M-11,9 L-3,-5 1,1 5,-9 11,9Z"/><path d="M5,-9 L2.6,-3 5,-4.5 7.2,-3Z" fill="#fff"/>',                                     // mountain
+  '<path d="M-11,2 C-7,-6 -3,-6 0,0 C3,6 7,6 11,-2 V6 C7,12 3,12 0,6 C-3,0 -7,0 -11,8Z"/>',                                          // wave
+  '<path d="M0,11 V-11 M0,-1 L-8,-9 M0,-1 L8,-9" fill="none" stroke-width="3.2" stroke-linecap="round"/>',                          // algiz rune
+  '<path d="M-11,2 H11 L7,8 H-7Z"/><path d="M-1,1 V-11 L8,-3 H-1"/>',                                                               // ship
+  '<path d="M-3,-11 h6 v8 h8 v6 h-8 v8 h-6 v-8 h-8 v-6 h8Z"/>',                                                                     // cross
+  '<path d="M-9,-10 H9 V-2 H2.5 V10 H-2.5 V-2 H-9Z"/>',                                                                             // hammer
+  '<path d="M0,-11 V11 M-9.5,-5.5 L9.5,5.5 M-9.5,5.5 L9.5,-5.5" fill="none" stroke-width="2.6" stroke-linecap="round"/><circle r="2.6"/>'];  // snowflake
+const emblem = (e, c, cls = '') => { const [a, b] = AL_COLS[c] || AL_COLS[0];
+  return `<svg class="emb ${cls}" viewBox="0 0 40 46"><path d="M20,2 L37,8 V22 C37,34 29,41 20,44 C11,41 3,34 3,22 V8Z" fill="${a}" stroke="#1E1A26" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M20,2 L37,8 V22 C37,34 29,41 20,44Z" fill="${b}" opacity=".35"/><g transform="translate(20 22.5)" fill="#FFF1C2" stroke="#1E1A26" stroke-width="1.5" stroke-linejoin="round">${AL_SYM[e] || AL_SYM[0]}</g></svg>`; };
+const allyPerk = l => ({ prod: l, gems: 1 + Math.ceil(l / 2), gold: 300 * l, parts: [l >= 4 && 'bolt', l >= 7 && 'hinge', l >= 10 && 'vlock'].filter(Boolean) });
+function allyFast() { return 1 / (1 + 0.01 * ((S.ally && S.ally.lvl) || 0)); }     // production bonus: +1% per alliance level
+let ALLY = null, alReq = [], alTab = 'sky', alView = 'find', alForm = null, alList = null, alQ = '';
+async function allyFetch() {
+  if (!onServer()) return null;
+  const r = await api('/api/ally').catch(() => null);
+  if (!r || r.status !== 200) return null;
+  ALLY = r.data.mine; alReq = r.data.requested || [];
+  S.ally = ALLY ? { lvl: ALLY.level, name: ALLY.name, tag: ALLY.tag, em: ALLY.emblem, col: ALLY.color } : null;
+  return r.data;
+}
+async function allyClaim() {      // goods from trades (and offers that came back)
+  if (!onServer()) return;
+  const r = await api('/api/ally/claim', {}).catch(() => null);
+  if (!r || r.status !== 200 || !r.data.got.length) return;
+  r.data.got.forEach(g => grant({ k: g.k, n: g.n }));
+  toast(r.data.got.map(g => tr(g.why === 'back' ? 'ally.got_back' : 'ally.got_trade', { n: g.n, good: nameOf(g.k), name: g.from || '' })).join('  '), 'gold');
+  render(); saveNow();
+}
+async function allySync() { if (VISIT || !onServer()) return; await allyFetch(); await allyClaim(); }
+async function renderAlly() {
+  const box = $('#albox');
+  if (!onServer()) { box.innerHTML = `<div class="fr-in">${tr(MODE === 'server' ? 'ally.need_account' : 'friends.offline')}</div>`; return; }
+  if (!ALLY && !alList) box.innerHTML = `<div class="empty">…</div>`;
+  const d = await allyFetch();
+  if (!d) { box.innerHTML = `<div class="fr-in">${tr('friends.offline')}</div>`; return; }
+  allyClaim();
+  if (ALLY) return renderAllyHome();
+  return alView === 'create' ? renderAllyCreate() : renderAllyFind();
+}
+// -- not in an alliance yet: what you get, search, create
+async function renderAllyFind() {
+  const box = $('#albox');
+  const perks = ['p_members', 'p_chat', 'p_trade', 'p_chest', 'p_bonus'].map(k => `<li>${tr('ally.' + k, { n: 30 })}</li>`).join('');
+  box.innerHTML = `<div class="alfind"><div class="alhero"><div class="alh-emb">${emblem(0, 0)}${emblem(5, 2)}${emblem(1, 1)}</div><h3 class="t3">${tr('ally.hero')}</h3><ul>${perks}</ul>
+      <button class="btn gold" id="alnew"><span class="t3">${tr('ally.create')}</span><span class="alcost">${ICON('coin')}${nf(AL_COST)}</span></button></div>
+    <div class="alsrch"><div class="alq"><input id="alq" maxlength="20" placeholder="${tr('ally.search_ph')}" value="${esc(alQ)}" enterkeyhint="search"><button class="btn blue" id="alqgo"><span class="t3">${tr('ally.search')}</span></button></div>
+      <div class="allist" id="allist"><div class="empty">…</div></div></div></div>`;
+  $('#alnew').onclick = () => { alView = 'create'; alForm = alForm || { name: '', tag: '', emblem: Math.random() * 12 | 0, color: Math.random() * 8 | 0, descr: '', open: true, minEra: 1 }; renderAllyCreate(); };
+  const search = async () => {
+    alQ = $('#alq').value.trim();
+    const r = await api('/api/ally/list?q=' + encodeURIComponent(alQ)).catch(() => null);
+    if (!r || r.status !== 200) { $('#allist').innerHTML = `<div class="fr-in">${tr('friends.offline')}</div>`; return; }
+    alList = r.data.list;
+    $('#allist').innerHTML = alList.length ? alList.map(a => {
+      const full = a.n >= r.data.max, low = S.era < a.minEra, asked = alReq.includes(a.id);
+      return `<div class="alrow">${emblem(a.emblem, a.color)}<div class="alrt"><b>${esc(a.name)} <span class="tag">[${esc(a.tag)}]</span></b>
+        <small>${tr('ally.lvl', { n: a.level })} · ${tr('ally.members_n', { n: a.n, max: r.data.max })} · ${a.open ? tr('ally.open') : '🔒 ' + tr('ally.closed')}${a.minEra > 1 ? ' · ' + tr('ally.min_era', { n: a.minEra }) : ''}</small>
+        ${a.descr ? `<em>${esc(a.descr)}</em>` : ''}</div>
+        <button class="btn ${a.open ? '' : 'blue'}" data-aljoin="${a.id}" ${full || low || asked ? 'disabled' : ''}><span class="t3">${full ? tr('ally.full') : low ? tr('era.n', { n: a.minEra }) : asked ? tr('ally.asked') : a.open ? tr('ally.join') : tr('ally.ask')}</span></button></div>`; }).join('')
+      : `<div class="empty">${tr(alQ ? 'ally.none_found' : 'ally.none_yet')}</div>`;
+    $$('[data-aljoin]').forEach(b => b.onclick = async () => {
+      b.disabled = true;
+      const x = await api('/api/ally/join', { id: +b.dataset.aljoin }).catch(() => ({ status: 0, data: {} }));
+      if (x.status !== 200) { toast(socErr(x.data, { n: x.data.era }), 'red'); b.disabled = false; return; }
+      if (x.data.requested) { toast(tr('ally.asked_toast'), 'gold'); alReq.push(+b.dataset.aljoin); search(); return; }
+      play('build'); toast(tr('ally.joined'), 'gold'); alTab = 'sky'; renderAlly();
+    });
+  };
+  $('#alqgo').onclick = search; $('#alq').onkeydown = e => { if (e.key === 'Enter') search(); };
+  search();
+}
+function pickers(f, pre) {
+  return `<div class="alpick"><div class="alsyms">${AL_SYM.map((_, i) => `<button class="${f.emblem === i ? 'on' : ''}" data-${pre}em="${i}">${emblem(i, f.color)}</button>`).join('')}</div>
+    <div class="alcols">${AL_COLS.map(([a], i) => `<button class="${f.color === i ? 'on' : ''}" data-${pre}col="${i}" style="background:${a}"></button>`).join('')}</div></div>`;
+}
+function bindPickers(f, pre, redraw) {
+  $$(`[data-${pre}em]`).forEach(b => b.onclick = () => { f.emblem = +b.getAttribute(`data-${pre}em`); redraw(); });
+  $$(`[data-${pre}col]`).forEach(b => b.onclick = () => { f.color = +b.getAttribute(`data-${pre}col`); redraw(); });
+}
+function eraStep(f, id) {
+  return `<div class="alstep"><button class="btn mini blue" data-st="-1" data-for="${id}"><span class="t3">−</span></button><b id="${id}">${tr('era.n', { n: f.minEra })}</b><button class="btn mini blue" data-st="1" data-for="${id}"><span class="t3">+</span></button></div>`;
+}
+function bindStep(f) { $$('[data-st]').forEach(b => b.onclick = () => { f.minEra = Math.max(1, Math.min(20, f.minEra + +b.dataset.st)); $('#' + b.dataset.for).textContent = tr('era.n', { n: f.minEra }); }); }
+function renderAllyCreate() {
+  const f = alForm, box = $('#albox');
+  const keep = () => { if ($('#alname')) { f.name = $('#alname').value; f.tag = $('#altag').value; f.descr = $('#aldesc').value; } };
+  box.innerHTML = `<div class="alcreate"><div class="alc-l">${emblem(f.emblem, f.color, 'big')}<b class="alc-n">${esc(f.name || tr('ally.name_ph'))}</b><span class="tag">[${esc((f.tag || 'TAG').toUpperCase())}]</span></div>
+    <div class="alc-r">
+      <div class="alnt"><label>${tr('ally.f_name')}<input id="alname" maxlength="20" value="${esc(f.name)}" placeholder="${tr('ally.name_ph')}"></label>
+      <label class="short">${tr('ally.f_tag')}<input id="altag" maxlength="4" value="${esc(f.tag)}" placeholder="WOLF" autocapitalize="characters"></label></div>
+      <div class="lab">${tr('ally.f_emblem')}</div>${pickers(f, 'c')}
+      <label>${tr('ally.f_desc')}<input id="aldesc" maxlength="140" value="${esc(f.descr)}" placeholder="${tr('ally.desc_ph')}"></label>
+      <div class="alrow2"><div class="alseg"><button class="${f.open ? 'on' : ''}" data-op="1">${tr('ally.open')}</button><button class="${f.open ? '' : 'on'}" data-op="0">🔒 ${tr('ally.closed')}</button></div>
+        <div class="alme"><small>${tr('ally.f_min')}</small>${eraStep(f, 'alcera')}</div></div>
+      <div class="alrow2"><button class="btn red" id="alback"><span class="t3">${tr('ally.back')}</span></button>
+        <button class="btn gold" id="alok"><span class="t3">${tr('ally.create_go')}</span><span class="alcost">${ICON('coin')}${nf(AL_COST)}</span></button></div></div></div>`;
+  const redraw = () => { keep(); renderAllyCreate(); };
+  bindPickers(f, 'c', redraw); bindStep(f);
+  $$('[data-op]').forEach(b => b.onclick = () => { f.open = b.dataset.op === '1'; redraw(); });
+  $('#alname').oninput = () => { $('.alc-n').textContent = $('#alname').value || tr('ally.name_ph'); };
+  $('#altag').oninput = () => { $('#altag').value = $('#altag').value.toUpperCase().replace(/[^A-Z0-9]/g, ''); $('.alc-l .tag').textContent = `[${$('#altag').value || 'TAG'}]`; };
+  $('#alback').onclick = () => { keep(); alView = 'find'; renderAllyFind(); };
+  $('#alok').onclick = async () => {
+    keep();
+    if (!validName(f.name.trim())) { toast(tr('social.err_bad_name'), 'red'); return; }
+    if (!/^[A-Z0-9]{2,4}$/.test(f.tag.toUpperCase())) { toast(tr('social.err_bad_tag'), 'red'); return; }
+    if (S.gold < AL_COST) { toast(tr('ui.not_enough_gold'), 'red'); return; }
+    $('#alok').disabled = true;
+    const r = await api('/api/ally/create', { ...f, name: f.name.trim(), tag: f.tag.toUpperCase() }).catch(() => ({ status: 0, data: {} }));
+    if (r.status !== 200) { toast(socErr(r.data), 'red'); $('#alok').disabled = false; return; }
+    S.gold -= AL_COST; play('build'); toast(tr('ally.founded', { name: f.name.trim() }), 'gold'); alView = 'find'; alForm = null; alTab = 'sky'; render(); saveNow(); renderAlly();
+  };
+}
+// -- your alliance
+const roleTxt = r => tr('ally.role_' + r);
+function renderAllyHome() {
+  const a = ALLY, box = $('#albox'), pct = a.next ? Math.min(100, (a.xp - a.prev) / (a.next - a.prev) * 100) : 100;
+  const tabs = ['sky', 'chat', 'trade', 'members', 'hall'];
+  const reqN = a.requests.length;
+  box.innerHTML = `<div class="alhome"><div class="alhead">${emblem(a.emblem, a.color)}<div class="alt"><b>${esc(a.name)} <span class="tag">[${esc(a.tag)}]</span></b>
+      <small>${tr('ally.lvl', { n: a.level })} · ${tr('ally.members_n', { n: a.members.length, max: a.max })} · ${roleTxt(a.role)}</small>
+      <div class="albar"><i style="width:${pct}%"></i><span>${a.next ? `${nf(a.xp)} / ${nf(a.next)} XP` : tr('ally.max_lvl')}</span></div></div>
+      <div class="albonus t3">+${a.level}%<small>${tr('ally.bonus_short')}</small></div></div>
+    <div class="tabs altabs">${tabs.map(t => `<button class="tab t3 ${t === alTab ? 'on' : ''}" data-alt="${t}">${tr('ally.tab_' + t)}${t === 'members' && reqN ? ` <span class="dot">${reqN}</span>` : ''}</button>`).join('')}</div>
+    <div class="albody" id="albody"></div></div>`;
+  $$('[data-alt]').forEach(b => b.onclick = () => { alTab = b.dataset.alt; play('click'); renderAllyHome(); });
+  ({ sky: alSky, chat: alChat, trade: alTrade, members: alMembers, hall: alHall })[alTab]();
+}
+function alSky() {     // the alliance's own little sky: the Alliance Hall in the middle and every member's island around it
+  const a = ALLY, ms = [...a.members].sort((x, y) => x.joined - y.joined), n = ms.length, [c1] = AL_COLS[a.color] || AL_COLS[0];
+  const isle = (x, y, s, m, i) => {
+    const me = m.name === a.me, hs = Math.min(3, 1 + Math.floor((m.era - 1) / 4)), w = 34 * s, h = 17 * s;
+    let houses = ''; for (let k = 0; k < hs; k++) { const hx = x + (k - (hs - 1) / 2) * 15 * s, hy = y - 3 * s + (k % 2) * 4 * s;
+      houses += `<rect x="${hx - 5.5 * s}" y="${hy - 8 * s}" width="${11 * s}" height="${8 * s}" fill="#E9DCC0" stroke="#1E1A26" stroke-width="1.4"/><path d="M${hx - 7.5 * s},${hy - 7 * s} L${hx},${hy - 14 * s} L${hx + 7.5 * s},${hy - 7 * s}Z" fill="${['#B0243A', '#2F63D6', '#3E9B1F', '#7A4A2A'][(i + k) % 4]}" stroke="#1E1A26" stroke-width="1.4" stroke-linejoin="round"/>`; }
+    return `<g class="alis ${me ? 'me' : ''}" data-alv="${esc(m.name)}" style="--d:${(i % 5) * 0.7}s">
+      <path d="M${x - w},${y} L${x},${y + h} L${x + w},${y} L${x + w * .55},${y + h + 20 * s} L${x},${y + h + 34 * s} L${x - w * .55},${y + h + 20 * s}Z" fill="#7E8AA0" stroke="#1E1A26" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M${x - w},${y} L${x},${y - h} L${x + w},${y} L${x},${y + h}Z" fill="${me ? '#9BE07A' : '#7CC46A'}" stroke="#1E1A26" stroke-width="1.6" stroke-linejoin="round"/>${houses}
+      ${me ? `<ellipse cx="${x}" cy="${y}" rx="${w + 7}" ry="${h + 5}" fill="none" stroke="#FFD84A" stroke-width="3" stroke-dasharray="6 4"/>` : ''}
+      <text x="${x}" y="${y + h + 50 * s}" text-anchor="middle" class="alil">${esc((m.kingdom || m.name).slice(0, 14))}</text>
+      ${m.role !== 'member' ? `<text x="${x}" y="${y - h - 16 * s}" text-anchor="middle" class="alcr">${m.role === 'leader' ? '👑' : '★'}</text>` : ''}</g>`; };
+  let isles = '';
+  ms.forEach((m, i) => {     // one ring up to 12 islands, a second ring after that
+    const ring = n > 12 && i >= 12 ? 1 : 0, k = ring ? i - 12 : i, cnt = ring ? n - 12 : Math.min(n, 12);
+    const ang = Math.PI + (k + 0.5 * ring) / cnt * Math.PI * 2, rx = ring ? 560 : 360, ry = ring ? 140 : 104;
+    isles += isle(600 + Math.cos(ang) * rx, 200 + Math.sin(ang) * ry, ring ? 1.1 : 1.45, m, i);
+  });
+  $('#albody').innerHTML = `<div class="alsky"><svg viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid meet">
+    <defs><radialGradient id="alglow"><stop offset="0" stop-color="${c1}" stop-opacity=".55"/><stop offset="1" stop-color="${c1}" stop-opacity="0"/></radialGradient></defs>
+    <ellipse cx="600" cy="200" rx="360" ry="104" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2" stroke-dasharray="4 8"/>
+    <circle cx="600" cy="200" r="130" fill="url(#alglow)"/>
+    <g class="alhall" transform="translate(600 205) scale(.8) translate(-500 -240)"><path d="M420,240 L500,280 L580,240 L555,300 L500,330 L445,300Z" fill="#6E7A92" stroke="#1E1A26" stroke-width="2"/>
+      <path d="M420,240 L500,200 L580,240 L500,280Z" fill="#7CC46A" stroke="#1E1A26" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M465,245 L465,215 L500,195 L535,215 L535,245 L500,262Z" fill="#8A5A3A" stroke="#1E1A26" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M455,218 L500,170 L545,218 L500,200Z" fill="#B0243A" stroke="#1E1A26" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M500,170 V120" stroke="#1E1A26" stroke-width="3"/><g transform="translate(500 120)"><path d="M0,0 h44 l-8,13 8,13 h-44Z" fill="${c1}" stroke="#1E1A26" stroke-width="2"/></g>
+      <g transform="translate(474 222) scale(.62)">${emblem(a.emblem, a.color).replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g></g>
+    ${isles}</svg><div class="alsky-tip">${tr('ally.sky_tip')}</div></div>`;
+  $$('#albody [data-alv]').forEach(g => g.addEventListener('click', () => { const nm = g.getAttribute('data-alv'); if (nm === a.me) toast(tr('ally.thats_you')); else visitPlayer(nm); }));
+}
+function sysLine(c) {
+  let p = {}; try { p = JSON.parse(c.text); } catch (e) {}
+  const x = { u: esc(p.u || ''), v: esc(p.v || ''), l: p.l, n: nf(p.n || 0), gn: p.gn, wn: p.wn, gk: p.gk ? nameOf(p.gk) : '', wk: p.wk ? nameOf(p.wk) : '' };
+  return tr('ally.sys_' + c.kind, x);
+}
+const hhmm = t => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+function chatHTML() {
+  return ALLY.chat.length ? ALLY.chat.map(c => c.kind === 'msg'
+    ? `<div class="almsg ${c.name === ALLY.me ? 'me' : ''}">${c.name === ALLY.me ? '' : avatar(c.name)}<div class="alb"><small>${c.name === ALLY.me ? '' : '@' + esc(c.name) + ' · '}${hhmm(c.at)}</small>${esc(c.text)}</div></div>`
+    : `<div class="alsys">${sysLine(c)}</div>`).join('') : `<div class="empty">${tr('ally.chat_empty')}</div>`;
+}
+function alChat() {
+  $('#albody').innerHTML = `<div class="alchatw"><div class="alchat" id="alchat">${chatHTML()}</div>
+    <div class="alsend"><input id="almsg" maxlength="200" placeholder="${tr('ally.chat_ph')}" enterkeyhint="send"><button class="btn" id="algo"><span class="t3">${tr('ally.send')}</span></button></div></div>`;
+  const ch = $('#alchat'); ch.scrollTop = ch.scrollHeight;
+  const send = async () => {
+    const t = $('#almsg').value.trim(); if (!t) return;
+    $('#almsg').value = '';
+    const r = await api('/api/ally/chat', { text: t }).catch(() => ({ status: 0, data: {} }));
+    if (r.status !== 200) { toast(socErr(r.data), 'red'); $('#almsg').value = t; return; }
+    await allyFetch(); if ($('#alchat')) { $('#alchat').innerHTML = chatHTML(); $('#alchat').scrollTop = 1e6; }
+  };
+  $('#algo').onclick = send; $('#almsg').onkeydown = e => { if (e.key === 'Enter') send(); };
+}
+const goodsAll = () => Object.keys(GOOD_ICON).filter(k => PRICE[k] && !isPart(k)).sort((a, b) => nameOf(a).localeCompare(nameOf(b)));
+const goodChip = (k, n) => `<span class="algd">${ICON(GOOD_ICON[k] || 'lock')}<b>${nf(n)}</b><small>${esc(nameOf(k))}</small></span>`;
+let alTF = { gk: '', gn: 5, wk: '', wn: 5 };
+function alTrade() {
+  const have = goodsAll().filter(k => (S.store[k] || 0) > 0), all = goodsAll(), mine = ALLY.trades.filter(t => t.name === ALLY.me).length;
+  if (!have.includes(alTF.gk)) alTF.gk = have[0] || ''; if (!all.includes(alTF.wk) || alTF.wk === alTF.gk) alTF.wk = all.find(k => k !== alTF.gk) || '';
+  const opt = (list, v) => list.map(k => `<option value="${k}" ${k === v ? 'selected' : ''}>${esc(nameOf(k))}${S.store[k] ? ' (' + nf(S.store[k]) + ')' : ''}</option>`).join('');
+  const offers = ALLY.trades.length ? ALLY.trades.map(t => { const own = t.name === ALLY.me, can = (S.store[t.want_k] || 0) >= t.want_n;
+    return `<div class="altr ${own ? 'own' : ''}">${avatar(t.name)}<div class="altt"><small>@${esc(t.name)} ${tr('ally.offers')}</small><div class="altx">${goodChip(t.give_k, t.give_n)}<span class="arr">⇄</span>${goodChip(t.want_k, t.want_n)}</div>
+      <small>${own ? tr('ally.your_offer') : tr('ally.you_pay', { n: t.want_n, good: esc(nameOf(t.want_k)), have: nf(S.store[t.want_k] || 0) })}</small></div>
+      ${own ? `<button class="btn red mini" data-tcan="${t.id}"><span class="t3">${tr('ally.take_down')}</span></button>` : `<button class="btn" data-ttake="${t.id}" ${can ? '' : 'disabled'}><span class="t3">${tr('ally.trade_go')}</span></button>`}</div>`; }).join('')
+    : `<div class="empty">${tr('ally.no_offers')}</div>`;
+  $('#albody').innerHTML = `<div class="altrade"><div class="alpost"><b>${tr('ally.post_title')}</b>
+      ${have.length ? `<label>${tr('ally.you_give')}<div class="algrow"><select id="tgk">${opt(have, alTF.gk)}</select><input id="tgn" type="number" min="1" max="999" value="${alTF.gn}" inputmode="numeric"></div></label>
+      <label>${tr('ally.you_get')}<div class="algrow"><select id="twk">${opt(all.filter(k => k !== alTF.gk), alTF.wk)}</select><input id="twn" type="number" min="1" max="999" value="${alTF.wn}" inputmode="numeric"></div></label>
+      <button class="btn gold" id="tpost" ${mine >= 3 ? 'disabled' : ''}><span class="t3">${tr('ally.post')} (${mine}/3)</span></button>` : `<div class="fr-in">${tr('ally.nothing_to_trade')}</div>`}
+      <p class="fr-note">${tr('ally.trade_note')}</p></div>
+    <div class="aloffers">${offers}</div></div>`;
+  const rd = () => { alTF = { gk: $('#tgk').value, gn: Math.max(1, Math.min(999, +$('#tgn').value | 0)), wk: $('#twk').value, wn: Math.max(1, Math.min(999, +$('#twn').value | 0)) }; };
+  if ($('#tgk')) { $('#tgk').onchange = () => { rd(); alTrade(); }; $('#twk').onchange = rd; $('#tgn').onchange = rd; $('#twn').onchange = rd; }
+  if ($('#tpost')) $('#tpost').onclick = async () => {
+    rd(); const { gk, gn, wk, wn } = alTF;
+    if ((S.store[gk] || 0) < gn) { toast(tr('ally.not_enough', { good: nameOf(gk) }), 'red'); return; }
+    $('#tpost').disabled = true;
+    const r = await api('/api/ally/trade', { give_k: gk, give_n: gn, want_k: wk, want_n: wn }).catch(() => ({ status: 0, data: {} }));
+    if (r.status !== 200) { toast(socErr(r.data), 'red'); $('#tpost').disabled = false; return; }
+    S.store[gk] -= gn; toast(tr('ally.posted'), 'gold'); render(); saveNow(); await allyFetch(); alTrade();
+  };
+  $$('[data-ttake]').forEach(b => b.onclick = async () => {
+    const t = ALLY.trades.find(x => x.id === +b.dataset.ttake); if (!t || (S.store[t.want_k] || 0) < t.want_n) return;
+    b.disabled = true;
+    const r = await api('/api/ally/take', { id: t.id }).catch(() => ({ status: 0, data: {} }));
+    if (r.status !== 200) { toast(socErr(r.data), 'red'); await allyFetch(); alTrade(); return; }
+    S.store[t.want_k] -= t.want_n; grant({ k: t.give_k, n: t.give_n }); play('coin');
+    toast(tr('ally.traded', { n: t.give_n, good: nameOf(t.give_k) }), 'gold'); render(); saveNow(); await allyFetch(); alTrade();
+  });
+  $$('[data-tcan]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const r = await api('/api/ally/cancel', { id: +b.dataset.tcan }).catch(() => ({ status: 0, data: {} }));
+    if (r.status === 200) { grant({ k: r.data.give_k, n: r.data.give_n }); render(); saveNow(); } else toast(socErr(r.data), 'red');
+    await allyFetch(); alTrade();
+  });
+}
+function alMembers() {
+  const a = ALLY, boss = a.role === 'leader', elder = boss || a.role === 'elder', rank = { leader: 0, elder: 1, member: 2 };
+  const ms = [...a.members].sort((x, y) => rank[x.role] - rank[y.role] || y.given - x.given);
+  const req = elder && a.requests.length ? `<div class="fr-h">${tr('ally.requests')}</div>` + a.requests.map(r => `<div class="gift frow">${avatar(r.name)}<div class="gt">${esc(r.kingdom || r.name)}<small>@${esc(r.name)} · ${tr('era.n', { n: r.era })}</small></div>
+      <button class="btn" data-ans="${esc(r.name)}" data-yes="1"><span class="t3">${tr('ally.accept')}</span></button><button class="btn red mini" data-ans="${esc(r.name)}" data-yes="0"><span class="t3">✖</span></button></div>`).join('') : '';
+  const list = ms.map(m => { const me = m.name === a.me;
+    const acts = me ? '' : [`<button class="btn blue mini" data-mv="${esc(m.name)}"><span class="t3">${tr('friends.visit')}</span></button>`,
+      boss && m.role === 'member' ? `<button class="btn mini" data-role="${esc(m.name)}" data-r="elder"><span class="t3">${tr('ally.promote')}</span></button>` : '',
+      boss && m.role === 'elder' ? `<button class="btn mini gold" data-role="${esc(m.name)}" data-r="member"><span class="t3">${tr('ally.demote')}</span></button>` : '',
+      boss ? `<button class="btn mini gold" data-role="${esc(m.name)}" data-r="leader"><span class="t3">👑</span></button>` : '',
+      boss || (elder && m.role === 'member') ? `<button class="btn mini red" data-kick="${esc(m.name)}"><span class="t3">${tr('ally.kick')}</span></button>` : ''].join('');
+    return `<div class="gift frow ${me ? 'meh' : ''}">${avatar(m.name)}<div class="gt">${esc(m.kingdom || m.name)} <span class="rl ${m.role}">${roleTxt(m.role)}</span>
+      <small>@${esc(m.name)} · ${tr('era.n', { n: m.era })} · ${ICON('coin')}${nf(m.given)}${m.seen ? ' · ' + seenTxt(m.seen) : ''}</small></div><div class="alacts">${acts}</div></div>`; }).join('');
+  $('#albody').innerHTML = `<div class="almem">${req}<div class="fr-h">${tr('ally.members_n', { n: a.members.length, max: a.max })}</div>${list}</div>`;
+  const act = async (p, b) => { const r = await api(p, b).catch(() => ({ status: 0, data: {} })); if (r.status !== 200) toast(socErr(r.data), 'red'); await allyFetch(); if (ALLY) renderAllyHome(); else renderAlly(); };
+  $$('[data-ans]').forEach(b => b.onclick = () => act('/api/ally/answer', { name: b.dataset.ans, yes: b.dataset.yes === '1' }));
+  $$('[data-mv]').forEach(b => b.onclick = () => visitPlayer(b.dataset.mv));
+  $$('[data-role]').forEach(b => b.onclick = () => { const go = () => act('/api/ally/role', { name: b.dataset.role, role: b.dataset.r }); if (b.dataset.r === 'leader') twoTap(b, go); else go(); });
+  $$('[data-kick]').forEach(b => b.onclick = () => twoTap(b, () => act('/api/ally/kick', { name: b.dataset.kick })));
+}
+function alHall() {
+  const a = ALLY, p = allyPerk(a.level), boss = a.role === 'leader';
+  const chestTxt = [`${ICON('gem')}${p.gems}`, `${ICON('coin')}${nf(p.gold)}`, ...p.parts.map(k => ICON(k) + '1')].join(' ');
+  const next = a.level < 10 ? allyPerk(a.level + 1) : null;
+  const f = { emblem: a.emblem, color: a.color, minEra: a.minEra, open: a.open, descr: a.descr };
+  $('#albody').innerHTML = `<div class="alhall2"><div class="alcard"><b>${tr('ally.perks_title', { n: a.level })}</b>
+      <ul><li>${tr('ally.perk_prod', { n: p.prod })}</li><li>${tr('ally.perk_chest')} <span class="alchest">${chestTxt}</span></li><li>${tr('ally.perk_trade')}</li></ul>
+      ${next ? `<small>${tr('ally.next_lvl', { n: a.level + 1, p: next.prod })}</small>` : ''}
+      <button class="btn gold" id="alchest" ${a.chest ? 'disabled' : ''}><span class="t3">${a.chest ? tr('ally.chest_done') : tr('ally.chest_open')}</span></button></div>
+    <div class="alcard"><b>${tr('ally.treasury')}</b><p class="fr-note">${tr('ally.treasury_note')}</p>
+      <div class="aldon">${[1000, 10000, 100000].map(n => `<button class="btn blue" data-don="${n}" ${S.gold < n ? 'disabled' : ''}>${ICON('coin')}<span class="t3">${nf(n)}</span></button>`).join('')}</div></div>
+    ${boss ? `<div class="alcard"><b>${tr('ally.settings')}</b>${pickers(f, 'h')}
+      <label>${tr('ally.f_desc')}<input id="aledesc" maxlength="140" value="${esc(a.descr)}" placeholder="${tr('ally.desc_ph')}"></label>
+      <div class="alrow2"><div class="alseg"><button class="${f.open ? 'on' : ''}" data-hop="1">${tr('ally.open')}</button><button class="${f.open ? '' : 'on'}" data-hop="0">🔒 ${tr('ally.closed')}</button></div>
+      <div class="alme"><small>${tr('ally.f_min')}</small>${eraStep(f, 'alhera')}</div></div>
+      <button class="btn" id="alsave"><span class="t3">${tr('ally.save')}</span></button></div>` : ''}
+    <div class="alcard"><button class="btn red" id="alleave"><span class="t3">${tr('ally.leave')}</span></button><small>${tr(boss ? 'ally.leave_boss' : 'ally.leave_note')}</small></div></div>`;
+  $('#alchest').onclick = async () => {
+    $('#alchest').disabled = true;
+    const r = await api('/api/ally/chest', {}).catch(() => ({ status: 0, data: {} }));
+    if (r.status !== 200) { toast(socErr(r.data), 'red'); return; }
+    const q = allyPerk(r.data.level), col = (AL_COLS[a.color] || AL_COLS[0])[0];
+    GIFTS.push({ from: '@alliance', col, k: 'gem', n: q.gems }, { from: '@alliance', col, k: 'gold', n: q.gold }, ...q.parts.map(k => ({ from: '@alliance', col, k, n: 1 })));
+    play('coin'); toast(tr('ally.chest_got'), 'gold'); render(); saveNow(); await allyFetch(); renderAllyHome();
+  };
+  $$('[data-don]').forEach(b => b.onclick = async () => {
+    const n = +b.dataset.don; if (S.gold < n) return; b.disabled = true;
+    const r = await api('/api/ally/donate', { coins: n }).catch(() => ({ status: 0, data: {} }));
+    if (r.status !== 200) { toast(socErr(r.data), 'red'); b.disabled = false; return; }
+    S.gold -= n; play('coin'); toast(tr('ally.donated', { n: nf(n), xp: nf(n / 10) }), 'gold'); render(); saveNow(); await allyFetch(); renderAllyHome();
+  });
+  if (boss) {
+    const keep = () => { f.descr = $('#aledesc').value; };
+    bindPickers(f, 'h', () => { keep(); Object.assign(ALLY, { emblem: f.emblem, color: f.color, descr: f.descr }); alHall(); }); bindStep(f);
+    $$('[data-hop]').forEach(b => b.onclick = () => { keep(); f.open = b.dataset.hop === '1'; ALLY.open = f.open; ALLY.descr = f.descr; ALLY.minEra = f.minEra; alHall(); });
+    $('#alsave').onclick = async () => { keep(); const r = await api('/api/ally/edit', f).catch(() => ({ status: 0, data: {} }));
+      if (r.status === 200) toast(tr('ally.saved'), 'gold'); else toast(socErr(r.data), 'red'); await allyFetch(); renderAllyHome(); };
+  }
+  $('#alleave').onclick = () => twoTap($('#alleave'), async () => {
+    const r = await api('/api/ally/leave', {}).catch(() => ({ status: 0, data: {} }));
+    if (r.status !== 200) { toast(socErr(r.data), 'red'); return; }
+    toast(tr('ally.left'), 'gold'); ALLY = null; S.ally = null; alView = 'find'; render(); saveNow(); renderAlly(); allyClaim();
+  });
+}
+setInterval(async () => {   // keep the open alliance window fresh (chat, offers, members); never while typing
+  if (!$('#p-ally.on') || !ALLY || document.hidden) return;
+  const typing = document.activeElement && /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName);
+  const before = JSON.stringify(ALLY); await allyFetch(); if (!ALLY) { renderAlly(); return; }
+  if (JSON.stringify(ALLY) === before) return;
+  if (alTab === 'chat') { const ch = $('#alchat'); if (ch) { const end = ch.scrollTop + ch.clientHeight > ch.scrollHeight - 30; ch.innerHTML = chatHTML(); if (end) ch.scrollTop = 1e6; } return; }
+  if (!typing) renderAllyHome();
+}, 6000);
 /* Forgot password → email link → /?reset=TOKEN → choose a new password */
 let resetToken = '';
 $('#forgot').onclick = () => { $('#fem').value = $('#em').value; $('#ferr').textContent = ''; showStep('forgot'); };

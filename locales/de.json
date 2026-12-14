@@ -710,7 +710,50 @@
     "postcard": "Postkarte",
     "share_kingdom": "Teile deine Himmelsinsel",
     "start_your_own": "Gründe deinen eigenen Clan",
-    "invite_reward": "Lade einen Freund ein: Ihr bekommt beide {amount} Sternjuwelen, sobald er Zeitalter 3 erreicht."
+    "invite_reward": "Lade einen Freund ein: Ihr bekommt beide {amount} Sternjuwelen, sobald er Zeitalter 3 erreicht.",
+    "title": "Freunde",
+    "tab_mine": "Meine Freunde",
+    "tab_invite": "Einladen",
+    "mine_intro": "Füge Freunde über ihren Benutzernamen hinzu. Freunde können gegenseitig ihre Dörfer besuchen (nur anschauen).",
+    "add_ph": "Benutzername",
+    "add": "Hinzufügen",
+    "added": "{name} ist jetzt dein Freund!",
+    "none": "Noch keine Freunde. Füge jemanden über den Benutzernamen hinzu oder lade ihn mit deinem Link ein.",
+    "remove": "Entfernen",
+    "via_invite": "Einladung",
+    "online": "online",
+    "seen": "vor {t}",
+    "sure": "Sicher?",
+    "need_account": "Erstelle ein Konto (Google, Facebook oder E-Mail), um Freunde hinzuzufügen und Dörfer zu besuchen.",
+    "flying": "Fliege zu {name}…",
+    "visiting": "Dorf von {name}",
+    "look_only": "nur zu Besuch",
+    "home": "Meine Insel",
+    "nb_many": "{n} Freunde",
+    "nb_need_account": "Erstelle ein Konto, um die Dörfer deiner Freunde zu besuchen.",
+    "nb_none": "Füge Freunde hinzu, um ihre Dörfer zu besuchen!",
+    "err_server": "Etwas ist schiefgelaufen. Versuch es gleich noch mal.",
+    "err_no_player": "Kein Spieler mit diesem Benutzernamen.",
+    "err_self": "Das bist du!",
+    "err_friends_full": "Du hast schon die meisten erlaubten Freunde (100).",
+    "err_not_friends": "Du kannst nur Freunde und Allianzmitglieder besuchen.",
+    "err_bad_name": "Namen brauchen 3–20 Buchstaben oder Zahlen.",
+    "err_bad_tag": "Das Kürzel braucht 2–4 Buchstaben oder Zahlen.",
+    "err_name_taken": "Eine Allianz mit diesem Namen gibt es schon.",
+    "err_in_alliance": "Du bist schon in einer Allianz.",
+    "err_no_alliance": "Diese Allianz gibt es nicht mehr.",
+    "err_ally_full": "Diese Allianz ist voll (30 Mitglieder).",
+    "err_ally_era": "Du musst zuerst Ära {n} erreichen.",
+    "err_slow_down": "Nicht so schnell!",
+    "err_trades_full": "Du kannst 3 Angebote gleichzeitig haben.",
+    "err_trade_gone": "Jemand war schneller: Das Angebot ist weg.",
+    "err_own_trade": "Das ist dein eigenes Angebot.",
+    "err_chest_done": "Du hast die Truhe heute schon geöffnet.",
+    "err_not_allowed": "Das darf nur der Anführer (oder ein Ältester).",
+    "err_bad_trade": "Wähle zwei verschiedene Waren.",
+    "err_empty": "Schreib zuerst etwas.",
+    "err_bad_amount": "Wähle eine Menge.",
+    "err_not_signed_in": "Bitte melde dich erneut an."
   },
   "shop": {
     "title": "Sternjuwelen-Shop",
@@ -1379,8 +1422,8 @@
     "started": "{name} wird gebaut",
     "built": "{name} ist fertig!",
     "busy": "Warte, bis der Baumeister fertig ist.",
-    "land": "Land",
-    "calling": "Berufung"
+    "land": "Land & Wege",
+    "calling": "Beruf"
   },
   "land": {
     "title": "Neues Land",
@@ -2243,83 +2286,83 @@
       },
       "e1_calling": {
         "name": "Ära 1",
-        "desc": "Erreiche Ära 1 mit deiner Berufung."
+        "desc": "Erreiche Ära 1 mit deinem Beruf."
       },
       "e2_calling": {
         "name": "Ära 2",
-        "desc": "Erreiche Ära 2 mit deiner Berufung."
+        "desc": "Erreiche Ära 2 mit deinem Beruf."
       },
       "e3_calling": {
         "name": "Ära 3",
-        "desc": "Erreiche Ära 3 mit deiner Berufung."
+        "desc": "Erreiche Ära 3 mit deinem Beruf."
       },
       "e4_calling": {
         "name": "Ära 4",
-        "desc": "Erreiche Ära 4 mit deiner Berufung."
+        "desc": "Erreiche Ära 4 mit deinem Beruf."
       },
       "e5_calling": {
         "name": "Ära 5",
-        "desc": "Erreiche Ära 5 mit deiner Berufung."
+        "desc": "Erreiche Ära 5 mit deinem Beruf."
       },
       "e6_calling": {
         "name": "Ära 6",
-        "desc": "Erreiche Ära 6 mit deiner Berufung."
+        "desc": "Erreiche Ära 6 mit deinem Beruf."
       },
       "e7_calling": {
         "name": "Ära 7",
-        "desc": "Erreiche Ära 7 mit deiner Berufung."
+        "desc": "Erreiche Ära 7 mit deinem Beruf."
       },
       "e8_calling": {
         "name": "Ära 8",
-        "desc": "Erreiche Ära 8 mit deiner Berufung."
+        "desc": "Erreiche Ära 8 mit deinem Beruf."
       },
       "e9_calling": {
         "name": "Ära 9",
-        "desc": "Erreiche Ära 9 mit deiner Berufung."
+        "desc": "Erreiche Ära 9 mit deinem Beruf."
       },
       "e10_calling": {
         "name": "Ära 10",
-        "desc": "Erreiche Ära 10 mit deiner Berufung."
+        "desc": "Erreiche Ära 10 mit deinem Beruf."
       },
       "e11_calling": {
         "name": "Ära 11",
-        "desc": "Erreiche Ära 11 mit deiner Berufung."
+        "desc": "Erreiche Ära 11 mit deinem Beruf."
       },
       "e12_calling": {
         "name": "Ära 12",
-        "desc": "Erreiche Ära 12 mit deiner Berufung."
+        "desc": "Erreiche Ära 12 mit deinem Beruf."
       },
       "e13_calling": {
         "name": "Ära 13",
-        "desc": "Erreiche Ära 13 mit deiner Berufung."
+        "desc": "Erreiche Ära 13 mit deinem Beruf."
       },
       "e14_calling": {
         "name": "Ära 14",
-        "desc": "Erreiche Ära 14 mit deiner Berufung."
+        "desc": "Erreiche Ära 14 mit deinem Beruf."
       },
       "e15_calling": {
         "name": "Ära 15",
-        "desc": "Erreiche Ära 15 mit deiner Berufung."
+        "desc": "Erreiche Ära 15 mit deinem Beruf."
       },
       "e16_calling": {
         "name": "Ära 16",
-        "desc": "Erreiche Ära 16 mit deiner Berufung."
+        "desc": "Erreiche Ära 16 mit deinem Beruf."
       },
       "e17_calling": {
         "name": "Ära 17",
-        "desc": "Erreiche Ära 17 mit deiner Berufung."
+        "desc": "Erreiche Ära 17 mit deinem Beruf."
       },
       "e18_calling": {
         "name": "Ära 18",
-        "desc": "Erreiche Ära 18 mit deiner Berufung."
+        "desc": "Erreiche Ära 18 mit deinem Beruf."
       },
       "e19_calling": {
         "name": "Ära 19",
-        "desc": "Erreiche Ära 19 mit deiner Berufung."
+        "desc": "Erreiche Ära 19 mit deinem Beruf."
       },
       "e20_calling": {
         "name": "Ära 20",
-        "desc": "Erreiche Ära 20 mit deiner Berufung."
+        "desc": "Erreiche Ära 20 mit deinem Beruf."
       }
     },
     "gets": "Du bekommst:"
@@ -2451,21 +2494,21 @@
     "imprint": "Impressum"
   },
   "callings": {
-    "title": "Wähle deine Berufung",
-    "intro": "Alle Clans teilen dieselbe Insel, aber deine Berufung gibt dir eigene Gebäude und Waren, die nur du herstellen kannst. Jedes Zeitalter bringt zwei neue Berufungsgebäude, jede Ära eine neue Ware. Wähle weise: Du kannst später für {n} Sternjuwelen wechseln.",
-    "switch_intro": "Ein Wechsel kostet {n} Sternjuwelen. Deine Berufungsgebäude werden zu Gebäuden der neuen Berufung (Stufen bleiben), und vorhandene Waren bleiben im Lager.",
-    "choose": "Berufung wählen",
+    "title": "Wähle deinen Beruf",
+    "intro": "Alle Clans teilen dieselbe Insel, aber dein Beruf gibt dir eigene Gebäude und Waren, die nur du herstellen kannst. Jedes Zeitalter bringt zwei neue Berufsgebäude, jede Ära eine neue Ware. Wähle weise: Du kannst später für {n} Sternjuwelen wechseln.",
+    "switch_intro": "Ein Wechsel kostet {n} Sternjuwelen. Deine Berufsgebäude werden zu Gebäuden des neuen Berufs (Stufen bleiben), und vorhandene Waren bleiben im Lager.",
+    "choose": "Beruf wählen",
     "become": "Werde {name}",
     "switch_to": "Zu {name} wechseln",
-    "current": "Deine Berufung",
-    "label": "Berufung",
+    "current": "Dein Beruf",
+    "label": "Beruf",
     "change": "Ändern",
-    "welcome": "Du bist jetzt {name}! Deine Berufungsgebäude findest du im Baumenü.",
+    "welcome": "Du bist jetzt {name}! Deine Berufsgebäude findest du im Baumenü.",
     "switched": "Du bist jetzt {name}.",
-    "none": "Du hast noch keine Berufung.",
-    "build_hint": "Berufungsgebäude: zwei neue in jedem Zeitalter und in jeder Ära ein neues Rezept.",
-    "storage": "Berufungswaren",
-    "patron_none": "Wähle eine Berufung, um Aufträge von deinem Gönner zu erhalten.",
+    "none": "Du hast noch keinen Beruf.",
+    "build_hint": "Berufsgebäude: zwei neue in jedem Zeitalter und in jeder Ära ein neues Rezept.",
+    "storage": "Berufswaren",
+    "patron_none": "Wähle einen Beruf, um Aufträge von deinem Gönner zu erhalten.",
     "patron_paid": "Dein Gönner hat {gold} Runenmünzen gezahlt!",
     "pip_healer": "Ein Heiler! Leg zuerst den Kräutergarten an, dann braue Salben in der Apotheke.",
     "pip_forge": "Ein Schmiedemeister! Grab die Tiefe Mine, dann ab in die Clanschmiede.",
@@ -2476,35 +2519,35 @@
       "name": "Heiler",
       "title": "Pfad der Völva",
       "desc": "Baue Heilkräuter an und braue Salben, Elixiere und Tränke. Medizin ist kostbar: Sie bringt mehr ein, und die Heilerloge zahlt gut dafür.",
-      "perk": "Berufungsbonus: alle Produzenten füllen sich 8 % schneller, und Gönneraufträge zahlen 25 % mehr.",
+      "perk": "Berufsbonus: alle Produzenten füllen sich 8 % schneller, und Gönneraufträge zahlen 25 % mehr.",
       "patron": "Heilerloge"
     },
     "forge": {
       "name": "Schmiedemeister",
       "title": "Pfad des Ambosses",
       "desc": "Baue tiefes Erz ab und schmiede Werkzeuge, Rüstungen und feine Zwergenarbeit. Baumeister lieben deine Arbeit: Verbesserungen kosten weniger und sind schneller fertig.",
-      "perk": "Berufungsbonus: Verbesserungen kosten 10 % weniger und sind 10 % schneller fertig; beim Räumen findest du doppelt so oft Tresorwerkzeuge.",
+      "perk": "Berufsbonus: Verbesserungen kosten 10 % weniger und sind 10 % schneller fertig; beim Räumen findest du doppelt so oft Tresorwerkzeuge.",
       "patron": "Schmiedegilde"
     },
     "trader": {
       "name": "Himmelshändler",
       "title": "Pfad des Windes",
       "desc": "Betreibe Handelsrouten zwischen den Inseln und handle mit Gewürzen, Seide, Parfüm und Schätzen. Du bekommst auf jedem Markt bessere Preise.",
-      "perk": "Berufungsbonus: Verkäufe auf dem Markt bringen 20 % mehr, und Aufträge des Jarls zahlen 10 % mehr.",
+      "perk": "Berufsbonus: Verkäufe auf dem Markt bringen 20 % mehr, und Aufträge des Jarls zahlen 10 % mehr.",
       "patron": "Händlerrat"
     },
     "seer": {
       "name": "Runenseher",
       "title": "Pfad der Sterne",
       "desc": "Lies die Sterne und schreibe Runen: Tinten, Schriftrollen, Amulette und Sternkarten. Dein Wissen fließt schneller und Forschung kostet weniger.",
-      "perk": "Berufungsbonus: Wissen füllt sich 20 % schneller, und Forschung kostet 10 % weniger Runenmünzen und Sternenstahl.",
+      "perk": "Berufsbonus: Wissen füllt sich 20 % schneller, und Forschung kostet 10 % weniger Runenmünzen und Sternenstahl.",
       "patron": "Kreis der Seher"
     },
     "beast": {
       "name": "Tierbändiger",
       "title": "Pfad der Wildnis",
       "desc": "Züchte Himmelsochsen, Greifen und Wyvern und handle mit Federn, Sätteln und Futter. Felder und Weiden gedeihen unter deiner Pflege, und Expeditionen bringen mehr heim.",
-      "perk": "Berufungsbonus: Felder, Obstgärten und Weiden liefern 15 % öfter, und Expeditionen bringen 20 % mehr Beute.",
+      "perk": "Berufsbonus: Felder, Obstgärten und Weiden liefern 15 % öfter, und Expeditionen bringen 20 % mehr Beute.",
       "patron": "Tierhüter"
     }
   },
@@ -2535,7 +2578,7 @@
     "full": "Das Lager ist voll! Verkaufe Waren auf dem Markt oder erweitere das Lager mit Tresorwerkzeugen."
   },
   "goal": {
-    "calling": "Wähle deine Berufung",
+    "calling": "Wähle deinen Beruf",
     "collect": "{n} fertige Ernten einsammeln",
     "patron": "An {name} liefern",
     "deliver": "Ein Auftrag für den Jarl ist lieferbereit",
@@ -2742,5 +2785,113 @@
     "got_it": "Alles klar",
     "installed": "Starvane ist jetzt auf deinem Startbildschirm!",
     "thanks": "Danke, dass du Starvane auf deinen Startbildschirm gelegt hast! +{n} 💎"
+  },
+  "paths": {
+    "title": "Wege",
+    "card": "Wege legen",
+    "free": "Kostenlos",
+    "n": "{n} Wegfelder",
+    "hint": "Zieh über Felder, um einen Weg zu legen. Beginne auf einem Weg, um ihn zu entfernen. Mit zwei Fingern bewegst du die Ansicht.",
+    "saved": "Wege gespeichert"
+  },
+  "ally": {
+    "title": "Allianz",
+    "need_account": "Erstelle ein Konto (Google, Facebook oder E-Mail), um einer Allianz beizutreten.",
+    "hero": "Verbünde dich mit anderen Wikingern!",
+    "p_members": "Bis zu {n} Spieler in einem Clan",
+    "p_chat": "Allianz-Chat",
+    "p_trade": "Waren mit deinen Clanleuten tauschen",
+    "p_chest": "Jeden Tag eine kostenlose Allianztruhe",
+    "p_bonus": "Schnellere Produktion: +1 % pro Allianzstufe",
+    "create": "Allianz gründen",
+    "search_ph": "Nach Namen suchen",
+    "search": "Suchen",
+    "lvl": "Stufe {n}",
+    "members_n": "{n}/{max} Mitglieder",
+    "open": "Offen",
+    "closed": "Geschlossen",
+    "min_era": "ab Ära {n}",
+    "full": "Voll",
+    "asked": "Angefragt",
+    "join": "Beitreten",
+    "ask": "Anfragen",
+    "asked_toast": "Anfrage gesendet! Der Anführer entscheidet.",
+    "joined": "Willkommen in deiner neuen Allianz!",
+    "none_found": "Keine Allianz mit diesem Namen.",
+    "none_yet": "Noch keine Allianzen. Gründe die erste!",
+    "name_ph": "Name der Allianz",
+    "f_name": "Name",
+    "f_tag": "Kürzel (2–4 Zeichen)",
+    "f_emblem": "Banner",
+    "f_desc": "Beschreibung",
+    "desc_ph": "Worum geht es in eurem Clan?",
+    "f_min": "Beitritt ab",
+    "back": "Zurück",
+    "create_go": "Gründen",
+    "founded": "{name} ist gegründet!",
+    "role_leader": "Anführer",
+    "role_elder": "Ältester",
+    "role_member": "Mitglied",
+    "max_lvl": "Höchste Stufe!",
+    "bonus_short": "Produktion",
+    "tab_sky": "Unser Himmel",
+    "tab_chat": "Chat",
+    "tab_trade": "Handel",
+    "tab_members": "Mitglieder",
+    "tab_hall": "Halle",
+    "sky_tip": "Tippe auf eine Insel, um das Dorf zu besuchen",
+    "thats_you": "Das ist deine Insel!",
+    "sys_create": "{u} hat die Allianz gegründet",
+    "sys_join": "{u} ist der Allianz beigetreten",
+    "sys_leave": "{u} hat die Allianz verlassen",
+    "sys_kick": "{u} wurde entfernt",
+    "sys_leader": "{u} ist der neue Anführer",
+    "sys_elder": "{u} ist jetzt Ältester",
+    "sys_donate": "{u} hat {n} Runenmünzen in die Schatzkammer gegeben",
+    "sys_level": "Die Allianz hat Stufe {l} erreicht!",
+    "sys_traded": "{u} hat mit {v} getauscht: {gn} {gk} gegen {wn} {wk}",
+    "chat_empty": "Noch keine Nachrichten. Sag Hallo!",
+    "chat_ph": "Schreib deiner Allianz…",
+    "send": "Senden",
+    "offers": "bietet",
+    "your_offer": "Dein Angebot — wartet auf Clanleute",
+    "you_pay": "Du zahlst {n} {good} (du hast {have})",
+    "take_down": "Zurückziehen",
+    "trade_go": "Tauschen",
+    "no_offers": "Gerade keine Angebote. Stell eins ein!",
+    "post_title": "Angebot einstellen",
+    "you_give": "Du gibst",
+    "you_get": "Du willst",
+    "post": "Einstellen",
+    "nothing_to_trade": "Dein Lager ist leer. Stell zuerst Waren her!",
+    "trade_note": "Deine Waren werden aufbewahrt, bis jemand das Angebot annimmt. Zieh es jederzeit zurück, um sie wiederzubekommen.",
+    "not_enough": "Nicht genug {good}.",
+    "posted": "Angebot eingestellt!",
+    "traded": "Getauscht! +{n} {good}",
+    "got_back": "{n} {good} sind zu dir zurückgekommen",
+    "got_trade": "+{n} {good} von {name}",
+    "requests": "Möchten beitreten",
+    "accept": "Annehmen",
+    "promote": "Zum Ältesten",
+    "demote": "Zum Mitglied",
+    "kick": "Entfernen",
+    "perks_title": "Belohnungen auf Stufe {n}",
+    "perk_prod": "Alle Produktion ist {n} % schneller",
+    "perk_chest": "Tägliche Truhe:",
+    "perk_trade": "Handel und Chat mit bis zu 30 Clanleuten",
+    "next_lvl": "Stufe {n}: Produktion +{p} % und eine größere Truhe",
+    "chest_done": "Truhe geöffnet — morgen wieder",
+    "chest_open": "Heutige Truhe öffnen",
+    "chest_got": "Truhe geöffnet! Deine Belohnungen sind bei den Geschenken.",
+    "treasury": "Schatzkammer",
+    "treasury_note": "Gib Runenmünzen, um die Allianz aufzuleveln. Je 10 Runenmünzen = 1 Allianz-EP.",
+    "settings": "Einstellungen des Anführers",
+    "save": "Speichern",
+    "saved": "Gespeichert!",
+    "leave": "Allianz verlassen",
+    "leave_boss": "Wenn du gehst, wird ein Ältester (oder das längste Mitglied) Anführer.",
+    "leave_note": "Du kannst jederzeit einer anderen Allianz beitreten.",
+    "left": "Du hast die Allianz verlassen.",
+    "donated": "Danke! {n} Runenmünzen gegeben (+{xp} EP)"
   }
 }

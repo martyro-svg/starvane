@@ -710,7 +710,50 @@
     "postcard": "Postcard",
     "share_kingdom": "Share your sky isle",
     "start_your_own": "Start your own clan",
-    "invite_reward": "Invite a friend: you both get {amount} Stargems when they reach era 3."
+    "invite_reward": "Invite a friend: you both get {amount} Stargems when they reach era 3.",
+    "title": "Friends",
+    "tab_mine": "My friends",
+    "tab_invite": "Invite",
+    "mine_intro": "Add friends by their username. Friends can visit each other's villages (look, don't touch).",
+    "add_ph": "Friend's username",
+    "add": "Add",
+    "added": "{name} is now your friend!",
+    "none": "No friends yet. Add someone by username, or invite them with your link.",
+    "remove": "Remove",
+    "via_invite": "invite",
+    "online": "online",
+    "seen": "{t} ago",
+    "sure": "Sure?",
+    "need_account": "Create an account (Google, Facebook or email) to add friends and visit villages.",
+    "flying": "Flying to {name}…",
+    "visiting": "{name}'s village",
+    "look_only": "just looking",
+    "home": "My island",
+    "nb_many": "{n} friends",
+    "nb_need_account": "Create an account to visit your friends' villages.",
+    "nb_none": "Add friends to visit their villages!",
+    "err_server": "Something went wrong. Try again in a moment.",
+    "err_no_player": "No player with that username.",
+    "err_self": "That's you!",
+    "err_friends_full": "You have the most friends allowed (100).",
+    "err_not_friends": "You can only visit friends and alliance members.",
+    "err_bad_name": "Names need 3–20 letters or numbers.",
+    "err_bad_tag": "The tag needs 2–4 letters or numbers.",
+    "err_name_taken": "An alliance with that name already exists.",
+    "err_in_alliance": "You're already in an alliance.",
+    "err_no_alliance": "That alliance doesn't exist any more.",
+    "err_ally_full": "That alliance is full (30 members).",
+    "err_ally_era": "You need to reach Era {n} first.",
+    "err_slow_down": "Not so fast!",
+    "err_trades_full": "You can have 3 offers at a time.",
+    "err_trade_gone": "Someone else was faster: that offer is gone.",
+    "err_own_trade": "That's your own offer.",
+    "err_chest_done": "You already opened today's chest.",
+    "err_not_allowed": "Only the leader (or an elder) can do that.",
+    "err_bad_trade": "Pick two different goods.",
+    "err_empty": "Write something first.",
+    "err_bad_amount": "Pick an amount.",
+    "err_not_signed_in": "Please sign in again."
   },
   "shop": {
     "title": "Stargem Shop",
@@ -1379,8 +1422,8 @@
     "started": "Building {name}",
     "built": "{name} is ready!",
     "busy": "Wait until the builder is finished.",
-    "land": "Land",
-    "calling": "Calling"
+    "land": "Land & Paths",
+    "calling": "Profession"
   },
   "land": {
     "title": "New land",
@@ -2243,83 +2286,83 @@
       },
       "e1_calling": {
         "name": "Era 1",
-        "desc": "Reach era 1 with your Calling."
+        "desc": "Reach era 1 with your Profession."
       },
       "e2_calling": {
         "name": "Era 2",
-        "desc": "Reach era 2 with your Calling."
+        "desc": "Reach era 2 with your Profession."
       },
       "e3_calling": {
         "name": "Era 3",
-        "desc": "Reach era 3 with your Calling."
+        "desc": "Reach era 3 with your Profession."
       },
       "e4_calling": {
         "name": "Era 4",
-        "desc": "Reach era 4 with your Calling."
+        "desc": "Reach era 4 with your Profession."
       },
       "e5_calling": {
         "name": "Era 5",
-        "desc": "Reach era 5 with your Calling."
+        "desc": "Reach era 5 with your Profession."
       },
       "e6_calling": {
         "name": "Era 6",
-        "desc": "Reach era 6 with your Calling."
+        "desc": "Reach era 6 with your Profession."
       },
       "e7_calling": {
         "name": "Era 7",
-        "desc": "Reach era 7 with your Calling."
+        "desc": "Reach era 7 with your Profession."
       },
       "e8_calling": {
         "name": "Era 8",
-        "desc": "Reach era 8 with your Calling."
+        "desc": "Reach era 8 with your Profession."
       },
       "e9_calling": {
         "name": "Era 9",
-        "desc": "Reach era 9 with your Calling."
+        "desc": "Reach era 9 with your Profession."
       },
       "e10_calling": {
         "name": "Era 10",
-        "desc": "Reach era 10 with your Calling."
+        "desc": "Reach era 10 with your Profession."
       },
       "e11_calling": {
         "name": "Era 11",
-        "desc": "Reach era 11 with your Calling."
+        "desc": "Reach era 11 with your Profession."
       },
       "e12_calling": {
         "name": "Era 12",
-        "desc": "Reach era 12 with your Calling."
+        "desc": "Reach era 12 with your Profession."
       },
       "e13_calling": {
         "name": "Era 13",
-        "desc": "Reach era 13 with your Calling."
+        "desc": "Reach era 13 with your Profession."
       },
       "e14_calling": {
         "name": "Era 14",
-        "desc": "Reach era 14 with your Calling."
+        "desc": "Reach era 14 with your Profession."
       },
       "e15_calling": {
         "name": "Era 15",
-        "desc": "Reach era 15 with your Calling."
+        "desc": "Reach era 15 with your Profession."
       },
       "e16_calling": {
         "name": "Era 16",
-        "desc": "Reach era 16 with your Calling."
+        "desc": "Reach era 16 with your Profession."
       },
       "e17_calling": {
         "name": "Era 17",
-        "desc": "Reach era 17 with your Calling."
+        "desc": "Reach era 17 with your Profession."
       },
       "e18_calling": {
         "name": "Era 18",
-        "desc": "Reach era 18 with your Calling."
+        "desc": "Reach era 18 with your Profession."
       },
       "e19_calling": {
         "name": "Era 19",
-        "desc": "Reach era 19 with your Calling."
+        "desc": "Reach era 19 with your Profession."
       },
       "e20_calling": {
         "name": "Era 20",
-        "desc": "Reach era 20 with your Calling."
+        "desc": "Reach era 20 with your Profession."
       }
     },
     "gets": "You get:"
@@ -2451,21 +2494,21 @@
     "imprint": "Imprint"
   },
   "callings": {
-    "title": "Choose your Calling",
-    "intro": "Every clan shares the same island, but your Calling gives you your own buildings and goods that only you can make. Each Age brings two new Calling buildings, and every era a new good. Choose wisely: you can change later for {n} Stargems.",
-    "switch_intro": "Switching costs {n} Stargems. Your Calling buildings turn into the new Calling's buildings (levels kept), and goods you already have stay in storage.",
-    "choose": "Choose a Calling",
+    "title": "Choose your Profession",
+    "intro": "Every clan shares the same island, but your Profession gives you your own buildings and goods that only you can make. Each Age brings two new Profession buildings, and every era a new good. Choose wisely: you can change later for {n} Stargems.",
+    "switch_intro": "Switching costs {n} Stargems. Your Profession buildings turn into the new Profession's buildings (levels kept), and goods you already have stay in storage.",
+    "choose": "Choose a Profession",
     "become": "Become a {name}",
     "switch_to": "Switch to {name}",
-    "current": "Your Calling",
-    "label": "Calling",
+    "current": "Your Profession",
+    "label": "Profession",
     "change": "Change",
-    "welcome": "You are now a {name}! Your Calling buildings are in the Build menu.",
+    "welcome": "You are now a {name}! Your Profession buildings are in the Build menu.",
     "switched": "You are now a {name}.",
-    "none": "You have no Calling yet.",
-    "build_hint": "Calling buildings: two new ones every Age, and a new recipe every era.",
-    "storage": "Calling goods",
-    "patron_none": "Choose a Calling to get orders from your patron.",
+    "none": "You have no Profession yet.",
+    "build_hint": "Profession buildings: two new ones every Age, and a new recipe every era.",
+    "storage": "Profession goods",
+    "patron_none": "Choose a Profession to get orders from your patron.",
     "patron_paid": "Your patron paid {gold} Runecoin!",
     "pip_healer": "A Healer! Plant the Herb Garden first, then brew salves in the Apothecary.",
     "pip_forge": "A Forgemaster! Dig the Deep Mine, then hammer away in the Clan Smithy.",
@@ -2476,35 +2519,35 @@
       "name": "Healer",
       "title": "The Völva's Path",
       "desc": "Grow healing herbs and brew salves, elixirs and potions. Medicine is precious: it sells for more, and the Healers' Lodge pays well for it.",
-      "perk": "Calling bonus: every producer refills 8% faster, and patron orders pay 25% more.",
+      "perk": "Profession bonus: every producer refills 8% faster, and patron orders pay 25% more.",
       "patron": "Healers' Lodge"
     },
     "forge": {
       "name": "Forgemaster",
       "title": "The Anvil's Path",
       "desc": "Mine deep ore and forge tools, armour and fine dwarf-work. Builders love your work: upgrades cost less and finish sooner.",
-      "perk": "Calling bonus: building upgrades cost 10% less and finish 10% faster; vault tools turn up twice as often when clearing.",
+      "perk": "Profession bonus: building upgrades cost 10% less and finish 10% faster; vault tools turn up twice as often when clearing.",
       "patron": "Forgemasters' Guild"
     },
     "trader": {
       "name": "Skytrader",
       "title": "The Wind's Path",
       "desc": "Run trade routes between the islands and deal in spices, silks, perfume and treasure. You get better prices at every market.",
-      "perk": "Calling bonus: selling at the market pays 20% more, and orders from the Jarl pay 10% more.",
+      "perk": "Profession bonus: selling at the market pays 20% more, and orders from the Jarl pay 10% more.",
       "patron": "Merchant Council"
     },
     "seer": {
       "name": "Runeseer",
       "title": "The Stars' Path",
       "desc": "Read the stars and write runes: inks, scrolls, charms and star charts. Your Knowledge flows faster and research costs less.",
-      "perk": "Calling bonus: Knowledge refills 20% faster and research costs 10% less Runecoin and Starsteel.",
+      "perk": "Profession bonus: Knowledge refills 20% faster and research costs 10% less Runecoin and Starsteel.",
       "patron": "Circle of Seers"
     },
     "beast": {
       "name": "Beastmaster",
       "title": "The Wild Path",
       "desc": "Raise sky-oxen, griffins and wyverns, and trade in feathers, saddles and feed. Fields and pastures thrive under your care, and expeditions bring more home.",
-      "perk": "Calling bonus: fields, orchards and pastures make 15% more often, and expeditions bring 20% more loot.",
+      "perk": "Profession bonus: fields, orchards and pastures make 15% more often, and expeditions bring 20% more loot.",
       "patron": "Beast Wardens"
     }
   },
@@ -2535,7 +2578,7 @@
     "full": "Storage is full! Sell goods at the market or upgrade storage with vault tools."
   },
   "goal": {
-    "calling": "Choose your Calling",
+    "calling": "Choose your Profession",
     "collect": "Collect {n} ready harvests",
     "patron": "Deliver to the {name}",
     "deliver": "An order for the Jarl is ready to deliver",
@@ -2742,5 +2785,113 @@
     "got_it": "Got it",
     "installed": "Starvane is on your home screen!",
     "thanks": "Thanks for adding Starvane to your home screen! +{n} 💎"
+  },
+  "paths": {
+    "title": "Paths",
+    "card": "Lay paths",
+    "free": "Free",
+    "n": "{n} path tiles",
+    "hint": "Drag over tiles to lay a path. Start on a path to remove it. Two fingers move the view.",
+    "saved": "Paths saved"
+  },
+  "ally": {
+    "title": "Alliance",
+    "need_account": "Create an account (Google, Facebook or email) to join an alliance.",
+    "hero": "Join forces with other Vikings!",
+    "p_members": "Up to {n} players in one clan",
+    "p_chat": "Alliance chat",
+    "p_trade": "Trade goods with your clanmates",
+    "p_chest": "A free alliance chest every day",
+    "p_bonus": "Faster production: +1% per alliance level",
+    "create": "Found an alliance",
+    "search_ph": "Search by name",
+    "search": "Search",
+    "lvl": "Level {n}",
+    "members_n": "{n}/{max} members",
+    "open": "Open",
+    "closed": "Closed",
+    "min_era": "from Era {n}",
+    "full": "Full",
+    "asked": "Asked",
+    "join": "Join",
+    "ask": "Ask to join",
+    "asked_toast": "Request sent! The leader will decide.",
+    "joined": "Welcome to your new alliance!",
+    "none_found": "No alliance with that name.",
+    "none_yet": "No alliances yet. Be the first to found one!",
+    "name_ph": "Alliance name",
+    "f_name": "Name",
+    "f_tag": "Tag (2–4 letters)",
+    "f_emblem": "Banner",
+    "f_desc": "Description",
+    "desc_ph": "What is your clan about?",
+    "f_min": "Joins from",
+    "back": "Back",
+    "create_go": "Found it",
+    "founded": "{name} is founded!",
+    "role_leader": "Leader",
+    "role_elder": "Elder",
+    "role_member": "Member",
+    "max_lvl": "Highest level!",
+    "bonus_short": "production",
+    "tab_sky": "Our sky",
+    "tab_chat": "Chat",
+    "tab_trade": "Trade",
+    "tab_members": "Members",
+    "tab_hall": "Hall",
+    "sky_tip": "Tap an island to visit that village",
+    "thats_you": "That's your island!",
+    "sys_create": "{u} founded the alliance",
+    "sys_join": "{u} joined the alliance",
+    "sys_leave": "{u} left the alliance",
+    "sys_kick": "{u} was removed",
+    "sys_leader": "{u} is the new leader",
+    "sys_elder": "{u} is now an elder",
+    "sys_donate": "{u} gave {n} Runecoin to the treasury",
+    "sys_level": "The alliance reached level {l}!",
+    "sys_traded": "{u} traded with {v}: {gn} {gk} for {wn} {wk}",
+    "chat_empty": "No messages yet. Say hello!",
+    "chat_ph": "Write to your alliance…",
+    "send": "Send",
+    "offers": "offers",
+    "your_offer": "Your offer — waiting for a clanmate",
+    "you_pay": "You pay {n} {good} (you have {have})",
+    "take_down": "Take down",
+    "trade_go": "Trade",
+    "no_offers": "No offers right now. Post one!",
+    "post_title": "Post an offer",
+    "you_give": "You give",
+    "you_get": "You want",
+    "post": "Post",
+    "nothing_to_trade": "Your storage is empty. Make some goods first!",
+    "trade_note": "Your goods are held until a clanmate takes the offer. Take it down any time to get them back.",
+    "not_enough": "Not enough {good}.",
+    "posted": "Offer posted!",
+    "traded": "Trade done! +{n} {good}",
+    "got_back": "{n} {good} came back to you",
+    "got_trade": "+{n} {good} from {name}",
+    "requests": "Asking to join",
+    "accept": "Accept",
+    "promote": "Make elder",
+    "demote": "Make member",
+    "kick": "Remove",
+    "perks_title": "Level {n} rewards",
+    "perk_prod": "All production is {n}% faster",
+    "perk_chest": "Daily chest:",
+    "perk_trade": "Trading and chat with up to 30 clanmates",
+    "next_lvl": "Level {n}: production +{p}% and a bigger chest",
+    "chest_done": "Chest opened — back tomorrow",
+    "chest_open": "Open today's chest",
+    "chest_got": "Chest opened! Your rewards are in Gifts.",
+    "treasury": "Treasury",
+    "treasury_note": "Give Runecoin to level the alliance up. Every 10 Runecoin = 1 alliance XP.",
+    "settings": "Leader settings",
+    "save": "Save",
+    "saved": "Saved!",
+    "leave": "Leave alliance",
+    "leave_boss": "If you leave, an elder (or the longest member) becomes leader.",
+    "leave_note": "You can join another alliance any time.",
+    "left": "You left the alliance.",
+    "donated": "Thank you! {n} Runecoin given (+{xp} XP)"
   }
 }
