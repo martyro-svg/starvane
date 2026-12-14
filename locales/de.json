@@ -2321,7 +2321,8 @@
         "name": "Ära 20",
         "desc": "Erreiche Ära 20 mit deiner Berufung."
       }
-    }
+    },
+    "gets": "Du bekommst:"
   },
   "age": {
     "new_age": "EIN NEUES ZEITALTER BEGINNT",

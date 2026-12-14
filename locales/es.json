@@ -2321,7 +2321,8 @@
         "name": "Era 20",
         "desc": "Llega a la era 20 con tu vocación."
       }
-    }
+    },
+    "gets": "Consigues:"
   },
   "age": {
     "new_age": "COMIENZA UNA NUEVA EDAD",

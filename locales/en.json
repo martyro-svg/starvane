@@ -2321,7 +2321,8 @@
         "name": "Era 20",
         "desc": "Reach era 20 with your Calling."
       }
-    }
+    },
+    "gets": "You get:"
   },
   "age": {
     "new_age": "A NEW AGE BEGINS",
