@@ -970,7 +970,7 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
 
 @media (max-height:520px){#p-expeditions{height:calc(var(--apph,100vh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(940px,97vw);display:flex;flex-direction:column;overflow:hidden}#xbox{flex:1;min-height:0;display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr auto;gap:6px 8px}#xbox .xmap{grid-column:1;grid-row:1/span 3;height:auto;min-height:0}#xbox .xloot,#xbox .xdet,#xbox .xcrews{grid-column:2}#xbox .xloot{margin:0;gap:4px}#xbox .xloot div{min-width:52px;padding:3px;font-size:11px}#xbox .xloot svg{width:26px;height:26px}#xbox .xdet{margin:0;padding:6px 8px;gap:4px;flex-direction:column;flex-wrap:nowrap;overflow:auto;min-height:0}#xbox .xdet .xd{flex:none;font-size:11.5px;line-height:1.25}#xbox .xdet h3{font-size:17px;margin:0}#xbox .xdet .xc{flex:none;gap:4px}#xbox .xdet .xrow{gap:4px;font-size:12px}#xbox .xdet .xrow .pill{font-size:12px;padding:1px 6px}#xbox .xdet .xrow .pill svg{width:18px;height:18px}#xbox .xdet .xrow.find{display:none}#xbox .xdet #xsend{min-height:38px;font-size:16px}#xbox .xt b{font-size:13px}#xbox .xt small{font-size:9.5px}#xbox .xcrews{margin:0;gap:5px}#xbox .xcrew{padding:4px 8px;font-size:11.5px;flex-basis:120px}#xbox .xcrew svg{width:24px;height:24px}.xisl svg{width:clamp(54px,8vw,80px)}.xisl small{font-size:11.5px}}
 
-#p-research{height:min(calc(var(--apph,100vh) - 70px),660px);width:min(1100px,94vw);display:flex;flex-direction:column;overflow:hidden}#p-research .rbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}#p-research .rtw{position:relative;flex:1;min-height:0;display:flex}#p-research .rtree{flex:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:10px 8px}#p-research .rtree::-webkit-scrollbar{display:none}#p-research .rdetail{flex:none;margin:0}#p-research .rscr{position:absolute;top:3px;bottom:3px;width:52px;right:3px;border-radius:0 13px 13px 0;background:linear-gradient(90deg,#E4CB9300,#7A5530e6 70%);color:#fff;font:400 38px/1 'Lilita One',system-ui;text-shadow:0 2px 0 #1E1A26;display:none;align-items:center;justify-content:flex-end;padding-right:10px;z-index:3}#p-research .rscr.l{right:auto;left:3px;border-radius:13px 0 0 13px;background:linear-gradient(270deg,#E4CB9300,#7A5530e6 70%);justify-content:flex-start;padding:0 0 0 10px}#p-research .rtw.more .rscr.r,#p-research .rtw.less .rscr.l{display:flex}
+#p-research{height:min(calc(var(--apph,100vh) - 70px),660px);width:min(1100px,94vw);display:flex;flex-direction:column;overflow:hidden}#p-research .rbody{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}#p-research .rtw{position:relative;flex:1;min-height:0;display:flex}#p-research .rtree{flex:1;overflow-x:auto;overflow-y:auto;scrollbar-width:none;padding:10px 8px}#p-research .rtree::-webkit-scrollbar{display:none}#p-research .rdetail{flex:none;margin:0}#p-research .rscr{position:absolute;top:3px;bottom:3px;width:52px;right:3px;border-radius:0 13px 13px 0;background:linear-gradient(90deg,#E4CB9300,#7A5530e6 70%);color:#fff;font:400 38px/1 'Lilita One',system-ui;text-shadow:0 2px 0 #1E1A26;display:none;align-items:center;justify-content:flex-end;padding-right:10px;z-index:3}#p-research .rscr.l{right:auto;left:3px;border-radius:13px 0 0 13px;background:linear-gradient(270deg,#E4CB9300,#7A5530e6 70%);justify-content:flex-start;padding:0 0 0 10px}#p-research .rtw.more .rscr.r,#p-research .rtw.less .rscr.l{display:flex}
 /* ---- Research, Forge-of-Empires style: a parchment map, picture cards, arrows that turn gold as you go ---- */
 #p-research .rtree{background:radial-gradient(circle at 18% 25%,#FFF8E2 0,#0000 38%),radial-gradient(circle at 82% 80%,#FFF3D2 0,#0000 35%),repeating-linear-gradient(0deg,#0000 0 39px,#B8945A1f 39px 40px),repeating-linear-gradient(90deg,#0000 0 39px,#B8945A1f 39px 40px),linear-gradient(#F4E4BE,#E4CB93);
   border:3px solid #6B4A2A;box-shadow:inset 0 0 26px #8A5A3A55}
@@ -994,8 +994,8 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
 #p-research .rnode.side{border-style:dashed}
 #p-research .rnode .rbadge{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;border:2px solid #1E1A26;display:flex;align-items:center;justify-content:center;font:400 15px/1 'Lilita One',system-ui;color:#fff;z-index:1}
 #p-research .rnode .rbadge.ok{background:#3E9B1F}#p-research .rnode .rbadge.go{background:#E8463A;animation:bounce 1s ease-in-out infinite}#p-research .rnode .rbadge.lk{background:#8A93A3;font-size:11px}
-#p-research .rnode .rside{position:absolute;top:-10px;left:10px;right:auto;padding:1px 7px;border-radius:8px;background:#7B45E0;color:#fff;font-size:10.5px;border:2px solid #1E1A26}
-#p-research .rnode .rok{display:none}
+#p-research .rnode .rside{position:absolute;top:-10px;left:auto;right:24px;padding:1px 7px;border-radius:8px;background:#7B45E0;color:#fff;font-size:10.5px;border:2px solid #1E1A26}
+#p-research .rnode .rok{display:none}#p-research .rnode.tiny{padding:3px 6px;gap:6px}#p-research .rnode.tiny .rtx{gap:2px}#p-research .rnode.tiny .rn2{font-size:12.5px;-webkit-line-clamp:1}#p-research .rnode.tiny .rbar{height:12px;border-width:1.5px}#p-research .rnode.tiny .rbar em{font-size:9.5px}#p-research .rnode.tiny .rbar em svg{display:none}#p-research .rnode.tiny .rdone{font-size:11px}#p-research .rnode.tiny .rbadge{width:20px;height:20px;top:-8px;right:-8px;font-size:12px}
 .rgets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}.rgets small{font:800 12px Nunito,system-ui,sans-serif;color:#4A5670}
 .rget{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 3px;border-radius:10px;background:#fff;border:2px solid #C9D6E4}.rget svg{width:28px;height:28px;flex:none}.rget b{font:400 13px 'Lilita One',system-ui;color:#1E1A26}
 @media (max-height:520px){#p-research{height:calc(var(--apph,100vh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));width:min(940px,97vw)}#p-research .rnode{font-size:13px!important;gap:7px;padding:5px 7px}#p-research .rnode .rn2{font-size:13.5px;-webkit-line-clamp:1}#p-research .rnode .rbar{height:15px}#p-research .rnode .rtx{gap:4px}
@@ -1848,7 +1848,7 @@ let toastT;
 /* The real visible height. iPhone Safari (and home-screen apps) report CSS screen-height units wrongly in landscape,
    which squeezed the buttons upwards and pushed windows off the top; everything is sized from this measured value. */
 function setAppH() { const h = Math.round(window.visualViewport ? Math.max(visualViewport.height, innerHeight) : innerHeight); document.documentElement.style.setProperty('--apph', h + 'px'); }
-setAppH(); addEventListener('resize', setAppH); addEventListener('orientationchange', () => [60, 300, 800].forEach(t => setTimeout(setAppH, t)));
+setAppH(); addEventListener('resize', setAppH); addEventListener('resize', () => { clearTimeout(setAppH.t); setAppH.t = setTimeout(() => { if (document.querySelector('#p-research.on')) { renderResearch.keep = 1; renderResearch(); renderResearch.keep = 0; } }, 250); }); addEventListener('orientationchange', () => [60, 300, 800].forEach(t => setTimeout(setAppH, t)));
 if (window.visualViewport) visualViewport.addEventListener('resize', setAppH);
 /* An invite link (/?invite=CODE) is remembered until the player has an account to attach it to. */
 try { const ic = new URLSearchParams(location.search).get('invite'); if (ic && /^[A-Za-z0-9]{6}$/.test(ic)) { localStorage.setItem('sv_invite', ic.toUpperCase()); const q = new URLSearchParams(location.search); q.delete('invite'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); } } catch (e) {}
@@ -3105,7 +3105,11 @@ function renderResearch() {
   // phones in landscape: comfortable cards with the name on one line; the rows fill the height, and the tree scrolls sideways
   const mxX = Math.max(...tree.map(t => t.x)), mxY = Math.max(...tree.map(t => t.y)), rt = $('#rtree');
   const phone = innerHeight <= 520 && rt.clientWidth > 0;
-  if (rt.clientWidth > 0) { const ah = rt.clientHeight - 26; NW = phone ? 178 : 214; CW = phone ? 214 : 256; NH = Math.round(Math.min(phone ? 68 : 84, Math.max(phone ? 40 : 50, ah / (mxY + 1) * 0.86))); RH = mxY ? Math.max(NH + 4, (ah - 18 - NH) / mxY) : 0; fk = 1; }
+  if (rt.clientWidth > 0) { const ah = rt.clientHeight - 20 - 21; NW = phone ? 178 : 214; CW = phone ? 214 : 256;
+    // cards only need to clear the nearest card in the same column (g rows away); the whole tree, mxY*RH + NH, fits the height exactly
+    let g = mxY || 1; for (const p of tree) for (const q of tree) if (p !== q && p.x === q.x && p.y !== q.y) g = Math.min(g, Math.abs(p.y - q.y));
+    RH = mxY ? ah / (mxY + g / 1.2) : 0; NH = Math.round(Math.max(30, Math.min(phone ? 66 : 84, mxY ? RH * g / 1.2 : ah)));
+    if (mxY) RH = Math.max(0, (ah - NH) / mxY); fk = 1; }
   const W = mxX * CW + NW + 20, H = mxY * RH + NH + 20;
   const cx = t => 10 + t.x * CW, cy = t => 10 + t.y * RH;
   let lines = '';
@@ -3114,7 +3118,7 @@ function renderResearch() {
     lines += `<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2 - 4},${y2}" class="${rDone(dId) ? 'on' : ''}" marker-end="url(#${rDone(dId) ? 'rarr2' : 'rarr'})"/>`; }
   const nodes = tree.map(t => { const p = S.rs[t.id] || 0, st = rDone(t.id) ? 'done' : rOpen(t) ? (p >= kpOf(t) ? 'ready' : 'open') : 'locked', un = rUnlocks(t)[0];
     const badge = st === 'done' ? '<span class="rbadge ok">✔</span>' : st === 'ready' ? '<span class="rbadge go">!</span>' : st === 'locked' ? '<span class="rbadge lk">🔒</span>' : '';
-    return `<button class="rnode ${st} ${t.side ? 'side' : ''} ${rsel === t.id ? 'sel' : ''}" data-rt="${t.id}" style="left:${cx(t)}px;top:${cy(t)}px;width:${NW}px;height:${NH}px;--pic:${NH - 16}px">
+    return `<button class="rnode ${st} ${t.side ? 'side' : ''} ${rsel === t.id ? 'sel' : ''} ${NH < 42 ? 'tiny' : ''}" data-rt="${t.id}" style="left:${cx(t)}px;top:${cy(t)}px;width:${NW}px;height:${NH}px;--pic:${NH - 16}px">
       <span class="rpic">${un ? rPic(un) : ICON(t.icon)}</span><span class="rtx"><span class="rn2">${tr('research.t.' + t.id + '.name')}</span>
       ${st === 'done' ? `<span class="rdone">${tr('research.done')}</span>` : `<span class="rbar"><i style="width:${Math.min(1, p / kpOf(t)) * 100}%"></i><em>${ICON('book')}${Math.min(p, kpOf(t))}/${kpOf(t)}</em></span>`}</span>
       ${badge}${t.side ? `<span class="rside t3">${tr('research.side')}</span>` : ''}</button>`; }).join('');
@@ -3135,6 +3139,7 @@ function renderResearch() {
   const add = n => { n = Math.min(n, S.knowledge, kpOf(t) - (S.rs[t.id] || 0)); if (n <= 0) return; S.knowledge -= n; S.rs[t.id] = (S.rs[t.id] || 0) + n; render(); renderResearch(); };
   const a1 = $('#r-add1'), aa = $('#r-addall'), fin = $('#r-finish');
   if (a1) a1.onclick = () => add(1); if (aa) aa.onclick = () => add(need);
+  clearTimeout(renderResearch.t2); renderResearch.t2 = setTimeout(() => { if ($('#p-research.on') && $('#rtree').clientHeight !== renderResearch.h) { const sx = $('#rtree').scrollLeft; renderResearch.keep = 1; renderResearch(); renderResearch.keep = 0; $('#rtree').scrollLeft = sx; } }, 450);
   if (!renderResearch.again && $('#rtree').clientHeight !== renderResearch.h) { renderResearch.h = $('#rtree').clientHeight; renderResearch.again = 1; renderResearch(); renderResearch.again = 0; return; }
   rFit($('#rdetail'));
   if (fin) fin.onclick = () => {
