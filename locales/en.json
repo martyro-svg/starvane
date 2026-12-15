@@ -78,7 +78,11 @@
     "bp_show": "Show",
     "bp_free": "Free builder",
     "bp_free_sub": "ready for a new job",
-    "bp_more": "More builders come from new Ages and from inviting friends."
+    "bp_more": "More builders come from new Ages and from inviting friends.",
+    "also_here": "Also here:",
+    "manage_short": "Upgrade · Move",
+    "ready_in": "Ready in {t}",
+    "ready_now": "Ready now"
   },
   "time": {
     "seconds": "{count} s",
@@ -839,11 +843,11 @@
     "tab_herald": "Sky Herald",
     "sell_goods": "Sell goods",
     "sold_to": "Sold to {name}!",
-    "waiting": "Waiting for a buyer…",
+    "waiting": "Waiting for an offer…",
     "more_slot": "Extra slot",
     "slot_unlocked": "New stall slot!",
     "storage_full": "Not enough storage space!",
-    "herald_sub": "Offers from your neighbours",
+    "herald_sub": "Village stalls in the Sky Herald",
     "herald_empty": "No offers right now.",
     "stall_of": "{name}'s stall",
     "you_bought": "You bought {n}× {item}!",
@@ -857,10 +861,28 @@
     "speed_fast": "⚡ Sells fast",
     "speed_normal": "🙂 Sells normally",
     "speed_slow": "🐢 Sells slowly",
-    "instant": "Sell now",
+    "instant": "Merchant buys now",
     "put_on_sale": "Put on sale",
     "listed": "Your goods are on sale!",
-    "merchant_bought": "The Merchant bought {n}× {item} for {g}"
+    "merchant_bought": "The Merchant bought {n}× {item} for {g}",
+    "offer_toast": "{name} offers {g} for your {n}× {item}",
+    "offer_from": "{name} offers:",
+    "accept_offer": "Sell",
+    "waiting_friends": "On sale for friends…",
+    "slots_info": "You have {n} stall slots.",
+    "slots_invite": "Invited friends give more slots ({n}/6).",
+    "slots_level": "Upgrading the stall adds slots too.",
+    "tab_friends": "Friends' stalls",
+    "friends_sub": "Goods your friends and alliance mates are selling",
+    "friends_empty": "Your friends have nothing on sale right now.",
+    "herald_new": "New offers in",
+    "herald_now": "New now",
+    "fair_price": "Fair price {n}",
+    "offers_fast": "⚡ Buyers make offers soon",
+    "offers_normal": "🙂 Buyers make offers in a while",
+    "offers_slow": "🐢 Buyers take long to make offers",
+    "stall_lvl": "Stall level: +{slots} slots, offers {pct}% sooner · next level: +{nslots} slots, {npct}% sooner",
+    "you_asked": "you asked {n}"
   },
   "tavern": {
     "title": "Mead Hall",
@@ -1318,7 +1340,12 @@
     "maxed": "Max size",
     "refilled": "Knowledge full!",
     "expanded": "Knowledge space: {n}",
-    "hint": "Refills 1 per hour. Each Seer's Spire level adds +1 space. Fill-up with Stargems: 2× per day."
+    "hint": "Refills 1 per hour. Each Seer's Spire level adds +1 space. Fill-up with Stargems: 2× per day.",
+    "bought": "+{n} Knowledge!",
+    "full": "Knowledge is full",
+    "next_in": "next in {t}",
+    "skip": "+1 now",
+    "fill": "Fill +{n}"
   },
   "era": {
     "label": "Era {n}: {name}",
@@ -2486,7 +2513,10 @@
     },
     "tier_lock": "after {n} {tier} ({a}/{n})",
     "tier_relic": "Can bring back a relic piece.",
-    "tier_norelic": "Scouting finds goods and Runecoin. Relic pieces come from Raids and Legend voyages."
+    "tier_norelic": "Scouting finds goods and Runecoin. Relic pieces come from Raids and Legend voyages.",
+    "loot_title": "Your crew is back from {name}!",
+    "loot_note": "Everything is already in your storage.",
+    "loot_ok": "Great!"
   },
   "legal": {
     "privacy": "Privacy",
@@ -2624,7 +2654,23 @@
     "album": "Collector",
     "level": "Legend",
     "goal": "Next: {n}",
-    "all_done": "All medals earned!"
+    "all_done": "All stages done!",
+    "intro": "Each achievement has 5 stages. Reach the goal, then tap Claim for Stargems and XP. The next stage is harder.",
+    "stage": "stage {a}/{b}",
+    "claim": "Claim",
+    "reward": "Reward",
+    "do_collect": "Collect from your buildings {n} times",
+    "do_deliver": "Deliver {n} orders",
+    "do_craft": "Make {n} goods in workshops",
+    "do_upgrade": "Upgrade buildings {n} times",
+    "do_research": "Finish {n} research topics",
+    "do_era": "Reach Era {n}",
+    "do_explore": "Finish {n} expeditions",
+    "do_relics": "Complete {n} relics",
+    "do_streak": "Log in {n} days in a row",
+    "do_charm": "Reach {n} Village Charm",
+    "do_album": "Discover {n} different goods",
+    "do_level": "Reach level {n}"
   },
   "album": {
     "desc": "Every good you have ever had is recorded here. Complete a set for Stargems. Tap a discovered item to see where it comes from."

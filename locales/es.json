@@ -78,7 +78,11 @@
     "bp_show": "Ver",
     "bp_free": "Constructor libre",
     "bp_free_sub": "listo para un trabajo nuevo",
-    "bp_more": "Consigues más constructores con nuevas Eras e invitando a amigos."
+    "bp_more": "Consigues más constructores con nuevas Eras e invitando a amigos.",
+    "also_here": "También aquí:",
+    "manage_short": "Mejorar · Mover",
+    "ready_in": "Listo en {t}",
+    "ready_now": "Listo ya"
   },
   "time": {
     "seconds": "{count} s",
@@ -839,11 +843,11 @@
     "tab_herald": "Heraldo del Cielo",
     "sell_goods": "Vender productos",
     "sold_to": "¡Vendido a {name}!",
-    "waiting": "Esperando comprador…",
+    "waiting": "Esperando una oferta…",
     "more_slot": "Espacio extra",
     "slot_unlocked": "¡Nuevo espacio en el puesto!",
     "storage_full": "¡No hay espacio en el almacén!",
-    "herald_sub": "Ofertas de tus vecinos",
+    "herald_sub": "Puestos de aldeas en el Heraldo",
     "herald_empty": "No hay ofertas ahora.",
     "stall_of": "Puesto de {name}",
     "you_bought": "¡Compraste {n}× {item}!",
@@ -857,10 +861,28 @@
     "speed_fast": "⚡ Se vende rápido",
     "speed_normal": "🙂 Se vende normal",
     "speed_slow": "🐢 Se vende despacio",
-    "instant": "Vender ya",
+    "instant": "El mercader compra ya",
     "put_on_sale": "Poner a la venta",
     "listed": "¡Tus productos están a la venta!",
-    "merchant_bought": "El mercader compró {n}× {item} por {g}"
+    "merchant_bought": "El mercader compró {n}× {item} por {g}",
+    "offer_toast": "{name} ofrece {g} por tus {n}× {item}",
+    "offer_from": "{name} ofrece:",
+    "accept_offer": "Vender",
+    "waiting_friends": "En venta para amigos…",
+    "slots_info": "Tienes {n} huecos en el puesto.",
+    "slots_invite": "Los amigos invitados dan más huecos ({n}/6).",
+    "slots_level": "Mejorar el puesto también da huecos.",
+    "tab_friends": "Puestos de amigos",
+    "friends_sub": "Bienes que venden tus amigos y tu alianza",
+    "friends_empty": "Tus amigos no venden nada ahora mismo.",
+    "herald_new": "Nuevas ofertas en",
+    "herald_now": "Nuevas ya",
+    "fair_price": "Precio justo {n}",
+    "offers_fast": "⚡ Los compradores ofertarán pronto",
+    "offers_normal": "🙂 Los compradores ofertarán en un rato",
+    "offers_slow": "🐢 Los compradores tardarán en ofertar",
+    "stall_lvl": "Nivel del puesto: +{slots} huecos, ofertas un {pct} % antes · siguiente nivel: +{nslots} huecos, {npct} % antes",
+    "you_asked": "pediste {n}"
   },
   "tavern": {
     "title": "Salón de Hidromiel",
@@ -1318,7 +1340,12 @@
     "maxed": "Tamaño máximo",
     "refilled": "¡Conocimiento lleno!",
     "expanded": "Espacio de conocimiento: {n}",
-    "hint": "Se rellena 1 por hora. Cada nivel de la Aguja del Vidente da +1 espacio. Rellenar con Gemas Estelares: 2 veces al día."
+    "hint": "Se rellena 1 por hora. Cada nivel de la Aguja del Vidente da +1 espacio. Rellenar con Gemas Estelares: 2 veces al día.",
+    "bought": "¡+{n} de Saber!",
+    "full": "El Saber está lleno",
+    "next_in": "siguiente en {t}",
+    "skip": "+1 ya",
+    "fill": "Llenar +{n}"
   },
   "era": {
     "label": "Era {n}: {name}",
@@ -2486,7 +2513,10 @@
     },
     "tier_lock": "tras {n} de {tier} ({a}/{n})",
     "tier_relic": "Puede traer una pieza de reliquia.",
-    "tier_norelic": "Explorar trae mercancías y Runamonedas. Las piezas de reliquia salen de Incursiones y viajes de Leyenda."
+    "tier_norelic": "Explorar trae mercancías y Runamonedas. Las piezas de reliquia salen de Incursiones y viajes de Leyenda.",
+    "loot_title": "¡Tu tripulación vuelve de {name}!",
+    "loot_note": "Todo está ya en tu almacén.",
+    "loot_ok": "¡Genial!"
   },
   "legal": {
     "privacy": "Privacidad",
@@ -2624,7 +2654,23 @@
     "album": "Coleccionista",
     "level": "Leyenda",
     "goal": "Siguiente: {n}",
-    "all_done": "¡Todas las medallas conseguidas!"
+    "all_done": "¡Todas las etapas hechas!",
+    "intro": "Cada logro tiene 5 etapas. Alcanza la meta y toca Reclamar para ganar Gemas Estelares y PX. La siguiente etapa es más difícil.",
+    "stage": "etapa {a}/{b}",
+    "claim": "Reclamar",
+    "reward": "Premio",
+    "do_collect": "Recoge {n} veces de tus edificios",
+    "do_deliver": "Entrega {n} pedidos",
+    "do_craft": "Fabrica {n} bienes en talleres",
+    "do_upgrade": "Mejora edificios {n} veces",
+    "do_research": "Termina {n} investigaciones",
+    "do_era": "Llega a la Era {n}",
+    "do_explore": "Termina {n} expediciones",
+    "do_relics": "Completa {n} reliquias",
+    "do_streak": "Entra {n} días seguidos",
+    "do_charm": "Llega a {n} de Encanto",
+    "do_album": "Descubre {n} bienes distintos",
+    "do_level": "Llega al nivel {n}"
   },
   "album": {
     "desc": "Aquí queda registrado cada producto que hayas tenido. Completa un set para ganar gemas. Toca un objeto descubierto para ver de dónde sale."

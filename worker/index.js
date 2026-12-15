@@ -97,6 +97,10 @@ async function ensureSchema(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS ally_trades (id INTEGER PRIMARY KEY AUTOINCREMENT, alliance_id INTEGER NOT NULL, user_id INTEGER NOT NULL,
       give_k TEXT NOT NULL, give_n INTEGER NOT NULL, want_k TEXT NOT NULL, want_n INTEGER NOT NULL, at INTEGER NOT NULL, taken_by INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS ally_trades_a ON ally_trades(alliance_id, done)`),
+    // Player stalls: goods a player put on sale that friends and alliance mates can buy.
+    db.prepare(`CREATE TABLE IF NOT EXISTS stall_items (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, k TEXT NOT NULL, q INTEGER NOT NULL, price INTEGER NOT NULL,
+      at INTEGER NOT NULL, buyer_id INTEGER, sold_at INTEGER, gone INTEGER NOT NULL DEFAULT 0)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS stall_items_u ON stall_items(user_id, gone)`),
     // goods waiting for a player (a trade partner paid them, or their own offer came back)
     db.prepare(`CREATE TABLE IF NOT EXISTS ally_deliv (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, from_name TEXT, why TEXT NOT NULL, at INTEGER NOT NULL)`),
   ]);
@@ -335,6 +339,46 @@ async function social(env, u, path, method, body, url) {
     if (!ok) return json({ error: 'not_friends' }, 403);
     const s = await one('SELECT data FROM saves WHERE user_id = ?', f.id);
     return json({ name: f.username, kingdom: f.kingdom, save: s ? JSON.parse(s.data) : null });
+  }
+
+  // ---- player stalls (friends' market)
+  // friends = added friends, invite friends (either way) and alliance mates
+  const related = `SELECT friend_id AS id FROM friends WHERE user_id = ?1 UNION SELECT friend_id FROM referrals WHERE inviter_id = ?1
+    UNION SELECT inviter_id FROM referrals WHERE friend_id = ?1 UNION SELECT b.user_id FROM ally_members a JOIN ally_members b ON a.alliance_id = b.alliance_id WHERE a.user_id = ?1 AND b.user_id != ?1`;
+  if (path === '/api/stall/put' && method === 'POST') {
+    const k = String(body.k || ''), q = body.q | 0, price = body.price | 0;
+    if (!GOOD_RE.test(k) || q < 1 || q > 99 || price < 1 || price > 1e8) return json({ error: 'bad_trade' }, 400);
+    const n = await one('SELECT COUNT(*) AS n FROM stall_items WHERE user_id = ? AND gone = 0', u.id);
+    if (n.n >= 30) return json({ error: 'trades_full' }, 409);
+    const r = await run('INSERT INTO stall_items (user_id, k, q, price, at) VALUES (?, ?, ?, ?, ?)', u.id, k, q, price, now);
+    return json({ ok: true, id: r.meta.last_row_id });
+  }
+  if (path === '/api/stall/take' && method === 'POST') {      // take an unsold listing off (withdrawn, or sold to a bot)
+    const id = body.id | 0;
+    const r = await run('UPDATE stall_items SET gone = 1 WHERE id = ? AND user_id = ? AND buyer_id IS NULL AND gone = 0', id, u.id);
+    if (r.meta.changes) return json({ ok: true });
+    const s = await one('SELECT s.buyer_id, u.username FROM stall_items s LEFT JOIN users u ON u.id = s.buyer_id WHERE s.id = ? AND s.user_id = ?', id, u.id);
+    return json({ ok: false, sold: !!(s && s.buyer_id), buyer: s && s.username });
+  }
+  if (path === '/api/stall/done' && method === 'POST') {      // coins collected: the listing is finished
+    await run('UPDATE stall_items SET gone = 1 WHERE id = ? AND user_id = ?', body.id | 0, u.id);
+    return json({ ok: true });
+  }
+  if (path === '/api/stall/mine' && method === 'GET') {
+    const rows = await all('SELECT s.id, s.buyer_id, u.username AS buyer FROM stall_items s LEFT JOIN users u ON u.id = s.buyer_id WHERE s.user_id = ? AND s.gone = 0', u.id);
+    return json({ items: rows.map(r => ({ id: r.id, sold: !!r.buyer_id, buyer: r.buyer })) });
+  }
+  if (path === '/api/stall/friends' && method === 'GET') {
+    const rows = await all(`SELECT s.id, s.k, s.q, s.price, s.at, u.username AS name, u.kingdom FROM stall_items s JOIN users u ON u.id = s.user_id
+      WHERE s.gone = 0 AND s.buyer_id IS NULL AND s.user_id IN (${related}) ORDER BY s.id DESC LIMIT 60`, u.id);
+    return json({ items: rows });
+  }
+  if (path === '/api/stall/buy' && method === 'POST') {
+    const s = await one(`SELECT * FROM stall_items WHERE id = ?2 AND gone = 0 AND buyer_id IS NULL AND user_id IN (${related})`, u.id, body.id | 0);
+    if (!s) return json({ error: 'trade_gone' }, 409);
+    const r = await run('UPDATE stall_items SET buyer_id = ?, sold_at = ? WHERE id = ? AND buyer_id IS NULL AND gone = 0', u.id, now, s.id);
+    if (!r.meta.changes) return json({ error: 'trade_gone' }, 409);
+    return json({ ok: true, k: s.k, q: s.q, price: s.price });
   }
 
   // ---- alliances
@@ -673,7 +717,7 @@ async function api(req, env, url) {
 
 
   // ---- friends, visits and alliances
-  if (path.startsWith('/api/friends') || path.startsWith('/api/visit') || path.startsWith('/api/ally')) {
+  if (path.startsWith('/api/friends') || path.startsWith('/api/visit') || path.startsWith('/api/ally') || path.startsWith('/api/stall')) {
     const u = await currentUser(req, env);
     if (!u) return json({ error: 'not_signed_in' }, 401);
     return social(env, u, path, method, body, url);

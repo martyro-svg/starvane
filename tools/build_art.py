@@ -230,6 +230,14 @@ def scene():
     # free land around the village, with a few trees and rocks to clear later
     objs += [("trading_stall", -2.2, 5.6, 2, 2), ("pine", -1.4, 3.0, 1, 1), ("pine", -1.6, 13.0, 1, 1), ("oak", 4.0, -1.6, 1, 1), ("rock", 14.4, 2.0, 1, 1),
              ("pine", 14.6, 9.0, 1, 1), ("bush", 9.0, 14.5, 1, 1), ("pine", 13.0, 14.6, 1, 1), ("rock", -1.5, 8.0, 1, 1)]
+    # Every object sits on whole tiles, like everything the player places, so buildings can stand flush side by side
+    # and rows line up. A few spots are picked by hand so nothing lands on the road or on a neighbour.
+    FIX = {("cottage_red", 0.6, 0.2): (0, 0), ("bakery", 2.2, 10.6): (2, 10), ("bonfire", 1.6, 9.8): (1, 10),
+           ("bush", 7.6, 7.9): (7, 8), ("bush", 4.4, 2.6): (4, 2), ("bush", 2.0, 2.5): (2, 2)}
+    snapped = {}
+    for n, gx, gy, w, d in objs:
+        sx, sy = FIX.get((n, gx, gy), (int(gx + 0.5) if gx >= 0 else -int(-gx + 0.5), int(gy + 0.5) if gy >= 0 else -int(-gy + 0.5)))
+        snapped[(n, gx + OFF, gy + OFF)] = (sx + OFF, sy + OFF)
     objs = [(n, gx + OFF, gy + OFF, w, d) for n, gx, gy, w, d in objs]
     roads = [(x + OFF, y + OFF) for x, y in roads]
     # roads are no longer baked into the island: they are the player's own paths (drawn and edited in the game)
@@ -242,8 +250,9 @@ def scene():
     for i, o in enumerate([o for o in objs if o[0] != "trading_stall"]):
         LEGACY[f"b{i}"] = sid(o[0], o[1], o[2])
     for i, (name, gx, gy, w, d) in enumerate(objs):
-        oid = sid(name, gx, gy)
-        gx, gy = max(gx, 0), max(gy, 0)      # the land starts at tile 0: nothing hangs over the edge (the id keeps the old spot so saves still match)
+        oid = sid(name, gx, gy)              # the id keeps the original spot, so old saves still match
+        gx, gy = snapped[(name, gx, gy)]
+        gx, gy = max(gx, 0), max(gy, 0)      # the land starts at tile 0: nothing hangs over the edge
         art = B.CATALOG[name][0](gx, gy)
         pos = f'data-n="{name}" data-gx="{gx}" data-gy="{gy}" data-ax="{gx}" data-ay="{gy}" data-w="{w}" data-d="{d}"'
         if name in CLICKABLE:

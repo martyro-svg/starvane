@@ -78,7 +78,11 @@
     "bp_show": "Zeigen",
     "bp_free": "Freier Baumeister",
     "bp_free_sub": "bereit für einen neuen Auftrag",
-    "bp_more": "Mehr Baumeister gibt es durch neue Zeitalter und Freundes-Einladungen."
+    "bp_more": "Mehr Baumeister gibt es durch neue Zeitalter und Freundes-Einladungen.",
+    "also_here": "Auch hier:",
+    "manage_short": "Ausbau · Umzug",
+    "ready_in": "Bereit in {t}",
+    "ready_now": "Jetzt fertig"
   },
   "time": {
     "seconds": "{count} s",
@@ -839,11 +843,11 @@
     "tab_herald": "Himmelsbote",
     "sell_goods": "Waren verkaufen",
     "sold_to": "An {name} verkauft!",
-    "waiting": "Wartet auf einen Käufer…",
+    "waiting": "Warte auf ein Angebot…",
     "more_slot": "Extra-Platz",
     "slot_unlocked": "Neuer Standplatz!",
     "storage_full": "Nicht genug Lagerplatz!",
-    "herald_sub": "Angebote deiner Nachbarn",
+    "herald_sub": "Dorfstände im Himmelsboten",
     "herald_empty": "Gerade keine Angebote.",
     "stall_of": "Stand von {name}",
     "you_bought": "Du hast {n}× {item} gekauft!",
@@ -857,10 +861,28 @@
     "speed_fast": "⚡ Verkauft sich schnell",
     "speed_normal": "🙂 Verkauft sich normal",
     "speed_slow": "🐢 Verkauft sich langsam",
-    "instant": "Sofort verkaufen",
+    "instant": "Händler kauft sofort",
     "put_on_sale": "Anbieten",
     "listed": "Deine Waren werden angeboten!",
-    "merchant_bought": "Der Händler kaufte {n}× {item} für {g}"
+    "merchant_bought": "Der Händler kaufte {n}× {item} für {g}",
+    "offer_toast": "{name} bietet {g} für deine {n}× {item}",
+    "offer_from": "{name} bietet:",
+    "accept_offer": "Verkaufen",
+    "waiting_friends": "Für Freunde im Angebot…",
+    "slots_info": "Du hast {n} Standplätze.",
+    "slots_invite": "Eingeladene Freunde geben mehr Plätze ({n}/6).",
+    "slots_level": "Den Stand auszubauen gibt auch Plätze.",
+    "tab_friends": "Stände der Freunde",
+    "friends_sub": "Waren, die deine Freunde und Allianzmitglieder verkaufen",
+    "friends_empty": "Deine Freunde bieten gerade nichts an.",
+    "herald_new": "Neue Angebote in",
+    "herald_now": "Jetzt neu",
+    "fair_price": "Fairer Preis {n}",
+    "offers_fast": "⚡ Käufer machen bald Angebote",
+    "offers_normal": "🙂 Käufer machen nach einer Weile Angebote",
+    "offers_slow": "🐢 Käufer brauchen lange für ein Angebot",
+    "stall_lvl": "Standstufe: +{slots} Plätze, Angebote {pct} % früher · nächste Stufe: +{nslots} Plätze, {npct} % früher",
+    "you_asked": "du wolltest {n}"
   },
   "tavern": {
     "title": "Methalle",
@@ -1318,7 +1340,12 @@
     "maxed": "Maximale Größe",
     "refilled": "Wissen voll!",
     "expanded": "Wissensplatz: {n}",
-    "hint": "Füllt sich mit 1 pro Stunde. Jede Stufe des Seherturms gibt +1 Platz. Mit Sternjuwelen auffüllen: 2× pro Tag."
+    "hint": "Füllt sich mit 1 pro Stunde. Jede Stufe des Seherturms gibt +1 Platz. Mit Sternjuwelen auffüllen: 2× pro Tag.",
+    "bought": "+{n} Wissen!",
+    "full": "Wissen ist voll",
+    "next_in": "nächstes in {t}",
+    "skip": "+1 jetzt",
+    "fill": "Auffüllen +{n}"
   },
   "era": {
     "label": "Ära {n}: {name}",
@@ -2486,7 +2513,10 @@
     },
     "tier_lock": "nach {n}× {tier} ({a}/{n})",
     "tier_relic": "Kann ein Reliktteil mitbringen.",
-    "tier_norelic": "Erkunden bringt Waren und Runenmünzen. Reliktteile gibt es bei Raubzügen und Legenden-Fahrten."
+    "tier_norelic": "Erkunden bringt Waren und Runenmünzen. Reliktteile gibt es bei Raubzügen und Legenden-Fahrten.",
+    "loot_title": "Deine Crew ist zurück von {name}!",
+    "loot_note": "Alles liegt schon in deinem Lager.",
+    "loot_ok": "Super!"
   },
   "legal": {
     "privacy": "Datenschutz",
@@ -2624,7 +2654,23 @@
     "album": "Sammler",
     "level": "Legende",
     "goal": "Nächstes Ziel: {n}",
-    "all_done": "Alle Medaillen verdient!"
+    "all_done": "Alle Stufen geschafft!",
+    "intro": "Jeder Erfolg hat 5 Stufen. Erreiche das Ziel und tippe auf Abholen für Sternjuwelen und EP. Die nächste Stufe ist schwerer.",
+    "stage": "Stufe {a}/{b}",
+    "claim": "Abholen",
+    "reward": "Belohnung",
+    "do_collect": "Sammle {n}-mal bei deinen Gebäuden",
+    "do_deliver": "Liefere {n} Aufträge",
+    "do_craft": "Stelle {n} Waren in Werkstätten her",
+    "do_upgrade": "Baue Gebäude {n}-mal aus",
+    "do_research": "Schließe {n} Forschungen ab",
+    "do_era": "Erreiche Ära {n}",
+    "do_explore": "Schließe {n} Expeditionen ab",
+    "do_relics": "Vervollständige {n} Relikte",
+    "do_streak": "Melde dich {n} Tage am Stück an",
+    "do_charm": "Erreiche {n} Dorfcharme",
+    "do_album": "Entdecke {n} verschiedene Waren",
+    "do_level": "Erreiche Level {n}"
   },
   "album": {
     "desc": "Jede Ware, die du je hattest, wird hier festgehalten. Vervollständige ein Set für Sternjuwelen. Tippe auf eine entdeckte Ware, um zu sehen, woher sie kommt."

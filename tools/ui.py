@@ -388,7 +388,7 @@ body.lowfx .smoke circle,body.lowfx .flag,body.lowfx .flagl,body.lowfx .walker *
 .bubble{cursor:pointer}
 .bubble .b-in{animation:bubble 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
 @keyframes bubble{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-.bubble.pop .b-in{animation:pop .35s ease-in forwards}@keyframes pop{to{transform:scale(1.5);opacity:0}}
+.bubble.pop .b-in{animation:pop .35s ease-in forwards}.bubble.gone{display:none!important}.bubble.pop{pointer-events:none}@keyframes pop{to{transform:scale(1.5);opacity:0}}
 .chip{pointer-events:none}
 
 /* ---------- menus themed per Age ----------
@@ -500,7 +500,7 @@ body.lowfx .upb circle,body.lowfx .collectall{animation:none}
 .pfhead svg{width:84px;height:84px;flex:none}.pfhead b{font:26px 'Lilita One';display:block}.pfhead small{font:800 13px Nunito,system-ui,sans-serif;opacity:.9;display:block}
 .pfstats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.pfstat{padding:8px 10px;border-radius:14px;background:#fffc;border:2px solid #C9D6E4;font:800 12.5px Nunito,system-ui,sans-serif}.pfstat b{display:block;font:20px 'Lilita One'}
 .ach{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fffc;border:2px solid #C9D6E4;margin-bottom:6px}.ach .medal{font-size:26px;width:34px;text-align:center}.ach .at{flex:1;font:800 13px Nunito,system-ui,sans-serif}.ach .at b{font:16px 'Lilita One';display:block}
-.ach .qbar{margin-top:4px}.ach .btn{min-width:0;padding:4px 10px}
+.ach .qbar{margin-top:4px;position:relative;height:16px}.ach .qbar span{position:absolute;inset:0;text-align:center;font:800 11.5px/16px Nunito,system-ui,sans-serif;color:#fff;text-shadow:0 0 2px #1E1A26,0 1px 0 #1E1A26,1px 0 0 #1E1A26,-1px 0 0 #1E1A26}.ach .btn{min-width:0;padding:4px 12px}.achintro{margin:0 0 8px;font:700 13.5px Nunito,system-ui,sans-serif;color:#2C3A55}.ach .stg{font:800 11.5px Nunito,system-ui,sans-serif;color:#5A6B8A;margin-left:4px}.ach .ado{display:block;font:700 13px Nunito,system-ui,sans-serif;color:#2C3A55;margin-top:1px}.ach.ready{border-color:#E8B23A;background:#FFF8E1}.ach.done{opacity:.75}.arw{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:96px;font:800 12px Nunito,system-ui,sans-serif;color:#2C3A55;text-align:center}.arw small{font-size:11px;color:#5A6B8A}.arw svg{width:16px;height:16px;vertical-align:-3px}.adone{font-size:24px;color:#3E9B1F;width:40px;text-align:center}
 .aset{padding:8px 10px;border-radius:14px;background:#fffc;border:2px solid #C9D6E4;margin-bottom:6px}.aset .ah{display:flex;justify-content:space-between;align-items:center;font:15px 'Lilita One'}.aset .ai{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 .aset .ai svg{width:36px;height:36px}.aset .ai .unseen svg{filter:brightness(0) opacity(.25)}.aset.lock{opacity:.55}.aset .btn{min-width:0;padding:3px 10px}
 .panel.on{animation:panelin .42s cubic-bezier(.2,1.5,.4,1)}@keyframes panelin{from{transform:translate(-50%,-44%) scale(.82)}to{transform:translate(-50%,-50%) scale(1)}}
@@ -682,6 +682,8 @@ body.lowfx .wrot{display:none}
   <div class="toast t3" id="toast"></div>
 </div>
 <div class="visitbar" id="visitbar"></div>
+<div class="behind" id="behind" hidden></div>
+<div class="lootpop" id="lootpop" hidden></div>
 
 <!-- ======================= PANELS ======================= -->
 <style>
@@ -800,7 +802,7 @@ body.lowfx.night .rwin,body.lowfx.night .rglow,body.lowfx.night .win{filter:none
 @keyframes agezoom{from{opacity:0;transform:scale(2.2);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 @keyframes agepop{from{opacity:0;transform:scale(.4)}70%{transform:scale(1.12)}to{opacity:1;transform:none}}
 .rhead{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px;font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:14px;color:#2C3A55}
-.rhead .kn2{display:flex;align-items:center;gap:6px;font-size:18px}.rhead .kn2 svg{width:30px;height:30px}.rhead b{font-family:'Lilita One';font-weight:400}
+.rhead .kn2{display:flex;align-items:center;gap:6px;font-size:18px}.kplus{width:30px;height:30px;border-radius:50%;background:linear-gradient(#FFE27A,#E8A21B);border:2.5px solid #1E1A26;color:#fff;font-size:20px;line-height:22px;padding:0}.kpop{position:absolute;z-index:8;left:16px;top:96px;padding:10px;border-radius:16px;background:#FFF8E6;border:3px solid #1E1A26;box-shadow:0 6px 0 #0004}.kpop[hidden]{display:none}.kbuy{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.kbt{display:flex;align-items:center;gap:6px;font:800 13px Nunito,system-ui,sans-serif;color:#2C3A55}.kbt svg{width:26px;height:26px}.kbt b{font:400 17px 'Lilita One',system-ui,sans-serif}.kbuy .btn{min-height:36px;font-size:14px;padding:2px 10px}.kbuy .btn svg{width:18px;height:18px}.rush{display:flex;align-items:center;gap:8px;margin-top:6px;font:800 13px Nunito,system-ui,sans-serif}.rush .btn{min-height:34px;font-size:14px;padding:2px 10px}.jfin{display:inline-flex;align-items:center;gap:2px;margin-left:4px;padding:1px 6px;border-radius:9px;background:linear-gradient(#FFE27A,#E8A21B);border:2px solid #1E1A26;color:#fff;font-size:12px}.jfin svg{width:14px;height:14px}.rhead .kn2 svg{width:30px;height:30px}.rhead b{font-family:'Lilita One';font-weight:400}
 .rtree{overflow:auto;border-radius:16px;background:radial-gradient(circle at 30% 20%,#26355A,#141B2E);border:3px solid var(--ink);padding:6px;box-shadow:inset 0 0 18px #4FF3FF33}
 .rcanvas{position:relative}.rcanvas svg{position:absolute;left:0;top:0}
 .rcanvas path{fill:none;stroke:#4A5C82;stroke-width:4;stroke-dasharray:8 6}.rcanvas path.on{stroke:#4FF3FF;stroke-dasharray:none;filter:drop-shadow(0 0 4px #4FF3FF)}
@@ -854,6 +856,16 @@ body.lowfx.night .rwin,body.lowfx.night .rglow,body.lowfx.night .win{filter:none
 .frx{width:40px;padding:0!important}.btn.sure{background:linear-gradient(#FF8A5A,#D8342F)!important}
 .onl{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ED35A;border:1.5px solid #1E1A26;margin:0 4px 0 1px;vertical-align:0}
 .visitbar{display:none}
+.lootpop{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(10,14,30,.55);padding:12px}.lootpop[hidden]{display:none}
+.lootcard{width:min(560px,94vw);max-height:calc(var(--apph,100vh) - 24px);overflow:auto;padding:14px 18px 16px;border-radius:22px;background:linear-gradient(#FFF8E6,#F3E6C4);border:4px solid #1E1A26;box-shadow:inset 0 0 0 3px #E8B23A,0 10px 0 rgba(0,0,0,.35);text-align:center}
+.lootcard h3{margin:0 0 10px;font:400 24px 'Lilita One',system-ui,sans-serif;color:#fff}.lootgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.li{width:104px;padding:8px 6px;border-radius:16px;background:#fff;border:3px solid #C9D6E4;display:flex;flex-direction:column;align-items:center;gap:2px;animation:lootin .4s backwards;animation-delay:var(--d)}.li.hi{border-color:#E8B23A;background:#FFF3C9}
+.li svg{width:52px;height:52px}.li b{font-size:20px;color:#fff}.li small{font:800 12.5px Nunito,system-ui,sans-serif;color:#2C3A55;line-height:1.15}@keyframes lootin{from{transform:scale(.4);opacity:0}}
+.lootnote{margin:10px 0;font:700 13.5px Nunito,system-ui,sans-serif;color:#4A5670}.lootcard .btn{min-width:180px;min-height:48px;font-size:19px}
+@media (max-height:520px){.lootcard{padding:8px 12px 10px}.lootcard h3{font-size:19px;margin-bottom:6px}.li{width:86px;padding:5px 4px}.li svg{width:38px;height:38px}.li b{font-size:16px}.lootnote{margin:6px 0;font-size:12px}.lootcard .btn{min-height:40px;font-size:16px}}
+.behind{position:fixed;left:50%;top:calc(4px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 14px;border-radius:16px;background:linear-gradient(#2B3A63,#18213D);border:3px solid #1E1A26;box-shadow:0 5px 0 rgba(0,0,0,.3);color:#fff;font-size:15px;max-width:94vw}.behind[hidden]{display:none}.behind .btn{min-height:36px;font-size:14px;padding:2px 12px}
+.hinfo2{position:absolute;left:56px;top:9px;z-index:3;display:flex;align-items:center;gap:6px;height:42px;padding:0 14px 0 8px;border-radius:14px;background:linear-gradient(#5A9BF5,#2F63D6);border:3px solid #1E1A26;box-shadow:inset 0 -4px 0 #0003,0 3px 0 #0004;color:#fff;font-size:15px;white-space:nowrap}.hinfo2 svg{width:28px;height:28px}
+@media (max-height:520px){.hinfo2{top:7px;left:50px;height:38px;width:44px;padding:0;justify-content:center}.hinfo2 span{display:none}.hinfo2 svg{width:28px;height:28px}}
 body.visiting .hud>:not(.prof):not(.toast){display:none!important}body.visiting #pipbox,body.visiting #tutptr{display:none!important}
 body.visiting .visitbar{display:flex;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;align-items:center;gap:14px;padding:10px 12px 10px 18px;border-radius:20px;
   background:linear-gradient(#2B3A63,#18213D);border:3px solid #1E1A26;box-shadow:inset 0 0 0 2px #E8B23A,0 6px 0 rgba(0,0,0,.3);color:#fff;max-width:94vw}
@@ -963,7 +975,7 @@ body.placing .dock,body.placing .side,body.placing #pipbox,body.placing .topc,bo
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .slot{position:relative;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;border-radius:16px;
   background:#fffb;border:3px dashed #9FB3C8;color:var(--ink);text-align:center}
-.slot.full{border-style:solid;background:linear-gradient(#FFF8E6,#F3E3BC);border-color:#C9A46A}.slot.sold{border-style:solid;border-color:#8FEA6A;background:linear-gradient(#F1FFE8,#D5F5C2)}
+.slot.full{border-style:solid;background:linear-gradient(#FFF8E6,#F3E3BC);border-color:#C9A46A}.slot.offer{border-style:solid;border-color:#5A9BF5;background:linear-gradient(#EEF6FF,#D4E6FF);animation:ofpulse 1.6s ease-in-out infinite}@keyframes ofpulse{50%{box-shadow:0 0 0 4px #5A9BF566}}.slot.offer small{font:800 12px Nunito,system-ui,sans-serif;color:#2C3A55}.slot.offer s{font-size:.75em;opacity:.7}.ofb{display:flex;gap:6px;margin-top:2px}.ofb .btn{min-height:34px;padding:2px 10px;font-size:14px}.mnote{margin:10px 2px 0;font:700 12.5px Nunito,system-ui,sans-serif;color:#2C3A55}.slot.sold{border-style:solid;border-color:#8FEA6A;background:linear-gradient(#F1FFE8,#D5F5C2)}
 .slot .addp{font-size:46px;line-height:1;color:#fff}.slot svg{width:56px;height:56px}.slot .qn{font-size:18px}
 .slot .pr{display:inline-flex;align-items:center;gap:3px;font-size:17px}.slot .pr svg{width:22px;height:22px}
 .slot small{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:12.5px;font-weight:700;color:#4A5670}
@@ -1095,7 +1107,7 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
 <div class="veil" id="veil"></div>
 <div class="panel" id="p-building"><h2 class="t3" id="b-title">Building</h2><button class="x" data-close>%I_CLOSE%</button>
   <div class="binfo"><div class="thumb" id="b-thumb"></div>
-    <div><div class="bname" id="b-name"></div><div class="stars" id="b-stars"></div><div class="desc" id="b-desc"></div><div class="prod" id="b-prod"></div></div></div>
+    <div><div class="bname" id="b-name"></div><div class="stars" id="b-stars"></div><div class="desc" id="b-desc"></div><div class="prod" id="b-prod"></div><div id="b-extra"></div></div></div>
   <div class="upinfo" id="b-upinfo"></div>
   <div class="row"><button class="btn blue" id="b-move"><span class="t3" data-i18n="ui.move">Move</span></button>
     <button class="btn" id="b-up"></button></div>
@@ -1103,11 +1115,11 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
 <div class="panel" id="p-storage"><h2 class="t3" data-i18n="storage.title">Kingdom Storage</h2><button class="x" data-close>%I_CLOSE%</button>
   <div class="cap"><span data-i18n="storage.space">Space</span><div class="qbar"><i id="capbar"></i></div><b id="captxt"></b></div><div class="capsplit" id="capsplit"></div><div class="supg" id="supg"></div><div id="slist"></div></div>
 <div class="panel wide" id="p-research"><h2 class="t3" data-i18n="research.title">Research</h2><button class="x" data-close>%I_CLOSE%</button>
-  <div class="rhead"><span class="kn2">%I_BOOK%<b id="r-kn"></b></span><span id="r-era"></span></div>
+  <div class="rhead"><span class="kn2">%I_BOOK%<b id="r-kn"></b><button class="kplus t3" id="r-kplus" aria-label="Buy Knowledge">+</button></span><span id="r-era"></span></div><div class="kpop" id="r-kpop" hidden></div>
   <div class="rbody"><div class="rtw" id="rtw"><div class="rtree" id="rtree"></div><button class="rscr l" id="rscl" aria-label="Back">‹</button><button class="rscr r" id="rscr" aria-label="More">›</button></div><div class="rdetail" id="rdetail"></div></div></div>
 <div class="panel" id="p-unlock"><h2 class="t3" id="un-title"></h2><button class="x" data-close>%I_CLOSE%</button><div class="unbox" id="un-body"></div></div>
-<div class="panel" id="p-craft"><h2 class="t3" id="craft-title">Bakery</h2><button class="hinfo" data-info data-i18n-title="ui.manage" title="Move · Upgrade">%I_GEAR%</button><button class="x" data-close>%I_CLOSE%</button><div id="clist"></div></div>
-<div class="panel" id="p-orders"><h2 class="t3" data-i18n="orders.title">Royal Orders</h2><button class="hinfo" data-info data-i18n-title="ui.manage" title="Move · Upgrade">%I_GEAR%</button><button class="x" data-close>%I_CLOSE%</button><div class="jarl"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2B3556" stroke="#1E1A26" stroke-width="4"/><circle cx="50" cy="50" r="40" fill="#3E4C78"/>
+<div class="panel" id="p-craft"><h2 class="t3" id="craft-title">Bakery</h2><button class="hinfo2" data-info>%I_HAMMER%<span class="t3" data-i18n="ui.manage_short">Upgrade · Move</span></button><button class="x" data-close>%I_CLOSE%</button><div id="clist"></div></div>
+<div class="panel" id="p-orders"><h2 class="t3" data-i18n="orders.title">Royal Orders</h2><button class="hinfo2" data-info>%I_HAMMER%<span class="t3" data-i18n="ui.manage_short">Upgrade · Move</span></button><button class="x" data-close>%I_CLOSE%</button><div class="jarl"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2B3556" stroke="#1E1A26" stroke-width="4"/><circle cx="50" cy="50" r="40" fill="#3E4C78"/>
 <path d="M14,96 Q16,70 50,66 Q84,70 86,96 Z" fill="#B0243A" stroke="#1E1A26" stroke-width="3.4"/><path d="M20,80 Q34,70 50,72 Q66,70 80,80 Q66,84 50,82 Q34,84 20,80 Z" fill="#E9E2D0" stroke="#1E1A26" stroke-width="2.4"/>
 <ellipse cx="50" cy="46" rx="20" ry="22" fill="#F2C9A0" stroke="#1E1A26" stroke-width="3.2"/>
 <path d="M30,50 Q30,80 50,84 Q70,80 70,50 Q62,60 50,58 Q38,60 30,50 Z" fill="#D8692E" stroke="#1E1A26" stroke-width="3"/><path d="M44,66 Q50,74 56,66" stroke="#B04E1C" stroke-width="2" fill="none"/>
@@ -1119,7 +1131,7 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
   <div class="tabs" id="btabs"></div><div class="bgrid" id="bgrid"></div></div>
 <div class="placebar" id="placebar"><div class="pinfo"><b class="t3" id="pl-name"></b><small id="pl-hint"></small></div>
   <button class="rbtn no" id="pl-no" aria-label="Cancel">✖</button><button class="rbtn yes" id="pl-yes" aria-label="Confirm">✔</button></div>
-<div class="panel wide" id="p-market"><h2 class="t3" data-i18n="market.title">Trading Stall</h2><button class="hinfo" data-info data-i18n-title="ui.manage" title="Move · Upgrade">%I_GEAR%</button><button class="x" data-close>%I_CLOSE%</button>
+<div class="panel wide" id="p-market"><h2 class="t3" data-i18n="market.title">Trading Stall</h2><button class="hinfo2" data-info>%I_HAMMER%<span class="t3" data-i18n="ui.manage_short">Upgrade · Move</span></button><button class="x" data-close>%I_CLOSE%</button>
   <div class="tabs" id="mtabs"></div><div id="mbody"></div></div>
 <div class="panel" id="p-obs"><h2 class="t3" id="o-title"></h2><button class="x" data-close>%I_CLOSE%</button>
   <div class="info"><div class="thumb" id="o-thumb"></div><div class="txt"><p class="desc" id="o-desc"></p><div class="upinfo" id="o-info"></div></div></div>
@@ -1919,7 +1931,7 @@ function render() {
   bumpRes();
   $('#r-gold').classList.toggle('full', S.gold >= capG()); $('#r-sup').classList.toggle('full', S.sup >= capS());
   $('#r-gold').title = `${nf(S.gold)} / ${nf(capG())}`; $('#r-sup').title = `${nf(S.sup)} / ${nf(capS())}`;
-  $('#xpbar').style.width = S.xp + '%'; $('#lvl').textContent = S.lvl;
+  $('#xpbar').style.width = Math.min(100, S.xp / xpNeed(S.lvl) * 100) + '%'; $('#lvl').textContent = S.lvl;
   const free = S.builders - ups.size; $('#bcount').textContent = `${free}/${S.builders}`; $('#builders').classList.toggle('full', free === 0);
   const gl = GIFTS.length; $('#gbadge').textContent = gl; $('#gbadge').style.display = gl ? '' : 'none';
   try { renderRBadge(); } catch (e) {}
@@ -2196,7 +2208,7 @@ addEventListener('pointerdown', () => { clearTimeout(idleT); if ($('#pipbox').da
 /* ---------- daily login calendar ----------
    Log in each day for a reward. Day 7 is the big one, then the week starts again. Missing a day starts over at day 1. */
 const dkey = t => { const d = new Date(t); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
-const LOGIN = [[{ k: 'gold', n: 300 }], [{ k: 'supplies', n: 150 }], [{ k: 'gem', n: 2 }], [{ k: 'knowledge', n: 5 }], [{ k: 'part', n: 1 }], [{ k: 'gold', n: 1000 }], [{ k: 'gem', n: 8 }, { k: 'vlock', n: 1 }]];
+const LOGIN = [[{ k: 'gold', n: 300 }], [{ k: 'supplies', n: 150 }], [{ k: 'gem', n: 1 }], [{ k: 'knowledge', n: 5 }], [{ k: 'gold', n: 600 }], [{ k: 'gold', n: 1000 }], [{ k: 'gem', n: 4 }, { k: 'part', n: 1 }]];
 const scaleR = r => (r.k === 'gold' ? { ...r, n: Math.round(r.n * eraMul(ERA_GOLD) / 10) * 10 } : r.k === 'supplies' ? { ...r, n: Math.round(r.n * eraMul(ERA_SUP) / 10) * 10 } : r);
 function loginDay() { const L = S.login || { day: '', streak: 0 }; const cont = L.day === dkey(Date.now() - 864e5); return cont ? L.streak % 7 : 0; }   // index 0..6 of today's reward
 const loginReady = () => !S.login || S.login.day !== today();
@@ -2295,7 +2307,7 @@ let xSel = null, xTier = 0;
 /* Three voyage levels per island. Scouting is quick; Raids open after 3 scouting trips and Legend voyages after 5 Raids.
    Relic pieces only come back from Raids and Legend voyages, so every island is a journey over several days. */
 const XT = [{ k: 'scout', m: 1, c: 1, loot: 1, rel: 0 }, { k: 'raid', m: 2.5, c: 2, loot: 1.8, rel: 0.3, need: 3 }, { k: 'legend', m: 6, c: 4, loot: 3.5, rel: 0.65, need: 5 }];
-const xProg = id => ((S.xp = S.xp || {})[id] = S.xp[id] || [0, 0, 0]);
+const xProg = id => ((S.xpd = S.xpd || {})[id] = S.xpd[id] || [0, 0, 0]);   // voyage progress per island (Scouts, Raids, Legends done)
 const xOpen = (id, t) => t === 0 || xProg(id)[t - 1] >= XT[t].need;
 function isleArt(I) {   // a little floating island in the same style as the player's own island
   const ink = '#1E1A26', g = I.top, r = I.rock, dk = 'rgba(0,0,0,.22)';
@@ -2333,8 +2345,8 @@ function xLoot(I, t = 0) {
   const i = ISLES.indexOf(I), T = XT[t], loot = [], pool = Object.keys(GOOD_ICON).filter(g => !classOf(g) && goodEra(g) <= I.era && goodEra(g) >= Math.max(1, I.era - 3));
   loot.push({ k: 'gold', n: Math.round(400 * Math.pow(1.7, i) * (0.8 + Math.random() * 0.4) * (rDone('s16_raids') ? 1.25 : 1) * (S.cls === 'beast' ? 1.2 : 1) * T.loot / 10) * 10 });
   for (let j = 0; j < 2; j++) { const g = pool[Math.random() * pool.length | 0]; if (g) loot.push({ k: g, n: Math.round((2 + (Math.random() * (3 + i) | 0)) * T.loot) }); }
-  if (Math.random() < 0.15 + i * 0.04 + t * 0.15) loot.push({ k: randPart(), n: 1 + (t === 2 ? 1 : 0) });
-  if (Math.random() < 0.06 + i * 0.03 + t * 0.12) loot.push({ k: 'gem', n: (1 + (Math.random() * (1 + i / 2) | 0)) * (t + 1) });
+  if (Math.random() < 0.05 + i * 0.015 + t * 0.07) loot.push({ k: randPart(), n: 1 });
+  if (Math.random() < 0.03 + i * 0.01 + t * 0.06) loot.push({ k: 'gem', n: t + 1 });
   if (T.rel && (S.relics?.[I.id] || 0) < 3 && Math.random() < T.rel + i * 0.01) loot.push({ k: 'relic', id: I.id, n: 1 });
   return loot;
 }
@@ -2369,17 +2381,24 @@ function renderExp() {
     S.sup -= c.sup; for (const [g, n] of Object.entries(c.food)) S.store[g] -= n;
     S.exp.push({ isle: I.id, t: xTier, end: Date.now() + xSecs(I, xTier) * 1000, total: xSecs(I, xTier) * 1000 }); play('build'); toast(tr('exp.sent', { name: tr('exp.isle.' + I.id + '.name') }), 'gold'); render(); renderExp();
   };
-  $$('#xbox [data-xskip]').forEach(b => b.onclick = () => { const e = S.exp[+b.dataset.xskip], cost = Math.max(1, Math.ceil((e.end - Date.now()) / 1800000));
+  $$('#xbox [data-xskip]').forEach(b => b.onclick = () => { const e = S.exp[+b.dataset.xskip], cost = gemCost((e.end - Date.now()) / 1000);
     if (S.gem < cost) { toast(tr('ui.not_enough_gems'), 'red'); return; } S.gem -= cost; e.end = Date.now(); render(); renderExp(); });
   $$('#xbox [data-xget]').forEach(b => b.onclick = () => { const k = +b.dataset.xget, e = S.exp[k], J = ISLES.find(x => x.id === e.isle), loot = xLoot(J, e.t || 0); S.exp.splice(k, 1); S.expDone = (S.expDone || 0) + 1; xProg(e.isle)[e.t || 0]++;
     let relDone = false;
     for (const r of loot) { if (r.k === 'relic') { S.relics[r.id] = (S.relics[r.id] || 0) + 1; relDone = S.relics[r.id] === 3; } else grant(r); }
     evEarn('deliver'); flyReward('gold', 6); play(relDone ? 'levelup' : 'done');
     const art = r => r.k === 'relic' ? ICON('relic') : rIcon(r), nm = r => r.k === 'relic' ? tr('exp.relic_piece') : r.k === 'gold' ? tr('resources.gold') : r.k === 'gem' ? tr('resources.stargems') : PARTS[r.k] ? tr('vault.' + r.k) : tr('goods.' + r.k);
-    renderExp(); $('#xbox').insertAdjacentHTML('afterbegin', `<div class="xloot">${loot.map(r => `<div>${art(r)}<b>${r.k === 'gold' ? nf(r.n) : '×' + r.n}</b><small>${nm(r)}</small></div>`).join('')}</div>`);
+    renderExp(); showLoot(tr('exp.loot_title', { name: tr('exp.isle.' + J.id + '.name') }), loot.map(r => ({ art: art(r), n: r.k === 'gold' ? nf(r.n) : '×' + r.n, name: nm(r), hi: r.k === 'relic' || r.k === 'gem' || !!PARTS[r.k] })));
     if (relDone) { burst(); toast(tr('exp.relic_done', { name: tr('exp.relics.' + J.id) }), 'gold'); }
     render(); });
   xMove();
+}
+/* "Your crew is back!": a clear popup with everything they brought (it is already in your storage) */
+function showLoot(title, items) {
+  const p = $('#lootpop');
+  p.innerHTML = `<div class="lootcard"><h3 class="t3">${title}</h3><div class="lootgrid">${items.map((r, i) => `<div class="li ${r.hi ? 'hi' : ''}" style="--d:${i * 0.09}s">${r.art}<b class="t3">${r.n}</b><small>${r.name}</small></div>`).join('')}</div>
+    <p class="lootnote">${tr('exp.loot_note')}</p><button class="btn go" id="lootok"><span class="t3">${tr('exp.loot_ok')}</span></button></div>`;
+  p.hidden = false; $('#lootok').onclick = () => { p.hidden = true; play('click'); };
 }
 function xMove() {   // ships glide along their routes while the map is open
   if (!$('#p-expeditions').classList.contains('on')) return;
@@ -2587,12 +2606,14 @@ addEventListener('pointerdown', e => { if (!e.target.closest('#tipsdd,#tipsb')) 
 setInterval(goalTick, 1500);
 
 /* ---------- profile, achievements and album ---------- */
+/* Achievements: 5 stages each. Every stage pays a few Stargems and XP; later stages take far longer. */
 const ACH = [
-  ['collect', () => S.collected, [100, 1000, 10000]], ['deliver', () => S.delivered, [10, 100, 500]], ['craft', () => Object.values(S.mastery || {}).reduce((a, b) => a + b, 0), [25, 250, 2500]],
-  ['upgrade', () => S.upgraded, [10, 50, 250]], ['research', () => Object.keys(S.rdone || {}).length, [10, 50, 150]], ['era', () => S.era, [5, 10, 15]],
-  ['explore', () => S.expDone || 0, [5, 50, 250]], ['relics', () => Object.values(S.relics || {}).filter(n => n >= 3).length, [1, 4, 8]], ['streak', () => (S.login || {}).streak || 0, [7, 30, 100]],
-  ['charm', () => charmCache, [10, 25, 40]], ['album', () => Object.keys(S.seen || {}).length, [25, 75, 150]], ['level', () => S.lvl, [15, 30, 60]]];
-const ACH_GEMS = [5, 10, 25], MEDAL = ['🥉', '🥈', '🥇'];
+  ['collect', () => S.collected, [250, 1500, 6000, 20000, 60000]], ['deliver', () => S.delivered, [25, 150, 500, 1500, 4000]],
+  ['craft', () => Object.values(S.mastery || {}).reduce((a, b) => a + b, 0), [50, 400, 2000, 8000, 25000]],
+  ['upgrade', () => S.upgraded, [20, 100, 300, 800, 2000]], ['research', () => Object.keys(S.rdone || {}).length, [10, 40, 80, 130, 200]], ['era', () => S.era, [3, 6, 10, 15, 20]],
+  ['explore', () => S.expDone || 0, [10, 50, 150, 400, 1000]], ['relics', () => Object.values(S.relics || {}).filter(n => n >= 3).length, [1, 2, 4, 6, 8]], ['streak', () => (S.login || {}).streak || 0, [7, 30, 60, 100, 200]],
+  ['charm', () => charmCache, [8, 16, 24, 32, 40]], ['album', () => Object.keys(S.seen || {}).length, [20, 50, 100, 160, 230]], ['level', () => S.lvl, [10, 20, 35, 50, 75]]];
+const ACH_GEMS = [1, 2, 3, 5, 8], ACH_XP = [50, 150, 400, 1000, 2500], MEDAL = ['🥉', '🥈', '🥇', '🏅', '👑'], ACH_N = 5;
 const achTier = a => a[2].filter(n => a[1]() >= n).length, achClaimable = () => ACH.reduce((s, a) => s + Math.max(0, achTier(a) - ((S.ach || {})[a[0]] || 0)), 0);
 function albumSets() {
   const sets = [];
@@ -2600,7 +2621,7 @@ function albumSets() {
   if (S.cls) CL.classes[S.cls].ages.forEach((a, i) => sets.push({ id: 'c_' + S.cls + i, era: i * 5 + 1, gs: [a.raw, ...a.goods], name: tr('callings.' + S.cls + '.name') + ' · ' + tr('age.n' + (i + 1)) }));
   return sets;
 }
-const setReward = st => ({ gem: 2 + Math.ceil(st.era / 2), xp: 40 * st.era });
+const setReward = st => ({ gem: 1 + Math.floor(st.era / 5), xp: 60 * st.era });
 const albumClaimable = () => albumSets().filter(st => st.gs.every(g => S.seen && S.seen[g]) && !(S.albumGot || {})[st.id]).length;
 let pftab = 'profile';
 function renderProfile() {
@@ -2616,13 +2637,14 @@ function renderProfile() {
       <small>⭐ ${tr('profile.level', { n: S.lvl })} · ${tr('era.label', { n: S.era, name: tr('eras.' + S.era) })} · ${tr('age.n' + ageOf(S.era))}</small></div></div>
       <div class="pfstats">${stat('collected', nf(S.collected))}${stat('delivered', nf(S.delivered))}${stat('crafted', nf(Object.values(S.mastery || {}).reduce((a, b) => a + b, 0)))}${stat('upgraded', nf(S.upgraded))}
       ${stat('research', nf(Object.keys(S.rdone || {}).length))}${stat('explore', nf(S.expDone || 0))}${stat('relics', Object.values(S.relics || {}).filter(n => n >= 3).length + '/8')}
-      ${stat('album', `${seen}/${total}`)}${stat('ach', ACH.reduce((s, a) => s + ((S.ach || {})[a[0]] || 0), 0) + '/' + ACH.length * 3)}${stat('streak', (S.login || {}).streak || 0)}${stat('charm', charmCache)}${stat('days', Math.max(1, Math.ceil((Date.now() - (S.since || Date.now())) / 864e5)))}</div>`;
+      ${stat('album', `${seen}/${total}`)}${stat('ach', ACH.reduce((s, a) => s + ((S.ach || {})[a[0]] || 0), 0) + '/' + ACH.length * ACH_N)}${stat('streak', (S.login || {}).streak || 0)}${stat('charm', charmCache)}${stat('days', Math.max(1, Math.ceil((Date.now() - (S.since || Date.now())) / 864e5)))}</div>`;
   } else if (pftab === 'achievements') {
-    box.innerHTML = ACH.map(a => { const v = a[1](), got = (S.ach || {})[a[0]] || 0, tier = achTier(a), next = a[2][Math.min(got, 2)], done = got >= 3;
-      return `<div class="ach"><span class="medal">${got ? MEDAL[got - 1] : '⚪'}</span><div class="at"><b>${tr('ach.' + a[0])}</b>${done ? tr('ach.all_done') : tr('ach.goal', { n: nf(next) })} · ${nf(v)}
-        <div class="qbar"><i style="width:${done ? 100 : Math.min(100, v / next * 100)}%"></i></div></div>
-        ${tier > got ? `<button class="btn gold" data-ach="${a[0]}"><span class="t3">${ICON('gem')} ${ACH_GEMS[got]}</span></button>` : ''}</div>`; }).join('');
-    $$('[data-ach]').forEach(b => b.onclick = () => { S.ach = S.ach || {}; const got = S.ach[b.dataset.ach] || 0; S.ach[b.dataset.ach] = got + 1; S.gem += ACH_GEMS[got]; flyReward('gem', 5); play('done'); render(); renderProfile(); });
+    box.innerHTML = `<p class="achintro">${tr('ach.intro')}</p>` + ACH.map(a => { const v = a[1](), got = Math.min(ACH_N, (S.ach || {})[a[0]] || 0), tier = achTier(a), done = got >= ACH_N, next = a[2][Math.min(got, ACH_N - 1)], ready = tier > got;
+      return `<div class="ach ${ready ? 'ready' : ''} ${done ? 'done' : ''}"><span class="medal">${got ? MEDAL[got - 1] : '⚪'}</span><div class="at"><b>${tr('ach.' + a[0])} <small class="stg">${tr('ach.stage', { a: Math.min(got + 1, ACH_N), b: ACH_N })}</small></b>
+        <span class="ado">${done ? tr('ach.all_done') : tr('ach.do_' + a[0], { n: nf(next) })}</span>
+        <div class="qbar"><i style="width:${done ? 100 : Math.min(100, v / next * 100)}%"></i><span>${done ? '' : nf(Math.min(v, next)) + ' / ' + nf(next)}</span></div></div>
+        ${done ? '<span class="adone">✔</span>' : `<div class="arw">${ready ? `<button class="btn gold" data-ach="${a[0]}"><span class="t3">${tr('ach.claim')}</span></button>` : `<small>${tr('ach.reward')}</small>`}<span>${ICON('gem')}${ACH_GEMS[got]} · +${nf(ACH_XP[got])} XP</span></div>`}</div>`; }).join('');
+    $$('[data-ach]').forEach(b => b.onclick = () => { S.ach = S.ach || {}; const got = S.ach[b.dataset.ach] || 0; if (got >= ACH_N) return; S.ach[b.dataset.ach] = got + 1; S.gem += ACH_GEMS[got]; gainXP(ACH_XP[got]); flyReward('gem', 3); play('done'); render(); renderProfile(); });
   } else {
     box.innerHTML = `<p class="desc" style="margin:0 0 8px">${tr('album.desc')}</p>` + albumSets().map(st => { const lock = st.era > S.era, have = st.gs.filter(g => S.seen && S.seen[g]).length, full = have === st.gs.length, got = (S.albumGot || {})[st.id], rw = setReward(st);
       return `<div class="aset ${lock ? 'lock' : ''}"><div class="ah"><span>${lock ? '🔒 ' : ''}${st.name} · ${have}/${st.gs.length}</span>${got ? '✔' : full ? `<button class="btn gold" data-set="${st.id}"><span class="t3">${ICON('gem')} ${rw.gem}</span></button>` : `<small>${ICON('gem').replace('<svg', '<svg style="width:16px;height:16px"')} ${rw.gem}</small>`}</div>
@@ -2653,7 +2675,7 @@ function setNight(on) { document.body.classList.toggle('night', on); $('#dayb').
 $('#dayb').onclick = () => setNight(false); $('#nightb').onclick = () => setNight(true);
 
 /* ---------- panels ---------- */
-function openPanel(id) { if (document.body.classList.contains('visiting')) return; $('#tipsdd').hidden = true; if (HINT_PANELS.includes(id)) maybeHint(id); play('open'); tutFlag[id] = true; if (id === 'market') renderMarket(); if (id === 'build') renderBuild(); if (id === 'storage') renderStorage(); if (id === 'craft') renderCraft(); if (id === 'orders') renderOrders(); if (id === 'gifts') renderGifts(); if (id === 'friends') renderFriends(); if (id === 'ally') renderAlly(); if (id === 'quests') renderQuests(); if (id === 'events') renderEvent(); if (id === 'profile') renderProfile(); if (id === 'expeditions') { xSel = xSel || 'moss'; renderExp(); } if (id === 'login') renderLogin(); if (id === 'shop') renderShop(); if (id === 'settings') { syncFxButtons(); syncSndButtons(); $('#clname').textContent = S.cls ? tr('callings.' + S.cls + '.name') : '—'; $('#clchange span').textContent = tr(S.cls ? 'callings.change' : 'callings.choose'); $('#clchange').onclick = () => { closePanels(); openCalling(); }; }
+function openPanel(id) { if (document.body.classList.contains('visiting')) return; $('#tipsdd').hidden = true; if (HINT_PANELS.includes(id)) maybeHint(id); play('open'); tutFlag[id] = true; if (id === 'market') renderMarket(); if (id === 'build') renderBuild(); if (id === 'storage') renderStorage(); if (id === 'craft') renderCraft(); if (id === 'orders') renderOrders(); if (id === 'gifts') renderGifts(); if (id === 'friends') renderFriends(); if (id === 'ally') renderAlly(); if (id === 'market') stallSync(); if (id === 'quests') renderQuests(); if (id === 'events') renderEvent(); if (id === 'profile') renderProfile(); if (id === 'expeditions') { xSel = xSel || 'moss'; renderExp(); } if (id === 'login') renderLogin(); if (id === 'shop') renderShop(); if (id === 'settings') { syncFxButtons(); syncSndButtons(); $('#clname').textContent = S.cls ? tr('callings.' + S.cls + '.name') : '—'; $('#clchange span').textContent = tr(S.cls ? 'callings.change' : 'callings.choose'); $('#clchange').onclick = () => { closePanels(); openCalling(); }; }
   $$('#p-' + id + ' [data-info]').forEach(b => b.onclick = () => { const g = id === 'craft' ? stationEl(curSt) : id === 'orders' ? $('.bld[data-b=order_board]') : $('.bld[data-b=trading_stall]'); closePanels(); if (g) openBuilding(g, true); }); if (id === 'research') renderResearch(); $$('.panel').forEach(p => p.classList.remove('on')); $('#p-' + id).classList.add('on'); $('#veil').classList.add('on'); }
 /* Shrink long button labels (German/Spanish) until they fit instead of cutting them off. */
 function fitLabels() {
@@ -2701,7 +2723,7 @@ function collect(bub) {
   if (bub.classList.contains('pop')) return;
   play(bub.dataset.res === 'gold' || bub.dataset.res === 'supplies' ? 'coin' : 'goods');
   const res = bub.dataset.res, amt = +bub.dataset.amt, r = bub.getBoundingClientRect();
-  bub.classList.add('pop');
+  bub.classList.add('pop'); setTimeout(() => { if (bub.classList.contains('pop')) bub.classList.add('gone'); }, 380);
   const fl = document.createElement('div'); fl.className = 'float t'; fl.textContent = '+' + nf(amt);
   fl.style.left = r.left + r.width / 2 - 20 + 'px'; fl.style.top = r.top - 10 + 'px'; document.body.appendChild(fl); setTimeout(() => fl.remove(), 1000);
   const tgt = $(TARGET(res)).getBoundingClientRect();
@@ -2731,7 +2753,7 @@ function collect(bub) {
 }
 function fmtT(sec) { sec = Math.max(0, Math.ceil(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
   return h ? `${h}h ${String(m).padStart(2, '0')}m` : m ? `${m}m ${String(s).padStart(2, '0')}s` : `${s}s`; }
-const gemCost = sec => Math.max(1, Math.ceil(2 * Math.pow(sec / 3600, 0.8)));
+const gemCost = sec => Math.max(1, Math.ceil(6 * Math.pow(Math.max(0, sec) / 3600, 0.85) + 0.5));
 const RW_ICON = { gold: 'coin', supplies: 'crate', gem: 'gem', xp: 'star', bolt: 'bolt', hinge: 'hinge', vlock: 'vlock' };
 const rwIcon = k => RW_ICON[k] || GOOD_ICON[k] || 'book';
 const rwChips = list => `<div class="rws">${list.map(r => `<span class="chipr">${ICON(rwIcon(r.k))}${r.k === 'xp' ? '+' + r.n + ' XP' : '+' + nf(r.n)}</span>`).join('')}</div>`;
@@ -2741,7 +2763,10 @@ function grant(r) {
   else if (PARTS[r.k]) addPart(r.k, r.n);
   else S.store[r.k] = (S.store[r.k] || 0) + r.n;
 }
-function gainXP(n) { S.xp += n; if (S.xp >= 100) { S.xp -= 100; S.lvl++; toast(tr('ui.level_up') + ' ⭐ ' + S.lvl, 'gold'); play('levelup'); burst(); pipReact('pip.level', 'happy', 3800, { n: S.lvl }); } }
+/* XP needed for the next level grows with every level: 100 at level 1, ~700 at 10, ~1,900 at 20, ~4,200 at 32, ~9,300 at 50. */
+const xpNeed = L => Math.round((100 + 40 * (L - 1) + 3 * (L - 1) * (L - 1)) / 10) * 10;
+function gainXP(n) { S.xp += n; let up = false; while (S.xp >= xpNeed(S.lvl)) { S.xp -= xpNeed(S.lvl); S.lvl++; up = true; }
+  if (up) { toast(tr('ui.level_up') + ' ⭐ ' + S.lvl, 'gold'); play('levelup'); burst(); pipReact('pip.level', 'happy', 3800, { n: S.lvl }); } }
 /* Each level gives +20% production: slightly more every upgrade, never explosive. */
 const prodAt = (base, lvl) => Math.max(1, Math.round(base * (1 + 0.2 * (lvl - 1))));
 const bubbleOf = g => g.dataset.id && $(`.bubble[data-bid="${g.dataset.id}"]`);
@@ -2773,6 +2798,21 @@ function charm() { CHARM_OF = CHARM_OF || Object.fromEntries(BUILD.filter(d => d
 function charmPct() { return Math.min(20, charmCache * 0.5); }
 function eraIncome(res) { return res === 'gold' ? (1 + 0.3 * (S.era - 1)) * (1 + charmPct() / 100) * (relic('whale') ? 1.05 : 1) : res === 'supplies' ? 1 + 0.5 * (S.era - 1) : 1; }
 const spireLvl = () => Math.max(...$$('.bld[data-b=scholar_tower]').map(g => +g.dataset.lvl), 1);
+/* Knowledge for Stargems: 5 per point. "Skip" on the Seer's Spire = buy the next point now (its timer starts again). */
+const KNOW_GEM = 5;
+function buyKnow(n, after) {
+  n = Math.min(n, kcap() - S.knowledge); if (n <= 0) { toast(tr('knowledge.full'), 'red'); return; }
+  const c = KNOW_GEM * n; if (S.gem < c) { toast(tr('ui.not_enough_gems'), 'red'); return; }
+  S.gem -= c; S.knowledge += n; if (n === 1) S.kNext = Date.now() + kInterval() * 1000;
+  toast(tr('knowledge.bought', { n }), 'gold'); play('coin'); render(); after && after();
+}
+function knowBuyHTML() {
+  const miss = kcap() - S.knowledge, left = Math.max(0, (S.kNext - Date.now()) / 1000);
+  return `<div class="kbuy"><span class="kbt">${ICON('book')}<b>${S.knowledge}/${kcap()}</b><small>${miss > 0 ? tr('knowledge.next_in', { t: fmtT(left) }) : tr('knowledge.full')}</small></span>
+    <button class="btn gold mini" data-kb="1" ${miss > 0 ? '' : 'disabled'}><span class="t3">${tr('knowledge.skip')}</span>${ICON('gem')}<span class="t3">${KNOW_GEM}</span></button>
+    ${miss > 1 ? `<button class="btn gold mini" data-kb="${miss}"><span class="t3">${tr('knowledge.fill', { n: miss })}</span>${ICON('gem')}<span class="t3">${KNOW_GEM * miss}</span></button>` : ''}</div>`;
+}
+function bindKnowBuy(root, after) { root.querySelectorAll('[data-kb]').forEach(b => b.onclick = e => { e.stopPropagation(); buyKnow(+b.dataset.kb, after); }); }
 const kcap = () => (relic('storm') ? 2 : 0) + 10 + 2 * (spireLvl() - 1) + S.kbuy + (rDone('s2_lens') ? 2 : 0) + [0, 0, 5, 13, 23, 35][Math.min(5, Math.ceil(S.era / 5))] + (rDone('s9_dreams') ? 3 : 0) + (rDone('s14_lens') ? 5 : 0);   // each new Age: +5 Knowledge storage
 const bindBubble = b => b.addEventListener('click', e => { if (!dragged && !place && !expanding) { e.stopPropagation(); collect(b); } });
 $$('.bubble').forEach(bindBubble);
@@ -2788,6 +2828,7 @@ function openBuilding(g, direct = false) {
     if (g.dataset.b === 'trading_stall') { openPanel('market'); return; }
   }
   const key = g.dataset.b, d = BUILDINGS[key], lvl = +g.dataset.lvl;
+  $('#b-move').hidden = key === 'town_hall';     // the Great Hall is the heart of the island and stays put
   $('#b-title').textContent = tr('ui.info'); $('#b-name').textContent = tr('buildings.' + key + '.name');
   $('#b-desc').textContent = tr('buildings.' + key + '.desc');
   const nStars = key === 'town_hall' ? GH_PER_ERA : 5, lit = key === 'town_hall' ? ghStep() : lvl - (S.era - 1) * 5;
@@ -2800,6 +2841,12 @@ function openBuilding(g, direct = false) {
   else if (key === 'town_hall') p.innerHTML = ICON('star') + tr('era.label', { n: S.era, name: tr('eras.' + S.era) }) + ` · ${tr('era.gh_step', { a: ghStep(), b: GH_PER_ERA })}`;
   else if (STATIONS.some(x => ST_BLD[x] === key)) p.innerHTML = ICON('hammer') + tr('ui.station_speed', { n: Math.round((1 - stationLvlMul(lvl)) * 100), m: Math.round((1 - stationLvlMul(lvl + 1)) * 100) });
   else p.innerHTML = ICON('barn') + tr(d.note || 'ui.info');
+  if (key === 'trading_stall') p.innerHTML = ICON('coin') + tr('market.stall_lvl', { slots: stallLvlSlots(lvl), pct: Math.round((1 - stallWait(lvl)) * 100), nslots: stallLvlSlots(lvl + 1), npct: Math.round((1 - stallWait(lvl + 1)) * 100) });
+  const ex = $('#b-extra'); ex.innerHTML = '';
+  if (key === 'scholar_tower') { ex.innerHTML = knowBuyHTML(); bindKnowBuy(ex, () => openBuilding(g, true)); }
+  if (bb0 && bb0.classList.contains('pop') && +bb0.dataset.ready > Date.now()) { const left = (+bb0.dataset.ready - Date.now()) / 1000;
+    ex.insertAdjacentHTML('beforeend', `<div class="rush"><span>⏱ ${tr('ui.ready_in', { t: fmtT(left) })}</span><button class="btn gold mini" id="b-rush"><span class="t3">${tr('ui.ready_now')}</span>${ICON('gem')}<span class="t3">${gemCost(left)}</span></button></div>`);
+    $('#b-rush').onclick = () => { const c = gemCost((+bb0.dataset.ready - Date.now()) / 1000); if (S.gem < c) { toast(tr('ui.not_enough_gems'), 'red'); return; } S.gem -= c; bb0.dataset.ready = Date.now(); play('coin'); render(); setTimeout(() => openBuilding(g, true), 1100); }; }
   const up = $('#b-up'), info = $('#b-upinfo'), u = ups.get(g);
   if (u) {
     const left = (u.end - Date.now()) / 1000, gems = gemCost(left);
@@ -2878,7 +2925,8 @@ function tick() {
   const now = Date.now();
   knowledgeTick(now);
   if ($('#p-research').classList.contains('on')) $('#r-kn').innerHTML = kText();
-  $$('.bubble.pop[data-ready]').forEach(b => { if (+b.dataset.ready <= now) { b.classList.remove('pop'); delete b.dataset.ready; } });
+  $$('.bubble.pop[data-ready]').forEach(b => { if (+b.dataset.ready <= now) { b.classList.remove('pop', 'gone'); delete b.dataset.ready; } });
+  $$('.bubble.pop:not(.gone)').forEach(b => { if (!b.dataset.t0) b.dataset.t0 = now; else if (now - b.dataset.t0 > 600) { b.classList.add('gone'); delete b.dataset.t0; } });
   for (const [g, u] of ups) {
     const left = (u.end - Date.now()) / 1000;
     if (left <= 0 && u.build === 'clear') { u.chip.remove(); ups.delete(g); unscaffold(g); finishClear(g); scheduleTrails(); continue; }
@@ -3237,7 +3285,7 @@ function renderResearch() {
     if (S.gold < t.gold) { toast(tr('ui.not_enough_gold'), 'red'); return; }
     if (S.sup < t.sup) { toast(tr('ui.not_enough_supplies'), 'red'); return; }
     S.gold -= t.gold; S.sup -= t.sup; S.rdone[t.id] = 1; gainXP(20 + t.kp * 3);
-    if (t.id === 's_criers') S.stall.slots++;
+    // s_criers: +1 stall slot (counted in stallSlots)
     if (t.id === 's10_court') S.builders++;
     $$('.bld').forEach(syncBubble);
     render(); renderResearch(); play('done'); evEarn('research'); showUnlock(t);
@@ -3574,8 +3622,7 @@ function renderStorage() {
   };
   setTimeout(() => {
     const f = $('#k-fill'), x = $('#k-exp');
-    if (f) f.onclick = () => { if (S.gem < KN.refill) { toast(tr('ui.not_enough_gems'), 'red'); return; }
-      S.gem -= KN.refill; S.krefill++; S.knowledge = kcap(); toast(tr('knowledge.refilled'), 'gold'); render(); renderStorage(); };
+    if (f) f.onclick = () => buyKnow(kcap() - S.knowledge, renderStorage);
     if (x) x.onclick = () => { const c = KN.expand[S.kbuy]; if (S.gem < c) { toast(tr('ui.not_enough_gems'), 'red'); return; }
       S.gem -= c; S.kbuy++; toast(tr('knowledge.expanded', { n: kcap() }), 'gold'); render(); renderStorage(); };
   });
@@ -3586,7 +3633,7 @@ function renderStorage() {
     `<div class="sec">${tr('resources.knowledge')}</div><div class="kn">${ICON('book')}<div class="kt"><div class="cap" style="margin:0"><div class="qbar"><i style="width:${S.knowledge / kcap() * 100}%"></i></div><b>${S.knowledge} / ${kcap()}</b></div>
       <small>${tr('knowledge.hint')}</small>
       <div class="row" style="justify-content:flex-start;margin-top:8px">
-        <button class="btn gold mini" id="k-fill" ${S.knowledge >= kcap() || S.krefill >= KN.refillMax ? 'disabled' : ''}><span class="t3">${tr('knowledge.refill')}</span>${ICON('gem')}<span class="t3">${KN.refill}</span></button>
+        <button class="btn gold mini" id="k-fill" ${S.knowledge >= kcap() ? 'disabled' : ''}><span class="t3">${tr('knowledge.refill')}</span>${ICON('gem')}<span class="t3">${KNOW_GEM * Math.max(1, kcap() - S.knowledge)}</span></button>
         ${S.kbuy < KN.expand.length ? `<button class="btn blue mini" id="k-exp"><span class="t3">${tr('knowledge.expand')}</span>${ICON('gem')}<span class="t3">${KN.expand[S.kbuy]}</span></button>` : `<span class="t3">${tr('knowledge.maxed')}</span>`}
       </div></div></div>` +
     '';
@@ -3645,11 +3692,14 @@ const STAR_AT = [25, 100, 500];
 const stars = k => STAR_AT.filter(n => (S.mastery[k] || 0) >= n).length;
 const starHTML = k => `<span class="mstars" title="${S.mastery[k] || 0}">${[0, 1, 2].map(i => `<i class="${i < stars(k) ? 'on' : ''}">★</i>`).join('')}</span>`;
 const craftSecs = r => r.t * speedOf(r.st) * TS.craft * (relic('ember') ? 0.95 : 1) * (rDone('s19_breath') ? 0.9 : 1);
+document.addEventListener('click', e => { const b = e.target.closest('[data-jfin]'); if (!b) return; e.stopPropagation();
+  const j = S.jobs[+b.dataset.jfin]; if (!j) return; const c = gemCost((j.end - Date.now()) / 1000);
+  if (S.gem < c) { toast(tr('ui.not_enough_gems'), 'red'); return; } S.gem -= c; j.end = Date.now(); play('coin'); craftTick(); render(); renderCraft(); });
 function openCraft(st) { curSt = st; $('#craft-title').textContent = tr(ST_NAME[st]); openPanel('craft'); }
 function renderCraft() {
   const st = curSt, jobs = jobsOf(st), slots = slotsOf(st), free = jobs.length < slots;
   const head = `<div class="slotsbar">${Array.from({ length: slots }, (_, k) => { const j = jobs[k]; if (!j) return `<span class="oslot">${tr('craft.free_slot')}</span>`;
-    const r = RECIPES[j.i]; return `<span class="oslot busy">${ICON(GOOD_ICON[r.out])}<b data-jend="${j.end}">${fmtT((j.end - Date.now()) / 1000)}</b></span>`; }).join('')}
+    const r = RECIPES[j.i]; return `<span class="oslot busy">${ICON(GOOD_ICON[r.out])}<b data-jend="${j.end}">${fmtT((j.end - Date.now()) / 1000)}</b><button class="jfin" data-jfin="${S.jobs.indexOf(j)}">${ICON('gem')}<span class="t3">${gemCost((j.end - Date.now()) / 1000)}</span></button></span>`; }).join('')}
     ${queueOf(st).map((i, q) => `<span class="oslot queued qslot">${ICON(GOOD_ICON[RECIPES[i].out])}<b>${tr('craft.next')}</b><button class="qx" data-unq="${q}">✕</button></span>`).join('')}
     ${STX[st].up && !rDone(STX[st].up) ? `<small>${tr('craft.more_slots_any', { name: tr('research.t.' + STX[st].up + '.name') })}</small>` : ''}</div>`;
   $('#clist').innerHTML = head + RECIPES.map((r, i) => {
@@ -3723,7 +3773,7 @@ setInterval(craftTick, 1000);
 function addMastery(k) {
   const before = stars(k); S.mastery[k] = (S.mastery[k] || 0) + 1; const after = stars(k);
   if (after > before) {
-    const rw = [{ k: 'gold', n: 300 }, { k: randPart(), n: 1 }, { k: 'gem', n: 5 }][after - 1]; grant(rw);
+    const rw = [{ k: 'gold', n: 300 }, { k: 'gold', n: 1200 }, { k: 'gem', n: 2 }][after - 1]; grant(rw);
     setTimeout(() => toast(tr('mastery.star', { item: tr('goods.' + k), n: after }) + '  ' + rwText(rw), 'gold'), 700);
   }
 }
@@ -3731,7 +3781,7 @@ const rwText = r => r.k === 'xp' ? `+${r.n} XP` : `+${nf(r.n)} ` + (r.k === 'gem
 /* Mystery crates: rare surprise drops from crafting and orders. They land in the gift inbox. */
 function maybeCrate(chance) {
   if (Math.random() >= chance * (rDone('s6_luck') ? 2 : 1)) return;
-  const pool = [{ k: 'gold', n: 500 }, { k: 'supplies', n: 200 }, { k: 'gem', n: 2 }, { k: randPart(), n: 1 }, { k: 'flour', n: 6 }];
+  const pool = [{ k: 'gold', n: 500 }, { k: 'supplies', n: 200 }, { k: 'gem', n: 1 }, { k: 'gold', n: 800 }, { k: 'flour', n: 6 }];
   const r = pool[Math.random() * pool.length | 0]; GIFTS.push({ from: '@crate', col: '#7B45E0', ...r });
   setTimeout(() => toast(tr('gifts.crate_found'), 'gold'), 1400); render();
 }
@@ -3742,7 +3792,7 @@ function newPatron() {
   const pick = mine.sort(() => Math.random() - 0.5).slice(0, Math.random() < 0.5 ? 1 : 2), need = {};
   for (const [g, d] of pick) need[g] = d.raw ? 6 + (Math.random() * 6 | 0) : 1 + (Math.random() * 2 | 0);
   const value = Object.entries(need).reduce((a, [g, n]) => a + PRICE[g] * n, 0);
-  return { need, gold: Math.round(value * 2 / 10) * 10, xp: Math.max(20, Math.round(value / 25)), gem: Math.random() < 0.2 ? 1 + (Math.random() * 3 | 0) : 0 };
+  return { need, gold: Math.round(value * 2 / 10) * 10, xp: Math.max(20, Math.round(value / 25)), gem: Math.random() < 0.06 ? 1 + (Math.random() < 0.25 ? 1 : 0) : 0 };
 }
 function patronHTML() {
   if (!S.cls) return `<div class="ord patron none"><div class="pport">${PORTRAITS.none}</div><div class="pinfo"><b>${tr('callings.patron_none')}</b></div><button class="btn gold" id="opick"><span class="t3">${tr('callings.choose')}</span></button></div>`;
@@ -4313,8 +4363,24 @@ $('#pl-yes').onclick = () => {
   endPlace(); play('build'); tutFlag.built = true; startTimer(g, d.t * TS.build, 1, true); toast(tr('build.started', { name: tr('buildings.' + d.key + '.name') }) + ' ⏱ ' + fmtT(d.t * TS.build), 'gold');
   render();
 };
+/* A building can hide behind a taller one (often behind the Great Hall). After a tap, any other building under
+   the finger is offered in a small "Also here" bar, so every building can always be reached. */
+W.addEventListener('click', e => {
+  if (dragged || place || expanding || pathing || document.body.classList.contains('visiting')) return;
+  const seen = []; for (const el of document.elementsFromPoint(e.clientX, e.clientY)) { const o = el.closest && el.closest('.bld'); if (o && !seen.includes(o)) seen.push(o); }
+  showBehind(seen.slice(1));
+}, { capture: true });
+function showBehind(list) {
+  const b = $('#behind'); clearTimeout(showBehind.t);
+  if (!list.length) { b.hidden = true; return; }
+  b.innerHTML = `<span class="t3">${tr('ui.also_here')}</span>` + list.slice(0, 3).map((g, i) => `<button class="btn blue mini" data-bh="${i}"><span class="t3">${tr('buildings.' + keyOf(g) + '.name')}</span></button>`).join('');
+  $$('#behind [data-bh]').forEach(x => x.onclick = e => { e.stopPropagation(); const g = list[+x.dataset.bh]; b.hidden = true; closePanels(); play('click'); openBuilding(g); });
+  b.hidden = false; showBehind.t = setTimeout(() => { b.hidden = true; }, 8000);
+}
+$('#r-kplus').onclick = e => { e.stopPropagation(); const p = $('#r-kpop'); p.hidden = !p.hidden; if (!p.hidden) { p.innerHTML = knowBuyHTML(); bindKnowBuy(p, () => { p.innerHTML = knowBuyHTML(); bindKnowBuy(p, null); renderResearch(); }); } play('click'); };
+addEventListener('pointerdown', e => { if (!e.target.closest('#r-kpop,#r-kplus')) $('#r-kpop').hidden = true; }, true);
 $('#b-move').onclick = () => {
-  const g = cur; if (!g) return;
+  const g = cur; if (!g || g.dataset.b === 'town_hall') return;
   if (ups.has(g)) { toast(tr('build.busy'), 'red'); return; }
   closePanels(); startPlace({ kind: 'move', src: g });
 };
@@ -4425,7 +4491,8 @@ function openObj(g) {
     const c = CLEAR[n] || CLEAR.bush;
     $('#o-desc').textContent = tr('clear.desc');
     $('#o-info').innerHTML = `<span>⏱ ${fmtT(c.t * TS.clear)}</span><span>🎁 ${tr('clear.rewards')}</span>`;
-    btns.innerHTML = ups.has(g) ? `<span class="t3">${tr('clear.busy')}</span>` : `<button class="btn" id="o-clear">${ICON('coin')}<span class="t3">${nf(c.gold)}</span><span class="t3">${tr('clear.button')}</span></button>`;
+    btns.innerHTML = ups.has(g) ? `<button class="btn gold" id="o-fin"><span class="t3">${tr('ui.finish_now')}</span>${ICON('gem')}<span class="t3">${gemCost((ups.get(g).end - Date.now()) / 1000)}</span></button>` : `<button class="btn" id="o-clear">${ICON('coin')}<span class="t3">${nf(c.gold)}</span><span class="t3">${tr('clear.button')}</span></button>`;
+    const fin = $('#o-fin'); if (fin) fin.onclick = () => { const u = ups.get(g); if (!u) return; const c = gemCost((u.end - Date.now()) / 1000); if (S.gem < c) { toast(tr('ui.not_enough_gems'), 'red'); return; } S.gem -= c; u.end = Date.now(); tick(); closePanels(); };
     const b = $('#o-clear'); if (b) b.onclick = () => {
       if (busyBuilders() >= S.builders) { toast(tr('ui.no_builder'), 'red'); return; }
       if (S.gold < c.gold) { toast(tr('ui.not_enough_gold'), 'red'); return; }
@@ -4449,8 +4516,8 @@ function removeObj(g) {
 function finishClear(g) {
   const got = [{ k: 'xp', n: 8 }];
   if (g.dataset.n === 'rock' || Math.random() < 0.5) got.push({ k: 'supplies', n: Math.round(rnd(20, 60)) });
-  if (Math.random() < (rDone('s_axes') ? 0.08 : 0.04) * (S.cls === 'forge' ? 2 : 1)) got.push({ k: randPart(), n: 1 });
-  if (Math.random() < 0.03) got.push({ k: 'gem', n: 1 });
+  if (Math.random() < (rDone('s_axes') ? 0.03 : 0.015) * (S.cls === 'forge' ? 2 : 1)) got.push({ k: randPart(), n: 1 });
+  if (Math.random() < 0.01) got.push({ k: 'gem', n: 1 });
   got.forEach(grant); removeObj(g); dailyBump('clear');
   toast(tr('clear.done') + '  ' + got.map(r => r.k === 'xp' ? `+${r.n} XP` : `+${r.n} ` + (r.k === 'gem' ? '💎' : r.k === 'supplies' ? tr('resources.supplies') : tr('vault.' + r.k))).join('  '), 'gold');
   render();
@@ -4493,78 +4560,150 @@ const iconOf = k => isPart(k) ? k : GOOD_ICON[k];
 const nameOf = k => isPart(k) ? tr('vault.' + k) : tr('goods.' + k);
 const roomFor = (k, q) => isPart(k) ? S.parts[k] + q <= PART_CAP : storeUsed() + q <= capB();
 const NEIGH = [['Lena', '#E8463A'], ['Marco', '#2F63D6'], ['Sofia', '#3E9B1F'], ['Erik', '#0FA3C4'], ['Ingrid', '#7B45E0'], ['Bjorn', '#F29A1E'], ['Astrid', '#C0503A'], ['Leif', '#4A5C82']];
-const SLOT_PRICE = [15, 30];       // Stargems for the two extra slots
-const boughtSlots = () => S.stall.slots - 4 - (rDone('s_criers') ? 1 : 0);
-let mtab = 'stall', sell = null;
+/* Stall slots (like Hay Day's roadside shop): 4 to start, +1 from the Market Criers research, +1 per invited friend
+   who finished the tutorial (up to 6), +1 every 3 stall levels (up to 4), and up to 6 more for Stargems (each dearer). */
+const GEM_SLOTS = [25, 50, 90, 140, 200, 280];
+const stallLvl = () => +(($('.bld[data-b=trading_stall]') || { dataset: {} }).dataset.lvl || 1);
+const stallLvlSlots = lvl => Math.min(4, Math.floor(lvl / 3));
+const stallWait = lvl => Math.max(0.6, 1 - 0.08 * (lvl - 1));     // each stall level: buyers' offers come 8% sooner (up to 40%)
+const invSlots = () => Math.min(6, S.invTotal || 0);
+const stallSlots = () => 4 + (rDone('s_criers') ? 1 : 0) + invSlots() + stallLvlSlots(stallLvl()) + (S.stall.gemSlots || 0);
+let mtab = 'stall', sell = null, FRS = null;
 const basePrice = (k, q) => Math.round(PRICE[k] * (1 + 0.1 * stars(k)) * (S.cls === 'trader' ? 1.2 : 1)) * q;   // mastery stars make goods worth more
 const maxPrice = (k, q) => Math.ceil(basePrice(k, q) * 1.3);
+const MERCHANT = 0.7;      // the Wandering Merchant buys at once, but only pays 70%
 const rnd = (a, b) => a + Math.random() * (b - a);
-function saleDelay(k, q, price) { return saleDelay0(k, q, price) * (rDone('s4_fair') ? 0.5 : 1) * TS.sale; }   // Rune Market Fair: neighbours buy twice as fast
-function saleDelay0(k, q, price) {           // seconds until a (simulated) neighbour buys
-  const r = price / basePrice(k, q);
-  return r <= 0.7 ? rnd(8, 20) : r <= 1 ? rnd(25, 60) : r <= 1.15 ? rnd(60, 150) : rnd(150, 300);
+/* Buyers (other villages) don't buy on their own any more: when goods sit unsold for a while, a buyer makes an OFFER a
+   little under your price, which you accept or decline. Cheaper goods get offers sooner. Friends can buy at full price. */
+function offerWait(k, q, price) {
+  const r = price / basePrice(k, q), m = r <= 0.8 ? rnd(45, 75) : r <= 1 ? rnd(60, 120) : r <= 1.15 ? rnd(90, 150) : rnd(120, 180);
+  return m * 60 * (rDone('s4_fair') ? 0.5 : 1) * stallWait(stallLvl()) / (FAST ? 60 : 1);
 }
 function marketTick() {
+  if (!loaded) return;
   const now = Date.now(); let changed = false;
-  for (const it of S.stall.items) if (it && !it.sold && now >= it.sellAt) {
-    it.sold = true; it.buyer = NEIGH[Math.random() * NEIGH.length | 0][0]; changed = true;
-    toast(tr('market.bought_yours', { name: it.buyer, n: it.q, item: nameOf(it.k) }), 'gold');
+  if (S.stall.items.length > stallSlots()) S.stall.items.length = Math.max(stallSlots(), S.stall.items.reduce((m, it, i) => it ? i + 1 : m, 0));
+  for (const it of S.stall.items) if (it && !it.sold && !it.offer) {
+    if (!it.nextOffer) it.nextOffer = (it.at || now) + offerWait(it.k, it.q, it.price) * 1000;
+    if (now >= it.nextOffer) {
+      const [from] = NEIGH[Math.random() * NEIGH.length | 0];
+      it.offer = { from, price: Math.max(1, Math.round(it.price * rnd(0.85, 0.95))) }; changed = true;
+      toast(tr('market.offer_toast', { name: from, n: it.q, item: nameOf(it.k), g: nf(it.offer.price) }), 'gold');
+    }
   }
   if (S.herald.until < now) refreshHerald();
-  const sold = S.stall.items.filter(it => it && it.sold).length, mb = $('#mbadge');
-  mb.textContent = sold; mb.style.display = sold ? '' : 'none';
-  if (changed) { render(); if ($('#p-market').classList.contains('on') && !sell) renderMarket(); }
+  const n = S.stall.items.filter(it => it && (it.sold || it.offer)).length, mb = $('#mbadge');
+  mb.textContent = n; mb.style.display = n ? '' : 'none';
+  if (changed) { render(); scheduleSave(); if ($('#p-market').classList.contains('on') && !sell && mtab === 'stall') renderMarket(); }
   if ($('#p-market').classList.contains('on') && mtab === 'herald') { const t = $('#hclock'); if (t) t.textContent = fmtT((S.herald.until - now) / 1000); }
 }
+async function stallSync() {     // which of my listings did friends buy?
+  if (!onServer() || !S.stall.items.some(it => it && it.sid && !it.sold)) return;
+  const r = await api('/api/stall/mine').catch(() => null); if (!r || r.status !== 200) return;
+  const sold = new Map(r.data.items.filter(x => x.sold).map(x => [x.id, x.buyer]));
+  let ch = false;
+  for (const it of S.stall.items) if (it && it.sid && !it.sold && sold.has(it.sid)) {
+    it.sold = true; it.buyer = sold.get(it.sid); it.friend = 1; it.offer = null; ch = true;
+    toast(tr('market.bought_yours', { name: it.buyer, n: it.q, item: nameOf(it.k) }), 'gold');
+  }
+  if (ch) { render(); saveNow(); if ($('#p-market.on') && !sell && mtab === 'stall') renderMarket(); }
+}
+/* The Sky Herald (like Greg's paper in Hay Day): a few village stalls' offers, new every 12 hours. */
+const HERALD_H = 12, HERALD_GEMS = 8;
 function refreshHerald() {
   const goods = Object.keys(S.store).filter(k => PRICE[k] && goodOK(k));
-  S.herald.offers = Array.from({ length: 6 }, (_, i) => {
-    const [from, col] = NEIGH[(Math.random() * NEIGH.length | 0)], k = Math.random() < 0.12 ? randPart() : goods[Math.random() * goods.length | 0];
+  if (!goods.length) goods.push('flour', 'vegetables');
+  S.herald.offers = Array.from({ length: 8 }, (_, i) => {
+    const [from, col] = NEIGH[(Math.random() * NEIGH.length | 0)], k = Math.random() < 0.06 ? randPart() : goods[Math.random() * goods.length | 0];
     const q = isPart(k) ? 1 : PRICE[k] >= 60 ? 1 + (Math.random() * 2 | 0) : 2 + (Math.random() * 6 | 0);
-    return { id: Date.now() + i, from, col, k, q, price: Math.max(1, Math.round(basePrice(k, q) * rnd(0.85, 1.3))) };
+    return { id: Date.now() + i, from, col, k, q, price: Math.max(1, Math.round(basePrice(k, q) * rnd(1, 1.3))) };
   });
-  S.herald.until = Date.now() + 5 * 60000;
+  S.herald.until = Date.now() + HERALD_H * 3600000 / (FAST ? 60 : 1);
 }
 function renderMarket() {
-  $('#mtabs').innerHTML = ['stall', 'herald'].map(t => `<button class="tab t3 ${t === mtab ? 'on' : ''}" data-mtab="${t}">${tr('market.tab_' + t)}</button>`).join('');
+  if (S.stall.gemSlots === undefined) S.stall.gemSlots = Math.max(0, (S.stall.slots || 4) - 4 - (rDone('s_criers') ? 1 : 0));
+  const tabs = ['stall', ...(onServer() ? ['friends'] : []), 'herald'];
+  if (!tabs.includes(mtab)) mtab = 'stall';
+  $('#mtabs').innerHTML = tabs.map(t => `<button class="tab t3 ${t === mtab ? 'on' : ''}" data-mtab="${t}">${tr('market.tab_' + t)}</button>`).join('');
   $$('[data-mtab]').forEach(b => b.onclick = () => { mtab = b.dataset.mtab; sell = null; renderMarket(); });
   const body = $('#mbody');
   if (sell) return renderSell();
   if (mtab === 'stall') {
     let html = '';
-    for (let i = 0; i < S.stall.slots; i++) {
+    const n = stallSlots();
+    for (let i = 0; i < n; i++) {
       const it = S.stall.items[i];
       if (!it) html += `<button class="slot" data-empty="${i}"><span class="addp t3">+</span><small>${tr('market.sell_goods')}</small></button>`;
       else if (it.sold) html += `<div class="slot sold">${ICON('coin')}<span class="t3 qn">${tr('market.sold_to', { name: it.buyer })}</span>
           <button class="btn mini" data-collect="${i}">${ICON('coin')}<span class="t3">+${nf(it.price)}</span></button></div>`;
+      else if (it.offer) html += `<div class="slot offer">${ICON(iconOf(it.k))}<span class="t3 qn">${it.q}× ${nameOf(it.k)}</span>
+          <small>${tr('market.offer_from', { name: it.offer.from })}</small><span class="pr t3">${ICON('coin')}${nf(it.offer.price)}</span><small class="asked">${tr('market.you_asked', { n: nf(it.price) })}</small>
+          <div class="ofb"><button class="btn red mini" data-decline="${i}"><span class="t3">✖</span></button><button class="btn mini" data-accept="${i}"><span class="t3">${tr('market.accept_offer')}</span></button></div></div>`;
       else html += `<div class="slot full"><button class="wd" data-withdraw="${i}" aria-label="Withdraw">✖</button>${ICON(iconOf(it.k))}
-          <span class="t3 qn">${it.q}× ${nameOf(it.k)}</span><span class="pr t3">${ICON('coin')}${nf(it.price)}</span><small>${tr('market.waiting')}</small></div>`;
+          <span class="t3 qn">${it.q}× ${nameOf(it.k)}</span><span class="pr t3">${ICON('coin')}${nf(it.price)}</span><small>${tr(it.sid ? 'market.waiting_friends' : 'market.waiting')}</small></div>`;
     }
-    if (boughtSlots() < SLOT_PRICE.length) html += `<button class="slot lockd" id="unlock-slot">${ICON('lock')}<small>${tr('market.more_slot')}</small>
-        <span class="btn gold mini">${ICON('gem')}<span class="t3">${SLOT_PRICE[boughtSlots()]}</span></span></button>`;
-    body.innerHTML = `<div class="slots">${html}</div>`;
+    if ((S.stall.gemSlots || 0) < GEM_SLOTS.length) html += `<button class="slot lockd" id="unlock-slot">${ICON('lock')}<small>${tr('market.more_slot')}</small>
+        <span class="btn gold mini">${ICON('gem')}<span class="t3">${GEM_SLOTS[S.stall.gemSlots || 0]}</span></span></button>`;
+    const more = [invSlots() < 6 ? tr('market.slots_invite', { n: invSlots() }) : '', stallLvlSlots(stallLvl()) < 4 ? tr('market.slots_level') : ''].filter(Boolean).join(' · ');
+    body.innerHTML = `<div class="slots">${html}</div><p class="mnote">${tr('market.slots_info', { n })}${more ? ' ' + more : ''}</p>`;
     $$('[data-empty]').forEach(b => b.onclick = () => { sell = { slot: +b.dataset.empty, k: null, q: 1, price: 1 }; renderMarket(); });
     $$('[data-collect]').forEach(b => b.onclick = () => {
-      const it = S.stall.items[+b.dataset.collect]; S.gold = Math.min(capG(), S.gold + it.price); S.stall.items[+b.dataset.collect] = null;
+      const i = +b.dataset.collect, it = S.stall.items[i]; S.gold = Math.min(capG(), S.gold + it.price); S.stall.items[i] = null;
+      if (it.sid && onServer()) api('/api/stall/done', { id: it.sid }).catch(() => {});
       toast('+' + nf(it.price) + ' ' + tr('resources.gold'), 'gold'); gainXP(3); dailyBump('sell'); render(); renderMarket(); marketTick();
     });
-    $$('[data-withdraw]').forEach(b => b.onclick = () => {
+    $$('[data-accept]').forEach(b => b.onclick = async () => {
+      const i = +b.dataset.accept, it = S.stall.items[i]; if (!it || !it.offer) return; b.disabled = true;
+      if (it.sid && onServer()) {   // a friend may have bought it meanwhile
+        const r = await api('/api/stall/take', { id: it.sid }).catch(() => null);
+        if (r && r.status === 200 && !r.data.ok && r.data.sold) { it.sold = true; it.buyer = r.data.buyer; it.friend = 1; it.offer = null; renderMarket(); return; }
+      }
+      it.sold = true; it.buyer = it.offer.from; it.price = it.offer.price; it.offer = null; it.sid = 0; play('coin'); render(); renderMarket(); scheduleSave();
+    });
+    $$('[data-decline]').forEach(b => b.onclick = () => { const it = S.stall.items[+b.dataset.decline]; it.offer = null; it.nextOffer = Date.now() + offerWait(it.k, it.q, it.price) * 1000; render(); renderMarket(); scheduleSave(); });
+    $$('[data-withdraw]').forEach(b => b.onclick = async () => {
       const i = +b.dataset.withdraw, it = S.stall.items[i];
       if (!roomFor(it.k, it.q)) { toast(tr('market.storage_full'), 'red'); return; }
+      if (it.sid && onServer()) {
+        const r = await api('/api/stall/take', { id: it.sid }).catch(() => null);
+        if (r && r.status === 200 && !r.data.ok && r.data.sold) { it.sold = true; it.buyer = r.data.buyer; it.friend = 1; renderMarket(); return; }
+      }
       addOf(it.k, it.q); S.stall.items[i] = null; render(); renderMarket();
     });
     const u = $('#unlock-slot');
-    if (u) u.onclick = () => { const c = SLOT_PRICE[boughtSlots()]; if (S.gem < c) { toast(tr('ui.not_enough_gems'), 'red'); return; }
-      S.gem -= c; S.stall.slots++; toast(tr('market.slot_unlocked'), 'gold'); render(); renderMarket(); };
+    if (u) u.onclick = () => { const c = GEM_SLOTS[S.stall.gemSlots || 0]; if (S.gem < c) { toast(tr('ui.not_enough_gems'), 'red'); return; }
+      S.gem -= c; S.stall.gemSlots = (S.stall.gemSlots || 0) + 1; toast(tr('market.slot_unlocked'), 'gold'); render(); renderMarket(); };
+  } else if (mtab === 'friends') {
+    body.innerHTML = `<div class="herald-h"><span>🤝 ${tr('market.friends_sub')}</span></div><div id="frsl">${FRS ? '' : '<div class="empty">…</div>'}</div>`;
+    const fill = () => {
+      const box = $('#frsl'); if (!box) return;
+      box.innerHTML = FRS && FRS.length ? FRS.map((o, i) => { const poor = S.gold < o.price, full = !roomFor(o.k, o.q);
+        return `<div class="mrow">${avatar(o.name)}<span class="gi">${ICON(iconOf(o.k) || 'lock')}</span>
+          <div class="mt t3">${o.q}× ${nameOf(o.k)}<small>${tr('market.stall_of', { name: esc(o.kingdom || o.name) })}</small></div>
+          <button class="btn ${poor || full ? '' : 'blue'}" data-fbuy="${i}" ${poor || full ? 'disabled' : ''}>${ICON('coin')}<span class="t3">${nf(o.price)}</span></button></div>`; }).join('')
+        : `<div class="empty">${tr('market.friends_empty')}</div>`;
+      $$('[data-fbuy]').forEach(b => b.onclick = async () => {
+        const o = FRS[+b.dataset.fbuy]; if (S.gold < o.price) { toast(tr('ui.not_enough_gold'), 'red'); return; } if (!roomFor(o.k, o.q)) { toast(tr('market.storage_full'), 'red'); return; }
+        b.disabled = true;
+        const r = await api('/api/stall/buy', { id: o.id }).catch(() => ({ status: 0, data: {} }));
+        if (r.status !== 200) { toast(socErr(r.data), 'red'); }
+        else { S.gold -= r.data.price; addOf(r.data.k, r.data.q); toast(tr('market.you_bought', { n: r.data.q, item: nameOf(r.data.k) }), 'gold'); gainXP(2); play('coin'); render(); saveNow(); }
+        await loadFRS(); fill();
+      });
+    };
+    const loadFRS = async () => { const r = await api('/api/stall/friends').catch(() => null); FRS = r && r.status === 200 ? r.data.items.filter(o => PRICE[o.k] || isPart(o.k)) : []; };
+    if (FRS) fill(); loadFRS().then(fill);
   } else {
     const now = Date.now();
-    body.innerHTML = `<div class="herald-h"><span>📰 ${tr('market.herald_sub')}</span><span>⏱ <b id="hclock">${fmtT((S.herald.until - now) / 1000)}</b></span></div>` +
+    body.innerHTML = `<div class="herald-h"><span>📰 ${tr('market.herald_sub')}</span><span>⏱ ${tr('market.herald_new')} <b id="hclock">${fmtT((S.herald.until - now) / 1000)}</b>
+        <button class="btn gold mini" id="hnew"><span class="t3">${tr('market.herald_now')}</span>${ICON('gem')}<span class="t3">${HERALD_GEMS}</span></button></span></div>` +
       (S.herald.offers.length ? S.herald.offers.map((o, i) => {
         const poor = S.gold < o.price, full = !roomFor(o.k, o.q);
         return `<div class="mrow"><div class="ava t3" style="background:${o.col}">${o.from[0]}</div><span class="gi">${ICON(iconOf(o.k))}</span>
           <div class="mt t3">${o.q}× ${nameOf(o.k)}<small>${tr('market.stall_of', { name: o.from })}</small></div>
           <button class="btn ${poor || full ? '' : 'blue'}" data-buy="${i}" ${poor || full ? 'disabled' : ''}>${ICON('coin')}<span class="t3">${nf(o.price)}</span></button></div>`;
       }).join('') : `<div class="empty">${tr('market.herald_empty')}</div>`);
+    $('#hnew').onclick = () => { if (S.gem < HERALD_GEMS) { toast(tr('ui.not_enough_gems'), 'red'); return; } S.gem -= HERALD_GEMS; refreshHerald(); play('coin'); render(); renderMarket(); };
     $$('[data-buy]').forEach(b => b.onclick = () => {
       const i = +b.dataset.buy, o = S.herald.offers[i];
       if (S.gold < o.price) { toast(tr('ui.not_enough_gold'), 'red'); return; }
@@ -4579,18 +4718,18 @@ function renderSell() {
   if (!sell.k && owned.length) { sell.k = owned[0][0]; sell.q = 1; sell.price = basePrice(sell.k, 1); }
   const body = $('#mbody');
   if (!owned.length) { body.innerHTML = `<button class="btn blue backb" id="mback"><span class="t3">← ${tr('market.back')}</span></button><div class="empty">${tr('market.nothing')}</div>`; $('#mback').onclick = () => { sell = null; renderMarket(); }; return; }
-  const k = sell.k, have = haveOf(k), qmax = Math.min(10, have), mx = maxPrice(k, sell.q), fair = basePrice(k, sell.q);
+  const k = sell.k, have = haveOf(k), qmax = Math.min(10, have), mx = maxPrice(k, sell.q), fair = basePrice(k, sell.q), quick = Math.max(1, Math.round(fair * MERCHANT));
   sell.q = Math.max(1, Math.min(sell.q, qmax)); sell.price = Math.max(1, Math.min(sell.price, mx));
-  const speed = sell.price / fair <= 0.7 ? 'fast' : sell.price / fair <= 1 ? 'normal' : 'slow';
+  const speed = sell.price / fair <= 0.8 ? 'fast' : sell.price / fair <= 1 ? 'normal' : 'slow';
   body.innerHTML = `<button class="btn blue backb" id="mback"><span class="t3">← ${tr('market.back')}</span></button>
     <div class="picker">${owned.map(([g, n]) => `<button class="pick ${g === k ? 'on' : ''} ${isPart(g) ? 'tool' : ''}" data-pk="${g}">${ICON(iconOf(g))}<span class="gc t3">${n}</span><div class="gn">${nameOf(g)}</div></button>`).join('')}</div>
     <div class="sellbox">
       <div class="stepper"><span class="lab3 t3">${tr('market.quantity')}</span><div class="ctl"><button class="sb t3" data-q="-1">−</button><b class="t3">${sell.q}</b><button class="sb t3" data-q="1">+</button></div></div>
       <div class="stepper"><span class="lab3 t3">${tr('market.price')}</span><div class="ctl"><button class="sb t3" data-p="-1">−</button><b class="t3">${ICON('coin')}${nf(sell.price)}</b><button class="sb t3" data-p="1">+</button></div></div>
       <input type="range" class="prange" min="1" max="${mx}" value="${sell.price}">
-      <div class="fair"><span>1</span><span>${tr('market.merchant_pays', { n: nf(fair) })}</span><span>${tr('market.max', { n: nf(mx) })}</span></div>
-      <div class="fair" style="justify-content:center;margin-top:4px;color:#BFFBFF">${tr('market.speed_' + speed)}</div>
-      <div class="sellbtns"><button class="btn gold" id="instant">${tr('market.instant')} ${ICON('coin')}<span class="t3">${nf(fair)}</span></button>
+      <div class="fair"><span>1</span><span>${tr('market.fair_price', { n: nf(fair) })}</span><span>${tr('market.max', { n: nf(mx) })}</span></div>
+      <div class="fair" style="justify-content:center;margin-top:4px;color:#BFFBFF">${tr('market.offers_' + speed)}</div>
+      <div class="sellbtns"><button class="btn gold" id="instant">${tr('market.instant')} ${ICON('coin')}<span class="t3">${nf(quick)}</span></button>
         <button class="btn" id="list"><span class="t3">${tr('market.put_on_sale')}</span></button></div>
     </div>`;
   $('#mback').onclick = () => { sell = null; renderMarket(); };
@@ -4600,16 +4739,19 @@ function renderSell() {
   $('.prange').oninput = e => { sell.price = +e.target.value; const v = $('.sellbox .stepper:nth-child(2) b'); v.innerHTML = ICON('coin') + nf(sell.price); };
   $('.prange').onchange = () => renderSell();
   $('#instant').onclick = () => {
-    addOf(k, -sell.q); S.gold = Math.min(capG(), S.gold + fair); dailyBump('sell');
-    toast(tr('market.merchant_bought', { n: sell.q, item: nameOf(k), g: nf(fair) }), 'gold'); sell = null; render(); renderMarket();
+    addOf(k, -sell.q); S.gold = Math.min(capG(), S.gold + quick); dailyBump('sell');
+    toast(tr('market.merchant_bought', { n: sell.q, item: nameOf(k), g: nf(quick) }), 'gold'); sell = null; render(); renderMarket();
   };
   $('#list').onclick = () => {
     addOf(k, -sell.q);
-    S.stall.items[sell.slot] = { k, q: sell.q, price: sell.price, at: Date.now(), sellAt: Date.now() + saleDelay(k, sell.q, sell.price) * 1000 };
+    const it = { k, q: sell.q, price: sell.price, at: Date.now() }; it.nextOffer = it.at + offerWait(k, it.q, it.price) * 1000;
+    S.stall.items[sell.slot] = it;
+    if (onServer()) api('/api/stall/put', { k, q: it.q, price: it.price }).then(r => { if (r && r.status === 200) { it.sid = r.data.id; scheduleSave(); } }).catch(() => {});
     toast(tr('market.listed'), 'gold'); sell = null; render(); renderMarket();
   };
 }
 setInterval(marketTick, 1000);
+setInterval(stallSync, 45000);
 renderPlots();
 
 /* ---------- saving the island (server for accounts, this device for guests / demo) ---------- */
@@ -4669,7 +4811,9 @@ function applySave(d) {
     (d.objs || []).forEach(o => o.id = m(o.id)); (d.ups || []).forEach(u => u.id = m(u.id)); (d.bub || []).forEach(b => b[0] = m(b[0]));
   }
   const deep = (a, b) => { for (const k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') deep(a[k], b[k]); else a[k] = b[k]; } };
-  const oven = d.S.oven; deep(S, { ...d.S, oven: null }); if (d.S.tut === undefined) S.tut = 99; applyEra();
+  const oven = d.S.oven; deep(S, { ...d.S, oven: null }); if (d.S.tut === undefined) S.tut = 99;
+  if (typeof S.xp !== 'number' || !isFinite(S.xp)) { if (S.xp && typeof S.xp === 'object') S.xpd = { ...S.xp, ...(S.xpd || {}) }; S.xp = parseFloat(S.xp) || 0; }   // older saves mixed voyage progress into level XP
+  applyEra();
   GIFTS.splice(0, GIFTS.length, ...(d.gifts || []));
   if (d.orders) orders = d.orders;
   newId = d.newId || 0;
@@ -4680,7 +4824,9 @@ function applySave(d) {
     if (!g && String(o.id).startsWith('n')) { const def = BUILD.find(x => x.key === o.n); if (def) g = createBuilding(def, o.gx, o.gy, o.id, o.lvl); }
     if (!g && String(o.id).startsWith('o') && OBST[o.n]) g = createObstacle(o.n, o.gx, o.gy, o.id);
     if (!g) continue;
-    keep.add(g); g.dataset.gx = o.gx < 0 && o.gx > -1 ? 0 : o.gx; g.dataset.gy = o.gy < 0 && o.gy > -1 ? 0 : o.gy; g.dataset.lvl = o.lvl;
+    keep.add(g);
+    // a spot between tiles comes from an older save of a starting object that was never moved: keep its new on-the-grid spot
+    if (o.gx % 1 === 0 && o.gy % 1 === 0) { g.dataset.gx = o.gx; g.dataset.gy = o.gy; } g.dataset.lvl = o.lvl;
     setPos(g); insertByDepth(g); placeBubble(g); syncBubble(g); decorate(g);
     const b = bubbleOf(g); if (b) b.style.display = o.lvl > 0 ? '' : 'none';
   }
@@ -4833,7 +4979,7 @@ async function inviteSync() {
   }
   const c = await api('/api/invite/claim', {}).catch(() => null);
   if (!c || c.status !== 200) return;
-  const { inviter, friend, total } = c.data, lines = [];
+  const { inviter, friend, total } = c.data, lines = []; if (total !== undefined && S.invTotal !== total) { S.invTotal = total; scheduleSave(); }
   for (let i = 0; i < friend; i++) { INV_RW.forEach(r => invGive(lines, r)); if (!(S.invMs || {}).friend) { S.invMs = S.invMs || {}; S.invMs.friend = 1; invGive(lines, INV_MS[0]); } }
   for (let i = 0; i < inviter; i++) INV_RW.forEach(r => invGive(lines, r));
   S.invMs = S.invMs || {};
@@ -5023,7 +5169,7 @@ const AL_SYM = [
 const emblem = (e, c, cls = '') => { const [a, b] = AL_COLS[c] || AL_COLS[0];
   return `<svg class="emb ${cls}" viewBox="0 0 40 46"><path d="M20,2 L37,8 V22 C37,34 29,41 20,44 C11,41 3,34 3,22 V8Z" fill="${a}" stroke="#1E1A26" stroke-width="2.6" stroke-linejoin="round"/>
     <path d="M20,2 L37,8 V22 C37,34 29,41 20,44Z" fill="${b}" opacity=".35"/><g transform="translate(20 22.5)" fill="#FFF1C2" stroke="#1E1A26" stroke-width="1.5" stroke-linejoin="round">${AL_SYM[e] || AL_SYM[0]}</g></svg>`; };
-const allyPerk = l => ({ prod: l, gems: 1 + Math.ceil(l / 2), gold: 300 * l, parts: [l >= 4 && 'bolt', l >= 7 && 'hinge', l >= 10 && 'vlock'].filter(Boolean) });
+const allyPerk = l => ({ prod: l, gems: Math.floor(l / 3), gold: 300 * l, parts: [l >= 5 && 'bolt', l >= 10 && 'hinge'].filter(Boolean) });
 function allyFast() { return 1 / (1 + 0.01 * ((S.ally && S.ally.lvl) || 0)); }     // production bonus: +1% per alliance level
 let ALLY = null, alReq = [], alTab = 'sky', alView = 'find', alForm = null, alList = null, alQ = '';
 async function allyFetch() {
@@ -5262,7 +5408,7 @@ function alMembers() {
 }
 function alHall() {
   const a = ALLY, p = allyPerk(a.level), boss = a.role === 'leader';
-  const chestTxt = [`${ICON('gem')}${p.gems}`, `${ICON('coin')}${nf(p.gold)}`, ...p.parts.map(k => ICON(k) + '1')].join(' ');
+  const chestTxt = [p.gems ? `${ICON('gem')}${p.gems}` : '', `${ICON('coin')}${nf(p.gold)}`, ...p.parts.map(k => ICON(k) + '1')].filter(Boolean).join(' ');
   const next = a.level < 10 ? allyPerk(a.level + 1) : null;
   const f = { emblem: a.emblem, color: a.color, minEra: a.minEra, open: a.open, descr: a.descr };
   $('#albody').innerHTML = `<div class="alhall2"><div class="alcard"><b>${tr('ally.perks_title', { n: a.level })}</b>
@@ -5282,7 +5428,7 @@ function alHall() {
     const r = await api('/api/ally/chest', {}).catch(() => ({ status: 0, data: {} }));
     if (r.status !== 200) { toast(socErr(r.data), 'red'); return; }
     const q = allyPerk(r.data.level), col = (AL_COLS[a.color] || AL_COLS[0])[0];
-    GIFTS.push({ from: '@alliance', col, k: 'gem', n: q.gems }, { from: '@alliance', col, k: 'gold', n: q.gold }, ...q.parts.map(k => ({ from: '@alliance', col, k, n: 1 })));
+    GIFTS.push(...(q.gems ? [{ from: '@alliance', col, k: 'gem', n: q.gems }] : []), { from: '@alliance', col, k: 'gold', n: q.gold }, ...q.parts.map(k => ({ from: '@alliance', col, k, n: 1 })));
     play('coin'); toast(tr('ally.chest_got'), 'gold'); render(); saveNow(); await allyFetch(); renderAllyHome();
   };
   $$('[data-don]').forEach(b => b.onclick = async () => {
