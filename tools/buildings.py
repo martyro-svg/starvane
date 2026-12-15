@@ -56,10 +56,12 @@ def brazier(gx, gy, z=0, s_=0.7):
 
 def town_hall(gx=0, gy=0):
     """The Great Hall: a carved longhouse on a rune-lit plinth, with the Starvane spire behind it."""
-    s = ground_shadow(gx, gy, 4, 4)
-    s += wall_box(gx, gy, 4, 4, 12, "stone", C["slate_st"], seed=11)
-    s += rune_strip(Face(gx, gy, 4, 4, 0, "L"), 6, 0.2, 3.8, 9, seed=0)
-    s += rune_strip(Face(gx, gy, 4, 4, 0, "R"), 6, 0.2, 3.8, 9, seed=3)
+    # a stone foundation that hugs the hall (not a slab over the whole plot)
+    fx, fy, fw, fd = gx + 0.15, gy + 1.0, 3.7, 2.9
+    s = ground_shadow(fx, fy, fw, fd)
+    s += wall_box(fx, fy, fw, fd, 12, "stone", C["slate_st"], seed=11)
+    s += rune_strip(Face(fx, fy, fw, fd, 0, "L"), 6, 0.2, fw - 0.2, 9, seed=0)
+    s += rune_strip(Face(fx, fy, fw, fd, 0, "R"), 6, 0.2, fd - 0.2, 9, seed=3)
     # longhouse hall
     hx, hy, hw, hd, hh = gx + 0.45, gy + 1.3, 3.1, 2.25, 36
     s += wall_box(hx, hy, hw, hd, hh, "wood", C["dtimber"], z=12, top=False, seed=13)

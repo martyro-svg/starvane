@@ -15,16 +15,16 @@ C = PAL
 
 def _ground(gx, gy, age, seed):
     col = ["#B89A6A", "#D8D2C2", "#8A96A8", "#4C4654"][age]
-    s = poly([P(gx + 0.06, gy + 0.06), P(gx + 1.94, gy + 0.06), P(gx + 1.94, gy + 1.94), P(gx + 0.06, gy + 1.94)], col, OUT, 1.4)
+    s = poly([P(gx + 0.1, gy + 0.1), P(gx + 1.9, gy + 0.1), P(gx + 1.9, gy + 1.9), P(gx + 0.1, gy + 1.9)], col, OUT, 1.4)
     rnd = random.Random(seed)
     for _ in range(10):
         x, y = P(gx + rnd.uniform(0.2, 1.8), gy + rnd.uniform(0.2, 1.8))
         s += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="{rnd.uniform(3, 6):.1f}" ry="{rnd.uniform(1.4, 2.4):.1f}" fill="{shade(col, rnd.choice([-0.12, 0.1]))}"/>'
     if age == 1:
-        a, b, c = P(gx + 0.06, gy + 1.94), P(gx + 1.94, gy + 1.94), P(gx + 1.94, gy + 0.06)
+        a, b, c = P(gx + 0.1, gy + 1.9), P(gx + 1.9, gy + 1.9), P(gx + 1.9, gy + 0.1)
         s += path(f"M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f} L{c[0]:.1f},{c[1]:.1f}", "none", C["gold"], 2)
     if age >= 2:
-        a, b, c = P(gx + 0.06, gy + 1.94), P(gx + 1.94, gy + 1.94), P(gx + 1.94, gy + 0.06)
+        a, b, c = P(gx + 0.1, gy + 1.9), P(gx + 1.9, gy + 1.9), P(gx + 1.9, gy + 0.1)
         s += path(f"M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f} L{c[0]:.1f},{c[1]:.1f}", "none", C["rune"] if age == 2 else age4.EMBER, 1.6, 'class="rglow"')
     return s
 

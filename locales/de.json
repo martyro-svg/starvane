@@ -82,7 +82,8 @@
     "also_here": "Auch hier:",
     "manage_short": "Ausbau · Umzug",
     "ready_in": "Bereit in {t}",
-    "ready_now": "Jetzt fertig"
+    "ready_now": "Jetzt fertig",
+    "cap_info": "{res}: {have} / {max} ({pct} % voll). Baue Große Halle und Lager aus, um mehr zu fassen."
   },
   "time": {
     "seconds": "{count} s",
@@ -127,8 +128,8 @@
       "desc": "Goldener Weizen für die Äthermühle."
     },
     "storehouse": {
-      "name": "Clan-Tresor",
-      "desc": "Wände aus Sternenstahl schützen zusätzliche Runenmünzen und Sternenstahl."
+      "name": "Runentresor",
+      "desc": "Runenversiegelte Truhen für deine Tresorwerkzeuge (Runenbolzen, Runenscharniere, Ätherschlösser). Baue ihn aus, um mehr Werkzeuge zu behalten."
     },
     "scholar_tower": {
       "name": "Seherturm",
@@ -757,7 +758,10 @@
     "err_bad_trade": "Wähle zwei verschiedene Waren.",
     "err_empty": "Schreib zuerst etwas.",
     "err_bad_amount": "Wähle eine Menge.",
-    "err_not_signed_in": "Bitte melde dich erneut an."
+    "err_not_signed_in": "Bitte melde dich erneut an.",
+    "err_don_limit": "Du hast heute schon das Maximum gegeben. Komm morgen wieder!",
+    "err_help_limit": "Heute keine Hilfen mehr.",
+    "err_help_done": "Hier hast du heute schon geholfen."
   },
   "shop": {
     "title": "Sternjuwelen-Shop",
@@ -872,7 +876,7 @@
     "slots_info": "Du hast {n} Standplätze.",
     "slots_invite": "Eingeladene Freunde geben mehr Plätze ({n}/6).",
     "slots_level": "Den Stand auszubauen gibt auch Plätze.",
-    "tab_friends": "Stände der Freunde",
+    "tab_friends": "Freunde",
     "friends_sub": "Waren, die deine Freunde und Allianzmitglieder verkaufen",
     "friends_empty": "Deine Freunde bieten gerade nichts an.",
     "herald_new": "Neue Angebote in",
@@ -882,7 +886,18 @@
     "offers_normal": "🙂 Käufer machen nach einer Weile Angebote",
     "offers_slow": "🐢 Käufer brauchen lange für ein Angebot",
     "stall_lvl": "Standstufe: +{slots} Plätze, Angebote {pct} % früher · nächste Stufe: +{nslots} Plätze, {npct} % früher",
-    "you_asked": "du wolltest {n}"
+    "you_asked": "du wolltest {n}",
+    "world": "Weltmarkt",
+    "world_sub": "Hier kann jeder kaufen, und Käufer aus anderen Dörfern machen Angebote.",
+    "world_sub_guest": "Käufer aus anderen Dörfern machen Angebote.",
+    "friends_only": "Nur Freunde",
+    "friends_only_sub": "Nur deine Freunde und deine Allianz können kaufen · {n} Plätze",
+    "sell_to": "Verkaufen im:",
+    "world_tab_sub": "Angebote von Spielern aus aller Welt",
+    "world_empty": "Gerade gibt es nichts. Versuch es bald wieder!",
+    "refresh": "Mehr",
+    "refresh_wait": "Warte kurz, bevor du wieder schaust.",
+    "tab_world": "Weltmarkt"
   },
   "tavern": {
     "title": "Methalle",
@@ -1310,7 +1325,7 @@
     "slow_rich": "langsam, aber reich – ideal, wenn du seltener spielst",
     "to_storage": "kommt ins Clanlager",
     "feeds_windmill": "Korn für die Äthermühle",
-    "storehouse": "+100 Lagerplatz",
+    "storehouse": "bewahrt deine Tresorwerkzeuge auf",
     "town_hall": "Herz deines Clans",
     "stall": "Waren verkaufen & kaufen",
     "loom": "Werkstatt"
@@ -1331,8 +1346,9 @@
     "hinge": "Runen-Scharnier",
     "vlock": "Äther-Schloss",
     "title": "Runentresor",
-    "note": "Magisches Lager für Tresorwerkzeuge. Sie belegen keinen Lagerplatz. Max. 1.000 pro Sorte.",
-    "full": "Dein Runentresor ist für dieses Werkzeug voll (1.000)."
+    "note": "Magischer Speicher für Tresorwerkzeuge. Sie belegen keinen Lagerplatz. Werte das Gebäude Runentresor auf, um mehr zu halten.",
+    "full": "Dein Runentresor ist für dieses Werkzeug voll ({n}). Baue den Runentresor aus, um mehr zu lagern.",
+    "bld_info": "Fasst {n} pro Tresorwerkzeug · nächste Stufe: {m}"
   },
   "knowledge": {
     "refill": "Auffüllen",
@@ -2592,7 +2608,10 @@
     "wanted": "Wird gerade gesucht",
     "no_src": "Kommt aus Geschenken, Events und Expeditionen.",
     "part_src": "Tresorwerkzeuge gibt es bei Tagesaufträgen, schweren Aufträgen, beim Räumen, in Events und im Laden.",
-    "build_first": "Bau zuerst: {name}."
+    "build_first": "Bau zuerst: {name}.",
+    "made_in": "Hergestellt in: {name} aus {from}",
+    "need_n": "Benötigt: {n}",
+    "click_more": "Klicken für mehr Details"
   },
   "away": {
     "title": "Willkommen zurück!",
@@ -2605,7 +2624,8 @@
     "ok": "Los geht's!"
   },
   "status": {
-    "full": "Das Lager ist voll! Verkaufe Waren auf dem Markt oder erweitere das Lager mit Tresorwerkzeugen."
+    "full": "Das Lager ist voll! Verkaufe Waren auf dem Markt oder erweitere das Lager mit Tresorwerkzeugen.",
+    "full_collect": "Das Lager ist voll! Mach Platz, bevor du einsammelst."
   },
   "goal": {
     "calling": "Wähle deinen Beruf",
@@ -2795,9 +2815,9 @@
       "g": "Verbessere ihn, dann passt mehr Wissen hinein."
     },
     "b_store": {
-      "t": "Clan-Tresor",
-      "a": "Er bewahrt deine Münzen und deinen Sternenstahl auf.",
-      "g": "Verbessere ihn, dann kannst du mehr sparen."
+      "t": "Runentresor",
+      "a": "Hier liegen deine Tresorwerkzeuge (Bolzen, Scharniere, Schlösser).",
+      "g": "Baue ihn aus, um mehr Werkzeuge zu behalten. Setze Werkzeuge im Lager ein, um mehr Warenplatz zu bekommen."
     },
     "b_farm": {
       "t": "Höfe",
@@ -2930,7 +2950,7 @@
     "chest_open": "Heutige Truhe öffnen",
     "chest_got": "Truhe geöffnet! Deine Belohnungen sind bei den Geschenken.",
     "treasury": "Schatzkammer",
-    "treasury_note": "Gib Runenmünzen, um die Allianz aufzuleveln. Je 10 Runenmünzen = 1 Allianz-EP.",
+    "treasury_note": "Gib Runenmünzen, um die Allianz aufzuleveln: 100 Runenmünzen = 1 Allianz-EP, höchstens 300 EP pro Mitglied und Tag. Stufen schafft nur der ganze Clan gemeinsam.",
     "settings": "Einstellungen des Anführers",
     "save": "Speichern",
     "saved": "Gespeichert!",
@@ -2938,6 +2958,71 @@
     "leave_boss": "Wenn du gehst, wird ein Ältester (oder das längste Mitglied) Anführer.",
     "leave_note": "Du kannst jederzeit einer anderen Allianz beitreten.",
     "left": "Du hast die Allianz verlassen.",
-    "donated": "Danke! {n} Runenmünzen gegeben (+{xp} EP)"
+    "donated": "Danke! {n} Runenmünzen gegeben (+{xp} EP)",
+    "don_today": "Heute gegeben: {a} / {b} EP"
+  },
+  "edit": {
+    "button": "Insel gestalten",
+    "cancel": "Abbrechen",
+    "done": "Fertig",
+    "paths": "Wege",
+    "buildings": "Gebäude",
+    "store_all": "Alle einlagern",
+    "layouts": "Pläne",
+    "hint": "Zieh Gebäude, um sie zu versetzen. Leg eins hier ab, um es kurz einzulagern.",
+    "hint_paths": "Zieh über Felder, um Wege zu legen; beginne auf einem Weg, um ihn zu entfernen.",
+    "stored": "{n} eingelagert — tippe unten darauf, um sie wieder zu setzen",
+    "layouts_note": "Speichere deine Insel so wie jetzt oder lade einen gespeicherten Plan (du kannst vor „Fertig“ noch ändern).",
+    "layout_n": "Plan {n}",
+    "saved_at": "Gespeichert {d} · {n} Gebäude",
+    "empty": "Leer",
+    "save_here": "Hier speichern",
+    "load": "Laden",
+    "layout_saved": "Als Plan {n} gespeichert!",
+    "loaded": "Plan {n} geladen",
+    "loaded_tray": "Plan {n} geladen — {k} passten nicht und warten im Lager",
+    "tray_left": "Setz zuerst die {n} eingelagerten Gebäude (oder tippe auf Abbrechen)",
+    "saved": "Insel gespeichert!",
+    "no_room": "Dort ist kein Platz",
+    "hall_fixed": "Die Große Halle bleibt an ihrem Platz"
+  },
+  "prod": {
+    "note": "Wähle, wie lange gearbeitet wird. Kurze Läufe bringen pro Stunde am meisten, wenn du oft vorbeischaust; lange Läufe sind für, wenn du weg bist.",
+    "per_h": "{n} pro Stunde",
+    "best": "Am meisten pro Stunde",
+    "away": "Für die Nacht",
+    "started": "Produziere {n} {item} · fertig in {t}",
+    "running": "Produziert {n} · fertig in {t}",
+    "info": "Tippe auf das Gebäude, um zu wählen, wie lange es arbeitet (5 Min. bis 1 Tag).",
+    "min": "{n} Min.",
+    "h": "{n} Std.",
+    "day": "1 Tag"
+  },
+  "bprev": {
+    "what": "Was es macht",
+    "upgrades": "Ausbau",
+    "makes_self": "Macht {n} {res} alle {t} von selbst.",
+    "makes_runs": "Macht {res}. Tippe darauf und wähle, wie lange es arbeitet:",
+    "crafts": "Stellt diese Waren her (eine pro Platz):",
+    "charm": "+{n} Dorfcharme (mehr Runenmünzen von Häusern)",
+    "up_prod": "Jede Stufe bringt 20 % mehr pro Lauf.",
+    "up_know": "Jede Stufe: +2 Wissensspeicher und Wissen kommt 10 % schneller.",
+    "up_craft": "Jede Stufe arbeitet 5 % schneller (bis 50 %).",
+    "up_stall": "Angebote kommen pro Stufe 2 % früher, und alle 5 Stufen gibt es einen Standplatz mehr.",
+    "up_store": "Jede Stufe fasst 15 mehr pro Tresorwerkzeug. (Das Warenlager wächst, indem du im Lager Tresorwerkzeuge einsetzt.)",
+    "up_decor": "Deko wird nicht ausgebaut — sie macht deine Insel charmant.",
+    "up_other": "Der Ausbau schaltet mehr davon frei.",
+    "up_home": "Jede Stufe bringt 20 % mehr Runenmünzen."
+  },
+  "help": {
+    "today": "Hilfen heute: {a}/{b}",
+    "reward_line": "3 Hilfen: 💎1 · 1.000 Runenmünzen · 200 Sternenstahl",
+    "nothing": "Hier gibt es nichts zu helfen",
+    "done": "Hier hast du heute geholfen",
+    "none_left": "Heute keine Hilfen mehr",
+    "button": "Helfen −10 % Zeit",
+    "thanks": "Du hast bei {name} geholfen! Die Arbeit geht 10 % schneller.",
+    "reward": "3/3 Hilfen! 💎1, 1.000 Runenmünzen und 200 Sternenstahl warten zu Hause.",
+    "got": "{name} hat bei deinem Gebäude {b} geholfen (−10 %)"
   }
 }

@@ -118,11 +118,12 @@ def float_glass(x, y, s_=0.6):
 
 # ---------------------------------------------------------------- Great Hall
 def great_hall(gx=0, gy=0):
-    s = ground_shadow(gx, gy, 4, 4)
-    s += wall_box(gx, gy, 4, 4, 12, "stone", OBS_DK, seed=401)
+    fx, fy, fw, fd = gx + 0.55, gy + 0.65, 2.9, 3.25      # foundation hugging the keep
+    s = ground_shadow(fx, fy, fw, fd)
+    s += wall_box(fx, fy, fw, fd, 12, "stone", OBS_DK, seed=401)
     for side in ("L", "R"):
-        F = Face(gx, gy, 4, 4, 0, side)
-        s += line(F.at(0.1, 6), F.at(3.9, 6), EMBER, 2.4, 1, 'class="rglow"')
+        F = Face(fx, fy, fw, fd, 0, side)
+        s += line(F.at(0.1, 6), F.at((fw if side == "L" else fd) - 0.1, 6), EMBER, 2.4, 1, 'class="rglow"')
     for k in range(3):   # gold stairs
         s += wall_box(gx + 1.4, gy + 4.0 - 0.18 * (k + 1), 1.2, 0.18, 12 - 4 * k, "plain", GOLD, seed=402)
     # main keep

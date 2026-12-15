@@ -101,9 +101,15 @@ async function ensureSchema(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS stall_items (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, k TEXT NOT NULL, q INTEGER NOT NULL, price INTEGER NOT NULL,
       at INTEGER NOT NULL, buyer_id INTEGER, sold_at INTEGER, gone INTEGER NOT NULL DEFAULT 0)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS stall_items_u ON stall_items(user_id, gone)`),
+    // Helping friends: 3 helps a day; each helps one building's current (or next) job go 10% faster.
+    db.prepare(`CREATE TABLE IF NOT EXISTS helps (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id INTEGER NOT NULL, to_id INTEGER NOT NULL, bid TEXT NOT NULL, day TEXT NOT NULL, at INTEGER NOT NULL, applied INTEGER NOT NULL DEFAULT 0, UNIQUE (from_id, to_id, bid, day))`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS helps_to ON helps(to_id, applied)`),
     // goods waiting for a player (a trade partner paid them, or their own offer came back)
     db.prepare(`CREATE TABLE IF NOT EXISTS ally_deliv (id INTEGER PRIMARY KEY AUTOINCREMENT, user_id INTEGER NOT NULL, k TEXT NOT NULL, n INTEGER NOT NULL, from_name TEXT, why TEXT NOT NULL, at INTEGER NOT NULL)`),
   ]);
+  for (const sql of ["ALTER TABLE ally_members ADD COLUMN don_day TEXT NOT NULL DEFAULT ''", 'ALTER TABLE ally_members ADD COLUMN don_xp INTEGER NOT NULL DEFAULT 0',
+    "ALTER TABLE stall_items ADD COLUMN scope TEXT NOT NULL DEFAULT 'world'"])
+    try { await db.prepare(sql).run(); } catch (e) { /* the column is already there */ }
   schemaReady = true;
 }
 
@@ -272,7 +278,9 @@ async function stripeWebhook(req, env) {
 // ------------------------------------------------------------------ friends, visits, alliances
 const ALLY_MAX = 30, FRIENDS_MAX = 100, TRADES_PER_PLAYER = 3;
 // alliance level from its treasury xp; level n needs ALLY_XP[n - 1] xp (max level 10)
-const ALLY_XP = [0, 2000, 6000, 14000, 30000, 60000, 110000, 190000, 310000, 480000];
+// Clash-of-Clans pace: even a full, busy alliance needs weeks per level near the top.
+const ALLY_XP = [0, 5000, 15000, 35000, 70000, 125000, 200000, 320000, 480000, 700000];
+const DON_COINS_PER_XP = 100, DON_XP_DAY = 300;   // each member can add at most 300 XP a day from Runecoin (30,000 Runecoin)
 const allyLevel = xp => { let l = 1; while (l < ALLY_XP.length && xp >= ALLY_XP[l]) l++; return l; };
 const GOOD_RE = /^[a-z][a-z0-9_]{1,30}$/;
 const today = () => new Date().toISOString().slice(0, 10);
@@ -350,7 +358,8 @@ async function social(env, u, path, method, body, url) {
     if (!GOOD_RE.test(k) || q < 1 || q > 99 || price < 1 || price > 1e8) return json({ error: 'bad_trade' }, 400);
     const n = await one('SELECT COUNT(*) AS n FROM stall_items WHERE user_id = ? AND gone = 0', u.id);
     if (n.n >= 30) return json({ error: 'trades_full' }, 409);
-    const r = await run('INSERT INTO stall_items (user_id, k, q, price, at) VALUES (?, ?, ?, ?, ?)', u.id, k, q, price, now);
+    const scope = body.scope === 'friends' ? 'friends' : 'world';      // World Market (everyone) or friends only
+    const r = await run('INSERT INTO stall_items (user_id, k, q, price, at, scope) VALUES (?, ?, ?, ?, ?, ?)', u.id, k, q, price, now, scope);
     return json({ ok: true, id: r.meta.last_row_id });
   }
   if (path === '/api/stall/take' && method === 'POST') {      // take an unsold listing off (withdrawn, or sold to a bot)
@@ -369,16 +378,51 @@ async function social(env, u, path, method, body, url) {
     return json({ items: rows.map(r => ({ id: r.id, sold: !!r.buyer_id, buyer: r.buyer })) });
   }
   if (path === '/api/stall/friends' && method === 'GET') {
-    const rows = await all(`SELECT s.id, s.k, s.q, s.price, s.at, u.username AS name, u.kingdom FROM stall_items s JOIN users u ON u.id = s.user_id
+    const rows = await all(`SELECT s.id, s.k, s.q, s.price, s.at, s.scope, u.username AS name, u.kingdom FROM stall_items s JOIN users u ON u.id = s.user_id
       WHERE s.gone = 0 AND s.buyer_id IS NULL AND s.user_id IN (${related}) ORDER BY s.id DESC LIMIT 60`, u.id);
     return json({ items: rows });
   }
+  if (path === '/api/stall/world' && method === 'GET') {      // the World Market: a random handful of everyone's offers
+    const rows = await all(`SELECT s.id, s.k, s.q, s.price, s.at, u.username AS name, u.kingdom FROM stall_items s JOIN users u ON u.id = s.user_id
+      WHERE s.gone = 0 AND s.buyer_id IS NULL AND s.scope = 'world' AND s.user_id != ? ORDER BY RANDOM() LIMIT 30`, u.id);
+    return json({ items: rows });
+  }
   if (path === '/api/stall/buy' && method === 'POST') {
-    const s = await one(`SELECT * FROM stall_items WHERE id = ?2 AND gone = 0 AND buyer_id IS NULL AND user_id IN (${related})`, u.id, body.id | 0);
+    const s = await one(`SELECT * FROM stall_items WHERE id = ?2 AND gone = 0 AND buyer_id IS NULL AND user_id != ?1 AND (scope = 'world' OR user_id IN (${related}))`, u.id, body.id | 0);
     if (!s) return json({ error: 'trade_gone' }, 409);
     const r = await run('UPDATE stall_items SET buyer_id = ?, sold_at = ? WHERE id = ? AND buyer_id IS NULL AND gone = 0', u.id, now, s.id);
     if (!r.meta.changes) return json({ error: 'trade_gone' }, 409);
     return json({ ok: true, k: s.k, q: s.q, price: s.price });
+  }
+
+  // ---- helping a friend's village while visiting
+  const HELPS_DAY = 3;
+  const canVisit = async f => f.id === u.id ? false : !!(await one('SELECT 1 AS x FROM friends WHERE user_id = ? AND friend_id = ?', u.id, f.id)
+    || await one('SELECT 1 AS x FROM referrals WHERE (friend_id = ? AND inviter_id = ?) OR (friend_id = ? AND inviter_id = ?)', u.id, f.id, f.id, u.id)
+    || await one('SELECT 1 AS x FROM ally_members a JOIN ally_members b ON a.alliance_id = b.alliance_id WHERE a.user_id = ? AND b.user_id = ?', u.id, f.id));
+  if (path === '/api/help/today' && method === 'GET') {
+    const f = await userByName(url.searchParams.get('to'));
+    const n = await one('SELECT COUNT(*) AS n FROM helps WHERE from_id = ? AND day = ?', u.id, today());
+    const done = f ? await all('SELECT bid FROM helps WHERE from_id = ? AND to_id = ? AND day = ?', u.id, f.id, today()) : [];
+    return json({ count: n.n, max: HELPS_DAY, helped: done.map(r => r.bid) });
+  }
+  if (path === '/api/help' && method === 'POST') {
+    const f = await userByName(body.to), bid = String(body.bid || '').slice(0, 60);
+    if (!f || !bid) return json({ error: 'no_player' }, 404);
+    if (!await canVisit(f)) return json({ error: 'not_friends' }, 403);
+    const n = await one('SELECT COUNT(*) AS n FROM helps WHERE from_id = ? AND day = ?', u.id, today());
+    if (n.n >= HELPS_DAY) return json({ error: 'help_limit' }, 409);
+    const r = await run('INSERT OR IGNORE INTO helps (from_id, to_id, bid, day, at) VALUES (?, ?, ?, ?, ?)', u.id, f.id, bid, today(), now);
+    if (!r.meta.changes) return json({ error: 'help_done' }, 409);
+    const count = n.n + 1, reward = count === HELPS_DAY;
+    if (reward) for (const [k, q] of [['gem', 1], ['gold', 1000], ['supplies', 200]]) await deliver(u.id, k, q, null, 'help');   // waits until you're home
+    return json({ ok: true, count, max: HELPS_DAY, reward });
+  }
+  if (path === '/api/help/claim' && method === 'POST') {      // helps your friends gave you, handed to your game once
+    const rows = await all('SELECT h.id, h.bid, h.at, u.username AS name FROM helps h JOIN users u ON u.id = h.from_id WHERE h.to_id = ? AND h.applied = 0 ORDER BY h.id LIMIT 50', u.id), got = [];
+    for (const h of rows) { const r = await run('UPDATE helps SET applied = 1 WHERE id = ? AND applied = 0', h.id); if (r.meta.changes) got.push({ bid: h.bid, name: h.name, at: h.at }); }
+    await run('DELETE FROM helps WHERE day < ? AND applied = 1', new Date(Date.now() - 3 * 864e5).toISOString().slice(0, 10));
+    return json({ got });
   }
 
   // ---- alliances
@@ -399,7 +443,7 @@ async function social(env, u, path, method, body, url) {
       JOIN users u ON u.id = r.user_id LEFT JOIN saves s ON s.user_id = r.user_id WHERE r.alliance_id = ?`, a.id);
     return json({ mine: { id: a.id, name: a.name, tag: a.tag, emblem: a.emblem, color: a.color, descr: a.descr, open: !!a.open, minEra: a.min_era,
       xp: a.xp, level: allyLevel(a.xp), next: ALLY_XP[allyLevel(a.xp)] || null, prev: ALLY_XP[allyLevel(a.xp) - 1], role: me.role, me: u.username, max: ALLY_MAX,
-      chest: me.chest_day === today(),
+      chest: me.chest_day === today(), donToday: me.don_day === today() ? me.don_xp : 0, donMax: DON_XP_DAY,
       members: members.map(m => ({ ...m, era: +m.era || 1, seen: m.seen || 0 })), chat, trades, requests: requests.map(r => ({ ...r, era: +r.era || 1 })) } });
   }
   if (path === '/api/ally/list' && method === 'GET') {
@@ -469,17 +513,21 @@ async function social(env, u, path, method, body, url) {
     return json({ ok: true });
   }
   if (path === '/api/ally/donate' && method === 'POST') {
-    const coins = Math.floor(+body.coins || 0);
+    let coins = Math.floor(+body.coins || 0);
     if (!(coins >= 100 && coins <= 1e9)) return json({ error: 'bad_amount' }, 400);
-    await run('UPDATE ally_members SET given = given + ? WHERE user_id = ?', coins, u.id);
+    const used = me.don_day === today() ? me.don_xp : 0, room = DON_XP_DAY - used;
+    if (room <= 0) return json({ error: 'don_limit' }, 409);
+    const xp = Math.min(room, Math.floor(coins / DON_COINS_PER_XP)); coins = xp * DON_COINS_PER_XP;
+    if (xp < 1) return json({ error: 'bad_amount' }, 400);
+    await run('UPDATE ally_members SET given = given + ?, don_day = ?, don_xp = ? WHERE user_id = ?', coins, today(), used + xp, u.id);
     if (coins >= 1000) await say(aid, 'donate', JSON.stringify({ u: u.username, n: coins }));
-    await addXp(aid, Math.floor(coins / 10));
-    return json({ ok: true });
+    await addXp(aid, xp);
+    return json({ ok: true, coins, xp });
   }
   if (path === '/api/ally/chest' && method === 'POST') {
     const r = await run('UPDATE ally_members SET chest_day = ? WHERE user_id = ? AND chest_day != ?', today(), u.id, today());
     if (!r.meta.changes) return json({ error: 'chest_done' }, 409);
-    await addXp(aid, 20);
+    await addXp(aid, 5);
     return json({ ok: true, level: allyLevel(me.xp) });
   }
   if (path === '/api/ally/trade' && method === 'POST') {
@@ -499,7 +547,7 @@ async function social(env, u, path, method, body, url) {
     await deliver(t.user_id, t.want_k, t.want_n, u.username, 'trade');
     const by = await one('SELECT username FROM users WHERE id = ?', t.user_id);
     await say(aid, 'traded', JSON.stringify({ u: u.username, v: by && by.username, gk: t.give_k, gn: t.give_n, wk: t.want_k, wn: t.want_n }));
-    await addXp(aid, 50);
+    await addXp(aid, 10);
     return json({ ok: true, give_k: t.give_k, give_n: t.give_n, want_k: t.want_k, want_n: t.want_n });
   }
   if (path === '/api/ally/cancel' && method === 'POST') {
@@ -717,7 +765,7 @@ async function api(req, env, url) {
 
 
   // ---- friends, visits and alliances
-  if (path.startsWith('/api/friends') || path.startsWith('/api/visit') || path.startsWith('/api/ally') || path.startsWith('/api/stall')) {
+  if (path.startsWith('/api/friends') || path.startsWith('/api/visit') || path.startsWith('/api/ally') || path.startsWith('/api/stall') || path.startsWith('/api/help')) {
     const u = await currentUser(req, env);
     if (!u) return json({ error: 'not_signed_in' }, 401);
     return social(env, u, path, method, body, url);

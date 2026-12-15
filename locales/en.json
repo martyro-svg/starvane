@@ -82,7 +82,8 @@
     "also_here": "Also here:",
     "manage_short": "Upgrade · Move",
     "ready_in": "Ready in {t}",
-    "ready_now": "Ready now"
+    "ready_now": "Ready now",
+    "cap_info": "{res}: {have} / {max} ({pct}% full). Upgrade the Great Hall and storage to hold more."
   },
   "time": {
     "seconds": "{count} s",
@@ -127,8 +128,8 @@
       "desc": "Golden wheat for the Aether Mill."
     },
     "storehouse": {
-      "name": "Clan Vault",
-      "desc": "Starsteel walls keep extra Runecoin and Starsteel safe."
+      "name": "Rune Vault",
+      "desc": "Rune-sealed chests that hold your vault tools (Rune Bolts, Rune Hinges, Aether Locks). Upgrade it to keep more tools."
     },
     "scholar_tower": {
       "name": "Seer's Spire",
@@ -757,7 +758,10 @@
     "err_bad_trade": "Pick two different goods.",
     "err_empty": "Write something first.",
     "err_bad_amount": "Pick an amount.",
-    "err_not_signed_in": "Please sign in again."
+    "err_not_signed_in": "Please sign in again.",
+    "err_don_limit": "You have given the most for today. Come back tomorrow!",
+    "err_help_limit": "No helps left today.",
+    "err_help_done": "You already helped this building today."
   },
   "shop": {
     "title": "Stargem Shop",
@@ -872,7 +876,7 @@
     "slots_info": "You have {n} stall slots.",
     "slots_invite": "Invited friends give more slots ({n}/6).",
     "slots_level": "Upgrading the stall adds slots too.",
-    "tab_friends": "Friends' stalls",
+    "tab_friends": "Friends",
     "friends_sub": "Goods your friends and alliance mates are selling",
     "friends_empty": "Your friends have nothing on sale right now.",
     "herald_new": "New offers in",
@@ -882,7 +886,18 @@
     "offers_normal": "🙂 Buyers make offers in a while",
     "offers_slow": "🐢 Buyers take long to make offers",
     "stall_lvl": "Stall level: +{slots} slots, offers {pct}% sooner · next level: +{nslots} slots, {npct}% sooner",
-    "you_asked": "you asked {n}"
+    "you_asked": "you asked {n}",
+    "world": "World Market",
+    "world_sub": "Everyone can buy here, and buyers from other villages make offers.",
+    "world_sub_guest": "Buyers from other villages make offers.",
+    "friends_only": "Friends only",
+    "friends_only_sub": "Only your friends and alliance can buy · {n} slots",
+    "sell_to": "Sell in:",
+    "world_tab_sub": "Offers from players all over the world",
+    "world_empty": "Nothing on sale right now. Try again soon!",
+    "refresh": "More",
+    "refresh_wait": "Wait a moment before looking again.",
+    "tab_world": "World Market"
   },
   "tavern": {
     "title": "Mead Hall",
@@ -1310,7 +1325,7 @@
     "slow_rich": "slow but rich — great if you play less often",
     "to_storage": "goes to the Clan Storage",
     "feeds_windmill": "grain for the Aether Mill",
-    "storehouse": "+100 storage space",
+    "storehouse": "holds your vault tools",
     "town_hall": "heart of your clan",
     "stall": "sell & buy goods",
     "loom": "crafting station"
@@ -1331,8 +1346,9 @@
     "hinge": "Rune Hinge",
     "vlock": "Aether Lock",
     "title": "Rune Vault",
-    "note": "Magic storage for vault tools. They never use storage space. Max 1,000 each.",
-    "full": "Your Rune Vault is full for this tool (1,000)."
+    "note": "Magic storage for vault tools. They never use storage space. Upgrade the Rune Vault building to hold more.",
+    "full": "Your Rune Vault is full for this tool ({n}). Upgrade the Rune Vault to hold more.",
+    "bld_info": "Holds {n} of each vault tool · next level: {m}"
   },
   "knowledge": {
     "refill": "Fill up",
@@ -2592,7 +2608,10 @@
     "wanted": "Wanted right now",
     "no_src": "Comes from gifts, events and expeditions.",
     "part_src": "Vault tools come from daily requests, hard orders, clearing, events and the shop.",
-    "build_first": "Build the {name} first."
+    "build_first": "Build the {name} first.",
+    "made_in": "Made in the {name} from {from}",
+    "need_n": "Needed: {n}",
+    "click_more": "Click for more details"
   },
   "away": {
     "title": "Welcome back!",
@@ -2605,7 +2624,8 @@
     "ok": "Let's go!"
   },
   "status": {
-    "full": "Storage is full! Sell goods at the market or upgrade storage with vault tools."
+    "full": "Storage is full! Sell goods at the market or upgrade storage with vault tools.",
+    "full_collect": "Storage is full! Make room before collecting."
   },
   "goal": {
     "calling": "Choose your Profession",
@@ -2795,9 +2815,9 @@
       "g": "Upgrade it to hold more Knowledge."
     },
     "b_store": {
-      "t": "Clan Vault",
-      "a": "It keeps your coins and Starsteel safe.",
-      "g": "Upgrade it so you can save more."
+      "t": "Rune Vault",
+      "a": "It holds your vault tools (bolts, hinges, locks).",
+      "g": "Upgrade it to keep more tools. Spend tools in Storage to grow your goods space."
     },
     "b_farm": {
       "t": "Farms",
@@ -2930,7 +2950,7 @@
     "chest_open": "Open today's chest",
     "chest_got": "Chest opened! Your rewards are in Gifts.",
     "treasury": "Treasury",
-    "treasury_note": "Give Runecoin to level the alliance up. Every 10 Runecoin = 1 alliance XP.",
+    "treasury_note": "Give Runecoin to level the alliance up: 100 Runecoin = 1 alliance XP, up to 300 XP per member per day. Levels take a whole clan working together.",
     "settings": "Leader settings",
     "save": "Save",
     "saved": "Saved!",
@@ -2938,6 +2958,71 @@
     "leave_boss": "If you leave, an elder (or the longest member) becomes leader.",
     "leave_note": "You can join another alliance any time.",
     "left": "You left the alliance.",
-    "donated": "Thank you! {n} Runecoin given (+{xp} XP)"
+    "donated": "Thank you! {n} Runecoin given (+{xp} XP)",
+    "don_today": "Today you gave {a} / {b} XP"
+  },
+  "edit": {
+    "button": "Edit island",
+    "cancel": "Cancel",
+    "done": "Done",
+    "paths": "Paths",
+    "buildings": "Buildings",
+    "store_all": "Store all",
+    "layouts": "Layouts",
+    "hint": "Drag buildings to move them. Drop one here to put it away for a moment.",
+    "hint_paths": "Drag over tiles to lay a path; start on a path to remove it.",
+    "stored": "{n} put away — tap them below to place them again",
+    "layouts_note": "Save your island as it is now, or load a saved layout (you can still change it before tapping Done).",
+    "layout_n": "Layout {n}",
+    "saved_at": "Saved {d} · {n} buildings",
+    "empty": "Empty",
+    "save_here": "Save here",
+    "load": "Load",
+    "layout_saved": "Saved as Layout {n}!",
+    "loaded": "Layout {n} loaded",
+    "loaded_tray": "Layout {n} loaded — {k} didn't fit and wait in the tray",
+    "tray_left": "Place the {n} building(s) in the tray first (or tap Cancel)",
+    "saved": "Island saved!",
+    "no_room": "No room there",
+    "hall_fixed": "The Great Hall stays where it is"
+  },
+  "prod": {
+    "note": "Choose how long to work. Short runs give the most per hour if you come back often; long runs are for when you're away.",
+    "per_h": "{n} per hour",
+    "best": "Best per hour",
+    "away": "For the night",
+    "started": "Producing {n} {item} · ready in {t}",
+    "running": "Producing {n} · ready in {t}",
+    "info": "Tap the building to choose how long it works (5 min to 1 day).",
+    "min": "{n} min",
+    "h": "{n} h",
+    "day": "1 day"
+  },
+  "bprev": {
+    "what": "What it does",
+    "upgrades": "Upgrading",
+    "makes_self": "Makes {n} {res} every {t} by itself.",
+    "makes_runs": "Makes {res}. Tap it and choose how long it works:",
+    "crafts": "Crafts these goods (one at a time per slot):",
+    "charm": "+{n} Village Charm (more Runecoin from homes)",
+    "up_prod": "Each level makes 20% more per run.",
+    "up_know": "Each level: +2 Knowledge storage and Knowledge comes 10% faster.",
+    "up_craft": "Each level crafts 5% faster (up to 50%).",
+    "up_stall": "Offers come 2% sooner per level, and every 5 levels add a stall slot.",
+    "up_store": "Each level holds 15 more of each vault tool. (Goods storage grows by spending vault tools in Storage.)",
+    "up_decor": "Decorations don't level up — they make your island charming.",
+    "up_other": "Upgrading unlocks more of what it does.",
+    "up_home": "Each level makes 20% more Runecoin."
+  },
+  "help": {
+    "today": "Helps today: {a}/{b}",
+    "reward_line": "3 helps: 💎1 · 1,000 Runecoin · 200 Starsteel",
+    "nothing": "Nothing to help here",
+    "done": "You helped here today",
+    "none_left": "No helps left today",
+    "button": "Help −10% time",
+    "thanks": "You helped {name}! Its work goes 10% faster.",
+    "reward": "3/3 helps! 💎1, 1,000 Runecoin and 200 Starsteel wait for you at home.",
+    "got": "{name} helped your {b} (−10%)"
   }
 }

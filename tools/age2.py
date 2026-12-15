@@ -42,11 +42,12 @@ def lantern_post(x, y, h=30):
 
 # ---------------------------------------------------------------- Great Hall
 def great_hall(gx=0, gy=0):
-    s = ground_shadow(gx, gy, 4, 4)
+    fx, fy, fw, fd = gx + 0.08, gy + 0.95, 3.84, 3.0      # foundation hugging the hall
+    s = ground_shadow(fx, fy, fw, fd)
     pz = 14
-    s += wall_box(gx, gy, 4, 4, pz, "stone", STONE_DK, seed=201)
-    s += rune_strip(Face(gx, gy, 4, 4, 0, "L"), 7, 0.2, 3.8, 10, seed=1)
-    s += rune_strip(Face(gx, gy, 4, 4, 0, "R"), 7, 0.2, 3.8, 10, seed=4)
+    s += wall_box(fx, fy, fw, fd, pz, "stone", STONE_DK, seed=201)
+    s += rune_strip(Face(fx, fy, fw, fd, 0, "L"), 7, 0.2, fw - 0.2, 10, seed=1)
+    s += rune_strip(Face(fx, fy, fw, fd, 0, "R"), 7, 0.2, fd - 0.2, 10, seed=4)
     # grand stairs
     for k in range(3):
         s += wall_box(gx + 1.3 + k * 0.05, gy + 4.0 - 0.18 * (k + 1), 1.4 - k * 0.1, 0.18, pz - 4 * k, "stone", STONE, seed=202 + k)

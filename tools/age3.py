@@ -67,12 +67,13 @@ def hover_crystal(x, y, scale=0.7, col=None):
 
 # ---------------------------------------------------------------- Great Hall
 def great_hall(gx=0, gy=0):
-    s = ground_shadow(gx, gy, 4, 4)
+    fx, fy, fw, fd = gx + 0.08, gy + 0.95, 3.84, 3.0      # foundation hugging the hall
+    s = ground_shadow(fx, fy, fw, fd)
     pz = 14
-    s += wall_box(gx, gy, 4, 4, pz, "plain", STEEL_DK, seed=301)
+    s += wall_box(fx, fy, fw, fd, pz, "plain", STEEL_DK, seed=301)
     for side in ("L", "R"):
-        F = Face(gx, gy, 4, 4, 0, side)
-        s += line(F.at(0.1, 7), F.at(3.9, 7), C["rune"], 2.4, 1, 'class="rglow"')
+        F = Face(fx, fy, fw, fd, 0, side)
+        s += line(F.at(0.1, 7), F.at((fw if side == "L" else fd) - 0.1, 7), C["rune"], 2.4, 1, 'class="rglow"')
     # stairs of light
     for k in range(3):
         s += wall_box(gx + 1.35, gy + 4.0 - 0.18 * (k + 1), 1.3, 0.18, pz - 4 * k, "plain", STEEL_LT, seed=302)

@@ -82,7 +82,8 @@
     "also_here": "También aquí:",
     "manage_short": "Mejorar · Mover",
     "ready_in": "Listo en {t}",
-    "ready_now": "Listo ya"
+    "ready_now": "Listo ya",
+    "cap_info": "{res}: {have} / {max} ({pct} % lleno). Mejora el Gran Salón y el almacén para guardar más."
   },
   "time": {
     "seconds": "{count} s",
@@ -127,8 +128,8 @@
       "desc": "Trigo dorado para el Molino de Éter."
     },
     "storehouse": {
-      "name": "Bóveda del Clan",
-      "desc": "Muros de Acero Estelar guardan Runamonedas y Acero Estelar extra."
+      "name": "Bóveda rúnica",
+      "desc": "Cofres sellados con runas que guardan tus herramientas de bóveda (Pernos, Bisagras rúnicas, Cerraduras de éter). Mejórala para guardar más herramientas."
     },
     "scholar_tower": {
       "name": "Aguja del Vidente",
@@ -757,7 +758,10 @@
     "err_bad_trade": "Elige dos bienes distintos.",
     "err_empty": "Escribe algo primero.",
     "err_bad_amount": "Elige una cantidad.",
-    "err_not_signed_in": "Vuelve a iniciar sesión."
+    "err_not_signed_in": "Vuelve a iniciar sesión.",
+    "err_don_limit": "Ya has dado el máximo hoy. ¡Vuelve mañana!",
+    "err_help_limit": "Hoy no te quedan ayudas.",
+    "err_help_done": "Hoy ya ayudaste en este edificio."
   },
   "shop": {
     "title": "Tienda de Gemas Estelares",
@@ -872,7 +876,7 @@
     "slots_info": "Tienes {n} huecos en el puesto.",
     "slots_invite": "Los amigos invitados dan más huecos ({n}/6).",
     "slots_level": "Mejorar el puesto también da huecos.",
-    "tab_friends": "Puestos de amigos",
+    "tab_friends": "Amigos",
     "friends_sub": "Bienes que venden tus amigos y tu alianza",
     "friends_empty": "Tus amigos no venden nada ahora mismo.",
     "herald_new": "Nuevas ofertas en",
@@ -882,7 +886,18 @@
     "offers_normal": "🙂 Los compradores ofertarán en un rato",
     "offers_slow": "🐢 Los compradores tardarán en ofertar",
     "stall_lvl": "Nivel del puesto: +{slots} huecos, ofertas un {pct} % antes · siguiente nivel: +{nslots} huecos, {npct} % antes",
-    "you_asked": "pediste {n}"
+    "you_asked": "pediste {n}",
+    "world": "Mercado mundial",
+    "world_sub": "Aquí puede comprar cualquiera, y compradores de otras aldeas hacen ofertas.",
+    "world_sub_guest": "Compradores de otras aldeas hacen ofertas.",
+    "friends_only": "Solo amigos",
+    "friends_only_sub": "Solo tus amigos y tu alianza pueden comprar · {n} huecos",
+    "sell_to": "Vender en:",
+    "world_tab_sub": "Ofertas de jugadores de todo el mundo",
+    "world_empty": "Ahora no hay nada a la venta. ¡Vuelve pronto!",
+    "refresh": "Más",
+    "refresh_wait": "Espera un momento antes de volver a mirar.",
+    "tab_world": "Mercado mundial"
   },
   "tavern": {
     "title": "Salón de Hidromiel",
@@ -1310,7 +1325,7 @@
     "slow_rich": "lento pero rico: ideal si juegas con menos frecuencia",
     "to_storage": "va al Almacén del Clan",
     "feeds_windmill": "grano para el Molino de Éter",
-    "storehouse": "+100 de espacio de almacén",
+    "storehouse": "guarda tus herramientas de bóveda",
     "town_hall": "corazón de tu clan",
     "stall": "vender y comprar productos",
     "loom": "taller"
@@ -1331,8 +1346,9 @@
     "hinge": "Bisagra Rúnica",
     "vlock": "Cerradura de Éter",
     "title": "Bóveda rúnica",
-    "note": "Almacén mágico para herramientas de bóveda. No ocupan espacio en el almacén. Máx. 1.000 de cada una.",
-    "full": "Tu bóveda rúnica está llena para esta herramienta (1.000)."
+    "note": "Almacén mágico para herramientas de bóveda. No ocupan espacio en el almacén. Mejora el edificio Bóveda rúnica para guardar más.",
+    "full": "Tu bóveda rúnica está llena para esta herramienta ({n}). Mejora la Bóveda rúnica para guardar más.",
+    "bld_info": "Guarda {n} de cada herramienta · siguiente nivel: {m}"
   },
   "knowledge": {
     "refill": "Rellenar",
@@ -2592,7 +2608,10 @@
     "wanted": "Lo piden ahora",
     "no_src": "Llega con regalos, eventos y expediciones.",
     "part_src": "Las herramientas salen de los encargos diarios, pedidos difíciles, al despejar, en eventos y en la tienda.",
-    "build_first": "Construye primero: {name}."
+    "build_first": "Construye primero: {name}.",
+    "made_in": "Se hace en: {name} con {from}",
+    "need_n": "Necesario: {n}",
+    "click_more": "Haz clic para ver más detalles"
   },
   "away": {
     "title": "¡Bienvenido de nuevo!",
@@ -2605,7 +2624,8 @@
     "ok": "¡Vamos!"
   },
   "status": {
-    "full": "¡El almacén está lleno! Vende en el mercado o amplía el almacén con herramientas."
+    "full": "¡El almacén está lleno! Vende en el mercado o amplía el almacén con herramientas.",
+    "full_collect": "¡El almacén está lleno! Haz sitio antes de recoger."
   },
   "goal": {
     "calling": "Elige tu profesión",
@@ -2795,9 +2815,9 @@
       "g": "Mejórala para guardar más Conocimiento."
     },
     "b_store": {
-      "t": "Bóveda del Clan",
-      "a": "Guarda tus monedas y tu Acero Estelar.",
-      "g": "Mejórala para poder ahorrar más."
+      "t": "Bóveda rúnica",
+      "a": "Guarda tus herramientas de bóveda (pernos, bisagras, cerraduras).",
+      "g": "Mejórala para guardar más herramientas. Usa herramientas en el Almacén para tener más espacio de bienes."
     },
     "b_farm": {
       "t": "Granjas",
@@ -2930,7 +2950,7 @@
     "chest_open": "Abrir el cofre de hoy",
     "chest_got": "¡Cofre abierto! Tus recompensas están en Regalos.",
     "treasury": "Tesoro",
-    "treasury_note": "Da Runamonedas para subir de nivel la alianza. Cada 10 Runamonedas = 1 PX de alianza.",
+    "treasury_note": "Da Runamonedas para subir de nivel la alianza: 100 Runamonedas = 1 PX de alianza, hasta 300 PX por miembro al día. Los niveles requieren a todo el clan.",
     "settings": "Ajustes del líder",
     "save": "Guardar",
     "saved": "¡Guardado!",
@@ -2938,6 +2958,71 @@
     "leave_boss": "Si te vas, un anciano (o el miembro más antiguo) será el líder.",
     "leave_note": "Puedes unirte a otra alianza cuando quieras.",
     "left": "Has dejado la alianza.",
-    "donated": "¡Gracias! {n} Runamonedas dadas (+{xp} PX)"
+    "donated": "¡Gracias! {n} Runamonedas dadas (+{xp} PX)",
+    "don_today": "Hoy has dado {a} / {b} PX"
+  },
+  "edit": {
+    "button": "Editar isla",
+    "cancel": "Cancelar",
+    "done": "Listo",
+    "paths": "Caminos",
+    "buildings": "Edificios",
+    "store_all": "Guardar todo",
+    "layouts": "Diseños",
+    "hint": "Arrastra edificios para moverlos. Suelta uno aquí para guardarlo un momento.",
+    "hint_paths": "Arrastra sobre las casillas para trazar caminos; empieza en un camino para quitarlo.",
+    "stored": "{n} guardados — tócalos abajo para colocarlos de nuevo",
+    "layouts_note": "Guarda tu isla tal como está o carga un diseño guardado (aún puedes cambiarlo antes de tocar Listo).",
+    "layout_n": "Diseño {n}",
+    "saved_at": "Guardado {d} · {n} edificios",
+    "empty": "Vacío",
+    "save_here": "Guardar aquí",
+    "load": "Cargar",
+    "layout_saved": "¡Guardado como Diseño {n}!",
+    "loaded": "Diseño {n} cargado",
+    "loaded_tray": "Diseño {n} cargado — {k} no cabían y esperan en la bandeja",
+    "tray_left": "Coloca primero los {n} edificios de la bandeja (o toca Cancelar)",
+    "saved": "¡Isla guardada!",
+    "no_room": "No hay sitio ahí",
+    "hall_fixed": "El Gran Salón se queda en su sitio"
+  },
+  "prod": {
+    "note": "Elige cuánto tiempo trabaja. Las tandas cortas dan más por hora si vuelves a menudo; las largas son para cuando no estás.",
+    "per_h": "{n} por hora",
+    "best": "Más por hora",
+    "away": "Para la noche",
+    "started": "Produciendo {n} {item} · listo en {t}",
+    "running": "Produciendo {n} · listo en {t}",
+    "info": "Toca el edificio para elegir cuánto trabaja (de 5 min a 1 día).",
+    "min": "{n} min",
+    "h": "{n} h",
+    "day": "1 día"
+  },
+  "bprev": {
+    "what": "Qué hace",
+    "upgrades": "Mejoras",
+    "makes_self": "Produce {n} {res} cada {t} por sí solo.",
+    "makes_runs": "Produce {res}. Tócalo y elige cuánto tiempo trabaja:",
+    "crafts": "Fabrica estos bienes (uno por hueco):",
+    "charm": "+{n} de Encanto (más Runamonedas de las casas)",
+    "up_prod": "Cada nivel da un 20 % más por tanda.",
+    "up_know": "Cada nivel: +2 de almacén de Saber y el Saber llega un 10 % más rápido.",
+    "up_craft": "Cada nivel fabrica un 5 % más rápido (hasta 50 %).",
+    "up_stall": "Las ofertas llegan un 2 % antes por nivel y cada 5 niveles hay un hueco más.",
+    "up_store": "Cada nivel guarda 15 más de cada herramienta. (El almacén de bienes crece usando herramientas en el Almacén.)",
+    "up_decor": "La decoración no sube de nivel: hace tu isla más encantadora.",
+    "up_other": "Mejorar desbloquea más de lo que hace.",
+    "up_home": "Cada nivel da un 20 % más de Runamonedas."
+  },
+  "help": {
+    "today": "Ayudas hoy: {a}/{b}",
+    "reward_line": "3 ayudas: 💎1 · 1.000 Runamonedas · 200 Acero Estelar",
+    "nothing": "Aquí no hay nada que ayudar",
+    "done": "Hoy ya ayudaste aquí",
+    "none_left": "Hoy no te quedan ayudas",
+    "button": "Ayudar −10 % tiempo",
+    "thanks": "¡Ayudaste en {name}! Su trabajo va un 10 % más rápido.",
+    "reward": "¡3/3 ayudas! 💎1, 1.000 Runamonedas y 200 Acero Estelar te esperan en casa.",
+    "got": "{name} ayudó en tu {b} (−10 %)"
   }
 }
