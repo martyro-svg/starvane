@@ -1551,3 +1551,26 @@ Every clan shares the same island, buildings and story. A **Calling** adds a cla
 ## v0.47 — Achievement dot & expedition item details
 - The rewards-ready counter now sits as a small red circle right after the player's name (it used to stretch into a long red bar above the name).
 - Expedition requirements: hovering with a mouse shows a card with the item's name, how many you have vs. need, and where it is made (building + ingredients). Clicking/tapping opens the full Item panel with "Go" buttons.
+
+## v0.48 — Steady timers, Great Hall ground, messages over windows
+- Timer chips (production runs, crafting, building/upgrading) are anchored to a remembered spot on each building (re-measured only when it moves, levels up or changes Age), so turning windmill blades, smoke and builder dust no longer make them jump. Chips are 70% of the old size with a see-through background.
+- The Great Hall claims 4×3 tiles (the ground under its foundation) instead of 4×4; its art is drawn one row back (`HALL_DY`). Old saves are shifted once (`S.hall43`) so the hall stays on the same spot on screen; the freed row behind it can be built on / pathed. Age IV keep's foundation trimmed to fit.
+- Messages (toasts) sit above every window; while a window is open they get a dark rounded background so they read over the window's text.
+- The floating Starvane (crystal in a ring with the star vane) above the Great Hall's roof is no longer drawn in the game (Age I and II halls, `vane=False`); it covered the buildings behind. The story scenes still show it.
+
+## v0.49 — Every building fits its tiles (Clash-of-Clans alignment)
+- New pixel check (`/tmp/fit.py`): draws every building alone in Eras 1/3/6/11/16 and measures how far its art spills past, or falls short of, its tile square. 438 flags → 0 (only 1×1 decorations are smaller than their tile, on purpose).
+- Age I (and 2×2+ decorations in every Age): a soft worn-ground pad covers exactly the object's tiles, so narrow buildings (towers, fountains, arch, aerie) show the ground they take.
+- Era 2+ stone bases are raised by their own height: the top is the building's tiles and the walls end exactly on the tile edges, instead of hanging a third of a tile over the next row.
+- Art fixes: profession flag moved inside the corner; forge mound/cart, seer pool, trader crates moved in; loom frame and yarn lifted; dragon nest and pearl pool ovals fit a 2×2 diamond; skyship pier legs under the ground removed; Age II/III windmill blades and the Age III silo pulled in; Age IV hall braziers moved back; Sky Beacon eaves inside its tile.
+
+## v0.50 — Clash-of-Clans collecting & Runecoin/Starsteel storages
+- **Collecting takes only what fits.** The amount goes into storage immediately (so "Collect all" can never overfill — it used to add goods only after the fly animation, letting every bubble pass the check), and whatever does not fit stays in the building (`bubble.dataset.left`, saved as `left` in the snapshot). The building stays ready until it is emptied; no XP and no new round until then. Toast: "Storage full! Took N, M still waiting in the building."
+- **Smaller volumes:** production runs 1 h/4 h/8 h/24 h now ×4/×9/×13/×24 (were ×5/×12/×18/×36). Every recipe that needs 3+ of one good needs one less.
+- **Runecoin Treasury** (`coin_hoard`) and **Starsteel Depot** (`steel_depot`): Storage tab, 800 Runecoin + 150 Starsteel, one per island (`limitOf` → 1, card says "Only one per island"). Each level raises that limit by 15% (`storeBoost`), on top of the era/research limits, so no existing limit drops. The Info window shows "limit now → next level"; tapping the Runecoin/Starsteel bar tells you to build/upgrade it.
+
+## v0.51 — Research/Build fit on phones, Great Hall foundation, tapping through faint parts
+- Research: the tree is laid out again once the detail box below it is filled (recipe chips made the box taller after the first layout, cutting off the bottom row). Bonus labels sit on the card's top-left corner; tiny bonus cards show a ✦ before the name instead.
+- Build (screens ≤ 520 px tall): tabs on one scrollable row; every card is exactly as tall as the free space (`--bch`, `fitBuildCards`), the picture shrinks to fit, and the locked overlay covers the whole picture.
+- Great Hall foundation = exactly its 4×3 tiles in all four Ages (no green strip in front or at the sides).
+- Taps: smoke, sparkles, floating extras, birds and ground shadows never catch taps; a tap opens the first *solid* thing under the finger (`solidHit`: skips outline-only, fill-opacity/opacity < 0.45), so a bush or rock seen through a faint part of a building opens. The "Also here" bar now also lists decorations, bushes and rocks.

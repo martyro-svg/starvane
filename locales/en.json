@@ -678,6 +678,14 @@
     "bifrost_arch": {
       "name": "Bifröst Arch",
       "desc": "The rainbow bridge between two rune pillars. Only from inviting 10 friends. +40 Charm."
+    },
+    "coin_hoard": {
+      "name": "Runecoin Treasury",
+      "desc": "A domed strongroom where the clan keeps its Runecoin. Every level raises your Runecoin limit by 15%."
+    },
+    "steel_depot": {
+      "name": "Starsteel Depot",
+      "desc": "A steel-roofed shed stacked with starsteel bars. Every level raises your Starsteel limit by 15%."
     }
   },
   "eras": {
@@ -1328,7 +1336,9 @@
     "storehouse": "holds your vault tools",
     "town_hall": "heart of your clan",
     "stall": "sell & buy goods",
-    "loom": "crafting station"
+    "loom": "crafting station",
+    "coin_hoard": "raises your Runecoin limit",
+    "steel_depot": "raises your Starsteel limit"
   },
   "gifts": {
     "title": "Gifts",
@@ -1466,7 +1476,8 @@
     "built": "{name} is ready!",
     "busy": "Wait until the builder is finished.",
     "land": "Land & Paths",
-    "calling": "Profession"
+    "calling": "Profession",
+    "one": "Only one per island"
   },
   "land": {
     "title": "New land",
@@ -2625,7 +2636,8 @@
   },
   "status": {
     "full": "Storage is full! Sell goods at the market or upgrade storage with vault tools.",
-    "full_collect": "Storage is full! Make room before collecting."
+    "full_collect": "Storage is full! Make room before collecting.",
+    "part_collect": "Storage full! Took {n}, {m} still waiting in the building."
   },
   "goal": {
     "calling": "Choose your Profession",
@@ -3012,7 +3024,8 @@
     "up_store": "Each level holds 15 more of each vault tool. (Goods storage grows by spending vault tools in Storage.)",
     "up_decor": "Decorations don't level up — they make your island charming.",
     "up_other": "Upgrading unlocks more of what it does.",
-    "up_home": "Each level makes 20% more Runecoin."
+    "up_home": "Each level makes 20% more Runecoin.",
+    "up_hoard": "Each level raises your {res} limit by {pct}%. Only one per island."
   },
   "help": {
     "today": "Helps today: {a}/{b}",
@@ -3024,5 +3037,10 @@
     "thanks": "You helped {name}! Its work goes 10% faster.",
     "reward": "3/3 helps! 💎1, 1,000 Runecoin and 200 Starsteel wait for you at home.",
     "got": "{name} helped your {b} (−10%)"
+  },
+  "hoard": {
+    "bld_info": "{res} limit: <b>{n}</b> (+{pct}%) → next level <b>{m}</b>",
+    "tip_build": "Build a {name} to hold more.",
+    "tip_up": "Upgrade your {name} to hold more."
   }
 }

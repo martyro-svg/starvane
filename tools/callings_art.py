@@ -60,7 +60,7 @@ def _flag(x, y, col, age):
 
 def _age_touch(gx, gy, age, col):
     """A small Age detail in the back corner: banner, gold flag, hover crystal, brazier."""
-    x, y = P(gx + 1.85, gy + 0.2)
+    x, y = P(gx + 1.6, gy + 0.25)    # inside the tiles: the flag must not stick out past the corner
     if age == 0:
         return _flag(x, y, col, age)
     if age == 1:
@@ -89,17 +89,17 @@ def _yard_healer(gx, gy, age, raw_col, acc):
 
 
 def _yard_forge(gx, gy, age, raw_col, acc):
-    x, y = P(gx + 1.45, gy + 0.65)
+    x, y = P(gx + 1.3, gy + 0.55)
     rock = ["#8C8578", "#A8A296", "#6E7886", "#3A3346"][age]
-    s = f'<path d="M{x - 40:.1f},{y + 10:.1f} Q{x - 30:.1f},{y - 40:.1f} {x:.1f},{y - 44:.1f} Q{x + 34:.1f},{y - 40:.1f} {x + 40:.1f},{y + 10:.1f} Z" fill="{grad(rock, "left")}" stroke="{OUT}" stroke-width="2"/>'
+    s = f'<path d="M{x - 34:.1f},{y + 10:.1f} Q{x - 26:.1f},{y - 40:.1f} {x:.1f},{y - 44:.1f} Q{x + 28:.1f},{y - 40:.1f} {x + 34:.1f},{y + 10:.1f} Z" fill="{grad(rock, "left")}" stroke="{OUT}" stroke-width="2"/>'
     s += f'<path d="M{x - 14:.1f},{y + 8:.1f} V{y - 12:.1f} Q{x:.1f},{y - 26:.1f} {x + 14:.1f},{y - 12:.1f} V{y + 8:.1f} Z" fill="#1A1420" stroke="{OUT}" stroke-width="2"/>'
     s += f'<path d="M{x - 16:.1f},{y + 8:.1f} V{y - 12:.1f} M{x + 16:.1f},{y + 8:.1f} V{y - 12:.1f} M{x - 18:.1f},{y - 14:.1f} H{x + 18:.1f}" stroke="#7A4E2A" stroke-width="4"/>'
     s += f'<circle cx="{x:.1f}" cy="{y - 4:.1f}" r="3" fill="{acc}" class="rglow"/>'
-    cx, cy = P(gx + 1.55, gy + 1.55)
+    cx, cy = P(gx + 1.3, gy + 1.35)
     s += f'<path d="M{cx - 18:.1f},{cy - 16:.1f} h36 l-5,14 h-26 Z" fill="#7A4E2A" stroke="{OUT}" stroke-width="1.8"/><circle cx="{cx - 10:.1f}" cy="{cy:.1f}" r="4.4" fill="#3A3346" stroke="{OUT}" stroke-width="1.4"/><circle cx="{cx + 10:.1f}" cy="{cy:.1f}" r="4.4" fill="#3A3346" stroke="{OUT}" stroke-width="1.4"/>'
     for dx in (-9, 0, 9):
         s += f'<path d="M{cx + dx - 6:.1f},{cy - 16:.1f} l3,-7 h6 l3,7 Z" fill="{raw_col}" stroke="{OUT}" stroke-width="1.2"/><circle cx="{cx + dx:.1f}" cy="{cy - 19:.1f}" r="1.4" fill="{acc}"/>'
-    s += line(P(gx + 0.9, gy + 1.85), P(gx + 1.9, gy + 1.85), "#5A3A26", 3)
+    s += line(P(gx + 0.9, gy + 1.8), P(gx + 1.8, gy + 1.8), "#5A3A26", 3)
     return s
 
 
@@ -120,9 +120,9 @@ def _yard_trader(gx, gy, age, raw_col, acc):
 
 
 def _yard_seer(gx, gy, age, raw_col, acc):
-    x, y = P(gx + 1.35, gy + 1.3)
-    s = f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="40" ry="18" fill="#8C8578" stroke="{OUT}" stroke-width="2"/>'
-    s += f'<ellipse cx="{x:.1f}" cy="{y - 2:.1f}" rx="33" ry="13" fill="{raw_col}" class="rglow"/>'
+    x, y = P(gx + 1.2, gy + 1.15)
+    s = f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="34" ry="15" fill="#8C8578" stroke="{OUT}" stroke-width="2"/>'
+    s += f'<ellipse cx="{x:.1f}" cy="{y - 2:.1f}" rx="28" ry="10.5" fill="{raw_col}" class="rglow"/>'
     for dx, dy in ((-16, -4), (6, -6), (18, 0), (-4, 2)):
         s += f'<circle cx="{x + dx:.1f}" cy="{y + dy:.1f}" r="1.6" fill="#fff" class="twinkle"/>'
     sx, sy = P(gx + 1.75, gy + 0.55)
@@ -203,8 +203,8 @@ def _prop_trader(gx, gy, age, col, acc, L, R, h):
         s += f'<path d="M{a[0]:.1f},{a[1]:.1f} L{b[0]:.1f},{b[1]:.1f} L{b[0]:.1f},{b[1] + 12:.1f} Q{(a[0] + b[0]) / 2:.1f},{(a[1] + b[1]) / 2 + 17:.1f} {a[0]:.1f},{a[1] + 12:.1f} Z" fill="{awn if k % 2 == 0 else "#F4F1EA"}" stroke="{OUT}" stroke-width="1.4"/>'
     x, y = R.at(0.7, h + 4)
     s += f'<rect x="{x - 12:.1f}" y="{y - 12:.1f}" width="24" height="18" rx="3" fill="{col}" stroke="{OUT}" stroke-width="1.6"/><path d="M{x:.1f},{y - 9:.1f} v12 M{x - 8:.1f},{y - 5:.1f} h16 M{x - 8:.1f},{y - 5:.1f} l-2,6 h4 Z M{x + 8:.1f},{y - 5:.1f} l-2,6 h4 Z" stroke="{OUT}" stroke-width="1.4" fill="#F4F1EA"/>'
-    for (u, v, c) in ((1.6, 1.7, acc), (1.8, 1.45, col), (1.4, 1.85, "#A86E3C")):
-        cx, cy = P(gx + u, gy + v)
+    for (u, v, c) in ((1.5, 1.55, acc), (1.7, 1.3, col), (1.3, 1.7, "#A86E3C")):
+        cx, cy = P(gx + u, gy + v); cy -= 9    # the crate stands on its spot (it used to sink into the next tile)
         s += f'<path d="M{cx - 8:.1f},{cy - 4:.1f} l8,-4 8,4 v10 l-8,4 -8,-4 Z" fill="{c}" stroke="{OUT}" stroke-width="1.4"/><path d="M{cx - 8:.1f},{cy - 4:.1f} l8,4 8,-4 M{cx:.1f},{cy:.1f} v10" stroke="{OUT}" stroke-width="1" fill="none"/>'
     return s
 

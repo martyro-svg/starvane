@@ -67,7 +67,7 @@ def hover_crystal(x, y, scale=0.7, col=None):
 
 # ---------------------------------------------------------------- Great Hall
 def great_hall(gx=0, gy=0):
-    fx, fy, fw, fd = gx + 0.08, gy + 0.95, 3.84, 3.0      # foundation hugging the hall
+    fx, fy, fw, fd = gx, gy + 1.0, 4.0, 3.0      # foundation = exactly the hall's 4x3 tiles (no unusable strip around it)
     s = ground_shadow(fx, fy, fw, fd)
     pz = 14
     s += wall_box(fx, fy, fw, fd, pz, "plain", STEEL_DK, seed=301)
@@ -163,8 +163,8 @@ def forge(gx=0, gy=0):
 def mill(gx=0, gy=0):
     """Rune wind turbine: a starsteel mast with three glowing blades, plus a glass grain silo."""
     s = ground_shadow(gx + 0.25, gy + 0.25, 1.5, 1.5)
-    s += glass_box(gx + 0.1, gy + 1.3, 0.7, 0.55, 22, tint="#F2D35A", rows=2)
-    s += roof_gable(gx + 0.1, gy + 1.3, 0.7, 0.55, 22, 10, STEEL, "steel", seed=341)
+    s += glass_box(gx + 0.22, gy + 1.25, 0.62, 0.55, 22, tint="#F2D35A", rows=2)
+    s += roof_gable(gx + 0.22, gy + 1.25, 0.62, 0.55, 22, 10, STEEL, "steel", seed=341)
     cx, cy = gx + 1.05, gy + 0.95
     s += cylinder(cx, cy, 0.42, 14, STEEL_DK, mat="plain", cap=True, seed=342)
     x0, y0 = P(cx, cy, 14)
@@ -177,7 +177,7 @@ def mill(gx=0, gy=0):
     for k in range(3):
         blades += (f'<g transform="rotate({k * 120})"><path d="M-3,-4 Q-6,-34 0,-64 Q7,-36 3,-4 Z" fill="#F4F7FF" stroke="{OUT}" stroke-width="1.6"/>'
                    f'<path d="M0,-12 Q-1,-36 0,-58" stroke="{C["rune"]}" stroke-width="2" fill="none" class="rglow"/></g>')
-    s += (f'<g transform="translate({hx - 10:.1f},{hy:.1f}) scale(1,1.05) skewY(-10)"><g class="sails">{blades}</g>'
+    s += (f'<g transform="translate({hx - 4:.1f},{hy:.1f}) scale(.97,1.02) skewY(-10)"><g class="sails">{blades}</g>'
           f'<circle r="7" fill="{GOLD}" stroke="{OUT}" stroke-width="1.6"/><circle r="3.2" fill="{C["rune"]}" class="rglow"/></g>')
     return s
 

@@ -678,6 +678,14 @@
     "bifrost_arch": {
       "name": "Bifröst-Bogen",
       "desc": "Die Regenbogenbrücke zwischen zwei Runensäulen. Nur für 10 eingeladene Freunde. +40 Charme."
+    },
+    "coin_hoard": {
+      "name": "Runenmünz-Schatzkammer",
+      "desc": "Eine Kuppel-Schatzkammer, in der der Clan seine Runenmünzen verwahrt. Jede Stufe erhöht dein Runenmünzen-Limit um 15 %."
+    },
+    "steel_depot": {
+      "name": "Sternenstahl-Depot",
+      "desc": "Ein Schuppen mit Stahldach voller Sternenstahlbarren. Jede Stufe erhöht dein Sternenstahl-Limit um 15 %."
     }
   },
   "eras": {
@@ -1328,7 +1336,9 @@
     "storehouse": "bewahrt deine Tresorwerkzeuge auf",
     "town_hall": "Herz deines Clans",
     "stall": "Waren verkaufen & kaufen",
-    "loom": "Werkstatt"
+    "loom": "Werkstatt",
+    "coin_hoard": "erhöht dein Runenmünzen-Limit",
+    "steel_depot": "erhöht dein Sternenstahl-Limit"
   },
   "gifts": {
     "title": "Geschenke",
@@ -1466,7 +1476,8 @@
     "built": "{name} ist fertig!",
     "busy": "Warte, bis der Baumeister fertig ist.",
     "land": "Land & Wege",
-    "calling": "Beruf"
+    "calling": "Beruf",
+    "one": "Nur eins pro Insel"
   },
   "land": {
     "title": "Neues Land",
@@ -2625,7 +2636,8 @@
   },
   "status": {
     "full": "Das Lager ist voll! Verkaufe Waren auf dem Markt oder erweitere das Lager mit Tresorwerkzeugen.",
-    "full_collect": "Das Lager ist voll! Mach Platz, bevor du einsammelst."
+    "full_collect": "Das Lager ist voll! Mach Platz, bevor du einsammelst.",
+    "part_collect": "Lager voll! {n} eingesammelt, {m} warten noch im Gebäude."
   },
   "goal": {
     "calling": "Wähle deinen Beruf",
@@ -3012,7 +3024,8 @@
     "up_store": "Jede Stufe fasst 15 mehr pro Tresorwerkzeug. (Das Warenlager wächst, indem du im Lager Tresorwerkzeuge einsetzt.)",
     "up_decor": "Deko wird nicht ausgebaut — sie macht deine Insel charmant.",
     "up_other": "Der Ausbau schaltet mehr davon frei.",
-    "up_home": "Jede Stufe bringt 20 % mehr Runenmünzen."
+    "up_home": "Jede Stufe bringt 20 % mehr Runenmünzen.",
+    "up_hoard": "Jede Stufe erhöht dein {res}-Limit um {pct} %. Nur eins pro Insel."
   },
   "help": {
     "today": "Hilfen heute: {a}/{b}",
@@ -3024,5 +3037,10 @@
     "thanks": "Du hast bei {name} geholfen! Die Arbeit geht 10 % schneller.",
     "reward": "3/3 Hilfen! 💎1, 1.000 Runenmünzen und 200 Sternenstahl warten zu Hause.",
     "got": "{name} hat bei deinem Gebäude {b} geholfen (−10 %)"
+  },
+  "hoard": {
+    "bld_info": "{res}-Limit: <b>{n}</b> (+{pct} %) → nächste Stufe <b>{m}</b>",
+    "tip_build": "Mit dem Gebäude „{name}“ kannst du mehr lagern.",
+    "tip_up": "Werte „{name}“ auf, um mehr zu lagern."
   }
 }

@@ -54,10 +54,10 @@ def brazier(gx, gy, z=0, s_=0.7):
     return s
 
 
-def town_hall(gx=0, gy=0):
+def town_hall(gx=0, gy=0, vane=True):
     """The Great Hall: a carved longhouse on a rune-lit plinth, with the Starvane spire behind it."""
     # a stone foundation that hugs the hall (not a slab over the whole plot)
-    fx, fy, fw, fd = gx + 0.15, gy + 1.0, 3.7, 2.9
+    fx, fy, fw, fd = gx, gy + 1.0, 4.0, 3.0      # foundation = exactly the hall's 4x3 tiles (no unusable strip around it)
     s = ground_shadow(fx, fy, fw, fd)
     s += wall_box(fx, fy, fw, fd, 12, "stone", C["slate_st"], seed=11)
     s += rune_strip(Face(fx, fy, fw, fd, 0, "L"), 6, 0.2, fw - 0.2, 9, seed=0)
@@ -77,7 +77,7 @@ def town_hall(gx=0, gy=0):
     s += roof_gable(hx, hy, hw, hd, 12 + hh, 40, C["shingle"], "shingle", seed=14)
     # the Starvane floats above the ridge: crystal in a spinning ring, with the vane on top
     cx, cy = P(hx + hw / 2, hy + hd / 2, 12 + hh + 40 + 26)
-    s += (f'<g class="hover"><g transform="translate({cx:.1f},{cy:.1f})"><ellipse rx="22" ry="7" fill="none" stroke="{OUT}" stroke-width="4"/>'
+    if vane: s += (f'<g class="hover"><g transform="translate({cx:.1f},{cy:.1f})"><ellipse rx="22" ry="7" fill="none" stroke="{OUT}" stroke-width="4"/>'
           f'<ellipse rx="22" ry="7" fill="none" stroke="{C["bronze"]}" stroke-width="2" class="ring"/></g>{crystal(cx, cy, 0.9)}{weathervane(cx, cy - 14, 20)}</g>')
     # banners + rune braziers by the steps
     for bxp, byp, col in ((gx + 0.25, gy + 3.75, C["banner_b"]), (gx + 3.75, gy + 3.75, C["banner_r"])):
@@ -185,6 +185,70 @@ def storehouse(gx=0, gy=0):
     return s
 
 
+
+def _coins(x, y, n, r=7):
+    """A little stack of rune coins."""
+    s = ""
+    for k in range(n):
+        yy = y - k * 3.2
+        s += (f'<ellipse cx="{x:.1f}" cy="{yy + 1.4:.1f}" rx="{r:.1f}" ry="{r * 0.48:.1f}" fill="{C["gold_dk"]}" stroke="{OUT}" stroke-width="1.3"/>'
+              f'<ellipse cx="{x:.1f}" cy="{yy:.1f}" rx="{r:.1f}" ry="{r * 0.48:.1f}" fill="{C["gold"]}" stroke="{OUT}" stroke-width="1.3"/>')
+    return s
+
+
+def coin_hoard(gx=0, gy=0):
+    """Runecoin Treasury: a round stone strongroom with a golden dome, a big rune coin over the door, coins piled outside."""
+    s = ground_shadow(gx + 0.15, gy + 0.15, 1.7, 1.7)
+    s += wall_box(gx + 0.25, gy + 0.25, 1.5, 1.5, 6, "stone", C["slate_st"], seed=811)
+    cx, cy = gx + 0.95, gy + 0.95
+    s += cylinder(cx, cy, 0.6, 30, C["stone_bl"], z=6, mat="stone", cap=False, seed=812)
+    rx, ry = ellipse_r(0.6)
+    for zz in (14, 32):
+        x, y = P(cx, cy, zz)
+        s += path(f"M{x - rx:.1f},{y:.1f} A{rx:.1f},{ry:.1f} 0 0 0 {x + rx:.1f},{y:.1f}", "none", C["gold"] if zz == 32 else C["rune"], 2.4, 'class="rglow"' if zz == 14 else "")
+    x, y = P(cx, cy, 36)
+    s += path(f"M{x - rx:.1f},{y:.1f} A{rx:.1f},{ry:.1f} 0 0 1 {x + rx:.1f},{y:.1f} Z", C["gold_dk"], OUT, 2)
+    s += path(f"M{x - rx:.1f},{y:.1f} C{x - rx:.1f},{y - 34:.1f} {x + rx:.1f},{y - 34:.1f} {x + rx:.1f},{y:.1f} A{rx:.1f},{ry:.1f} 0 0 1 {x - rx:.1f},{y:.1f} Z",
+              grad(C["gold"], "left"), OUT, 2.4)
+    s += path(f"M{x - rx * 0.55:.1f},{y - 8:.1f} C{x - rx * 0.5:.1f},{y - 20:.1f} {x - rx * 0.2:.1f},{y - 24:.1f} {x:.1f},{y - 25:.1f}", "none", "#FFF6C8", 2.2, 'opacity=".8"')
+    s += (f'<circle cx="{x:.1f}" cy="{y - 28:.1f}" r="5.5" fill="{C["gold"]}" stroke="{OUT}" stroke-width="2"/>'
+          f'<circle cx="{x:.1f}" cy="{y - 28:.1f}" r="2.4" fill="{C["rune"]}" class="rglow"/>')
+    dx, dy = P(cx + 0.42, cy + 0.42, 6)
+    s += (f'<path d="M{dx - 8:.1f},{dy:.1f} L{dx - 8:.1f},{dy - 13:.1f} Q{dx:.1f},{dy - 21:.1f} {dx + 8:.1f},{dy - 13:.1f} L{dx + 8:.1f},{dy:.1f} Z" '
+          f'fill="{C["dtimber"]}" stroke="{OUT}" stroke-width="2"/>'
+          f'<circle cx="{dx:.1f}" cy="{dy - 25:.1f}" r="8.5" fill="{C["gold"]}" stroke="{OUT}" stroke-width="2"/>'
+          f'<circle cx="{dx:.1f}" cy="{dy - 25:.1f}" r="5.6" fill="none" stroke="{C["gold_dk"]}" stroke-width="1.4"/>')
+    s += rune_glyph(dx, dy - 25, 2, 0.55, C["gold_dk"], "")
+    for (u, v, n) in ((1.6, 1.15, 4), (1.15, 1.6, 3), (1.55, 1.5, 2)):
+        x, y = P(gx + u, gy + v)
+        s += _coins(x, y - 2, n)
+    return s
+
+
+def steel_depot(gx=0, gy=0):
+    """Starsteel Depot: a steel-roofed open shed on a stone floor, stacked glowing starsteel bars inside, a crate by the side."""
+    s = ground_shadow(gx + 0.1, gy + 0.1, 1.8, 1.8)
+    s += wall_box(gx + 0.15, gy + 0.15, 1.7, 1.7, 5, "stone", C["slate_st"], seed=821)
+    bx, by, bw, bd, bh = gx + 0.25, gy + 0.25, 1.5, 1.15, 28
+    s += wall_box(bx, by, bw, 0.18, bh - 5, "plain", C["steel_dk"], z=5, seed=822)          # back wall
+    s += wall_box(bx, by, 0.18, bd, bh - 5, "plain", C["steel"], z=5, seed=823)            # side wall
+    for k in range(3):                                                                        # ingot stacks
+        for j, (u, v) in enumerate(((0.55, 0.55), (1.0, 0.55), (0.55, 0.95), (1.0, 0.95))):
+            if k == 2 and j > 1:
+                continue
+            s += wall_box(gx + u, gy + v, 0.36, 0.2, 4.5, "plain", C["steel_lt"], z=5 + k * 4.5, seed=830 + k * 4 + j)
+    for (u, v) in ((0.73, 0.65), (1.18, 1.05)):
+        x, y = P(gx + u, gy + v, 19)
+        s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{C["rune"]}" class="rglow"/>'
+    for (u, v) in ((bx + bw, by + bd), (bx + bw, by)):                                       # front posts
+        s += line(P(u, v, 5), P(u, v, bh), OUT, 5) + line(P(u, v, 5), P(u, v, bh), C["steel"], 3)
+    s += roof_gable(bx, by, bw, bd, bh, 14, C["steel"], "steel", over=0.08, seed=824)
+    x, y = P(bx + bw / 2, by + bd / 2, bh + 14)
+    s += crystal(x, y - 2, 0.55)
+    s += wall_box(gx + 0.3, gy + 1.45, 0.4, 0.38, 11, "wood", C["wood_lt"], z=5, seed=825)
+    s += rune_strip(Face(gx + 0.3, gy + 1.45, 0.4, 0.38, 5, "L"), 6, 0.15, 0.85, 1, seed=8)
+    return s
+
 def scholar_tower(gx=0, gy=0):
     """Seer's Spire: rune-banded stone tower, a crystal orbiting above the roof."""
     s = ground_shadow(gx + 0.15, gy + 0.15, 1.7, 1.7)
@@ -260,7 +324,7 @@ def watchtower(gx=0, gy=0):
     s += line(a, b, OUT, 5) + line(a, b, C["dtimber"], 3)
     s += wall_box(gx + 0.05, gy + 0.05, 0.9, 0.9, 12, "wood", C["wood"], z=46, seed=101)
     s += rune_strip(Face(gx + 0.05, gy + 0.05, 0.9, 0.9, 46, "L"), 6, 0.08, 0.82, 2, seed=5)
-    s += roof_gable(gx + 0.05, gy + 0.05, 0.9, 0.9, 64, 18, C["shingle"], "shingle", over=0.1, seed=102)
+    s += roof_gable(gx + 0.1, gy + 0.1, 0.8, 0.8, 64, 18, C["shingle"], "shingle", over=0.08, seed=102)   # eaves stay inside the tile
     x, y = P(gx + 0.5, gy + 0.5, 94)
     s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="22" fill="{C["rune"]}" opacity=".18" class="beacon"/>'
     s += crystal(x, y, 0.6)
@@ -377,6 +441,8 @@ CATALOG = {
     "windmill":      (windmill, 2, 2, 165),
     "farm_field":    (farm_field, 2, 2, 25),
     "storehouse":    (storehouse, 2, 2, 70),
+    "coin_hoard":    (coin_hoard, 2, 2, 78),
+    "steel_depot":   (steel_depot, 2, 2, 62),
     "scholar_tower": (scholar_tower, 2, 2, 170),
     "bonfire":       (bonfire, 1, 1, 50),
     "well":          (well, 1, 1, 60),
@@ -699,7 +765,7 @@ def thread_loom(gx=0, gy=0):
     s += roof_gable(bx, by, bw, bd, bh, 22, C["shingle"], "shingle", seed=192)
     # the loom on the left side, in the open
     x0, y0 = L.at(0.62, 0)
-    x0 -= 4; y0 += 10
+    x0 -= 4; y0 += 2     # stands on its own tiles
     s += f'<rect x="{x0 - 18:.1f}" y="{y0 - 30:.1f}" width="36" height="30" fill="none" stroke="{OUT}" stroke-width="5"/>'
     s += f'<rect x="{x0 - 18:.1f}" y="{y0 - 30:.1f}" width="36" height="30" fill="none" stroke="{C["wood"]}" stroke-width="2.6"/>'
     for k in range(7):
@@ -708,8 +774,8 @@ def thread_loom(gx=0, gy=0):
         s += f'<line x1="{xx:.1f}" y1="{y0 - 28:.1f}" x2="{xx:.1f}" y2="{y0 - 2:.1f}" stroke="{col}" stroke-width="1.6" class="rglow"/>'
     s += f'<rect x="{x0 - 16:.1f}" y="{y0 - 16:.1f}" width="32" height="5" rx="2" fill="{C["wood_lt"]}" stroke="{OUT}" stroke-width="1.2"/>'
     # yarn balls
-    for dx, col in ((-26, C["rune"]), (-20, C["aether"])):
-        s += f'<circle cx="{x0 + dx:.1f}" cy="{y0 - 3:.1f}" r="5" fill="{col}" stroke="{OUT}" stroke-width="1.4"/><path d="M{x0 + dx - 3:.1f},{y0 - 5:.1f} q3,3 6,0" stroke="#fff" stroke-width="1" fill="none"/>'
+    for dx, col in ((-6, C["rune"]), (0, C["aether"])):
+        s += f'<circle cx="{x0 + dx:.1f}" cy="{y0 - 14:.1f}" r="5" fill="{col}" stroke="{OUT}" stroke-width="1.4"/><path d="M{x0 + dx - 3:.1f},{y0 - 16:.1f} q3,3 6,0" stroke="#fff" stroke-width="1" fill="none"/>'
     return s
 
 
@@ -1035,9 +1101,6 @@ def skyship_dock(gx=0, gy=0):
     s = ""
     # pier platform
     s += wall_box(gx + 0.1, gy + 0.9, 1.8, 0.9, 6, "wood", "#9A6A3E", top=True, seed=521)
-    for u in (0.2, 0.7, 1.2, 1.7):
-        x, y = P(gx + u, gy + 1.8)
-        s += line((x, y + 2), (x, y + 14), OUT, 5) + line((x, y + 2), (x, y + 14), "#6E4A30", 3)
     # mooring posts
     for (u, v) in ((0.2, 0.95), (1.8, 0.95)):
         x, y = P(gx + u, gy + v, 6)

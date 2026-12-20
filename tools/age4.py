@@ -118,7 +118,7 @@ def float_glass(x, y, s_=0.6):
 
 # ---------------------------------------------------------------- Great Hall
 def great_hall(gx=0, gy=0):
-    fx, fy, fw, fd = gx + 0.55, gy + 0.65, 2.9, 3.25      # foundation hugging the keep
+    fx, fy, fw, fd = gx, gy + 1.0, 4.0, 3.0      # foundation = exactly the hall's 4x3 tiles (no unusable strip around it)
     s = ground_shadow(fx, fy, fw, fd)
     s += wall_box(fx, fy, fw, fd, 12, "stone", OBS_DK, seed=401)
     for side in ("L", "R"):
@@ -148,7 +148,7 @@ def great_hall(gx=0, gy=0):
     s += dragon_statue(x - 6, y + 4, 1.25)
     # braziers at the gate
     for u in (0.45, 1.75):
-        x, y = P(gx + 0.9 + u, gy + 3.95)
+        x, y = P(gx + 0.9 + u, gy + 3.7)
         s += brazier(x, y, 0.9)
     # floating dragonglass shards
     x, y = P(gx + 2, gy + 2, 250)

@@ -425,7 +425,7 @@ def banner(x, y, color=PAL["banner_b"], h=34, size=1.0):
 
 def ground_shadow(gx, gy, w, d, pad=0.12):
     return poly([P(gx - pad, gy - pad), P(gx + w + pad, gy - pad), P(gx + w + pad, gy + d + pad),
-                 P(gx - pad, gy + d + pad)], "#1E3A12", None, 0, 'opacity="0.22"')
+                 P(gx - pad, gy + d + pad)], "#1E3A12", None, 0, 'opacity="0.22" class="gshadow"')
 
 
 def flame(x, y, s=1.0, rune=False):

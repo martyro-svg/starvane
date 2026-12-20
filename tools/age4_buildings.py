@@ -39,7 +39,7 @@ def pearl_nets(gx=0, gy=0):
     """Nets strung between gold-tipped poles over a cloud pool, full of glowing cloud pearls."""
     s = ground_shadow(gx + 0.05, gy + 0.05, 1.9, 1.9)
     x, y = P(gx + 1, gy + 1)
-    s += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="54" ry="24" fill="#E8F1FF" stroke="{OUT}" stroke-width="2"/>'
+    s += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="44" ry="20" fill="#E8F1FF" stroke="{OUT}" stroke-width="2"/>'
     for dx, dy, r in ((-24, -4, 14), (6, -8, 18), (28, 2, 12), (-6, 8, 13)):
         s += f'<circle cx="{x + dx:.1f}" cy="{y + dy:.1f}" r="{r}" fill="#FFFFFF" opacity=".85"/>'
     pts = [P(gx + 0.25, gy + 0.25), P(gx + 1.75, gy + 0.25), P(gx + 1.75, gy + 1.75), P(gx + 0.25, gy + 1.75)]
@@ -209,13 +209,13 @@ def dragon_nest(gx=0, gy=0):
     """A huge nest of charred branches holding glowing dragon eggs in dragonfire embers."""
     s = ground_shadow(gx + 0.05, gy + 0.05, 1.9, 1.9)
     x, y = P(gx + 1, gy + 1)
-    s += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="58" ry="26" fill="#5A3A26" stroke="{OUT}" stroke-width="2.4"/>'
-    s += f'<ellipse cx="{x:.1f}" cy="{y - 4:.1f}" rx="44" ry="18" fill="#FF7A1E" class="rglow"/><ellipse cx="{x:.1f}" cy="{y - 4:.1f}" rx="30" ry="11" fill="#FFE15A" opacity=".8"/>'
+    s += f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="44" ry="20" fill="#5A3A26" stroke="{OUT}" stroke-width="2.4"/>'
+    s += f'<ellipse cx="{x:.1f}" cy="{y - 4:.1f}" rx="34" ry="14" fill="#FF7A1E" class="rglow"/><ellipse cx="{x:.1f}" cy="{y - 4:.1f}" rx="22" ry="8" fill="#FFE15A" opacity=".8"/>'
     rnd = random.Random(1901)
     for _ in range(14):
-        a = rnd.uniform(0, 6.28); r = rnd.uniform(46, 58)
+        a = rnd.uniform(0, 6.28); r = rnd.uniform(34, 42)
         x1, y1 = x + r * __import__("math").cos(a), y + r * 0.45 * __import__("math").sin(a)
-        s += line((x1 - 10, y1 + rnd.uniform(-4, 4)), (x1 + 10, y1 + rnd.uniform(-4, 4)), "#3A2418", 3.4)
+        s += line((x1 - 7, y1 + rnd.uniform(-3, 3)), (x1 + 7, y1 + rnd.uniform(-4, 4)), "#3A2418", 3.4)
     for dx, dy, col in ((-16, -14, SCALE), (6, -18, JADE), (20, -10, GOLD)):
         s += f'<ellipse cx="{x + dx:.1f}" cy="{y + dy:.1f}" rx="10" ry="13" fill="{col}" stroke="{OUT}" stroke-width="2"/><path d="M{x + dx - 5:.1f},{y + dy - 4:.1f} q5,-4 10,0" stroke="#FFFFFF" stroke-width="1.6" opacity=".5" fill="none"/>'
     s += f'<g class="smoke"><circle cx="{x + 30:.1f}" cy="{y - 30:.1f}" r="7" fill="#C9C2D0" opacity=".7"/><circle cx="{x + 34:.1f}" cy="{y - 42:.1f}" r="9" fill="#C9C2D0" opacity=".5"/><circle cx="{x + 38:.1f}" cy="{y - 54:.1f}" r="10" fill="#C9C2D0" opacity=".35"/></g>'

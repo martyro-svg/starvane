@@ -168,7 +168,7 @@ def island(n=12, seed=7, waterfall=True, detail=True):
 
 
 # ------------------------------------------------------------ scene
-BUBBLE_H = {"cottage": 62, "cottage_red": 62, "workshop": 58, "windmill": 112, "scholar_tower": 128, "storehouse": 60,
+BUBBLE_H = {"coin_hoard": 78, "steel_depot": 62, "cottage": 62, "cottage_red": 62, "workshop": 58, "windmill": 112, "scholar_tower": 128, "storehouse": 60,
             "manor": 82, "veg_garden": 30, "orchard": 52, "apiary": 50, "sheep_pen": 34, "loom": 70, "glowcap_grove": 58, "rootbrew_still": 70, "weavers_hall": 70, "ore_drill": 82, "aether_smelter": 92, "runesmith": 70, "skyox_pasture": 46, "creamery": 72, "smokehouse": 86, "skywood_lumberyard": 82, "shieldwright": 72, "skyship_dock": 104, "crystal_mine": 66, "jewelers_hall": 118, "royal_meadhall": 76, "ember_pit": 66, "guild_foundry": 112, "clockwright": 132, "cloud_harvester": 136, "sailmakers_loft": 86, "skyship_yard": 104, "starbloom_garden": 46, "alchemist_tower": 168, "scriptorium": 120, "marble_quarry": 86, "royal_mason": 76, "court_workshop": 116, "aether_well": 70, "aether_refinery": 120, "transmuter": 110, "quicksilver_spring": 70, "runecircuit_lab": 110, "golem_foundry": 130, "storm_catcher": 190, "capacitor_hall": 115, "thunder_forge": 120, "prism_dunes": 70, "rune_glassworks": 115, "orrery_workshop": 140, "golden_hives": 120, "golden_meadery": 110, "rune_mint": 110, "pearl_nets": 70, "raider_hangar": 110, "corsair_arsenal": 95, "obsidian_quarry": 120, "citadel_works": 130, "dragonglass_lapidary": 100, "wyvern_aerie": 190, "saddlery": 95, "rider_barracks": 100, "dragon_nest": 70, "dragon_hatchery": 110, "dragonforge": 105, "crystal_garden": 90, "crystal_resonator": 130, "crystal_sanctum": 170}
 PRODUCES = {"cottage": ("gold", 120, 20), "cottage_red": ("gold", 180, 25), "workshop": ("supplies", 90, 20),
             "windmill": ("flour", 3, 20), "scholar_tower": ("knowledge", 1, 40), "manor": ("gold", 1200, 60),
@@ -182,7 +182,7 @@ REQ = {"apiary": "r_bees", "sheep_pen": "r_sheep", "loom": "r_spin",
        "crystal_mine": "e6_mine", "jewelers_hall": "e6_jewel", "royal_meadhall": "e6_mead", "ember_pit": "e7_pit", "guild_foundry": "e7_foundry", "clockwright": "e7_clock", "cloud_harvester": "e8_harvest", "sailmakers_loft": "e8_sails", "skyship_yard": "e8_yard", "starbloom_garden": "e9_bloom", "alchemist_tower": "e9_alchemy", "scriptorium": "e9_scribe", "marble_quarry": "e10_quarry", "royal_mason": "e10_mason", "court_workshop": "e10_court",
        "aether_well": "e11_well", "aether_refinery": "e11_refine", "transmuter": "e11_transmuter", "quicksilver_spring": "e12_spring", "runecircuit_lab": "e12_lab", "golem_foundry": "e12_golemworks", "storm_catcher": "e13_catcher", "capacitor_hall": "e13_capacitor", "thunder_forge": "e13_forge", "prism_dunes": "e14_sands", "rune_glassworks": "e14_glassworks", "orrery_workshop": "e14_orrery_ws", "golden_hives": "e15_hives", "golden_meadery": "e15_meadery", "rune_mint": "e15_mint",
        "pearl_nets": "e16_nets", "raider_hangar": "e16_hangar", "corsair_arsenal": "e16_arsenal", "obsidian_quarry": "e17_quarry", "citadel_works": "e17_works", "dragonglass_lapidary": "e17_lapidary", "wyvern_aerie": "e18_aerie", "saddlery": "e18_saddlery", "rider_barracks": "e18_barracks", "dragon_nest": "e19_nest", "dragon_hatchery": "e19_hatchery", "dragonforge": "e19_dforge", "crystal_garden": "e20_garden", "crystal_resonator": "e20_resonator", "crystal_sanctum": "e20_sanctum"}
-CLICKABLE = {"town_hall", "cottage", "cottage_red", "workshop", "windmill", "farm_field", "storehouse", "scholar_tower",
+CLICKABLE = {"town_hall", "cottage", "cottage_red", "workshop", "windmill", "farm_field", "storehouse", "coin_hoard", "steel_depot", "scholar_tower",
              "well", "bonfire", "watchtower", "manor", "veg_garden", "orchard", "bakery", "order_board", "trading_stall", "apiary", "sheep_pen", "loom", "glowcap_grove", "rootbrew_still", "weavers_hall", "ore_drill", "aether_smelter", "runesmith", "skyox_pasture", "creamery", "smokehouse", "skywood_lumberyard", "shieldwright", "skyship_dock", "crystal_mine", "jewelers_hall", "royal_meadhall", "ember_pit", "guild_foundry", "clockwright", "cloud_harvester", "sailmakers_loft", "skyship_yard", "starbloom_garden", "alchemist_tower", "scriptorium", "marble_quarry", "royal_mason", "court_workshop", "aether_well", "aether_refinery", "transmuter", "quicksilver_spring", "runecircuit_lab", "golem_foundry", "storm_catcher", "capacitor_hall", "thunder_forge", "prism_dunes", "rune_glassworks", "orrery_workshop", "golden_hives", "golden_meadery", "rune_mint", "pearl_nets", "raider_hangar", "corsair_arsenal", "obsidian_quarry", "citadel_works", "dragonglass_lapidary", "wyvern_aerie", "saddlery", "rider_barracks", "dragon_nest", "dragon_hatchery", "dragonforge", "crystal_garden", "crystal_resonator", "crystal_sanctum"}
 LEVELS = {"town_hall": 2, "cottage": 2, "cottage_red": 3, "workshop": 2, "windmill": 1, "farm_field": 2, "storehouse": 1,
           "scholar_tower": 1, "well": 2, "bonfire": 1, "watchtower": 1, "manor": 1, "veg_garden": 1, "orchard": 1,
@@ -202,6 +202,9 @@ def bubble(x, y, res, amt, respawn=20, bid=""):
 
 LEGACY = {}
 CHARM = {"runestone": 1, "pylon": 1, "well": 2, "bonfire": 1, "watchtower": 2}   # Village Charm of older decorations
+# The Great Hall's art leaves its first tile row empty (the foundation starts one row in), so the hall only
+# claims the 4x3 tiles under its foundation and its art is drawn one row back.
+HALL_DY = 1
 NATURAL = {"pine", "oak", "rock", "bush"}     # obstacles that can be cleared
 ISLAND_N, OFF = 18, 2      # island size in tiles; the village sits 2 tiles in, leaving free land around it
 
@@ -213,7 +216,7 @@ def scene():
              (4, 9), (3, 9), (3, 8), (3, 7), (3, 6), (3, 5), (3, 4), (3, 3), (4, 3), (5, 3), (6, 3), (7, 3),
              (9, 7), (10, 7), (2, 6), (1, 6), (5, 12), (11, 7), (11, 6), (4, 12), (3, 12)]
     objs = [
-        ("town_hall", 4, 4, 4, 4),
+        ("town_hall", 4, 4, 4, 3),   # 4 wide, 3 deep: the ground under its foundation (art drawn one row back, see HALL_DY)
         ("cottage", 0.6, 3.2, 2, 2), ("scholar_tower", 0.6, 7.0, 2, 2), ("cottage", 4.2, 0.4, 2, 2),
         ("cottage_red", 9.0, 4.4, 2, 2),
         ("workshop", 9.1, 8.0, 2, 2), ("windmill", 9.4, 0.6, 2, 2), ("farm_field", 6.6, 0.4, 2, 2),
@@ -232,7 +235,7 @@ def scene():
              ("pine", 14.6, 9.0, 1, 1), ("bush", 9.0, 14.5, 1, 1), ("pine", 13.0, 14.6, 1, 1), ("rock", -1.5, 8.0, 1, 1)]
     # Every object sits on whole tiles, like everything the player places, so buildings can stand flush side by side
     # and rows line up. A few spots are picked by hand so nothing lands on the road or on a neighbour.
-    FIX = {("cottage_red", 0.6, 0.2): (0, 0), ("bakery", 2.2, 10.6): (2, 10), ("bonfire", 1.6, 9.8): (1, 10),
+    FIX = {("town_hall", 4, 4): (4, 5), ("cottage_red", 0.6, 0.2): (0, 0), ("bakery", 2.2, 10.6): (2, 10), ("bonfire", 1.6, 9.8): (1, 10),
            ("bush", 7.6, 7.9): (7, 8), ("bush", 4.4, 2.6): (4, 2), ("bush", 2.0, 2.5): (2, 2)}
     snapped = {}
     for n, gx, gy, w, d in objs:
@@ -241,7 +244,7 @@ def scene():
     objs = [(n, gx + OFF, gy + OFF, w, d) for n, gx, gy, w, d in objs]
     roads = [(x + OFF, y + OFF) for x, y in roads]
     # roads are no longer baked into the island: they are the player's own paths (drawn and edited in the game)
-    objs.sort(key=lambda o: (o[1] + o[3] + o[2] + o[4], o[1]))
+    objs.sort(key=lambda o: (o[1] + o[3] + o[2] + (4 if o[0] == "town_hall" else o[4]), o[1]))   # the hall keeps its old place in this order (old "b<index>" saves)
     bubbles = ""
     # Stable ids (name + starting tile) so saves keep working when new objects are added to the island.
     sid = lambda name, gx, gy: f"s-{name}-{gx:g}-{gy:g}"
@@ -253,7 +256,7 @@ def scene():
         oid = sid(name, gx, gy)              # the id keeps the original spot, so old saves still match
         gx, gy = snapped[(name, gx, gy)]
         gx, gy = max(gx, 0), max(gy, 0)      # the land starts at tile 0: nothing hangs over the edge
-        art = B.CATALOG[name][0](gx, gy)
+        art = B.CATALOG[name][0](gx, gy - HALL_DY, vane=False) if name == "town_hall" else B.CATALOG[name][0](gx, gy)
         pos = f'data-n="{name}" data-gx="{gx}" data-gy="{gy}" data-ax="{gx}" data-ay="{gy}" data-w="{w}" data-d="{d}"'
         if name in CLICKABLE:
             key = "cottage" if name == "cottage_red" else name
@@ -374,6 +377,8 @@ BLDATA = {
     "orchard":       {"res": "fruit", "amt": 3, "cycle": "3 h", "cost": 450, "note": "notes.to_storage"},
     "farm_field":    {"res": "flour", "amt": 2, "cycle": "1 h", "cost": 300, "note": "notes.feeds_windmill"},
     "storehouse":    {"res": None, "amt": 0, "cost": 600, "note": "notes.storehouse"},
+    "coin_hoard":    {"res": None, "amt": 0, "cost": 800, "note": "notes.coin_hoard"},
+    "steel_depot":   {"res": None, "amt": 0, "cost": 800, "note": "notes.steel_depot"},
     "apiary":        {"res": "honey", "amt": 2, "cycle": "2 h", "cost": 900, "note": "notes.to_storage"},
     "sheep_pen":     {"res": "wool", "amt": 3, "cycle": "2 h", "cost": 1100, "note": "notes.to_storage"},
     "loom":          {"res": None, "amt": 0, "cost": 1600, "note": "notes.loom"},
@@ -517,6 +522,8 @@ BUILD = [
     ("bonfire", "bonfire", "happiness", 1, 150, 0, 8, [1, 2, 3]),
     ("watchtower", "watchtower", "happiness", 1, 450, 50, 15, [1, 1, 2]),
     ("storehouse", "storehouse", "storage", 2, 600, 100, 30, [1, 1, 2]),
+    ("coin_hoard", "coin_hoard", "storage", 2, 800, 150, 40, [1, 1, 1]),
+    ("steel_depot", "steel_depot", "storage", 2, 800, 150, 40, [1, 1, 1]),
     ("runestone", "runestone", "decor", 1, 200, 0, 5, [2, 4, 6]),
     ("pylon", "pylon", "decor", 1, 350, 50, 8, [2, 3, 4]),
     ("pine", "pine", "decor", 1, 50, 0, 3, [6, 8, 10]),
@@ -613,9 +620,10 @@ def build_preview():
     import age2
     import age3
     import age4
-    ageart = {2: {k: {"art": fn(0, 0), "bh": bh} for k, (fn, bh) in age2.AGE2.items()},
-              3: {k: {"art": fn(0, 0), "bh": bh} for k, (fn, bh) in age3.AGE3.items()},
-              4: {k: {"art": fn(0, 0), "bh": bh} for k, (fn, bh) in age4.AGE4.items()}}
+    hy = lambda k: -HALL_DY if k == "town_hall" else 0
+    ageart = {2: {k: {"art": fn(0, hy(k), vane=False) if k == "town_hall" else fn(0, 0), "bh": bh} for k, (fn, bh) in age2.AGE2.items()},
+              3: {k: {"art": fn(0, hy(k)), "bh": bh} for k, (fn, bh) in age3.AGE3.items()},
+              4: {k: {"art": fn(0, hy(k)), "bh": bh} for k, (fn, bh) in age4.AGE4.items()}}
     tfill, obst = terrain()
     nb = neighbour(-640, 60, 0.42)
     clouds_back = "".join(cloud(x, y, s, "cloud slow", op) for x, y, s, op in

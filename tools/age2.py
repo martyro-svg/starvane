@@ -41,8 +41,8 @@ def lantern_post(x, y, h=30):
 
 
 # ---------------------------------------------------------------- Great Hall
-def great_hall(gx=0, gy=0):
-    fx, fy, fw, fd = gx + 0.08, gy + 0.95, 3.84, 3.0      # foundation hugging the hall
+def great_hall(gx=0, gy=0, vane=True):
+    fx, fy, fw, fd = gx, gy + 1.0, 4.0, 3.0      # foundation = exactly the hall's 4x3 tiles (no unusable strip around it)
     s = ground_shadow(fx, fy, fw, fd)
     pz = 14
     s += wall_box(fx, fy, fw, fd, pz, "stone", STONE_DK, seed=201)
@@ -73,7 +73,7 @@ def great_hall(gx=0, gy=0):
     s += roof_gable(hx, hy, hw, hd, pz + 52, 56, SLATE, "shingle", seed=207)
     # crown crystal on the ridge
     x, y = P(hx + hw / 2, hy + hd / 2, pz + 52 + 56 + 24)
-    s += (f'<g class="hover"><g transform="translate({x:.1f},{y:.1f})"><ellipse rx="30" ry="9" fill="none" stroke="{OUT}" stroke-width="5"/>'
+    if vane: s += (f'<g class="hover"><g transform="translate({x:.1f},{y:.1f})"><ellipse rx="30" ry="9" fill="none" stroke="{OUT}" stroke-width="5"/>'
           f'<ellipse rx="30" ry="9" fill="none" stroke="{GOLD}" stroke-width="2.6" stroke-dasharray="12 7" class="ring"/></g>'
           f'{crystal(x, y, 1.1, C["rune"])}{B.weathervane(x, y - 18, 22)}</g>')
     # banners and braziers
@@ -175,7 +175,7 @@ def mill(gx=0, gy=0):
                    f'<rect x="2.4" y="-54" width="14" height="42" fill="#F4F1E8" stroke="{OUT}" stroke-width="1.4"/>'
                    f'<line x1="16" y1="-53" x2="16" y2="-13" stroke="{C["rune"]}" stroke-width="2" class="rglow"/>'
                    f'<line x1="2.4" y1="-33" x2="16" y2="-33" stroke="{GOLD}" stroke-width="1.6"/></g>')
-    s += (f'<g transform="translate({hx:.1f},{hy:.1f}) scale(1.3,1.12) skewY(-12)"><g class="sails">{blades}</g>'
+    s += (f'<g transform="translate({hx:.1f},{hy:.1f}) scale(1.1,1.02) skewY(-12)"><g class="sails">{blades}</g>'
           f'<circle r="7" fill="{GOLD}" stroke="{OUT}" stroke-width="1.6"/><circle r="3.4" fill="{C["rune"]}" class="rglow"/></g>')
     return s
 

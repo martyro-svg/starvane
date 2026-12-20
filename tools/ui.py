@@ -389,7 +389,7 @@ body.lowfx .smoke circle,body.lowfx .flag,body.lowfx .flagl,body.lowfx .walker *
 .bubble .b-in{animation:bubble 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
 @keyframes bubble{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 .bubble.pop .b-in{animation:pop .35s ease-in forwards}.bubble.gone{display:none!important}.bubble.pop{pointer-events:none}@keyframes pop{to{transform:scale(1.5);opacity:0}}
-.chip{pointer-events:none}
+.chip{pointer-events:none}.chip>rect:first-child{fill-opacity:.72}
 
 /* ---------- menus themed per Age ----------
    Age I: carved wood, bronze studs, parchment.  Age II: white marble, gold and sapphires.  Age III: starsteel with teal light strips. */
@@ -617,7 +617,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   background:linear-gradient(var(--parch),var(--parch2));border:3px solid var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.25)}
 .say::before{content:"";position:absolute;left:-11px;bottom:14px;width:16px;height:16px;background:var(--parch2);border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
 /* toast */
-.toast{position:absolute;left:50%;top:132px;transform:translate(-50%,-20px) scale(.8);opacity:0;padding:10px 22px;border-radius:14px;font-size:20px;white-space:nowrap;pointer-events:none;
+.toast{position:fixed;z-index:9500;left:50%;top:132px;transform:translate(-50%,-20px) scale(.8);opacity:0;padding:10px 22px;border-radius:14px;font-size:20px;white-space:nowrap;pointer-events:none;
   background:linear-gradient(var(--steel1),var(--steel2));border:3px solid var(--ink);box-shadow:inset 0 0 0 2px var(--rune),0 5px 0 rgba(0,0,0,.3),0 0 18px rgba(79,243,255,.4);transition:all .25s cubic-bezier(.2,1.6,.4,1)}
 .toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
 .toast.gold{background:linear-gradient(#FFE27A,#F29A1E)}.toast.red{background:linear-gradient(var(--red1),var(--red2))}
@@ -681,8 +681,8 @@ body.lowfx .wrot{display:none}
     <button class="sq" data-open="friends" id="frbtn">%I_PEOPLE%<small class="t3" data-i18n="friends.btn">Friends</small></button>
     <button class="sq shop" data-open="shop">%I_GEM%<small class="t3" data-i18n="ui.shop">Shop</small></button>
   </div>
-  <div class="toast t3" id="toast"></div>
 </div>
+<div class="toast t3" id="toast"></div>
 <div class="visitbar" id="visitbar"></div>
 <div class="behind" id="behind" hidden></div>
 <div class="lootpop" id="lootpop" hidden></div>
@@ -862,6 +862,8 @@ body.lowfx.night .rwin,body.lowfx.night .rglow,body.lowfx.night .win{filter:none
 .visitbar{display:none}
 body:not(.editing) .editbar{display:none}
 body.editing .hud>:not(.toast),body.editing #bubbles,body.editing #chips,body.editing #pipbox,body.editing .behind{display:none!important}
+/* see-through extras never catch taps: a tap goes to what is really there (a bush behind a chimney's smoke …) */
+#colony .smoke,#colony .spark,#colony .bird,#colony .gshadow,#colony .glowpulse,#colony .hover{pointer-events:none}
 .obj.intray{display:none}body.editing .obj:not([data-nat]){cursor:grab}body.editing .obj.elock{opacity:.6}
 .obj.lifted{filter:drop-shadow(0 10px 8px rgba(0,0,0,.4)) brightness(1.08)}
 #editgrid{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:1.2;pointer-events:none}
@@ -994,6 +996,7 @@ body.touch .alis{animation:none}
 #p-build{width:min(760px,94vw);height:min(calc(var(--apph,100vh) - 70px),620px);display:flex;flex-direction:column;overflow:hidden}#p-build .bgrid{flex:1;min-height:0;max-height:none;align-content:start;overscroll-behavior:contain}@media (max-height:520px){#p-build{height:calc(var(--apph,100vh) - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
 .bcard{position:relative;display:flex;flex-direction:column;align-items:stretch;text-align:center;padding:8px 8px 10px;border-radius:16px;background:#fffb;border:3px solid #9FB3C8;color:var(--ink);transition:transform .1s}
 .bcard:hover{transform:translateY(-2px)}.bcard.off{opacity:.62;filter:grayscale(.5)}
+#p-build.short #btabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px 6px;padding:2px 2px 6px}#p-build.short #btabs::-webkit-scrollbar{display:none}#p-build.short #btabs .tab{flex:none;font-size:13.5px;padding:4px 11px}#p-build.short .bcard{height:var(--bch,auto);padding:6px 7px 7px}#p-build.short .bcard svg.thumb2{flex:1 1 auto;height:auto;min-height:40px}#p-build.short .bcard .bn{margin-top:2px}
 .bcard svg.thumb2{width:100%;height:96px;display:block;border-radius:12px;background:radial-gradient(circle at 50% 40%,#D2ECFF,#6FA6DA)}
 .bcard .bn,.bcard .cost{color:#fff}.bcard .cost .no{color:#FF8A80}
 .bcard .bn{margin-top:6px;font-size:16px;line-height:1.1;min-height:36px;display:flex;align-items:center;justify-content:center}
@@ -1145,7 +1148,7 @@ input.prange{width:100%;accent-color:#FFC93C;margin:4px 0}
 #p-research .rnode.side{border-style:dashed}
 #p-research .rnode .rbadge{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;border:2px solid #1E1A26;display:flex;align-items:center;justify-content:center;font:400 15px/1 'Lilita One',system-ui;color:#fff;z-index:1}
 #p-research .rnode .rbadge.ok{background:#3E9B1F}#p-research .rnode .rbadge.go{background:#E8463A;animation:bounce 1s ease-in-out infinite}#p-research .rnode .rbadge.lk{background:#8A93A3;font-size:11px}
-#p-research .rnode .rside{position:absolute;top:-10px;left:auto;right:24px;padding:1px 7px;border-radius:8px;background:#7B45E0;color:#fff;font-size:10.5px;border:2px solid #1E1A26}
+#p-research .rnode.tiny .rside{display:none}#p-research .rnode.side .rn2::before{content:'✦ ';color:#7B45E0}#p-research .rnode .rside{position:absolute;top:-12px;left:-4px;right:auto;padding:1px 7px;border-radius:8px;background:#7B45E0;color:#fff;font-size:10.5px;border:2px solid #1E1A26}
 #p-research .rnode .rok{display:none}#p-research .rnode.tiny{padding:3px 6px;gap:6px}#p-research .rnode.tiny .rtx{gap:2px}#p-research .rnode.tiny .rn2{font-size:12.5px;-webkit-line-clamp:1}#p-research .rnode.tiny .rbar{height:12px;border-width:1.5px}#p-research .rnode.tiny .rbar em{font-size:9.5px}#p-research .rnode.tiny .rbar em svg{display:none}#p-research .rnode.tiny .rdone{font-size:11px}#p-research .rnode.tiny .rbadge{width:20px;height:20px;top:-8px;right:-8px;font-size:12px}
 .rgets{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:5px}.rgets small{font:800 12px Nunito,system-ui,sans-serif;color:#4A5670}
 .rget{display:inline-flex;align-items:center;gap:5px;padding:2px 9px 2px 3px;border-radius:10px;background:#fff;border:2px solid #C9D6E4}.rget svg{width:28px;height:28px;flex:none}.rget b{font:400 13px 'Lilita One',system-ui;color:#1E1A26}
@@ -1525,6 +1528,7 @@ body[data-age] .res.sup .fill{background:linear-gradient(#D6F8FF,#5BB8E8 60%,#2A
 .toast,.toast.gold,.toast.red{background:none;border:0;box-shadow:none;padding:4px 10px;font-size:26px;color:#fff;
   text-shadow:3px 0 0 var(--ink),-3px 0 0 var(--ink),0 3px 0 var(--ink),0 -3px 0 var(--ink),2.1px 2.1px 0 var(--ink),-2.1px 2.1px 0 var(--ink),2.1px -2.1px 0 var(--ink),-2.1px -2.1px 0 var(--ink),0 6px 0 var(--ink),0 0 18px rgba(0,0,0,.35)}
 .toast.gold{color:#FFD84A}.toast.red{color:#FF7A66}
+body:has(.panel.on) .toast{background:rgba(22,28,48,.94);border-radius:16px;padding:8px 20px;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 
 /* Pip's speech, the explainer card and story captions: sand card, black rim, Nunito body, orange Lilita title */
 .say{background:var(--sand1);border:4px solid var(--ink);border-radius:14px;color:var(--txt);box-shadow:0 5px 0 rgba(0,0,0,.45)}
@@ -1689,7 +1693,7 @@ const BUILDINGS = %BLDATA%;
 const ICON = n => `<svg viewBox="0 0 64 64"><use href="#i-${n}"/></svg>`;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 let lang = 'en', L = LOCALES.en;
-const S = { gold: 12480, sup: 3850, gem: 25, cap: { gold: 20000, sup: 6000, store: 200 }, xp: 40, lvl: 7, collected: 0, upgraded: 0, delivered: 0, claimed: {},
+const S = { hall43: 1, gold: 12480, sup: 3850, gem: 25, cap: { gold: 20000, sup: 6000, store: 200 }, xp: 40, lvl: 7, collected: 0, upgraded: 0, delivered: 0, claimed: {},
   builders: 2, parts: { bolt: 2, hinge: 1, vlock: 0 }, storeLvl: 1, era: 1, stall: { slots: 4, items: [] }, plots: [], plotsFree: 3, plotsCoin: 0, plotsGem: 0, removed: [], nextSpawn: 0, obsN: 0, herald: { until: 0, offers: [] }, rs: {}, rdone: {}, jobs: [], mastery: {}, kNext: 0, tut: 0, cls: null, patron: null, clSwitches: 0, daily: { day: '', tasks: [], claimed: false }, research: 2, knowledge: 7, kbuy: 0, krefill: 0, store: { flour: 4, vegetables: 2, fruit: 3, bread: 1, veg_pie: 0, apple_pie: 0 }, oven: null };
 const GOOD_ICON = { flour: 'sack', vegetables: 'veg', fruit: 'apple', bread: 'bread', veg_pie: 'pie_veg', apple_pie: 'pie_apple', honey_cake: 'cake', honey: 'honey', yarn: 'yarn', honey_loaf: 'loaf', feast: 'feast', glowcaps: 'shroom', glowcap_stew: 'stew', rootbrew: 'brew', aether_cloth: 'cloth', rune_cloak: 'cloak', festival_chest: 'chest', starore: 'ore', miner_pie: 'mpie', rune_ingot: 'ingot', aether_lantern: 'lantern', rune_tools: 'rtools', skyforged_blade: 'blade', armory_crate: 'armory', volt_milk: 'milk', rune_butter: 'butter', star_cheese: 'cheese', cream_cake: 'ccake', ion_preserve: 'jar', smoked_cheese: 'scheese', market_hamper: 'hamper', skytimber: 'timber', rune_planks: 'planks', shieldbread: 'sbread', rune_shield: 'rshield', skyship_rigging: 'rigging', export_cargo: 'cargo',
   aether_shard: 'shard', rune_ring: 'ring', jarl_circlet: 'circlet', star_mead: 'mead', royal_mead: 'rmead', honeyroast: 'roast', jarl_regalia: 'regalia', emberstone: 'ember', starsteel_gear: 'cog', steam_core: 'core', rune_clockwork: 'clockwork', guild_pasty: 'pasty', guild_automaton: 'automaton', cloud_silk: 'silk', sky_sail: 'sail', storm_canvas: 'canvas', aether_engine: 'engine', sky_rations: 'rations', rune_skyship: 'skyship', starbloom: 'bloom', seer_elixir: 'elixir', aether_ink: 'ink', rune_scroll: 'rscroll', star_atlas: 'atlas', codex_stars: 'codex', skymarble: 'marble', marble_block: 'block', jarl_statue: 'statue', crown_jewels: 'jewels', royal_banquet: 'banquet', starsteel_throne: 'throne',
@@ -1967,8 +1971,12 @@ function ghBonus() { const g = document.querySelector('.bld[data-b=town_hall]');
 /* Runecoin and Starsteel limits grow every era (Age II jumps much higher). S.cap.gold/sup are the base limits for Era 1. */
 const ERA_GOLD = [1, 1.6, 2.4, 3.6, 5, 9, 12, 16, 21, 28, 45, 65, 95, 135, 190, 300, 400, 540, 720, 960], ERA_SUP = [1, 1.5, 2.2, 3.2, 4.4, 7, 9.5, 12.5, 16, 21, 32, 45, 62, 85, 115, 170, 225, 300, 400, 530];
 const eraMul = (t) => t[Math.min(t.length, S.era) - 1] * Math.pow(1.3, Math.max(0, S.era - t.length));
-function capG() { return Math.round(S.cap.gold * eraMul(ERA_GOLD) * (1 + 0.05 * ghBonus()) * (rDone('s10_treasury') ? 1.25 : 1) * (rDone('s15_gold') ? 1.25 : 1) * (rDone('s19_hoard') ? 1.25 : 1) / 100) * 100; }
-function capS() { return Math.round(S.cap.sup * eraMul(ERA_SUP) * (1 + 0.05 * ghBonus()) / 100) * 100; }
+/* Runecoin Treasury / Starsteel Depot: one of each per island; every level raises that limit by 15%. */
+const STORE_BLD = { gold: 'coin_hoard', supplies: 'steel_depot' }, STORE_PCT = 15;
+const storeBldLvl = k => { const g = $(`.bld[data-b=${STORE_BLD[k]}]`); return g ? +g.dataset.lvl || 1 : 0; };
+const storeBoost = (k, lvl = storeBldLvl(k)) => 1 + STORE_PCT / 100 * lvl;
+function capG() { return Math.round(S.cap.gold * storeBoost('gold') * eraMul(ERA_GOLD) * (1 + 0.05 * ghBonus()) * (rDone('s10_treasury') ? 1.25 : 1) * (rDone('s15_gold') ? 1.25 : 1) * (rDone('s19_hoard') ? 1.25 : 1) / 100) * 100; }
+function capS() { return Math.round(S.cap.sup * storeBoost('supplies') * eraMul(ERA_SUP) * (1 + 0.05 * ghBonus()) / 100) * 100; }
 function capB() { return Math.round((relic('frost') ? 1.05 : 1) * capB0()); }
 function capB0() { return (rDone('s17_walls') ? 100 : 0) + S.cap.store + 10 * ghBonus() + 20 * (S.era - 1) + [0, 0, 100, 250, 450, 700][Math.min(5, Math.ceil(S.era / 5))]; }   // each new Age adds storage space
 const storeUsed = () => Object.values(S.store).reduce((a, b) => a + b, 0);
@@ -2582,7 +2590,7 @@ document.addEventListener('click', () => { if (gtip) gtip.hidden = true; }, true
 
 /* ---------- collect all ---------- */
 const readyBubbles = () => $$('#bubbles .bubble:not(.pop):not(.idle)').filter(b => b.style.display !== 'none' && b.getBoundingClientRect().width > 0);
-function collectAll() { const bs = readyBubbles(); let full = 0; bs.forEach(b => { if (collect(b, true) === 'full') full++; }); if (full) toast(tr('status.full_collect'), 'red'); return bs.length; }
+function collectAll() { const bs = readyBubbles(); let full = 0; bs.forEach(b => { const r = collect(b, true); if (r === 'full' || r === 'part') full++; }); if (full) toast(tr('status.full_collect'), 'red'); return bs.length; }
 $('#collectall').onclick = () => { collectAll(); };
 
 /* ---------- welcome back: what finished while you were away ---------- */
@@ -2802,13 +2810,20 @@ function collect(bub, quiet) {
   if (bub.classList.contains('pop')) return false;
   const owner0 = bub.dataset.bid && $(`.obj[data-id="${bub.dataset.bid}"]`);
   if (bub.classList.contains('idle')) { if (owner0 && !quiet) openProd(owner0); return false; }
-  { const r0 = bub.dataset.res, a0 = +bub.dataset.amt;      // storage full: the goods stay where they are
-    const full = r0 === 'gold' ? S.gold >= capG() : r0 === 'supplies' ? S.sup >= capS() : r0 === 'knowledge' ? S.knowledge >= kcap() : !roomFor(r0, a0);
-    if (full) { if (!quiet) { toast(tr(r0 === 'knowledge' ? 'knowledge.full' : 'status.full_collect'), 'red'); } return 'full'; } }
-  play(bub.dataset.res === 'gold' || bub.dataset.res === 'supplies' ? 'coin' : 'goods');
-  const res = bub.dataset.res, amt = +bub.dataset.amt, r = bub.getBoundingClientRect();
-  bub.classList.add('pop'); setTimeout(() => { if (bub.classList.contains('pop')) bub.classList.add('gone'); }, 380);
-  const fl = document.createElement('div'); fl.className = 'float t'; fl.textContent = '+' + nf(amt);
+  /* Clash of Clans style: take only what fits. It goes into storage right away (so "collect all" can never overfill),
+     and whatever does not fit stays in the building for later. Nothing is ever lost. */
+  const res = bub.dataset.res, amt0 = +bub.dataset.amt, r = bub.getBoundingClientRect();
+  const room = res === 'gold' ? capG() - S.gold : res === 'supplies' ? capS() - S.sup : res === 'knowledge' ? kcap() - S.knowledge
+    : isPart(res) ? partCap() - (S.parts[res] || 0) : capB() - storeUsed();
+  const take = Math.max(0, Math.min(amt0, Math.floor(room))), left = amt0 - take;
+  if (take <= 0) { if (!quiet) toast(tr(res === 'knowledge' ? 'knowledge.full' : 'status.full_collect'), 'red'); return 'full'; }
+  if (res === 'gold') S.gold += take; else if (res === 'supplies') S.sup += take; else if (res === 'knowledge') S.knowledge += take;
+  else if (isPart(res)) S.parts[res] = (S.parts[res] || 0) + take; else S.store[res] = (S.store[res] || 0) + take;
+  play(res === 'gold' || res === 'supplies' ? 'coin' : 'goods');
+  if (left > 0) { bub.dataset.left = left; bub.dataset.amt = left; } else delete bub.dataset.left;
+  if (!left) { bub.classList.add('pop'); setTimeout(() => { if (bub.classList.contains('pop')) bub.classList.add('gone'); }, 380); }
+  else { bub.classList.remove('bump'); void bub.getBoundingClientRect(); bub.classList.add('bump'); }
+  const fl = document.createElement('div'); fl.className = 'float t'; fl.textContent = '+' + nf(take);
   fl.style.left = r.left + r.width / 2 - 20 + 'px'; fl.style.top = r.top - 10 + 'px'; document.body.appendChild(fl); setTimeout(() => fl.remove(), 1000);
   const tgt = $(TARGET(res)).getBoundingClientRect();
   for (let i = 0; i < 5; i++) {
@@ -2819,16 +2834,18 @@ function collect(bub, quiet) {
       { transform: `translate(${tx}px,${ty}px) scale(.7)` }], { duration: 750 + i * 70, easing: 'cubic-bezier(.4,0,.6,1)' }).onfinish = () => {
       f.remove();
       if (i === 4) {
-        if (res === 'gold') S.gold = Math.min(capG(), S.gold + amt);
-        else if (res === 'supplies') S.sup = Math.min(capS(), S.sup + amt);
-        else if (res === 'knowledge') { S.knowledge = Math.min(kcap(), S.knowledge + amt); toast('+' + amt + ' ' + tr('resources.knowledge') + ' → ' + tr('ui.storage'), 'gold'); }
-        else { S.store[res] = (S.store[res] || 0) + amt; toast('+' + amt + ' ' + tr('goods.' + res) + ' → ' + tr('ui.storage'), 'gold'); }
-        if (bub.dataset.once) bub.remove();
+        if (left > 0) { if (!quiet) toast(tr('status.part_collect', { n: nf(take), m: nf(left) }), 'red'); }
+        else if (res === 'knowledge') toast('+' + take + ' ' + tr('resources.knowledge') + ' → ' + tr('ui.storage'), 'gold');
+        else if (res !== 'gold' && res !== 'supplies') toast('+' + take + ' ' + tr('goods.' + res) + ' → ' + tr('ui.storage'), 'gold');
+        if (bub.dataset.once && !left) bub.remove();
         const box = $(TARGET(res)); box.classList.remove('bump'); void box.offsetWidth; box.classList.add('bump');
-        gainXP(5); render();
+        render();
       }
     };
   }
+  render();
+  if (left > 0) return 'part';             // the rest waits in the building: it stays ready, no new round starts yet
+  gainXP(5);
   S.collected++; dailyBump('collect');
 
   const owner = bub.dataset.bid && $(`.obj[data-id="${bub.dataset.bid}"]`), fast = (owner && owner.dataset.n === 'windmill' && rDone('r_mill') ? 0.5 : 1) * (rDone('s11_flux') ? 0.8 : 1) * (S.wx && S.wx.k === 'rain' && owner && FARMS.has(owner.dataset.n) ? 0.9 : 1) * (relic('moss') && owner && FARMS.has(owner.dataset.n) ? 0.95 : 1) * (rDone('s20_harmony') ? 0.85 : 1) * allyFast() * (S.cls === 'healer' ? 0.92 : 1) * (S.cls === 'beast' && owner && FARMS.has(owner.dataset.n) ? 0.87 : 1);
@@ -2858,7 +2875,7 @@ function gainXP(n) { S.xp += n; let up = false; while (S.xp >= xpNeed(S.lvl)) { 
 /* Each level gives +20% production: slightly more every upgrade, never explosive. */
 const prodAt = (base, lvl) => Math.max(1, Math.round(base * (1 + 0.2 * (lvl - 1))));
 const bubbleOf = g => g.dataset.id && $(`.bubble[data-bid="${g.dataset.id}"]`);
-function syncBubble(g) { const b = bubbleOf(g); if (b) b.dataset.amt = Math.round(prodAt(+b.dataset.base, +g.dataset.lvl) * eraIncome(b.dataset.res) * (b.dataset.res === 'gold' && rDone('s2_turf') ? 1.1 : 1) * (b.dataset.res === 'gold' && rDone('s6_tithe') ? 1.15 : 1) * (b.dataset.res === 'supplies' && rDone('s7_dues') ? 1.2 : 1) * (b.dataset.res === 'supplies' && rDone('s13_surge') ? 1.25 : 1) * (b.dataset.res === 'gold' && rDone('s14_tourism') ? 1.25 : 1) * (b.dataset.res === 'starore' && rDone('s3_veins') ? 1.5 : 1) * (b.dataset.res === 'volt_milk' && rDone('s4_herd') ? 1.5 : 1) * (b.dataset.res === 'skytimber' && rDone('s5_saws') ? 1.5 : 1) * (+b.dataset.mult || 1)); if (b && b.dataset.mult) b.dataset.amt = Math.max(1, +b.dataset.amt); }
+function syncBubble(g) { const b = bubbleOf(g); if (b) b.dataset.amt = Math.round(prodAt(+b.dataset.base, +g.dataset.lvl) * eraIncome(b.dataset.res) * (b.dataset.res === 'gold' && rDone('s2_turf') ? 1.1 : 1) * (b.dataset.res === 'gold' && rDone('s6_tithe') ? 1.15 : 1) * (b.dataset.res === 'supplies' && rDone('s7_dues') ? 1.2 : 1) * (b.dataset.res === 'supplies' && rDone('s13_surge') ? 1.25 : 1) * (b.dataset.res === 'gold' && rDone('s14_tourism') ? 1.25 : 1) * (b.dataset.res === 'starore' && rDone('s3_veins') ? 1.5 : 1) * (b.dataset.res === 'volt_milk' && rDone('s4_herd') ? 1.5 : 1) * (b.dataset.res === 'skytimber' && rDone('s5_saws') ? 1.5 : 1) * (+b.dataset.mult || 1)); if (b && b.dataset.mult) b.dataset.amt = Math.max(1, +b.dataset.amt); if (b && b.dataset.left) b.dataset.amt = Math.min(+b.dataset.amt, +b.dataset.left); }
 $$('.bld').forEach(syncBubble);
 /* Knowledge bar: 10 base, +1 per Seer's Spire level above 1, +1 per Stargem expansion (max 5). */
 const KN = { refill: 30, refillMax: 2, expand: [40, 80, 120, 160, 200] };
@@ -2906,7 +2923,7 @@ const kcap = () => (relic('storm') ? 2 : 0) + 10 + 2 * (spireLvl() - 1) + S.kbuy
    Farms, mines and the workshop don't refill on their own any more: tap one and choose how long it works, from
    5 minutes to a day. Longer runs give more goods, but shorter runs give the most per hour if you come back often.
    Homes (Runecoin) and the Seer's Spire (Knowledge) keep running by themselves. */
-const PROD_OPTS = [{ s: 300, m: 1 }, { s: 900, m: 2 }, { s: 3600, m: 5 }, { s: 14400, m: 12 }, { s: 28800, m: 18 }, { s: 86400, m: 36 }];
+const PROD_OPTS = [{ s: 300, m: 1 }, { s: 900, m: 2 }, { s: 3600, m: 4 }, { s: 14400, m: 9 }, { s: 28800, m: 13 }, { s: 86400, m: 24 }];   // long runs give less (storage fills slower)
 const optLabel = s => s < 3600 ? tr('prod.min', { n: s / 60 }) : s < 86400 ? tr('prod.h', { n: s / 3600 }) : tr('prod.day');
 const optSecs = o => PROD_OPTS[o].s / (FAST ? 60 : 1);
 const chooser = g => { const b = bubbleOf(g); return !!b && !['gold', 'knowledge', 'happiness'].includes(b.dataset.res); };
@@ -2956,12 +2973,11 @@ function prodTick() {      // timer chips over working producers; a finished run
     const g = $(`.obj[data-id="${id}"]`); let chip = $(`#pchip-${CSS.escape(id)}`);
     if (!g) { delete S.pj[id]; if (chip) chip.remove(); continue; }
     if (j.idle || !j.end || j.end <= now) { if (chip) chip.remove(); if (j.end && j.end <= now && !j.done) { j.done = 1; } continue; }
-    const bb = g.getBBox(), tot = optSecs(j.o), t = (j.end - now) / 1000;
+    const tot = optSecs(j.o), t = (j.end - now) / 1000;
     if (!chip) { chip = document.createElementNS(NS, 'g'); chip.id = 'pchip-' + id; chip.setAttribute('class', 'chip pchip');
       chip.innerHTML = `<rect x="-44" y="-16" width="88" height="30" rx="11" fill="#1E1A26" stroke="#6FD3FF" stroke-width="2.6"/><rect x="-36" y="5" width="72" height="4" rx="2" fill="#2A3A5A"/><rect class="pb" x="-36" y="5" width="0" height="4" rx="2" fill="#6FD3FF"/><text y="0" text-anchor="middle" font-family="Lilita One,sans-serif" font-size="14" fill="#fff"></text>`;
       $('#chips').appendChild(chip); }
-    const [ox, oy] = (() => { const m = g.transform.baseVal.consolidate(); return m ? [m.matrix.e, m.matrix.f] : [0, 0]; })();
-    chip.setAttribute('transform', `translate(${ox + bb.x + bb.width / 2},${oy + bb.y + 4})`);
+    chip.setAttribute('transform', chipAt(g, 2));
     chip.querySelector('text').textContent = fmtT(t); chip.querySelector('.pb').setAttribute('width', Math.max(0, (tot - t) / tot) * 72);
   }
 }
@@ -2996,6 +3012,10 @@ function openBuilding(g, direct = false) {
   else if (STATIONS.some(x => ST_BLD[x] === key)) p.innerHTML = ICON('hammer') + tr('ui.station_speed', { n: Math.round((1 - stationLvlMul(lvl)) * 100), m: Math.round((1 - stationLvlMul(lvl + 1)) * 100) });
   else p.innerHTML = ICON('barn') + tr(d.note || 'ui.info');
   if (key === 'storehouse') p.innerHTML = ICON('vlock') + tr('vault.bld_info', { n: nf(partCap(lvl)), m: nf(partCap(lvl + 1)) });
+  for (const [k, bk] of Object.entries(STORE_BLD)) if (key === bk) {      // limit now → after the next upgrade
+    const cap = k === 'gold' ? capG() : capS(), next = Math.round(cap / storeBoost(k, lvl) * storeBoost(k, lvl + 1) / 100) * 100;
+    p.innerHTML = ICON(k === 'gold' ? 'coin' : 'crate') + tr('hoard.bld_info', { res: tr('resources.' + k), n: nf(cap), m: nf(next), pct: STORE_PCT * lvl });
+  }
   if (key === 'trading_stall') p.innerHTML = ICON('coin') + tr('market.stall_lvl', { slots: stallLvlSlots(lvl), pct: Math.round((1 - stallWait(lvl)) * 100), nslots: stallLvlSlots(lvl + 1), npct: Math.round((1 - stallWait(lvl + 1)) * 100) });
   const ex = $('#b-extra'); ex.innerHTML = '';
   if (key === 'scholar_tower') { ex.innerHTML = knowBuyHTML(); bindKnowBuy(ex, () => openBuilding(g, true)); }
@@ -3068,11 +3088,20 @@ function upgrade(g, c) {
   startTimer(g, c.t, +g.dataset.lvl + 1, false);
 }
 /* A building's box where it actually stands (its art may be drawn elsewhere and moved into place). */
+/* Where a timer chip sits: the top-centre of the building, measured once and remembered until the building moves,
+   levels up or changes Age (windmill blades, smoke, walkers and builder dust would otherwise make the chip jump). */
+const CHIP_S = 0.7;
+function chipXY(g) {
+  const k = (g.getAttribute('transform') || '') + '|' + (g.dataset.age || '') + '|' + (g.dataset.lvl || '');
+  if (!g._chip || g._chipK !== k) { const b = wbox(g); g._chip = [b.x + b.width / 2, b.y]; g._chipK = k; }
+  return g._chip;
+}
+const chipAt = (g, dy) => { const [x, y] = chipXY(g); return `translate(${x},${y + dy}) scale(${CHIP_S})`; };
 function wbox(g) { const bb = g.getBBox(), m = g.transform.baseVal.consolidate(), e = m ? m.matrix.e : 0, f = m ? m.matrix.f : 0; return { x: bb.x + e, y: bb.y + f, width: bb.width, height: bb.height }; }
 function startTimer(g, secs, to, build, end) {
   const bb = wbox(g), NS = 'http://www.w3.org/2000/svg';
   const chip = document.createElementNS(NS, 'g'); chip.setAttribute('class', 'chip');
-  chip.setAttribute('transform', `translate(${bb.x + bb.width / 2},${bb.y - 18})`);
+  chip.setAttribute('transform', chipAt(g, -10));
   chip.innerHTML = `<rect x="-56" y="-20" width="112" height="38" rx="12" fill="#1E1A26" stroke="#F6C64A" stroke-width="3"/><use href="#i-hammer" x="-52" y="-17" width="26" height="26"/><rect x="-26" y="7" width="74" height="5" rx="2" fill="#5A3A22"/><rect class="pb" x="-26" y="7" width="0" height="5" rx="2" fill="#8BE04E"/><text x="11" y="2" text-anchor="middle" font-size="17" fill="#fff" font-family="Lilita One"></text>`;
   $('#chips').appendChild(chip); scaffold(g, build === 'clear' ? 'clear' : build ? 'build' : 'up');
   ups.set(g, { end: end || Date.now() + secs * 1000, total: secs, to, chip, build });
@@ -3094,7 +3123,7 @@ function tick() {
       if (cur === g && $('#p-building').classList.contains('on')) openBuilding(g);
       continue;
     }
-    { const bb = wbox(g); u.chip.setAttribute('transform', `translate(${bb.x + bb.width / 2},${bb.y - 18})`); }   // follows the building if it moves
+    u.chip.setAttribute('transform', chipAt(g, -10));   // follows the building if it moves
     u.chip.querySelector('text').textContent = fmtT(left);
     u.chip.querySelector('.pb').setAttribute('width', (1 - left / u.total) * 74);
     if (cur === g && $('#p-building').classList.contains('on')) {
@@ -3394,6 +3423,13 @@ function renderRBadge() {
 }
 const kText = () => `${S.knowledge} / ${kcap()}` + (S.knowledge < kcap() ? ` <small class="knext">+1 ${fmtT(Math.max(0, (S.kNext - Date.now()) / 1000))}</small>` : '');
 function renderResearch() {
+  renderResearch0();
+  // the detail box below the tree is filled after the tree is laid out; if it grew (recipe chips…), the tree is now
+  // taller than its box and the bottom row is cut off — lay it out once more for the real height
+  const rt = $('#rtree'), c = rt && rt.querySelector('.rcanvas');
+  if (c && rt.clientHeight > 0 && c.offsetHeight > rt.clientHeight + 2) { const sx = rt.scrollLeft; renderResearch.keep = 1; renderResearch0(); renderResearch.keep = 0; rt.scrollLeft = sx; }
+}
+function renderResearch0() {
   const tree = eraTree(); let CW = 236, RH = 96, NW = 200, NH = 78, fk = 1;
   $('#r-kn').innerHTML = kText();
   $('#r-era').innerHTML = tr('era.label', { n: S.era, name: tr('eras.' + S.era) }) + (tree.length ? ` · ${tr('research.progress', { a: mainDone(), b: mainCount() })}` : '');
@@ -3529,7 +3565,7 @@ function celebrate(g) {
 let lastRes = {};
 for (const [id, k] of [['#r-gold', 'gold'], ['#r-sup', 'supplies']]) $(id).addEventListener('click', e => { if (e.target.closest('.plus')) return;
   const have = k === 'gold' ? S.gold : S.sup, max = k === 'gold' ? capG() : capS();
-  toast(tr('ui.cap_info', { res: tr('resources.' + k), have: nf(have), max: nf(max), pct: Math.round(have / max * 100) }), have >= max ? 'red' : 'gold'); play('click'); });
+  toast(tr('ui.cap_info', { res: tr('resources.' + k), have: nf(have), max: nf(max), pct: Math.round(have / max * 100) }) + ' ' + tr(storeBldLvl(k) ? 'hoard.tip_up' : 'hoard.tip_build', { name: tr('buildings.' + STORE_BLD[k] + '.name') }), have >= max ? 'red' : 'gold'); play('click'); });
 function bumpRes() {
   for (const [k, id] of [['gold', '#r-gold'], ['sup', '#r-sup'], ['gem', '#r-gem']]) {
     const e = $(id); if (e && lastRes[k] !== undefined && S[k] > lastRes[k]) { e.classList.remove('bump'); void e.offsetWidth; e.classList.add('bump'); }
@@ -3544,14 +3580,23 @@ function applyEra() { if (loaded && LIFE.age !== ageOf(S.era)) setTimeout(spawnW
    Era 5 · Shieldwall: timber palisade plinth with a steel cap and a row of painted shields, spear posts with rune shields, red-and-gold pennants, shields orbiting the crystal. */
 function eraDress(g) {
   g.querySelectorAll('.edress').forEach(e => e.remove());
-  if (S.era < 2 || !g.classList.contains('bld')) return;
   const ax = +g.dataset.ax, ay = +g.dataset.ay, w = +g.dataset.w, d = +g.dataset.d, A = (u, v, z = 0) => PI(ax + u, ay + v, z), ink = '#1E1A26';
   if (w < 2 && d < 2) return;
+  if (S.era < 2 || !g.classList.contains('bld')) {
+    // a worn-ground pad exactly on the object's tiles (Clash-of-Clans style), so every building shows the ground it takes up
+    const c = [A(0, 0), A(w, 0), A(w, d), A(0, d)].map(p => p.join(',')).join(' ');
+    const e = document.createElementNS(NS, 'g'); e.setAttribute('class', 'edress epad');
+    e.innerHTML = `<polygon points="${c}" fill="#5E8F3E" fill-opacity=".42" stroke="#3F6A2A" stroke-opacity=".55" stroke-width="1.4" stroke-linejoin="round"/>`;
+    g.insertBefore(e, g.firstChild); return;
+  }
   if (S.era >= 6) return eraDress2(g, w, d, A, ink);
-  const [lx, ly] = A(0, d), [fx, fy] = A(w, d), [rx, ry] = A(w, 0), e3 = S.era >= 3, e4 = S.era >= 4, e5 = S.era >= 5, H = e5 ? 10 : e3 ? 8 : 6;
+  const e3 = S.era >= 3, e4 = S.era >= 4, e5 = S.era >= 5, H = e5 ? 10 : e3 ? 8 : 6;
+  // the base plate is raised by its own height, so its walls end exactly on the building's tile edges (nothing hangs over the next row)
+  const U = (u, v) => { const [x, y] = A(u, v); return [x, y - H]; }, [lx, ly] = U(0, d), [fx, fy] = U(w, d), [rx, ry] = U(w, 0), [tx, ty] = U(0, 0);
   // plinth: Era 2 = stone with a turf lip · Era 3 = dark slate with a copper band
   const pl = e5 ? ['#6E4A30', '#5A3A22', '#C9D2E8'] : e4 ? ['#5B5A86', '#47466E', '#F2C14E'] : e3 ? ['#5E6676', '#4A5262', '#D9834A'] : ['#8F98A8', '#6F7888', '#6FAE4E'];
-  let back = `<path d="M${lx},${ly} L${fx},${fy} L${fx},${fy + H} L${lx},${ly + H} Z" fill="${pl[0]}" stroke="${ink}" stroke-width="1.6"/>
+  let back = `<path d="M${tx},${ty} L${rx},${ry} L${fx},${fy} L${lx},${ly} Z" fill="${pl[0]}" fill-opacity=".55"/>
+    <path d="M${lx},${ly} L${fx},${fy} L${fx},${fy + H} L${lx},${ly + H} Z" fill="${pl[0]}" stroke="${ink}" stroke-width="1.6"/>
     <path d="M${fx},${fy} L${rx},${ry} L${rx},${ry + H} L${fx},${fy + H} Z" fill="${pl[1]}" stroke="${ink}" stroke-width="1.6"/>
     <path d="M${lx},${ly} L${fx},${fy} L${rx},${ry}" fill="none" stroke="${pl[2]}" stroke-width="3.4" stroke-linejoin="round"/>`;
   if (e3) back += `<path d="M${lx},${ly + H / 2} L${fx},${fy + H / 2} L${rx},${ry + H / 2}" fill="none" stroke="#4FF3FF" stroke-width="1.2" opacity=".8"/>`;
@@ -3629,8 +3674,9 @@ const KIT2 = {
 };
 function eraDress2(g, w, d, A, ink) {
   const era = Math.min(20, S.era), K = KIT2[era], H = 10;
-  const [lx, ly] = A(0, d), [fx, fy] = A(w, d), [rx, ry] = A(w, 0), [mx, my] = A(w + 0.02, d + 0.02);
-  let back = '';
+  const U = (u, v) => { const [x, y] = A(u, v); return [x, y - H]; };   // raised by its height: walls end on the tile edges
+  const [lx, ly] = U(0, d), [fx, fy] = U(w, d), [rx, ry] = U(w, 0), [tx, ty] = U(0, 0), [mx, my] = A(w + 0.02, d + 0.02);
+  let back = `<path d="M${tx},${ty} L${rx},${ry} L${fx},${fy} L${lx},${ly} Z" fill="${K.pl[0]}" fill-opacity=".55"/>`;
   if (era === 8) back += `<ellipse cx="${fx}" cy="${fy + H + 4}" rx="${Math.abs(rx - lx) * 0.45}" ry="7" fill="#4FF3FF" fill-opacity=".28" class="rglow"/>`;
   back += `<path d="M${lx},${ly} L${fx},${fy} L${fx},${fy + H} L${lx},${ly + H} Z" fill="${K.pl[0]}" stroke="${ink}" stroke-width="1.6"/>
     <path d="M${fx},${fy} L${rx},${ry} L${rx},${ry + H} L${fx},${fy + H} Z" fill="${K.pl[1]}" stroke="${ink}" stroke-width="1.6"/>
@@ -3841,6 +3887,7 @@ const CLASS_KEYS = Object.keys(CL.classes);
 const classOf = g => CL.goods[g] && CL.goods[g].cls;
 for (const [g, d] of Object.entries(CL.goods)) { GOOD_ICON[g] = 'c_' + g; GOOD_REQ[g] = `e${d.era}_calling`; }
 for (const r of CL.recipes) RECIPES.push(r);
+for (const r of RECIPES) for (const g in r.need) if (r.need[g] >= 3) r.need[g]--;   // recipes ask for a bit less (3 → 2, 4 → 3 …)
 for (const c of Object.values(CL.classes)) c.ages.forEach((a, i) => { STX[a.st] = { b: a.lab, up: `e${i * 5 + 3}_calling`, v: 'craft.' + c.verb }; });
 const STATIONS = Object.keys(STX), ST_BLD = Object.fromEntries(STATIONS.map(k => [k, STX[k].b]));
 const ST_NAME = Object.fromEntries(STATIONS.map(k => [k, 'buildings.' + STX[k].b + '.name']));
@@ -3927,7 +3974,7 @@ function craftTick() {
     if (!chip) { chip = document.createElementNS(NS, 'g'); chip.id = `chip-${st}`; chip.setAttribute('class', 'chip');
       chip.innerHTML = `<rect x="-48" y="-18" width="96" height="34" rx="12" fill="#1E1A26" stroke="#F6C64A" stroke-width="3"/><rect x="-40" y="6" width="80" height="5" rx="2" fill="#5A3A22"/><rect class="pb" x="-40" y="6" width="0" height="5" rx="2" fill="#FFC93C"/><use x="-44" y="-16" width="24" height="24"/><text x="8" y="2" text-anchor="middle" font-size="16" fill="#fff" font-family="Lilita One"></text>`;
       $('#chips').appendChild(chip); }
-    chip.setAttribute('transform', `translate(${bb.x + bb.width / 2},${bb.y - 10})`);
+    chip.setAttribute('transform', chipAt(g, -6));
     chip.querySelector('use').setAttribute('href', `#i-${GOOD_ICON[r.out]}`);
     chip.querySelector('text').textContent = fmtT(t) + (left.length > 1 ? ` ×${left.length}` : '');
     chip.querySelector('.pb').setAttribute('width', Math.max(0, (tot - t) / tot) * 80);
@@ -4174,7 +4221,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const PI = (gx, gy, z = 0) => [(gx - gy) * 32, (gx + gy) * 16 - z];
 const keyOf = g => g.dataset.b || g.dataset.n;
 const owned = key => $$('.obj').filter(g => keyOf(g) === key).length;
-const limitOf = def => def.cls ? (def.key.endsWith('_farm') ? 2 : 1) : S.era > 1 ? def.lim[2] + Math.ceil((S.era - 1) / 3) : def.lim[Math.max(1, Math.min(3, ghStep())) - 1];   // +1 every few eras
+const limitOf = def => Object.values(STORE_BLD).includes(def.key) ? 1 : def.cls ? (def.key.endsWith('_farm') ? 2 : 1) : S.era > 1 ? def.lim[2] + Math.ceil((S.era - 1) / 3) : def.lim[Math.max(1, Math.min(3, ghStep())) - 1];   // +1 every few eras
 function objRect(g) { return { gx: +g.dataset.gx, gy: +g.dataset.gy, w: +g.dataset.w, d: +g.dataset.d }; }
 function placeBubble(g) {
   const b = bubbleOf(g); if (!b) return;
@@ -4212,7 +4259,7 @@ function drawPaths() {
   let g = $('#roads'); if (!g) { g = document.createElementNS(NS, 'g'); g.id = 'roads'; $('#colony').insertBefore(g, $('#colony .obj')); }
   g.innerHTML = S.paths.map(([x, y]) => cobble(x, y)).join('');
 }
-function randomPathCell() { const all = [...LIFE.road]; if (!all.length) { const h = $('.bld[data-b=town_hall]'); return h ? [+h.dataset.gx + 2, +h.dataset.gy + 4] : [9, 9]; } return all[Math.random() * all.length | 0].split(',').map(Number); }
+function randomPathCell() { const all = [...LIFE.road]; if (!all.length) { const h = $('.bld[data-b=town_hall]'); return h ? [+h.dataset.gx + 2, +h.dataset.gy + 3] : [9, 9]; } return all[Math.random() * all.length | 0].split(',').map(Number); }
 const WK_LOOK = {
   1: [['#2F63D6', '#E9C46A'], ['#D8342F', '#8A5A3A'], ['#3E9A4A', '#F2D27A'], ['#8A5AC8', '#5B3A26']],
   2: [['#1F3E9E', '#F2C14E'], ['#B0243A', '#F2C14E'], ['#F4F1EA', '#2F63D6'], ['#6B2F9E', '#F2C14E']],
@@ -4395,7 +4442,7 @@ function openBPrev(key) {
     what = `<p>${tr('bprev.crafts')}</p><div class="bprecs">${recs.map(r => `<span class="bprec ${r.req && !rDone(r.req) ? 'lk' : ''}" title="${tr('goods.' + r.out)}">${ICON(GOOD_ICON[r.out])}<small>${tr('goods.' + r.out)}<br>⏱ ${fmtT(r.t * TS.craft)}${r.req && !rDone(r.req) ? ' 🔒' : ''}</small></span>`).join('')}</div>`;
   } else if (B.note) what = `<p>${tr(B.note)}</p>`;
   if (d.charm) what += `<p>✨ ${tr('bprev.charm', { n: d.charm })}</p>`;
-  const up = P0 ? tr(P0.res === 'knowledge' ? 'bprev.up_know' : P0.res === 'gold' ? 'bprev.up_home' : 'bprev.up_prod') : st ? tr('bprev.up_craft') : key === 'trading_stall' ? tr('bprev.up_stall') : key === 'storehouse' ? tr('bprev.up_store') : d.tab === 'decor' ? tr('bprev.up_decor') : tr('bprev.up_other');
+  const up = P0 ? tr(P0.res === 'knowledge' ? 'bprev.up_know' : P0.res === 'gold' ? 'bprev.up_home' : 'bprev.up_prod') : st ? tr('bprev.up_craft') : key === 'trading_stall' ? tr('bprev.up_stall') : key === 'storehouse' ? tr('bprev.up_store') : key === 'coin_hoard' || key === 'steel_depot' ? tr('bprev.up_hoard', { res: tr('resources.' + (key === 'coin_hoard' ? 'gold' : 'supplies')), pct: STORE_PCT }) : d.tab === 'decor' ? tr('bprev.up_decor') : tr('bprev.up_other');
   $('#bp-title').textContent = tr('buildings.' + key + '.name');
   $('#bpbox2').innerHTML = `<div class="bprev"><div class="bpart"><svg class="thumb2" data-art="${key}">${(artOf(key) || d).art}</svg></div>
     <div class="bptx"><p class="bpdesc">${tr('buildings.' + key + '.desc')}</p>
@@ -4410,7 +4457,18 @@ function openBPrev(key) {
   $('#bp-build').onclick = () => tryBuild(d);
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-binfo]'); if (!t) return; e.stopPropagation(); e.preventDefault(); play('click'); openBPrev(t.dataset.binfo); }, true);
-function renderBuild() {
+function renderBuild() { renderBuild0(); fitBuildCards(); }
+/* short (phone) screens: every card is exactly as tall as the free space, so its picture, name, price and time all show */
+function fitBuildCards() {
+  const g = $('#bgrid'), P = $('#p-build'); if (!g || !P) return;
+  const short = innerHeight <= 520; P.classList.toggle('short', short); if (!short) return;
+  if (!g.clientHeight) { if (!fitBuildCards.r) { fitBuildCards.r = 1; requestAnimationFrame(() => { fitBuildCards.r = 0; if (g.clientHeight) fitBuildCards(); }); } return; }
+  const ban = g.querySelector('.charm'), gap = 10;
+  g.style.setProperty('--bch', Math.max(150, g.clientHeight - (ban ? ban.offsetHeight + gap : 0) - 6) + 'px');
+  $$('#bgrid .bcard').forEach(c => { const l = c.querySelector('.lockt'), th = c.querySelector('svg.thumb2'); if (l && th && th.clientHeight) { const pad = getComputedStyle(c).paddingTop; l.style.top = pad; l.style.left = l.style.right = getComputedStyle(c).paddingLeft; l.style.height = th.clientHeight + 'px'; } });
+}
+addEventListener('resize', () => { if ($('#p-build.on')) fitBuildCards(); });
+function renderBuild0() {
   $('#btabs').innerHTML = TABS.map(t => `<button class="tab t3 ${t === btab ? 'on' : ''}" data-tab="${t}">${tr('build.' + t)}</button>`).join('');
   $$('[data-tab]').forEach(b => b.onclick = () => { btab = b.dataset.tab; renderBuild(); });
   if (btab === 'land') {
@@ -4427,7 +4485,7 @@ function renderBuild() {
     if (d.cls && d.cls !== S.cls) return '';
     const have = owned(d.key), lim = limitOf(d), full = have >= lim, poorG = S.gold < d.gold, poorS = S.sup < d.sup, rl = d.req && !rDone(d.req), el = d.era && S.era < d.era;
     return `<button class="bcard ${full || rl || el ? 'off' : ''}" data-bk="${d.key}"><span class="bcinfo t3" data-binfo="${d.key}" role="button" aria-label="${tr('bprev.what')}">i</span><svg class="thumb2" data-art="${d.key}">${(artOf(d.key) || d).art}</svg>
-      ${el ? `<div class="lockt t3">🔒 ${tr('era.n', { n: d.era })}</div>` : rl ? `<div class="lockt t3">🔒 ${tr('research.t.' + d.req + '.name')}</div>` : full ? `<div class="lockt t3">${lim < d.lim[2] ? tr('build.limit') : tr('build.max')}</div>` : ''}
+      ${el ? `<div class="lockt t3">🔒 ${tr('era.n', { n: d.era })}</div>` : rl ? `<div class="lockt t3">🔒 ${tr('research.t.' + d.req + '.name')}</div>` : full ? `<div class="lockt t3">${Object.values(STORE_BLD).includes(d.key) ? tr('build.one') : lim < d.lim[2] ? tr('build.limit') : tr('build.max')}</div>` : ''}
       <div class="bn t3">${tr('buildings.' + d.key + '.name')}</div>
       <div class="cost t3"><span class="${poorG ? 'no' : ''}">${ICON('coin')}${nf(d.gold)}</span>${d.sup ? `<span class="${poorS ? 'no' : ''}">${ICON('crate')}${nf(d.sup)}</span>` : ''}</div>
       <div class="meta"><span>${d.ev ? '🎁 ×' + S.inv[d.key] : '⏱ ' + fmtT(d.t * TS.build)}</span>${d.charm ? `<span>✨${d.charm}</span>` : ''}<span>${have}/${lim}</span></div></button>`;
@@ -4780,16 +4838,31 @@ $('#pl-yes').onclick = () => {
 };
 /* A building can hide behind a taller one (often behind the Great Hall). After a tap, any other building under
    the finger is offered in a small "Also here" bar, so every building can always be reached. */
+/* A tap opens the first SOLID thing under the finger. Faint parts of a building (glows, shadows, smoke, outline-only
+   shapes) let the tap through, so a bush or rock you can see through them is the one that opens. */
+const solidHit = el => {
+  if (!el.closest('#colony')) return true;                                     // game buttons, bubbles … always win
+  if (!(el instanceof SVGGeometryElement || el instanceof SVGUseElement || el instanceof SVGTextElement || el instanceof SVGImageElement)) return false;
+  const cs = getComputedStyle(el); if (cs.pointerEvents === 'none' || cs.visibility === 'hidden') return false;
+  if (el instanceof SVGGeometryElement && (cs.fill === 'none' || +cs.fillOpacity < 0.45)) return false;
+  let op = 1; for (let q = el; q && q.id !== 'colony'; q = q.parentElement) op *= +getComputedStyle(q).opacity;
+  return op >= 0.45;
+};
+window.__solidHit = solidHit;   // test hook
 W.addEventListener('click', e => {
   if (dragged || place || expanding || pathing || editing || document.body.classList.contains('visiting')) return;
-  const seen = []; for (const el of document.elementsFromPoint(e.clientX, e.clientY)) { const o = el.closest && el.closest('.bld'); if (o && !seen.includes(o)) seen.push(o); }
-  showBehind(seen.slice(1));
+  const first = document.elementsFromPoint(e.clientX, e.clientY).find(solidHit), want = first && first.closest('#colony .obj'), got = e.target.closest && e.target.closest('.obj');
+  if (want && got && want !== got && (want.classList.contains('bld') || want.closest('#colony'))) {
+    e.stopPropagation(); e.preventDefault(); play('click'); if (want.classList.contains('bld')) openBuilding(want); else openObj(want); return;
+  }
+  const seen = []; for (const el of document.elementsFromPoint(e.clientX, e.clientY)) { const o = el.closest && el.closest('.obj'); if (o && !seen.includes(o)) seen.push(o); }
+  showBehind(seen.slice(1));   // anything else under the finger: buildings, decorations, bushes and rocks
 }, { capture: true });
 function showBehind(list) {
   const b = $('#behind'); clearTimeout(showBehind.t);
   if (!list.length) { b.hidden = true; return; }
   b.innerHTML = `<span class="t3">${tr('ui.also_here')}</span>` + list.slice(0, 3).map((g, i) => `<button class="btn blue mini" data-bh="${i}"><span class="t3">${tr('buildings.' + keyOf(g) + '.name')}</span></button>`).join('');
-  $$('#behind [data-bh]').forEach(x => x.onclick = e => { e.stopPropagation(); const g = list[+x.dataset.bh]; b.hidden = true; closePanels(); play('click'); openBuilding(g); });
+  $$('#behind [data-bh]').forEach(x => x.onclick = e => { e.stopPropagation(); const g = list[+x.dataset.bh]; b.hidden = true; closePanels(); play('click'); if (g.classList.contains('bld')) openBuilding(g); else openObj(g); });
   b.hidden = false; showBehind.t = setTimeout(() => { b.hidden = true; }, 8000);
 }
 $('#r-kplus').onclick = e => { e.stopPropagation(); const p = $('#r-kpop'); p.hidden = !p.hidden; if (!p.hidden) { p.innerHTML = knowBuyHTML(); bindKnowBuy(p, () => { p.innerHTML = knowBuyHTML(); bindKnowBuy(p, null); renderResearch(); }); } play('click'); };
@@ -5202,7 +5275,7 @@ function snapshot() {
     objs: $$('.obj').map(g => ({ id: g.dataset.id, n: g.dataset.n, gx: +g.dataset.gx, gy: +g.dataset.gy, lvl: +(g.dataset.lvl || 0) })),
     ups: [...ups].map(([g, u]) => ({ id: g.dataset.id, end: u.end, total: u.total, to: u.to, build: u.build || false })),
     bub: $$('.bubble.pop[data-bid]').map(b => [b.dataset.bid, +b.dataset.ready || 0]),
-    once: $$('.bubble[data-once]').map(b => b.dataset.res) };
+    once: $$('.bubble[data-once]').map(b => b.dataset.res), left: $$('.bubble[data-left][data-bid]').map(b => [b.dataset.bid, +b.dataset.left]) };
 }
 const localKey = () => 'starvane.save.' + (profile && profile.username ? profile.username : 'guest');
 const onServer = () => MODE === 'server' && profile && profile.provider !== 'guest';
@@ -5248,7 +5321,7 @@ function freshStart() {
 function applySave(d) {
   if (!d.idv) {   // saves from before stable ids
     const m = id => LEGACY_IDS[id] || id;
-    (d.objs || []).forEach(o => o.id = m(o.id)); (d.ups || []).forEach(u => u.id = m(u.id)); (d.bub || []).forEach(b => b[0] = m(b[0]));
+    (d.objs || []).forEach(o => o.id = m(o.id)); (d.ups || []).forEach(u => u.id = m(u.id)); (d.bub || []).forEach(b => b[0] = m(b[0])); (d.left || []).forEach(b => b[0] = m(b[0]));
   }
   const deep = (a, b) => { for (const k in b) { if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k]) && a[k] && typeof a[k] === 'object') deep(a[k], b[k]); else a[k] = b[k]; } };
   const oven = d.S.oven; deep(S, { ...d.S, oven: null }); if (d.S.tut === undefined) S.tut = 99;
@@ -5267,14 +5340,16 @@ function applySave(d) {
     keep.add(g);
     // a spot between tiles comes from an older save of a starting object that was never moved: keep its new on-the-grid spot
     if (o.gx % 1 === 0 && o.gy % 1 === 0) { g.dataset.gx = o.gx; g.dataset.gy = o.gy; } g.dataset.lvl = o.lvl;
+    if (g.dataset.n === 'town_hall' && !d.S.hall43) g.dataset.gy = +g.dataset.gy + 1;   // the hall now claims 4x3 tiles (its art moved one row back): same spot on screen
     setPos(g); insertByDepth(g); placeBubble(g); syncBubble(g); decorate(g);
     const b = bubbleOf(g); if (b) b.style.display = o.lvl > 0 ? '' : 'none';
   }
-  renderPlots();
+  renderPlots(); S.hall43 = 1;
   for (const id of S.removed || []) { const g = $(`.obj[data-id="${id}"]`); if (g) { const b = bubbleOf(g); if (b) b.remove(); g.remove(); } }
   for (const u of d.ups || []) { const g = $(`.obj[data-id="${u.id}"]`); if (g) startTimer(g, u.total, u.to, u.build, u.end); }
   const now = Date.now();
   for (const [bid, ready] of d.bub || []) { const b = $(`.bubble[data-bid="${bid}"]`); if (b && ready > now) { b.classList.add('pop'); b.dataset.ready = ready; } }
+  for (const [bid, n] of d.left || []) { const b = $(`.bubble[data-bid="${bid}"]`); if (b && n > 0 && !b.classList.contains('pop')) { b.dataset.left = n; b.dataset.amt = n; } }   // goods that did not fit last time
   for (const res of d.once || []) S.store[res] = (S.store[res] || 0) + 1;   // finished bakes waiting to be collected
   noteAway(d);
   if (oven && oven.end && !(d.S.jobs || []).length) runOven(oven.i, oven.end);

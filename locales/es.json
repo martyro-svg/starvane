@@ -678,6 +678,14 @@
     "bifrost_arch": {
       "name": "Arco del Bifröst",
       "desc": "El puente arcoíris entre dos pilares rúnicos. Solo invitando a 10 amigos. +40 Encanto."
+    },
+    "coin_hoard": {
+      "name": "Tesoro de Runamonedas",
+      "desc": "Una cámara acorazada con cúpula donde el clan guarda sus Runamonedas. Cada nivel sube tu límite de Runamonedas un 15 %."
+    },
+    "steel_depot": {
+      "name": "Depósito de Acero Estelar",
+      "desc": "Un cobertizo con techo de acero lleno de lingotes de acero estelar. Cada nivel sube tu límite de Acero Estelar un 15 %."
     }
   },
   "eras": {
@@ -1328,7 +1336,9 @@
     "storehouse": "guarda tus herramientas de bóveda",
     "town_hall": "corazón de tu clan",
     "stall": "vender y comprar productos",
-    "loom": "taller"
+    "loom": "taller",
+    "coin_hoard": "sube tu límite de Runamonedas",
+    "steel_depot": "sube tu límite de Acero Estelar"
   },
   "gifts": {
     "title": "Regalos",
@@ -1466,7 +1476,8 @@
     "built": "¡{name} está listo!",
     "busy": "Espera a que el constructor termine.",
     "land": "Tierra y caminos",
-    "calling": "Profesión"
+    "calling": "Profesión",
+    "one": "Solo uno por isla"
   },
   "land": {
     "title": "Nuevo terreno",
@@ -2625,7 +2636,8 @@
   },
   "status": {
     "full": "¡El almacén está lleno! Vende en el mercado o amplía el almacén con herramientas.",
-    "full_collect": "¡El almacén está lleno! Haz sitio antes de recoger."
+    "full_collect": "¡El almacén está lleno! Haz sitio antes de recoger.",
+    "part_collect": "¡Almacén lleno! Recogiste {n}, quedan {m} esperando en el edificio."
   },
   "goal": {
     "calling": "Elige tu profesión",
@@ -3012,7 +3024,8 @@
     "up_store": "Cada nivel guarda 15 más de cada herramienta. (El almacén de bienes crece usando herramientas en el Almacén.)",
     "up_decor": "La decoración no sube de nivel: hace tu isla más encantadora.",
     "up_other": "Mejorar desbloquea más de lo que hace.",
-    "up_home": "Cada nivel da un 20 % más de Runamonedas."
+    "up_home": "Cada nivel da un 20 % más de Runamonedas.",
+    "up_hoard": "Cada nivel sube tu límite de {res} un {pct} %. Solo uno por isla."
   },
   "help": {
     "today": "Ayudas hoy: {a}/{b}",
@@ -3024,5 +3037,10 @@
     "thanks": "¡Ayudaste en {name}! Su trabajo va un 10 % más rápido.",
     "reward": "¡3/3 ayudas! 💎1, 1.000 Runamonedas y 200 Acero Estelar te esperan en casa.",
     "got": "{name} ayudó en tu {b} (−10 %)"
+  },
+  "hoard": {
+    "bld_info": "Límite de {res}: <b>{n}</b> (+{pct} %) → siguiente nivel <b>{m}</b>",
+    "tip_build": "Construye un {name} para guardar más.",
+    "tip_up": "Mejora tu {name} para guardar más."
   }
 }
